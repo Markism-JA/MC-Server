@@ -1,0 +1,35 @@
+networks:
+  mc-net:
+    driver: bridge
+
+services:
+  mc-server:
+    image: itzg/minecraft-server
+    container_name: mc-server
+    networks:
+      - mc-net
+    ports:
+      - "25565:25565"
+      - "19132:19132/udp"
+    environment:
+      EULA: "TRUE"
+      TYPE: "PURPUR"
+      MEMORY: "8G"
+      PLUGINS: "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot,https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot"
+      SYNC_GEYSER_KEY: "TRUE"
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+  playit-agent:
+    image: ghcr.io/playit-cloud/playit-agent:latest
+    container_name: playit-agent
+    networks:
+      - mc-net
+    environment:
+      - SECRET_KEY=${PLAYIT_SECRET_KEY}
+    volumes:
+      - ./playit:/etc/playit
+    restart: unless-stopped
+    depends_on:
+      - mc-server
