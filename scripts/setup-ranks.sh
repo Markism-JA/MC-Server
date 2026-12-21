@@ -48,6 +48,9 @@ DEFAULT_PERMS=(
   essentials.warp.list
   essentials.rules
   essentials.motd
+  essentials.info
+  essentials.kit
+  essentials.kits.guide
   essentials.balance
   essentials.balancetop
   essentials.pay

@@ -1,0 +1,292 @@
+menu_title: '&8&lCrossplay SMP &8» &bServer Hub'
+open_command:
+  - menu
+  - hub
+  - helpmenu
+register_command: true
+size: 45
+items:
+  border:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      - 5
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 37
+      - 38
+      - 39
+      - 41
+      - 42
+      - 43
+      - 44
+    display_name: ' '
+
+  # Row 2: Direct GUIs & Toggles
+  shop:
+    material: EMERALD
+    slot: 10
+    display_name: '&a&lServer Shop &7(/shop)'
+    lore:
+      - '&7Buy & sell items across 27'
+      - '&7server shop categories.'
+      - ''
+      - '&e▶ Click to open /shop'
+    left_click_commands:
+      - '[player] shop'
+
+  sellgui:
+    material: HOPPER
+    slot: 11
+    display_name: '&6&lQuick Sell Box &7(/sellgui)'
+    lore:
+      - '&7Drop items in to sell them'
+      - '&7safely at /shop sell prices.'
+      - '&8(Safer than /sellall with shulkers!)'
+      - ''
+      - '&e▶ Click to open /sellgui'
+    left_click_commands:
+      - '[player] sellgui'
+
+  auction:
+    material: GOLD_INGOT
+    slot: 12
+    display_name: '&e&lAuction House &7(/ah)'
+    lore:
+      - '&7Browse player-listed items'
+      - '&7and escrowed Buy Orders.'
+      - '&7To list: hold item & run'
+      - '&f/ah sell <price> [amount]'
+      - ''
+      - '&e▶ Click to open /ah'
+    left_click_commands:
+      - '[player] ah'
+
+  quests:
+    material: WRITABLE_BOOK
+    slot: 13
+    display_name: '&b&lDaily Quests &7(/dq)'
+    lore:
+      - '&7Complete daily tasks to earn'
+      - '&7cash and item rewards!'
+      - ''
+      - '&e▶ Click to open /dq'
+    left_click_commands:
+      - '[player] dq'
+
+  skills:
+    material: NETHER_STAR
+    slot: 14
+    display_name: '&d&lRPG Skills &7(/skills)'
+    lore:
+      - '&7Level Mining, Farming, Combat'
+      - '&7& more for stats & abilities.'
+      - ''
+      - '&e▶ Click to open /skills'
+    left_click_commands:
+      - '[player] skills'
+
+  hud_toggle:
+    material: COMPASS
+    slot: 15
+    display_name: '&3&lToggle Coords HUD &7(/sb)'
+    lore:
+      - '&7Show or hide your live sidebar'
+      - '&7with XYZ, direction, biome,'
+      - '&7balance, and ping.'
+      - ''
+      - '&e▶ Click to toggle /sb'
+    left_click_commands:
+      - '[close]'
+      - '[player] sb'
+
+  graves:
+    material: SKELETON_SKULL
+    slot: 16
+    display_name: '&c&lMy Death Graves &7(/axgraves)'
+    lore:
+      - '&7View coordinates & timers for'
+      - '&7your active 30-min graves.'
+      - ''
+      - '&e▶ Click to list graves'
+    left_click_commands:
+      - '[close]'
+      - '[player] axgraves list'
+
+  # Row 3: Onboarding & Topic Guides
+  guide_book:
+    material: ENCHANTED_BOOK
+    slot: 19
+    display_name: '&b&lStarter Guide Book &7(/kit guide)'
+    lore:
+      - '&7Receive a written handbook'
+      - '&7you can keep and read anytime.'
+      - ''
+      - '&a▶ Click to receive book'
+    left_click_commands:
+      - '[close]'
+      - '[player] kit guide'
+
+  guide_economy:
+    material: CHEST
+    slot: 20
+    display_name: '&e&lEconomy & Shops Guide'
+    lore:
+      - '&7Covers /shop, /sellgui, /ah,'
+      - '&7QuickShop chests & /trade.'
+      - ''
+      - '&e▶ Click to read in chat'
+    left_click_commands:
+      - '[close]'
+      - '[player] guide economy'
+
+  guide_nav:
+    material: MAP
+    slot: 21
+    display_name: '&a&lNavigation & Homes Guide'
+    lore:
+      - '&7Covers /sb HUD, Compass bar,'
+      - '&7homes, waypoints & Squaremap.'
+      - ''
+      - '&e▶ Click to read in chat'
+    left_click_commands:
+      - '[close]'
+      - '[player] guide nav'
+
+  guide_claims:
+    material: GOLDEN_SHOVEL
+    slot: 22
+    display_name: '&6&lLand Claims & Chest Locks'
+    lore:
+      - '&7Covers Golden Shovel claims,'
+      - '&7/trust, /buyclaimblocks & /lock.'
+      - ''
+      - '&e▶ Click to read in chat'
+    left_click_commands:
+      - '[close]'
+      - '[player] guide claims'
+
+  guide_qol:
+    material: IRON_PICKAXE
+    slot: 23
+    display_name: '&f&lGathering & QoL Guide'
+    lore:
+      - '&7Covers VeinMiner, BetterTimber,'
+      - '&7AxShulkers, /chestsort & /sit.'
+      - ''
+      - '&e▶ Click to read in chat'
+    left_click_commands:
+      - '[close]'
+      - '[player] guide qol'
+
+  guide_rpg:
+    material: DIAMOND_SWORD
+    slot: 24
+    display_name: '&d&lRPG, Mobs & Dungeons'
+    lore:
+      - '&7Covers AuraSkills, daily quests,'
+      - '&7AuraMobs & custom structures.'
+      - ''
+      - '&e▶ Click to read in chat'
+    left_click_commands:
+      - '[close]'
+      - '[player] guide rpg'
+
+  rules:
+    material: PAPER
+    slot: 25
+    display_name: '&c&lServer Rules &7(/rules)'
+    lore:
+      - '&7Review the Crossplay SMP rules.'
+      - ''
+      - '&e▶ Click to view /rules'
+    left_click_commands:
+      - '[close]'
+      - '[player] rules'
+
+  # Row 4: Shortcuts & Live Player Card
+  spawn:
+    material: OAK_DOOR
+    slot: 29
+    display_name: '&a&lTeleport to Spawn &7(/spawn)'
+    lore:
+      - '&7Return to world spawn.'
+      - ''
+      - '&e▶ Click to teleport'
+    left_click_commands:
+      - '[close]'
+      - '[player] spawn'
+
+  waypoints:
+    material: SPYGLASS
+    slot: 30
+    display_name: '&3&lSaved Waypoints &7(/wlist)'
+    lore:
+      - '&7List your saved waypoints.'
+      - '&7Save current spot: &f/wsave <name>'
+      - ''
+      - '&e▶ Click to list waypoints'
+    left_click_commands:
+      - '[close]'
+      - '[player] wlist'
+
+  stats_card:
+    material: NAME_TAG
+    slot: 31
+    display_name: '&b&l%player_name%'
+    lore:
+      - '&7Balance: &a$%vault_eco_balance_formatted%'
+      - '&7World: &f%player_world%'
+      - '&7Coords: &f%player_x% %player_y% %player_z%'
+      - '&7Ping: &f%player_ping%ms'
+      - ''
+      - '&8Click to refresh'
+    left_click_commands:
+      - '[refresh]'
+
+  homes:
+    material: RED_BED
+    slot: 32
+    display_name: '&e&lMy Homes &7(/home)'
+    lore:
+      - '&7List or warp to your saved homes.'
+      - '&7Save spot: &f/sethome <name>'
+      - ''
+      - '&e▶ Click to view homes'
+    left_click_commands:
+      - '[close]'
+      - '[player] home'
+
+  baltop:
+    material: SUNFLOWER
+    slot: 33
+    display_name: '&6&lBalance Top &7(/baltop)'
+    lore:
+      - '&7View the richest players.'
+      - ''
+      - '&e▶ Click to view /baltop'
+    left_click_commands:
+      - '[close]'
+      - '[player] baltop'
+
+  # Row 5: Close
+  close_menu:
+    material: BARRIER
+    slot: 40
+    display_name: '&c&lClose'
+    lore:
+      - '&7Exit the server hub.'
+    left_click_commands:
+      - '[close]'

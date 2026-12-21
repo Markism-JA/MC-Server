@@ -1,0 +1,63 @@
+&b&l=== Crossplay SMP Quick Guide ===
+&7One command for everything clickable: &f/menu
+&7Starter Handbook item: &f/kit guide
+&7Server rules: &f/rules &7| Return to spawn: &f/spawn
+
+&eChoose a topic:
+  &f/guide economy &7- Shops, /sellgui, /ah, QuickShop & /trade
+  &f/guide nav     &7- /sb HUD, compass, homes, waypoints & map
+  &f/guide claims  &7- Golden Shovel land claims & /lock chests
+  &f/guide rpg     &7- /skills, /dq quests, AuraMobs & dungeons
+  &f/guide qol     &7- VeinMiner, Timber, shulkers, sort & graves
+
+#economy
+&b&l=== Economy, Shops & Trading ===
+&eBalances: &f/bal &7• &f/baltop &7• &f/pay <player> <amount>
+&eDaily Quests: &f/dq &7(cash & item rewards every day)
+&eServer Shop: &f/shop &7(buy & sell across 27 categories)
+&eSell Items: &f/sellgui &7(safest) • &f/sellall hand &7• &f/sellall
+&7  Note: Server pays 25% of /shop buy price.
+&eAuction House: &f/ah &7(browse, search & buy orders)
+&7  List an item: hold it in main hand, run &f/ah sell <price> [amt]
+&7  5% upfront listing fee • Max 5 active listings (10 for VIP)
+&eChest Shops: &7Hit a chest while holding an item, then type price in chat.
+&7  Manage: &f/qs price <price> &7• &f/qs buy &7• &f/qs sell &7• &f/qs remove
+&eSafe Trade: &f/trade <player> &7(or Shift + Right-click a player)
+
+#nav
+&b&l=== Navigation & Travel ===
+&eCoords HUD: &f/sb &7(live X/Y/Z, direction, biome, cash & ping)
+&eCompass Bar: &7Hold a &fCompass &7for a top-screen direction bar
+&eHomes (5 default, 10 VIP): &f/sethome <name> &7• &f/home [name] &7• &f/delhome <name>
+&eWaypoints (unlimited): &f/wsave <name> &7• &f/wlist &7• &f/wtp <name> &7• &f/wdelete <name>
+&eTravel: &f/spawn &7• &f/back &7(last teleport/death) • &f/tpa <player> &7• &f/tpaccept
+&eLive 2D Web Map: &fhttp://192.168.100.3:8080 &7(or 127.0.0.1:8080 on host)
+
+#claims
+&b&l=== Land Claims & Chest Locks ===
+&eClaim Land (GriefPrevention):
+&7  Hold a &6Golden Shovel &7and right-click two opposite corners.
+&7  Starts with 150 claim blocks (+120 per hour played).
+&eClaim Commands: &f/trust <player> &7• &f/untrust <player> &7• &f/claimlist
+&7  &f/abandonclaim &7• &f/trapped
+&eClaim Block Market: &f/buyclaimblocks <amt> &7($5 ea) • &f/sellclaimblocks <amt> &7($2.50 ea)
+&eIndividual Locks (Bolt): &f/lock &7then hit a chest, door or furnace.
+&7  &f/unlock &7• &f/bolt trust <player> &7• &f/bolt info
+
+#rpg
+&b&l=== RPG Skills, Quests & Dungeons ===
+&eAuraSkills: &f/skills &7— level Mining, Farming, Fighting, Archery & more.
+&7  Unlocks permanent stat boosts and active mana abilities!
+&eDaily Quests: &f/dq &7— complete daily objectives for cash & rewards.
+&eAuraMobs: &7Mobs scale gently with nearby players' skill levels and grant bonus XP.
+&eCustom Structures: &7Explore new chunks for Dungeons and Taverns + Structory ruins!
+
+#qol
+&b&l=== Gathering, QoL & Death Graves ===
+&eVeinMiner: &7Crouch while mining an ore to break the entire vein (&f/veinminer toggle&7).
+&eBetterTimber: &7Chop the bottom log with an axe to fell the whole tree + fast leaf decay.
+&eAxShulkers: &7Right-click a Shulker Box in your hand to open it without placing.
+&eChestSort: &7Middle-click (or double-click empty slot) to sort (&f/chestsort&7).
+&eSitting & Poses: &f/sit &7(or right-click stairs/slabs) • &f/lay &7• &f/crawl
+&ePurpur Tweaks: &7Silk Touch spawners (diamond/netherite), no anvil cap, 30% sleep rule.
+&eDeath Graves: &7Saves items + 75% XP for 30 min. Check coords with &f/axgraves list

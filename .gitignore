@@ -82,8 +82,18 @@ data/plugins/GriefPreventionData/*
 !data/plugins/Essentials/
 data/plugins/Essentials/*
 !data/plugins/Essentials/config.yml
+!data/plugins/Essentials/kits.yml
+!data/plugins/Essentials/book.txt
+!data/plugins/Essentials/info.txt
 !data/plugins/Essentials/rules.txt
 !data/plugins/Essentials/motd.txt
+
+!data/plugins/DeluxeMenus/
+data/plugins/DeluxeMenus/*
+!data/plugins/DeluxeMenus/config.yml
+!data/plugins/DeluxeMenus/gui_menus/
+data/plugins/DeluxeMenus/gui_menus/*
+!data/plugins/DeluxeMenus/gui_menus/main_menu.yml
 
 !data/plugins/FloodPass/
 data/plugins/FloodPass/*

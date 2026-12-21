@@ -4,14 +4,14 @@ A production-ready **Purpur `26.3`** Minecraft server running in Docker Compose 
 
 ---
 
-## Feature & Plugin Stack (36 Plugins + 2 Datapacks)
+## Feature & Plugin Stack (37 Plugins + 2 Datapacks)
 
 | Category | Plugins / Datapacks | Purpose |
 | :--- | :--- | :--- |
 | **Core & Ops** | Purpur `26.3`, `itzg/mc-backup`, `playit-agent` | High-performance server with Aikar's GC flags, scheduled backups, and NAT traversal |
 | **Crossplay** | Geyser-Spigot (`nethernet`), Floodgate, ViaVersion | Java + Bedrock crossplay (`26.40`–`26.71` Bedrock, `26.1`–`26.4.1` Java) |
 | **Authentication** | AuthMeReloaded, FloodPass | Secure `/register` & `/login` for offline Java; automatic Xbox Live login for Bedrock |
-| **Core & Polish** | LuckPerms, VaultUnlocked, PlaceholderAPI, PacketEvents, EssentialsX (Core/Chat/Spawn), TAB, MiniMOTD | Ranks, economy bridge, live `/sb` HUD, styled chat/tab list, gradient MOTD |
+| **Core & Polish** | LuckPerms, VaultUnlocked, PlaceholderAPI, PacketEvents, EssentialsX (Core/Chat/Spawn), DeluxeMenus, TAB, MiniMOTD | Ranks, economy bridge, clickable `/menu` hub, `/guide` & starter book, live `/sb` HUD, styled chat/tab list, gradient MOTD |
 | **Economy & Market** | EconomyShopGUI, QuickShop-Hikari, Modern Auction, AxTrade | `/shop`, `/sellgui`, `/sell`, chest shops (`/qs`), global `/ah`, safe `/trade`, `$500` starter balance, `/buyclaimblocks` sink |
 | **RPG & Quests** | AuraSkills, AuraMobs, ODailyQuests | Leveling skills with `$` rewards, scaled leveled mobs paying `$` on kill, & daily quests (`/dq`) |
 | **Navigation** | Squaremap (`:8080`), Waypoints, TAB `/sb` HUD, Purpur `/compass`, 5 named homes | Live 2D browser map, saved landmarks with pointer, on-screen coords/biome/balance HUD, RPG bossbar compass |
@@ -54,6 +54,7 @@ docker compose exec mc-server rcon-cli "lp user <YourUsername> parent set admin"
 
 ## Player Quick Reference
 
+- **Onboarding & Hub:** `/menu` (clickable server hub — also `/hub`), `/guide [topic]` (command reference), `/kit guide` (written handbook, auto-given to new players)
 - **Authentication:** Java `/register <pw> <pw>` then `/login <pw>` • Bedrock auto-signs in via FloodPass (`.` prefix)
 - **Economy & Market:** `/bal`, `/pay`, `/shop`, `/sellgui`, `/sell hand`, `/sell all`, `/worth`, `/ah`, `/ah sell <price>`, hit a chest with an item for QuickShop (`/qs remove` to delete), `/trade <player>`
 - **Quests & Skills:** `/dq` (daily quests), `/skills` (AuraSkills RPG progression)

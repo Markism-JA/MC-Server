@@ -45,6 +45,7 @@ services:
         https://cdn.modrinth.com/data/hXiIvTyT/versions/nY6VN1XH/EssentialsX-2.22.0.jar
         https://cdn.modrinth.com/data/2qgyQbO1/versions/2k7YvKOk/EssentialsXChat-2.22.0.jar
         https://cdn.modrinth.com/data/sYpvDxGJ/versions/lc5JHiNJ/EssentialsXSpawn-2.22.0.jar
+        https://cdn.modrinth.com/data/kKZkPgJ7/versions/PNKQ6RMs/DeluxeMenus-1.14.1-Release.jar
       MODRINTH_ALLOWED_VERSION_TYPE: "release"
       MODRINTH_DOWNLOAD_DEPENDENCIES: "none"
       MODRINTH_PROJECTS: |

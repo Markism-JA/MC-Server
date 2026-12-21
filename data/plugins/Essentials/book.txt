@@ -1,0 +1,109 @@
+#Guide
+&1&lCrossplay SMP
+&8&m------------------
+&0Welcome to Enhanced
+&0Vanilla+ Crossplay!
+
+&0Type &2/menu &0for the
+&0clickable hub menu.
+
+&0Type &2/guide &0for
+&0topic commands.
+
+&0Need a new book?
+&2/kit guide
+
+&1&lEconomy & Shops
+&8&m------------------
+&2/shop &0- Server shop
+&2/sellgui &0- Drop & sell
+&2/sellall hand &0- Hand
+&2/dq &0- Daily quests
+
+&0Auction House:
+&2/ah &0- Browse items
+&0Hold item, then:
+&2/ah sell <price>
+
+&0Chest Shops:
+&0Hit chest with item,
+&0type price in chat.
+&2/qs remove &0to delete.
+
+&0Trade safely:
+&2/trade <player>
+
+&1&lNavigation
+&8&m------------------
+&2/sb &0- Coords HUD
+&0Hold a &2Compass &0for
+&0direction bar.
+
+&0Homes (5 slots):
+&2/sethome <name>
+&2/home <name>
+&2/delhome <name>
+
+&0Waypoints:
+&2/wsave <name>
+&2/wlist &0| &2/wtp <name>
+
+&0Other travel:
+&2/spawn &0| &2/back
+&2/tpa <player>
+
+&1&lClaims & Locks
+&8&m------------------
+&0Claim land with a
+&6Golden Shovel&0:
+&0Right-click 2 corners.
+
+&0Start: 150 blocks
+&0(+120/hr played)
+
+&2/trust <player>
+&2/claimlist
+&2/abandonclaim
+&2/buyclaimblocks <amt>
+
+&0Lock single chest:
+&2/lock &0| &2/unlock
+&2/bolt trust <player>
+
+&1&lRPG & Quests
+&8&m------------------
+&2/skills &0- AuraSkills
+&0Level mining, combat,
+&0farming & more for
+&0stats + abilities.
+
+&2/dq &0- Daily quests
+&0for cash & rewards.
+
+&0AuraMobs scales mob
+&0levels & pays bonus
+&0skill XP on kills.
+
+&0Explore new dungeons
+&0& ruins in the world!
+
+&1&lQoL & Graves
+&8&m------------------
+&0Sneak + mine = clear
+&0whole ore vein!
+
+&0Chop bottom log with
+&0axe = fell whole tree.
+
+&0Right-click a Shulker
+&0Box in hand to open.
+
+&2/chestsort &0- Sort
+&2/sit &0| &2/lay &0| &2/crawl
+
+&0Silk Touch spawners
+&0(Diamond/Netherite).
+
+&0Death graves last
+&c30 minutes&0 (75% XP).
+&2/axgraves list
