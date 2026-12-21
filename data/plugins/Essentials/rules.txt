@@ -1,0 +1,8 @@
+&b&l=== Crossplay SMP Rules ===
+&e1. &fBe respectful — no harassment, hate speech, or toxic behavior.
+&e2. &fNo griefing, stealing, or raiding claimed bases.
+&e3. &fNo cheating, x-ray, duping, or exploiting bugs.
+&e4. &fPvP is mutual only (no spawn killing or trapping).
+&e5. &fKeep farms reasonable to help maintain smooth TPS for everyone.
+&e6. &fJava players: keep your &b/login&f password private!
+&7Staff can inspect and roll back block changes with CoreProtect.

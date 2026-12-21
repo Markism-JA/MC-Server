@@ -2,6 +2,7 @@
 *.env
 playit/playit.token
 playit/secret.key
+backups/
 
 *.jar
 data/cache/
@@ -16,9 +17,18 @@ data/plugins/Geyser-Spigot/spark/
 *.jfr.tmp
 *.so.tmp
 
+data/.rcon-cli.yaml
+data/server.properties
+data/.purpur-manifest.json
+data/.modrinth-manifest.json
+data/.mc-health-mode
+data/.paper/
+data/waypoints/
+data/wepif.yml
 data/usercache.json
 data/usernamecache.json
 data/version_history.json
+data/plugins/.var-list-manifest.json
 data/plugins/Geyser-Spigot/cache/
 
 data/world/
@@ -42,11 +52,59 @@ data/whitelist.json
 data/banned-ips.json
 data/banned-players.json
 
-data/plugins/*/
+# Ignore generated plugin directories/files, then explicitly un-ignore managed configs
+data/plugins/*
+
+!data/plugins/Geyser-Spigot/
+data/plugins/Geyser-Spigot/*
 !data/plugins/Geyser-Spigot/config.yml
+
+!data/plugins/floodgate/
+data/plugins/floodgate/*
 !data/plugins/floodgate/config.yml
 
-data/plugins/floodgate/key.pem
+!data/plugins/AuthMe/
+data/plugins/AuthMe/*
+!data/plugins/AuthMe/config.yml
+
+!data/plugins/MiniMOTD/
+data/plugins/MiniMOTD/*
+!data/plugins/MiniMOTD/main.conf
+
+!data/plugins/AxGraves/
+data/plugins/AxGraves/*
+!data/plugins/AxGraves/config.yml
+
+!data/plugins/GriefPreventionData/
+data/plugins/GriefPreventionData/*
+!data/plugins/GriefPreventionData/config.yml
+
+!data/plugins/Essentials/
+data/plugins/Essentials/*
+!data/plugins/Essentials/config.yml
+!data/plugins/Essentials/rules.txt
+!data/plugins/Essentials/motd.txt
+
+!data/plugins/FloodPass/
+data/plugins/FloodPass/*
+!data/plugins/FloodPass/config.yml
+
+!data/plugins/TAB/
+data/plugins/TAB/*
+!data/plugins/TAB/config.yml
+
+!data/plugins/AuraMobs/
+data/plugins/AuraMobs/*
+!data/plugins/AuraMobs/config.yml
+
+!data/plugins/ModernAuction/
+data/plugins/ModernAuction/*
+!data/plugins/ModernAuction/config.yml
+!data/plugins/ModernAuction/auction.yml
+
+!data/plugins/Waypoints/
+data/plugins/Waypoints/*
+!data/plugins/Waypoints/config.yml
 
 .idea/
 .vscode/
@@ -54,3 +112,5 @@ data/plugins/floodgate/key.pem
 *.swp
 *~
 .DS_Store
+__pycache__/
+*.py[cod]

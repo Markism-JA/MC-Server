@@ -1,0 +1,7 @@
+&b&lWelcome to Crossplay SMP, {PLAYER}!
+&7Enhanced Vanilla+ for &aJava &7& &aBedrock &7players.
+&eEconomy & Quests: &f/shop &7• &f/sellgui &7• &f/sell &7• &f/ah &7• &f/dq &7• &f/skills
+&eNavigation: &f/sb &7(HUD) • &f/compass &7• &f/wsave & /wtp &7• &f/sethome [name] &7• &f/tpa &7• &f/back
+&eProtection & Trade: &f/claim &7• &f/buyclaimblocks &7• &f/lock &7• &f/qs &7• &f/trade
+&eQoL: &f/sort &7• &f/sit &7• &fSneak-Mine (VeinMiner) &7• &fChop Bottom Log (Timber)
+&7Read server rules with &f/rules &7• Right-click shulkers in hand to open!

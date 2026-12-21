@@ -16,7 +16,7 @@
 _version: 31
 anticheat:
   anti-xray:
-    enabled: false
+    enabled: true
     engine-mode: 1
     hidden-blocks:
     - copper_ore
@@ -63,7 +63,9 @@ chunks:
   fixed-chunk-inhabited-time: -1
   flush-regions-on-save: false
   max-auto-save-chunks-per-tick: 24
-  prevent-moving-into-unloaded-chunks: false
+  min-chunk-unload-count: 50
+  min-chunk-unload-fraction: 0.05
+  prevent-moving-into-unloaded-chunks: true
 collisions:
   allow-player-cramming-damage: false
   allow-vehicle-collisions: true
@@ -73,6 +75,7 @@ collisions:
 command-blocks:
   force-follow-perm-level: true
   permissions-level: 2
+  time-format-pattern: default
 entities:
   armor-stands:
     do-collision-entity-lookups: true
@@ -96,8 +99,9 @@ entities:
       - HARD
       zombified_piglin:
       - HARD
-    ender-dragons-death-always-places-dragon-egg: false
+    ender-dragons-death-always-places-dragon-egg: true
     experience-merge-max-value: -1
+    inactive-mob-goal-selector-throttle-rate: disabled
     mobs-can-always-pick-up-loot:
       skeletons: false
       zombies: false
@@ -137,9 +141,13 @@ entities:
   spawning:
     all-chunks-are-slime-chunks: false
     alt-item-despawn-rate:
-      enabled: false
+      enabled: true
       items:
-        cobblestone: 300
+        cobbled_deepslate: 600
+        cobblestone: 600
+        dirt: 600
+        gravel: 600
+        netherrack: 600
     count-all-mobs-for-spawning: false
     creative-arrow-despawn-rate: default
     despawn-range-shape: ELLIPSOID
@@ -231,6 +239,7 @@ environment:
   disable-ice-and-snow: false
   disable-thunder: false
   fire-tick-delay: 30
+  fix-missing-tree-snow: false
   frosted-ice:
     delay:
       max: 40
@@ -241,7 +250,7 @@ environment:
   max-block-ticks: 65536
   max-fluid-ticks: 65536
   nether-ceiling-void-damage-height: disabled
-  optimize-explosions: false
+  optimize-explosions: true
   portal-create-radius: 16
   portal-search-radius: 128
   portal-search-vanilla-dimension-scaling: true
@@ -295,7 +304,7 @@ misc:
   disable-sprint-interruption-on-attack: false
   legacy-ender-pearl-behavior: false
   max-leash-distance: default
-  redstone-implementation: VANILLA
+  redstone-implementation: ALTERNATE_CURRENT
   show-sign-click-command-failure-msgs-to-player: false
   update-pathfinding-on-block-update: true
 scoreboards:

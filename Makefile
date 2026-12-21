@@ -1,0 +1,57 @@
+.PHONY: help init up down restart status logs rcon backup ranks datapacks pregen test validate
+
+SHELL := /usr/bin/env bash
+RADIUS ?= 3000
+
+help: ## Show available targets
+	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z_-]+:.*## / {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+
+init: ## Create .env from .env.example with a random RCON_PASSWORD
+	@if [ -f .env ]; then \
+		echo ".env already exists — leaving it untouched."; \
+	else \
+		cp .env.example .env; \
+		RAND=$$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))'); \
+		sed -i "s|^RCON_PASSWORD=.*|RCON_PASSWORD=$$RAND|" .env; \
+		echo "Created .env with a generated RCON_PASSWORD."; \
+		echo "Edit .env and set PLAYIT_SECRET_KEY before running 'make up'."; \
+		echo "For Bedrock NetherNet (playit.gg), also create data/plugins/Geyser-Spigot/nxs.token (chmod 600)."; \
+	fi
+
+up: ## Start all services in the background
+	docker compose up -d
+
+down: ## Stop all services cleanly
+	docker compose down
+
+restart: ## Restart mc-server
+	docker compose restart mc-server
+
+status: ## Show container health and status
+	docker compose ps
+
+logs: ## Follow mc-server logs
+	docker compose logs -f mc-server
+
+rcon: ## Open interactive RCON console
+	docker compose exec mc-server rcon-cli
+
+backup: ## Trigger an immediate world backup
+	docker compose exec mc-backup backup now
+
+ranks: ## Configure LuckPerms ranks, permissions, and SMP gamerules
+	./scripts/setup-ranks.sh
+
+datapacks: ## Download missing 26.3 structure datapacks into data/world/datapacks
+	./scripts/setup-datapacks.sh
+
+pregen: ## Pre-generate overworld chunks via Chunky (override with RADIUS=5000)
+	./scripts/pregen.sh world $(RADIUS)
+
+test: ## Ping Java (25565) and Bedrock (19132) endpoints
+	python3 test_server.py
+
+validate: ## Validate Docker Compose config, YAML files, and scripts
+	@PLAYIT_SECRET_KEY=$${PLAYIT_SECRET_KEY:-dummy} RCON_PASSWORD=$${RCON_PASSWORD:-dummy} docker compose config --quiet && echo "COMPOSE_OK"
+	@python3 -c 'import glob, yaml; files = sorted(glob.glob("**/*.yml", recursive=True)); [yaml.safe_load(open(f)) for f in files]; print(f"YAML_OK ({len(files)} files)")'
+	@python3 -m py_compile test_server.py test_bedrock.py && bash -n scripts/setup-ranks.sh scripts/setup-datapacks.sh scripts/pregen.sh && echo "SCRIPTS_OK"

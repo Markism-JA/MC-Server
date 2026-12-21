@@ -47,11 +47,12 @@ advancements:
   - minecraft:story/disabled
 world-settings:
   default:
+    seed-abandonedcamp: 91231127
     below-zero-generation-in-existing-chunks: true
     view-distance: default
     simulation-distance: default
-    arrow-despawn-rate: 1200
-    trident-despawn-rate: 1200
+    arrow-despawn-rate: 600
+    trident-despawn-rate: 600
     zombie-aggressive-towards-villager: true
     nerf-spawner-mobs: false
     enable-zombie-pigmen-portal-spawns: true
@@ -84,13 +85,13 @@ world-settings:
       glowberry-modifier: 100
       pitcherplant-modifier: 100
     entity-activation-range:
-      animals: 32
-      monsters: 32
-      raiders: 64
-      misc: 16
-      water: 16
-      villagers: 32
-      flying-monsters: 32
+      animals: 24
+      monsters: 24
+      raiders: 48
+      misc: 12
+      water: 12
+      villagers: 24
+      flying-monsters: 24
       wake-up-inactive:
         animals-max-per-tick: 4
         animals-every: 1200
@@ -118,7 +119,7 @@ world-settings:
       other: 64
     ticks-per:
       hopper-transfer: 8
-      hopper-check: 1
+      hopper-check: 3
     hopper-amount: 1
     hopper-can-load-chunks: false
     dragon-death-sound-radius: 0
@@ -156,10 +157,12 @@ world-settings:
       tile: 50
       entity: 50
     merge-radius:
-      item: 0.5
-      exp: -1.0
-    mob-spawn-range: 8
+      item: 3.5
+      exp: 4.0
+    mob-spawn-range: 6
     item-despawn-rate: 6000
+    verbose: false
+  worldeditregentempworld:
     verbose: false
 players:
   disable-saving: false

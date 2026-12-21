@@ -4,21 +4,111 @@ networks:
 
 services:
   mc-server:
-    image: itzg/minecraft-server
+    image: itzg/minecraft-server:latest
     container_name: mc-server
     networks:
       - mc-net
     ports:
       - "25565:25565"
+      - "19132:19132/tcp"
       - "19132:19132/udp"
+      - "19133:19133/udp"
+      - "8080:8080"
+    tty: true
+    stdin_open: true
+    stop_grace_period: 60s
     environment:
       EULA: "TRUE"
       TYPE: "PURPUR"
-      MEMORY: "8G"
-      PLUGINS: "https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot,https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot"
+      VERSION: "${MC_VERSION:-26.3}"
+      MEMORY: "${MC_MEMORY:-8G}"
+      USE_AIKAR_FLAGS: "TRUE"
+      TZ: "${TZ:-UTC}"
+      ENABLE_ROLLING_LOGS: "TRUE"
+      OVERRIDE_SERVER_PROPERTIES: "TRUE"
+      ONLINE_MODE: "FALSE"
+      ENFORCE_SECURE_PROFILE: "FALSE"
+      DIFFICULTY: "${MC_DIFFICULTY:-normal}"
+      MAX_PLAYERS: "${MC_MAX_PLAYERS:-20}"
+      VIEW_DISTANCE: "${MC_VIEW_DISTANCE:-8}"
+      SIMULATION_DISTANCE: "${MC_SIMULATION_DISTANCE:-7}"
+      SPAWN_PROTECTION: "0"
+      SERVER_NAME: "Crossplay SMP"
+      MOTD: "§b§lCrossplay SMP §7| §aEnhanced Vanilla+ §8(Java + Bedrock)"
+      ENABLE_RCON: "TRUE"
+      RCON_PASSWORD: "${RCON_PASSWORD:?Set RCON_PASSWORD in .env}"
+      USES_PROXY_PROTOCOL: "TRUE"
       SYNC_GEYSER_KEY: "TRUE"
+      PLUGINS: |
+        https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
+        https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot
+        https://cdn.modrinth.com/data/hXiIvTyT/versions/nY6VN1XH/EssentialsX-2.22.0.jar
+        https://cdn.modrinth.com/data/2qgyQbO1/versions/2k7YvKOk/EssentialsXChat-2.22.0.jar
+        https://cdn.modrinth.com/data/sYpvDxGJ/versions/lc5JHiNJ/EssentialsXSpawn-2.22.0.jar
+      MODRINTH_ALLOWED_VERSION_TYPE: "release"
+      MODRINTH_DOWNLOAD_DEPENDENCIES: "none"
+      MODRINTH_PROJECTS: |
+        luckperms
+        vaultunlocked
+        placeholderapi
+        packetevents
+        authmereloaded
+        floodpass
+        griefprevention
+        coreprotect
+        worldedit
+        worldguard
+        chunky
+        gsit
+        axgraves
+        quickshop-hikari
+        axtrade
+        tab-was-taken
+        minimotd
+        viaversion
+        squaremap
+        economyshopgui
+        auraskills
+        auramobs
+        waypointsplugin
+        bolt
+        veinminer
+        bettertimber
+        fastleafdecay
+        axshulkers
+        chestsort
+        odailyquests-continued
+        modern-auction
     volumes:
       - ./data:/data
+    healthcheck:
+      test: ["CMD", "mc-health"]
+      start_period: 180s
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  mc-backup:
+    image: itzg/mc-backup:latest
+    container_name: mc-backup
+    networks:
+      - mc-net
+    environment:
+      RCON_HOST: mc-server
+      RCON_PASSWORD: "${RCON_PASSWORD:?Set RCON_PASSWORD in .env}"
+      BACKUP_INTERVAL: "${BACKUP_INTERVAL:-6h}"
+      INITIAL_DELAY: "5m"
+      PRUNE_BACKUPS_DAYS: "${BACKUP_RETENTION_DAYS:-7}"
+      PAUSE_IF_NO_PLAYERS: "true"
+      EXCLUDES: "*.jar,cache,logs,libraries,versions,plugins/CoreProtect/database.db-journal"
+      TZ: "${TZ:-UTC}"
+    volumes:
+      - ./data:/data:ro
+      - ./backups:/backups
+    depends_on:
+      mc-server:
+        condition: service_healthy
     restart: unless-stopped
 
   playit-agent:
@@ -27,9 +117,10 @@ services:
     networks:
       - mc-net
     environment:
-      - SECRET_KEY=${PLAYIT_SECRET_KEY}
+      SECRET_KEY: "${PLAYIT_SECRET_KEY:?Set PLAYIT_SECRET_KEY in .env}"
     volumes:
       - ./playit:/etc/playit
-    restart: unless-stopped
     depends_on:
-      - mc-server
+      mc-server:
+        condition: service_started
+    restart: unless-stopped

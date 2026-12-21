@@ -1,0 +1,490 @@
+# ==========================================
+#         MODERN AUCTION CONFIGURATION
+# ==========================================
+# v2.3.0 NEW FEATURES:
+# - 98.5% Lighter Zero-Bloat JAR (~300 KB vs 19.5 MB) with Native SQLite WAL/MySQL Pool & Self-Healing RESP Redis Client.
+# - Instant-Sell to Highest Escrow Buy Order (/ah quicksell & 1-Click Create GUI button with 0% tax) + 1-Click Smart LBIN Pricing.
+# - Interactive Market Stats & Top Sellers GUI (/ah top) + Visual Paginated Trade History GUI (/ah history).
+# - Critical Anti-Dupe Hardening (Expired Restart Dupe Fix, Atomic Collection Bin Claims, Item-Swap Guard & 1.16.5 BundleMeta Fix).
+# ==========================================
+
+# ---- Storage Backend ----
+# type: sqlite (single server) | mysql (multi-server/network)
+storage:
+  type: sqlite
+  pool-size: 10
+  mysql:
+    host: localhost
+    port: 3306
+    database: modernauction
+    username: root
+    password: ''
+
+# ---- Redis (Optional — for cross-server cache sync) ----
+# Only needed when using MySQL in a multi-server BungeeCord/Velocity setup.
+redis:
+  enabled: false
+  host: localhost
+  port: 6379
+  password: ''
+
+# ---- Economy ----
+# currency: vault (default) | playerpoints (requires PlayerPoints plugin)
+economy:
+  currency: vault
+
+# ---- Discord Webhook ----
+discord:
+  webhook-url: ''
+  # Only announce listings above this price (0 = announce all)
+  min-announce-price: 100000
+  # Server name shown in embed footer
+  server-name: My Server
+
+# ---- Core Behavior ----
+max-listings-per-player: 5
+
+# Rank-based listing limits (permission node: max active listings)
+# Also supports wildcard permissions like: modernauction.limit.25
+max-listings-tiers:
+  modernauction:
+    limit:
+      vip: 10
+      mvp: 20
+      elite: 35
+      unlimited: 100
+
+auction-expire-hours: 24
+expired-storage-expire-hours: 168
+max-listing-price: 50000000
+min-listing-price: 1
+expiry-check-seconds: 300
+
+# ---- Broadcast Announcements (v1.8.0+) ----
+# Announces auction actions across the server with interactive chat click events.
+broadcasts:
+  min-price: 1000
+  listing:
+    enabled: true
+  sale:
+    enabled: true
+  discount:
+    enabled: true
+
+# ---- Escrow Buy Orders / Item Requests (v2.2.0) ----
+buy-orders:
+  enabled: true
+  max-per-player: 5
+  expire-hours: 72
+  max-amount: 2304
+  broadcast: true
+
+# ---- Anti-Snipe Protection (v1.6.0) ----
+# Prevents last-second bidding exploits by extending auctions when late bids arrive.
+anti-snipe:
+  enabled: true
+  # Seconds before expiry where new bids trigger an extension
+  trigger-seconds: 15
+  # Number of seconds to extend the auction timer by
+  extend-seconds: 15
+  # Send an in-game notification to the seller when extended
+  notify: true
+
+# Purchase confirmation popup to prevent accidental buys
+purchase-confirmation: true
+
+listing-tax:
+  enabled: true
+  percent: 5
+  # Rank-based tax tiers (permission node: tax percent)
+  # Give players the permission to get a lower tax rate.
+  # Example: modernauction.tax.vip -> 2% tax instead of the default 5%
+  tiers:
+    modernauction:
+      tax:
+        vip: 2
+        elite: 1
+
+blacklisted-items:
+- BEDROCK
+- BARRIER
+
+# Advanced Item Blacklist (v1.5.0)
+# Block listing items containing specific display names (e.g. Crate Keys)
+blacklisted-names:
+- Crate Key
+- Spawner Key
+
+# Block listing items containing specific lore strings (e.g. Soulbound, Untradeable)
+blacklisted-lore:
+- Soulbound
+- Untradeable
+- Cannot be auctioned
+
+# Block players from listing damaged armor/tools/weapons (anti-scam)
+block-damaged-items: false
+
+# Block players from listing shulker boxes (prevents shulker exploits)
+block-shulker-boxes: false
+
+# ---- Sound Effects ----
+sounds:
+  enabled: true
+  gui-click:
+    sound: BLOCK_NOTE_BLOCK_PLING
+    volume: 0.65
+    pitch: 1.85
+  error:
+    sound: ENTITY_VILLAGER_NO
+    volume: 0.7
+    pitch: 1.1
+  listing-created:
+    sound: ENTITY_VILLAGER_YES
+    volume: 0.85
+    pitch: 1.1
+  purchase-success:
+    sound: ENTITY_PLAYER_LEVELUP
+    volume: 0.7
+    pitch: 1.2
+  extend-listing:
+    sound: ENTITY_PLAYER_LEVELUP
+    volume: 0.7
+    pitch: 1.2
+
+format:
+  chat-prefix: '<gradient:#FFD66B:#FF8C42><bold>AUCTION</bold></gradient> <dark_gray>»</dark_gray> '
+  money-prefix: $
+  money-suffix: ''
+  money-pattern: '#,##0.00'
+  
+  time:
+    day-suffix: d
+    hour-suffix: h
+    minute-suffix: m
+  
+  relative-time:
+    ago-suffix: ' ago'
+    seconds-suffix: s
+    minutes-suffix: m
+    hours-suffix: h
+    days-suffix: d
+
+actionbar:
+  listing-created:
+    enabled: true
+    message: <gradient:#9DFF8A:#62EFFF>%seller%</gradient> <gray>listed <white>x%amount%
+      %item% <gray>for <gold>%price%</gold> <dark_gray>(/ah)</dark_gray>
+
+commands:
+  tab:
+    player:
+    - sell
+    - search
+    - bin
+    - history
+    - seller
+    - player
+    - claimall
+    admin:
+    - sell
+    - search
+    - bin
+    - history
+    - seller
+    - player
+    - claimall
+    - admin
+    - reload
+  
+  messages:
+    module-unavailable: <red>Auction module is currently unavailable.
+    no-economy: <red>No compatible Vault economy provider was found.
+    usage-search: <yellow>Usage <dark_gray>» <gold>/ah search <item name>
+    invalid-price: '<red>Invalid price format. <gray>Examples: <white>10000<gray>,
+      <white>10k<gray>, <white>1.5m'
+    usage-main: <yellow>Usage <dark_gray>» <gold>/ah <gray>| <gold>/ah sell <price>
+      <gray>| <gold>/ah search <item> <gray>| <gold>/ah history <gray>| <gold>/ah
+      bin <gray>| <gold>/ah claimall
+    usage-sell: <yellow>Usage <dark_gray>» <gold>/ah sell <startingPrice> [binPrice]</gold>
+      <gray>to list an item.
+
+messages:
+  error:
+    no-permission-use: <red>You do not have permission to open the auction.
+    no-permission-sell: <red>You do not have permission to create auction listings.
+    no-permission-reload: <red>You do not have permission to reload auction settings.
+    auction-unavailable: <red>The auction is unavailable right now.
+    open-failed: <red>Could not open the auction menu. Check console for details.
+    bin-too-low: <red>Buy-It-Now price must be greater than or equal to starting bid.
+    player-not-found: <red>Player not found or has never joined.
+    no-listings-player: <yellow>No active listings found for <white>%player%</white>.
+  
+  reload-success: <green><bold>Done!</bold></green> <gray>Auction configuration and
+    sounds reloaded.
+  
+  sell:
+    created: '<green><bold>Listing posted!</bold></green> <gray>Price: <gold>%price%</gold>
+      <dark_gray>•</dark_gray> <gray>Tax: <gold>%tax%</gold> <dark_gray>(%tax_percent%%)</dark_gray>.'
+    price-prompt: '<yellow>Type the price in chat. <gray>Examples: <white>1000</white>,
+      <white>10k</white>, <white>1.5m</white>. Type <white>cancel</white> to stop.'
+    price-cancelled: <yellow>Listing cancelled.
+    invalid-price-format: <red>Invalid price. Type a number like <white>1000</white>,
+      <white>10k</white>, or <white>1.5m</white>.
+    no-item: <red>Hold the item you want to list in your main hand.
+    invalid-price: <red>Price must be greater than 0.
+    price-too-high: '<red>Price is too high. <gray>Maximum allowed: <white>%max_price%</white>.'
+    price-too-low: '<red>Price is too low. <gray>Minimum allowed: <white>%min_price%</white>.'
+    blacklisted: <red>That item type cannot be listed in the auction.
+    blacklisted-name: <red>Items with this custom name are restricted from auction.
+    blacklisted-lore: <red>Items with this lore tag are restricted from auction.
+    damaged-blocked: <red>Damaged equipment cannot be sold on the auction house.
+    shulker-blocked: <red>Shulker boxes are restricted from the auction house on this
+      server.
+    max-listings-reached: '<red>Listing limit reached. <gray>Active listings: <white>%active%/%max%</white>.'
+    insufficient-funds-fee: <red>You don't have enough balance to pay the listing
+      tax.
+    item-changed: <red>Your held item changed before confirmation. Listing cancelled.
+    busy: <red>Auction is busy processing another transaction. Try again.
+    no-economy: <red>Economy service is unavailable.
+    error: <red>Listing creation failed due to an unexpected error.
+  
+  main:
+    search:
+      empty: <yellow>Search filter cleared. Showing all listings.
+      prompt: <yellow>Type an item name in chat. <gray>Type <white>clear</white> to
+        reset or <white>cancel</white> to stop.
+      cancelled: <yellow>Search cancelled.
+      open-failed: <red>Could not open the search sign.
+    
+    purchase:
+      ok: <green><bold>Purchase successful!</bold></green> <gray>You paid <gold>%price%</gold>.
+      own-listing: <red>You cannot purchase your own listing.
+      insufficient-funds: <red>You do not have enough balance.
+      inventory-full: <red>Your inventory is full. Item routed to <yellow>/ah bin</yellow>.
+      busy: <red>Auction transaction is currently locked. Try again in a moment.
+      economy-error: <red>Economy service is unavailable right now.
+      not-found: <red>This listing is no longer available.
+  
+  my-items:
+    reclaim-active:
+      ok: <green><bold>Listing removed.</bold></green> <gray>Item returned to your
+        inventory.
+      inventory-full: <red>Your inventory is full. Item routed to <yellow>/ah bin</yellow>.
+      busy: <red>Transaction is busy. Try again in a moment.
+      not-found: <red>This listing is unavailable.
+    
+    reclaim-expired:
+      ok: <green><bold>Expired item reclaimed.</bold></green>
+      inventory-full: <red>Your inventory is full. Item routed to <yellow>/ah bin</yellow>.
+      busy: <red>Transaction is busy. Try again in a moment.
+      not-found: <red>This expired listing is unavailable.
+    
+    claim-all:
+      success: <green><bold>Claimed %count% items!</bold></green>
+      partial: <yellow>Claimed %count% items. Inventory is now full! Remaining saved
+        in <gold>/ah bin</gold>.
+      nothing: <gray>No items available to claim.
+
+notifications:
+  play-sound-on-delivery: true
+  sold: <green><bold>Sold!</bold></green> <gray>x%amount% %item% <gray>was bought
+    by <white>%buyer%</white> for <gold>%price%</gold>.
+  expired: <gold><bold>Listing expired.</bold></gold> <gray>x%amount% %item% <gray>listed
+    for <gold>%price%</gold>. <gray>Reclaim before auto-delete in <white>%auto_delete_in%</white>.
+  expired-deleted: <red><bold>Expired listing deleted.</bold></red> <gray>x%amount%
+    %item% <gray>(was listed for <gold>%price%</gold>).
+  anti-snipe: <yellow>Your auction for %item% received a late bid and was extended
+    by %seconds%s!
+
+gui:
+  preview:
+    shulker-title: Shulker Preview
+    bundle-title: Bundle Preview
+    available-java: §9▶ Right-click to Preview Contents
+    available-bedrock: §9▶ Right-click or Sneak+Left to Preview
+    disabled-java: '§8Right-click preview: Containers only'
+    disabled-bedrock: '§8Preview: Containers only (Right / Sneak+Left)'
+  
+  main:
+    title: Auction House • %page%/%max_pages%
+    
+    no-listings:
+      title: §eNo Listings
+      empty-message: <gray>No active listings right now.
+      search-message: '<gray>No listing matched: <white>%search%'
+    
+    listing:
+      title: §e%item%
+      purchase-hint: §6▶ Left-click to Review Purchase
+      owner-hint: §a▶ Click to Manage Auction
+      
+      owner-lore:
+      - §8Auction Listing
+      - '§7Seller: §f%seller%'
+      - '§7Price: §a$%price%'
+      - '§7Market Value: %market_insight%'
+      - '§7Mode: §e%mode%'
+      - '§7Ends In: §f%expires_in%'
+      - ''
+      - '%owner_hint%'
+      - '%preview_hint%'
+      
+      buyer-lore:
+      - §8Auction Listing
+      - '§7Seller: §f%seller%'
+      - '§7Price: §a$%price%'
+      - '§7Market Value: %market_insight%'
+      - '§7Mode: §e%mode%'
+      - '§7Ends In: §f%expires_in%'
+      - ''
+      - '%purchase_hint%'
+      - '%preview_hint%'
+    
+    my-items:
+      name: §eMy Listings
+      lore:
+      - §7Manage active, expired,
+      - §7and sold auction listings.
+      - ''
+      - §6▶ Click to Browse
+    
+    search:
+      name: §bSearch Item
+      lore:
+      - §7Click to search by item name
+      - §7or merchant (e.g. §f@Player§7).
+      - ''
+      - §6▶ Click to Search
+    
+    create-listing:
+      name: §a§l➕ Sell Item
+      lore:
+      - §7Hold an item in your main
+      - §7hand and click here to list
+      - §7it on the auction house!
+      - ''
+      - §a▶ Click to Create Listing
+    
+    previous-page:
+      name: §cPrevious Page
+      lore:
+      - §7Go back one page.
+      - ''
+      - §6▶ Click to Continue
+    
+    next-page:
+      name: §aNext Page
+      lore:
+      - §7View more listings.
+      - ''
+      - §6▶ Click to Continue
+    
+    refresh:
+      name: §eRefresh Listings
+      lore:
+      - §7Reload current auction data.
+      - ''
+      - §6▶ Click to Refresh
+    
+    filter:
+      name: §bSort Listings
+      selected-prefix: '§b» '
+      unselected-prefix: §8» §7
+      option-newest: Newest to Oldest
+      option-oldest: Oldest to Newest
+      option-cheapest: Cheapest to Priciest
+      option-unit: Lowest Unit Price
+      option-priciest: Priciest to Cheapest
+      option-ending-soon: Ending Soonest
+    
+    collection-bin:
+      name: §6Collection Bin §8(/ah bin)
+      lore:
+      - §7Claim purchased, won, or
+      - §7reclaimed items when your
+      - §7inventory was full!
+      - ''
+      - §6▶ Click to Open Collection Bin
+  
+  confirm-purchase:
+    title: Confirm Purchase
+    confirm-button:
+      name: §a§lCONFIRM PURCHASE
+      lore:
+      - '§7Price: §a$%price%'
+      - §8This transaction cannot be undone.
+      - ''
+      - §a▶ Click to Buy Instantly
+    cancel-button:
+      name: §c§lCANCEL
+      lore:
+      - §7Abort purchase and return.
+      - ''
+      - §c▶ Click to Cancel
+  
+  my-items:
+    title: 'Auction: My Listings'
+    
+    summary:
+      name: §eMy Listings
+      lore:
+      - '§7Active: §f%active%'
+      - '§7Expired: §f%expired%'
+      - '§7Sold: §f%sold%'
+    
+    back:
+      name: §cBack
+      lore:
+      - §7Return to auction main page.
+      - §6▶ Click to Continue
+    
+    claim-all:
+      name: §a§lClaim All Expired
+      lore:
+      - §7Collect all expired and won items
+      - §7directly into your inventory.
+      - ''
+      - §a▶ Click to Claim All
+    
+    previous-page:
+      name: §cPrevious Page
+      lore:
+      - §6▶ Click to Continue
+    
+    next-page:
+      name: §aNext Page
+      lore:
+      - §6▶ Click to Continue
+    
+    refresh:
+      name: §ePage Refresh
+      lore:
+      - §6▶ Click to Refresh
+    
+    listing:
+      title: §e%item%
+      reclaim-active-hint: §6▶ Left-click to remove and reclaim
+      reclaim-expired-hint: §6▶ Left-click to reclaim item
+      
+      active-lore:
+      - '§7Status: §aActive'
+      - '§7Price: §a$%price%'
+      - '§7Expires In: §f%expires_in%'
+      - §e
+      - '%reclaim_active_hint%'
+      - '%preview_hint%'
+      
+      expired-lore:
+      - '§7Status: §cExpired'
+      - '§7Price: §a$%price%'
+      - '§7Delete In: §f%delete_in%'
+      - §e
+      - '%reclaim_expired_hint%'
+      - '%preview_hint%'
+      
+      sold-lore:
+      - '§7Status: §bSold'
+      - '§7Price: §a$%price%'
+      - §e
+      - §7Sold listings are kept as history.
+      - '%preview_hint%'
