@@ -4,11 +4,12 @@
 &7Server rules: &f/rules &7| Return to spawn: &f/spawn
 
 &eChoose a topic:
-  &f/guide economy &7- Shops, /sellgui, /ah, QuickShop & /trade
+  &f/guide economy &7- Shops, /sellgui, /ah, /ce, /emf & /trade
   &f/guide nav     &7- /sb HUD, compass, homes, waypoints & map
   &f/guide claims  &7- Golden Shovel land claims & /lock chests
-  &f/guide rpg     &7- /skills, /dq quests, AuraMobs & dungeons
-  &f/guide qol     &7- VeinMiner, Timber, shulkers, sort & graves
+  &f/guide rpg     &7- /skills, /dq, AuraMobs, Nether/End & Bosses
+  &f/guide qol     &7- /bp, Elevators, VeinMiner, Frames & Graves
+  &f/guide vip     &7- $25,000 in-game VIP unlock & perks
 
 #economy
 &b&l=== Economy, Shops & Trading ===
@@ -17,6 +18,8 @@
 &eServer Shop: &f/shop &7(buy & sell across 27 categories)
 &eSell Items: &f/sellgui &7(safest) • &f/sellall hand &7• &f/sellall
 &7  Note: Server pays 25% of /shop buy price.
+&eCustom Enchants: &f/ce &7(80+ enchants, Tinkerer, Scrolls)
+&eFishing Hub: &f/emf &7• &f/emf shop &7• &f/emf top &7(rare fish & contests)
 &eAuction House: &f/ah &7(browse, search & buy orders)
 &7  List an item: hold it in main hand, run &f/ah sell <price> [amt]
 &7  5% upfront listing fee • Max 5 active listings (10 for VIP)
@@ -28,9 +31,11 @@
 &b&l=== Navigation & Travel ===
 &eCoords HUD: &f/sb &7(live X/Y/Z, direction, biome, cash & ping)
 &eCompass Bar: &7Hold a &fCompass &7for a top-screen direction bar
-&eHomes (5 default, 10 VIP): &f/sethome <name> &7• &f/home [name] &7• &f/delhome <name>
-&eWaypoints (unlimited): &f/wsave <name> &7• &f/wlist &7• &f/wtp <name> &7• &f/wdelete <name>
-&eTravel: &f/spawn &7• &f/back &7(last teleport/death) • &f/tpa <player> &7• &f/tpaccept
+&eTeleport Costs (5s stand-still warmup, 30s cooldown):
+&7  &f/spawn &7Free • &f/home &7$100 • &f/tpa &7$150 • &f/back &7$300
+&eHomes: &f/sethome <name> &7• &f/home [name] &7• &f/delhome <name> &7(5 default, 10 VIP)
+&eWaypoints &a[VIP Perk]&e: &f/wsave <name> &7• &f/wlist &7• &f/wtp <name> &7• &f/wdelete <name>
+&7  VIPs also get free &f/home &7and &f/tpa&7! See &f/guide vip
 &eLive 2D Web Map: &fhttp://192.168.100.3:8080 &7(or 127.0.0.1:8080 on host)
 
 #claims
@@ -45,15 +50,23 @@
 &7  &f/unlock &7• &f/bolt trust <player> &7• &f/bolt info
 
 #rpg
-&b&l=== RPG Skills, Quests & Dungeons ===
+&b&l=== RPG Skills, Bosses & Dimensions ===
 &eAuraSkills: &f/skills &7— level Mining, Farming, Fighting, Archery & more.
 &7  Unlocks permanent stat boosts and active mana abilities!
 &eDaily Quests: &f/dq &7— complete daily objectives for cash & rewards.
 &eAuraMobs: &7Mobs scale gently with nearby players' skill levels and grant bonus XP.
-&eCustom Structures: &7Explore new chunks for Dungeons and Taverns + Structory ruins!
+&eCustom Enchants: &f/ce &7— Blast 3x3, Telepathy, AutoSmelt, Lifesteal, Glowing & more.
+&eOverworld Exploration: &7Dungeons and Taverns + Structory + &fExplorify&7 ruins/towers.
+&eNether Overhaul (&fIncendium&e): &7New biomes, castles, custom mini-bosses & weapons.
+&eEnd Overhaul (&fNullscape &7+ &fTrue Ending&e): &7Alien terrain + multi-phase Ender Dragon!
 
 #qol
 &b&l=== Gathering, QoL & Death Graves ===
+&eBackpack: &f/bp &7(portable storage kept on death: 18 slots Members, 36 slots VIP).
+&eIron Block Elevators: &7Stack 2 Iron Blocks vertically — &fJump &7= Up, &fCrouch &7= Down.
+&eGrindstone Extraction: &7Put enchanted gear + blank Book in a Grindstone to salvage!
+&eInvisible Item Frames: &7Craft 8 frames around 1 Phantom Membrane.
+&eUndying Pets: &7Give your pet a &fTotem of Undying &7to save it from death.
 &eVeinMiner: &7Crouch while mining an ore to break the entire vein (&f/veinminer toggle&7).
 &eBetterTimber: &7Chop the bottom log with an axe to fell the whole tree + fast leaf decay.
 &eAxShulkers: &7Right-click a Shulker Box in your hand to open it without placing.
@@ -61,3 +74,15 @@
 &eSitting & Poses: &f/sit &7(or right-click stairs/slabs) • &f/lay &7• &f/crawl
 &ePurpur Tweaks: &7Silk Touch spawners (diamond/netherite), no anvil cap, 30% sleep rule.
 &eDeath Graves: &7Saves items + 75% XP for 30 min. Check coords with &f/axgraves list
+
+#vip
+&a&l=== [VIP] Rank & Perks ===
+&eHow to Unlock: &7Open &f/menu &7and click &aUnlock [VIP] Rank &7for &a$25,000&7!
+&ePermanent Perks:
+&7  • &f36-Slot Backpack &7(/bp, vs. 18 for Members)
+&7  • Unlimited &fWaypoints &7(&f/wsave&7, &f/wlist&7, &f/wtp&7, &f/wdelete&7)
+&7  • &aFree &f/home &7and &f/tpa &7teleports
+&7  • &f10 Homes &7(vs. 5) & &f6-Row Ender Chest &7(54 slots)
+&7  • &f/workbench &7anywhere & &f/hat
+&7  • &f10 /ah listings &7(vs. 5) & &f2% /ah tax &7(vs. 5%)
+&7  • Green &a[VIP] &7prefix in chat & tab list

@@ -17,3 +17,9 @@ aliases:
   - economyshopgui:sellall $1-
   guide:
   - essentials:info $1-
+  ce:
+  - crazyenchantments:crazyenchantments $1-
+  enchanter:
+  - crazyenchantments:crazyenchantments $1-
+  tinker:
+  - crazyenchantments:tinkerer $1-

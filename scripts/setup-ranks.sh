@@ -82,8 +82,30 @@ DEFAULT_PERMS=(
   odailyquests.show
   odailyquests.reroll
   odailyquests.progress
-  # Waypoints (/wsave, /wlist, /wtp, /wdelete)
-  zoink.waypoints
+  # CrazyEnchantments (/ce, /tinker, /blacksmith)
+  crazyenchantments.player.*
+  crazyenchantments.help
+  crazyenchantments.gkitz.use
+  # EvenMoreFish (/emf, /emf shop, competitions)
+  emf.use_rod
+  emf.shop
+  emf.sellall
+  emf.gui
+  emf.journal
+  emf.top
+  emf.next
+  emf.help
+  emf.applybaits
+  emf.toggle
+  # SimpleBackpack (/bp, /backpack, team sharing)
+  simplebackpack.use
+  simplebackpack.team
+  simplebackpack.team.invite
+  simplebackpack.team.leave
+  # BlockElevator (Iron Block vertical elevators only — omit teleporter perms)
+  elevator.use
+  # GrindEnchantments (Grindstone enchant extraction)
+  grindenchantments.use
   # TAB HUD toggle (/sb)
   tab.scoreboard.toggle
   # Purpur compass bar
@@ -133,12 +155,19 @@ for perm in "${DEFAULT_PERMS[@]}"; do
   rcon "lp group default permission set ${perm} true"
 done
 
-# VIP permissions (includes Purpur 6-row ender chest)
+# Ensure Waypoints are VIP-only (idempotent revocation if previously granted)
+rcon "lp group default permission unset zoink.waypoints"
+
+# VIP permissions (includes Purpur 6-row ender chest, 36-slot Backpack, Waypoints & free /home + /tpa)
 VIP_PERMS=(
   essentials.sethome.multiple.vip
   essentials.workbench
   essentials.hat
+  essentials.nocommandcost.home
+  essentials.nocommandcost.tpa
   purpur.enderchest.rows.six
+  simplebackpack.size.36
+  zoink.waypoints
   modernauction.limit.vip
   modernauction.tax.vip
 )

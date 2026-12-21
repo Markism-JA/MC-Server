@@ -109,11 +109,11 @@ is-water-safe: false
 teleport-passenger-dismount: true
 
 # The delay, in seconds, required between /home, /tp, etc.
-teleport-cooldown: 0
+teleport-cooldown: 30
 
 # The delay, in seconds, before a player actually teleports.
 # If the player moves or gets attacked in this timeframe, the teleport is cancelled.
-teleport-delay: 0
+teleport-delay: 5
 
 # The delay, in seconds, during which a player can't be attacked by other players after being teleported by a command.
 # This also prevents the player from attacking others.
@@ -853,6 +853,9 @@ starting-balance: 500
 # Defines the cost to use the given commands PER USE.
 # Some commands like /repair have sub-costs. Check the wiki for more information.
 command-costs:
+  home: 100
+  tpa: 150
+  back: 300
   # To make /example cost $1000 PER USE:
   #example: 1000
   # To make '/kit tools' cost $1500 PER USE:

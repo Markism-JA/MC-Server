@@ -116,6 +116,14 @@ data/plugins/ModernAuction/*
 data/plugins/Waypoints/*
 !data/plugins/Waypoints/config.yml
 
+!data/plugins/SimpleBackpack/
+data/plugins/SimpleBackpack/*
+!data/plugins/SimpleBackpack/config.yml
+
+!data/plugins/EvenMoreFish/
+data/plugins/EvenMoreFish/*
+!data/plugins/EvenMoreFish/config.yml
+
 .idea/
 .vscode/
 .nvim/

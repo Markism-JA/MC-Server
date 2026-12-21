@@ -4,7 +4,7 @@ open_command:
   - hub
   - helpmenu
 register_command: true
-size: 45
+size: 54
 items:
   border:
     material: GRAY_STAINED_GLASS_PANE
@@ -27,14 +27,20 @@ items:
       - 36
       - 37
       - 38
-      - 39
-      - 41
       - 42
       - 43
       - 44
+      - 45
+      - 46
+      - 47
+      - 48
+      - 50
+      - 51
+      - 52
+      - 53
     display_name: ' '
 
-  # Row 2: Direct GUIs & Toggles
+  # Row 2: Economy, Gear & Activities
   shop:
     material: EMERALD
     slot: 10
@@ -98,9 +104,48 @@ items:
     left_click_commands:
       - '[player] skills'
 
+  enchants:
+    material: ENCHANTING_TABLE
+    slot: 15
+    display_name: '&5&lCustom Enchants &7(/ce)'
+    lore:
+      - '&780+ custom enchantments:'
+      - '&7Blast 3x3, Telepathy, AutoSmelt,'
+      - '&7Lifesteal, Glowing, Overload & more.'
+      - ''
+      - '&e▶ Click to open /ce'
+    left_click_commands:
+      - '[player] crazyenchantments'
+
+  fishing:
+    material: TROPICAL_FISH
+    slot: 16
+    display_name: '&b&lFishing Hub &7(/emf)'
+    lore:
+      - '&7Rare custom fish, baits, and'
+      - '&7timed fishing competitions!'
+      - '&7Sell fish with &f/emf shop&7.'
+      - ''
+      - '&e▶ Click to open /emf'
+    left_click_commands:
+      - '[player] emf gui'
+
+  # Row 3: Utility, VIP & Travel
+  backpack:
+    material: BARREL
+    slot: 19
+    display_name: '&6&lPersonal Backpack &7(/bp)'
+    lore:
+      - '&7Portable storage kept on death!'
+      - '&7Members: &f18 slots &8| &aVIP: 36 slots'
+      - ''
+      - '&e▶ Click to open /bp'
+    left_click_commands:
+      - '[player] bp'
+
   hud_toggle:
     material: COMPASS
-    slot: 15
+    slot: 20
     display_name: '&3&lToggle Coords HUD &7(/sb)'
     lore:
       - '&7Show or hide your live sidebar'
@@ -114,7 +159,7 @@ items:
 
   graves:
     material: SKELETON_SKULL
-    slot: 16
+    slot: 21
     display_name: '&c&lMy Death Graves &7(/axgraves)'
     lore:
       - '&7View coordinates & timers for'
@@ -125,10 +170,106 @@ items:
       - '[close]'
       - '[player] axgraves list'
 
-  # Row 3: Onboarding & Topic Guides
+  vip_unlocked:
+    material: DIAMOND
+    slot: 22
+    priority: 1
+    display_name: '&a&l[VIP] Rank Active!'
+    lore:
+      - '&7Your active perks:'
+      - '&a✓ &f36-Slot Backpack &7(/bp)'
+      - '&a✓ &fWaypoints &7(/wsave & /wtp)'
+      - '&a✓ &fFree &7/home &f& &7/tpa'
+      - '&a✓ &f10 Homes & 6-Row Ender Chest'
+      - '&a✓ &f/workbench & /hat'
+      - '&a✓ &f10 /ah listings & 2% tax'
+      - ''
+      - '&e▶ Click to open /workbench'
+    view_requirement:
+      requirements:
+        is_vip:
+          type: has permission
+          permission: 'group.vip'
+    left_click_commands:
+      - '[close]'
+      - '[player] workbench'
+
+  vip_buy:
+    material: EMERALD_BLOCK
+    slot: 22
+    priority: 2
+    display_name: '&a&lUnlock [VIP] Rank &7($25,000)'
+    lore:
+      - '&7Permanent rank upgrade with'
+      - '&7in-game cash:'
+      - '&a+ &f36-Slot Backpack &7(/bp)'
+      - '&a+ &fWaypoints &7(/wsave & /wtp)'
+      - '&a+ &fFree &7/home &f& &7/tpa'
+      - '&a+ &f10 Homes & 6-Row Ender Chest'
+      - '&a+ &f/workbench & /hat'
+      - '&a+ &f10 /ah listings & 2% tax'
+      - ''
+      - '&7Price: &a$25,000'
+      - '&a▶ Click to unlock permanently!'
+    left_click_requirement:
+      requirements:
+        enough_money:
+          type: has money
+          amount: 25000
+      deny_commands:
+        - '[close]'
+        - '[message] &cYou need &e$25,000 &cto unlock &a[VIP]&c! (Balance: &e$%vault_eco_balance_formatted%&c)'
+    left_click_commands:
+      - '[takemoney] 25000'
+      - '[console] lp user %player_uuid% parent add vip'
+      - '[close]'
+      - '[message] &a&lCongrats! &fYou unlocked the &a[VIP] &frank!'
+      - '[broadcast] &a&lVIP &8» &f%player_name% &7just unlocked &a[VIP] &7with in-game cash!'
+
+  waypoints:
+    material: SPYGLASS
+    slot: 23
+    display_name: '&3&lSaved Waypoints &7(/wlist)'
+    lore:
+      - '&a[VIP Perk] &7Unlimited saved'
+      - '&7waypoints & /wtp teleporting.'
+      - '&7Save current spot: &f/wsave <name>'
+      - ''
+      - '&e▶ Click to list waypoints'
+    left_click_commands:
+      - '[close]'
+      - '[player] wlist'
+
+  homes:
+    material: RED_BED
+    slot: 24
+    display_name: '&e&lMy Homes &7(/home)'
+    lore:
+      - '&7Members: 5 homes ($100/tp)'
+      - '&aVIP: 10 homes (Free)'
+      - '&7Save spot: &f/sethome <name>'
+      - ''
+      - '&e▶ Click to view homes'
+    left_click_commands:
+      - '[close]'
+      - '[player] home'
+
+  spawn:
+    material: OAK_DOOR
+    slot: 25
+    display_name: '&a&lTeleport to Spawn &7(/spawn)'
+    lore:
+      - '&7Return to world spawn (Free).'
+      - ''
+      - '&e▶ Click to teleport'
+    left_click_commands:
+      - '[close]'
+      - '[player] spawn'
+
+  # Row 4: Onboarding & Topic Guides
   guide_book:
     material: ENCHANTED_BOOK
-    slot: 19
+    slot: 28
     display_name: '&b&lStarter Guide Book &7(/kit guide)'
     lore:
       - '&7Receive a written handbook'
@@ -141,11 +282,11 @@ items:
 
   guide_economy:
     material: CHEST
-    slot: 20
+    slot: 29
     display_name: '&e&lEconomy & Shops Guide'
     lore:
       - '&7Covers /shop, /sellgui, /ah,'
-      - '&7QuickShop chests & /trade.'
+      - '&7/ce, /emf shop, QuickShop & /trade.'
       - ''
       - '&e▶ Click to read in chat'
     left_click_commands:
@@ -154,7 +295,7 @@ items:
 
   guide_nav:
     material: MAP
-    slot: 21
+    slot: 30
     display_name: '&a&lNavigation & Homes Guide'
     lore:
       - '&7Covers /sb HUD, Compass bar,'
@@ -167,7 +308,7 @@ items:
 
   guide_claims:
     material: GOLDEN_SHOVEL
-    slot: 22
+    slot: 31
     display_name: '&6&lLand Claims & Chest Locks'
     lore:
       - '&7Covers Golden Shovel claims,'
@@ -180,11 +321,11 @@ items:
 
   guide_qol:
     material: IRON_PICKAXE
-    slot: 23
+    slot: 32
     display_name: '&f&lGathering & QoL Guide'
     lore:
-      - '&7Covers VeinMiner, BetterTimber,'
-      - '&7AxShulkers, /chestsort & /sit.'
+      - '&7Covers /bp, Elevators, VeinMiner,'
+      - '&7Timber, Grindstone & Invisible Frames.'
       - ''
       - '&e▶ Click to read in chat'
     left_click_commands:
@@ -193,11 +334,11 @@ items:
 
   guide_rpg:
     material: DIAMOND_SWORD
-    slot: 24
-    display_name: '&d&lRPG, Mobs & Dungeons'
+    slot: 33
+    display_name: '&d&lRPG, Bosses & Dimensions'
     lore:
-      - '&7Covers AuraSkills, daily quests,'
-      - '&7AuraMobs & custom structures.'
+      - '&7Covers AuraSkills, AuraMobs,'
+      - '&7Incendium, Nullscape & True Ending.'
       - ''
       - '&e▶ Click to read in chat'
     left_click_commands:
@@ -206,7 +347,7 @@ items:
 
   rules:
     material: PAPER
-    slot: 25
+    slot: 34
     display_name: '&c&lServer Rules &7(/rules)'
     lore:
       - '&7Review the Crossplay SMP rules.'
@@ -216,35 +357,22 @@ items:
       - '[close]'
       - '[player] rules'
 
-  # Row 4: Shortcuts & Live Player Card
-  spawn:
-    material: OAK_DOOR
-    slot: 29
-    display_name: '&a&lTeleport to Spawn &7(/spawn)'
+  # Row 5: Leaderboard, Player Card & VIP Guide
+  baltop:
+    material: SUNFLOWER
+    slot: 39
+    display_name: '&6&lBalance Top &7(/baltop)'
     lore:
-      - '&7Return to world spawn.'
+      - '&7View the richest players.'
       - ''
-      - '&e▶ Click to teleport'
+      - '&e▶ Click to view /baltop'
     left_click_commands:
       - '[close]'
-      - '[player] spawn'
-
-  waypoints:
-    material: SPYGLASS
-    slot: 30
-    display_name: '&3&lSaved Waypoints &7(/wlist)'
-    lore:
-      - '&7List your saved waypoints.'
-      - '&7Save current spot: &f/wsave <name>'
-      - ''
-      - '&e▶ Click to list waypoints'
-    left_click_commands:
-      - '[close]'
-      - '[player] wlist'
+      - '[player] baltop'
 
   stats_card:
     material: NAME_TAG
-    slot: 31
+    slot: 40
     display_name: '&b&l%player_name%'
     lore:
       - '&7Balance: &a$%vault_eco_balance_formatted%'
@@ -256,35 +384,23 @@ items:
     left_click_commands:
       - '[refresh]'
 
-  homes:
-    material: RED_BED
-    slot: 32
-    display_name: '&e&lMy Homes &7(/home)'
+  guide_vip:
+    material: EXPERIENCE_BOTTLE
+    slot: 41
+    display_name: '&a&lVIP Perks Guide &7(/guide vip)'
     lore:
-      - '&7List or warp to your saved homes.'
-      - '&7Save spot: &f/sethome <name>'
+      - '&7See all perks unlocked with'
+      - '&7the permanent $25,000 [VIP] rank.'
       - ''
-      - '&e▶ Click to view homes'
+      - '&e▶ Click to read in chat'
     left_click_commands:
       - '[close]'
-      - '[player] home'
+      - '[player] guide vip'
 
-  baltop:
-    material: SUNFLOWER
-    slot: 33
-    display_name: '&6&lBalance Top &7(/baltop)'
-    lore:
-      - '&7View the richest players.'
-      - ''
-      - '&e▶ Click to view /baltop'
-    left_click_commands:
-      - '[close]'
-      - '[player] baltop'
-
-  # Row 5: Close
+  # Row 6: Close
   close_menu:
     material: BARRIER
-    slot: 40
+    slot: 49
     display_name: '&c&lClose'
     lore:
       - '&7Exit the server hub.'

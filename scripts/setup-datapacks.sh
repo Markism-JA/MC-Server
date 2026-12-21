@@ -61,4 +61,8 @@ PY
 
 install_datapack "dungeons-and-taverns" "Dungeons*Taverns*.zip"
 install_datapack "structory" "Structory*.zip"
+install_datapack "incendium" "Incendium*.zip"
+install_datapack "nullscape" "Nullscape*.zip"
+install_datapack "true-ending" "tru.e-ending*.zip"
+install_datapack "explorify" "Explorify*.zip"
 echo "Done! Run 'minecraft:datapack list enabled' via RCON (or restart) if newly added."

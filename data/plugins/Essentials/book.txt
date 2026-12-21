@@ -13,24 +13,21 @@
 &0Need a new book?
 &2/kit guide
 
-&1&lEconomy & Shops
+&1&lEconomy & Gear
 &8&m------------------
 &2/shop &0- Server shop
 &2/sellgui &0- Drop & sell
-&2/sellall hand &0- Hand
 &2/dq &0- Daily quests
+&2/ce &0- 80+ enchants
+&2/emf shop &0- Rare fish
 
 &0Auction House:
 &2/ah &0- Browse items
-&0Hold item, then:
 &2/ah sell <price>
 
 &0Chest Shops:
 &0Hit chest with item,
 &0type price in chat.
-&2/qs remove &0to delete.
-
-&0Trade safely:
 &2/trade <player>
 
 &1&lNavigation
@@ -39,18 +36,24 @@
 &0Hold a &2Compass &0for
 &0direction bar.
 
+&0TP Costs (5s warmup):
+&2/spawn &0- Free
+&2/home &0- $100
+&2/tpa &0- $150
+&2/back &0- $300
+
 &0Homes (5 slots):
 &2/sethome <name>
 &2/home <name>
-&2/delhome <name>
 
-&0Waypoints:
-&2/wsave <name>
-&2/wlist &0| &2/wtp <name>
-
-&0Other travel:
-&2/spawn &0| &2/back
-&2/tpa <player>
+&0VIP Perks ($25k):
+&0Unlock in &2/menu&0!
+&0- 36-Slot &2/bp
+&0- Waypoints (&2/wtp&0)
+&0- Free &2/home &0& &2/tpa
+&0- 10 Homes & 6-Row EC
+&0- &2/workbench &0& &2/hat
+&0- 2% &2/ah &0tax
 
 &1&lClaims & Locks
 &8&m------------------
@@ -68,42 +71,42 @@
 
 &0Lock single chest:
 &2/lock &0| &2/unlock
-&2/bolt trust <player>
 
-&1&lRPG & Quests
+&1&lRPG & Worlds
 &8&m------------------
 &2/skills &0- AuraSkills
-&0Level mining, combat,
-&0farming & more for
-&0stats + abilities.
+&2/ce &0- Custom Enchants
+&2/emf &0- Fishing contests
 
-&2/dq &0- Daily quests
-&0for cash & rewards.
+&0AuraMobs scales mobs
+&0with skill levels.
 
-&0AuraMobs scales mob
-&0levels & pays bonus
-&0skill XP on kills.
-
-&0Explore new dungeons
-&0& ruins in the world!
+&0New Dimensions:
+&0- &cIncendium &0(Nether)
+&0- &5Nullscape &0(End)
+&0- &5True Ending &0Dragon
+&0- &2Explorify &0ruins!
 
 &1&lQoL & Graves
 &8&m------------------
-&0Sneak + mine = clear
-&0whole ore vein!
+&2/bp &0- Backpack
+&0(18 slots | 36 VIP)
 
-&0Chop bottom log with
-&0axe = fell whole tree.
+&0Iron Block Elevators:
+&0Stack 2 Iron Blocks;
+&0Jump=Up, Crouch=Down.
 
-&0Right-click a Shulker
-&0Box in hand to open.
+&0Grindstone + Book =
+&0extract enchants!
 
-&2/chestsort &0- Sort
-&2/sit &0| &2/lay &0| &2/crawl
+&08 Frames + Phantom
+&0Membrane = Invisible.
 
-&0Silk Touch spawners
-&0(Diamond/Netherite).
+&0Totem on pet =
+&0Undying Pet!
 
-&0Death graves last
-&c30 minutes&0 (75% XP).
+&0Sneak+mine VeinMiner,
+&0chop bottom log = tree.
+
+&0Graves: &c30m &0(75% XP)
 &2/axgraves list

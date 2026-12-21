@@ -1,0 +1,57 @@
+# SimpleBackpack configuration file
+# Language: en (en/de)
+language: en
+
+# === General Features ===
+classic-mode: false           # Only /backpack and /bp are enabled, all other features hidden
+backpacks-enabled: true       # Enable/disable all backpack features globally
+live-config-reload: true      # Allow live reload of config with /backpackreload
+
+# === Backpack Settings ===
+backpack:
+  name: "<aqua>Simple Backpack" # Inventory title (MiniMessage or legacy § codes)
+  size: 18                    # Possible values: 9, 18, 27, 36, 45, 54
+  permission-sizes:           # Optional size tiers; highest granted tier wins over backpack.size
+    - permission: "simplebackpack.size.36"
+      size: 36
+  # Example:
+  #  - permission: "simplebackpack.size.36"
+  #    size: 36
+  #  - permission: "simplebackpack.size.54"
+  #    size: 54
+  allow-in-creative: false    # If true, players can use backpack in creative mode
+  auto-save-on-quit: true     # Automatically save backpack when player disconnects
+  keep-on-death: true         # If true, backpack contents are kept on death
+  gui-configurable: true      # If true, players can configure backpack via GUI
+  open-sound: true            # Play a sound when opening the backpack
+  first-join-message: true    # Send new players a one-time welcome message about /backpack
+  disabled-worlds: []         # World names or keys where /backpack cannot be used, e.g. [world_nether, minecraft:the_end]
+
+# === Team Settings ===
+team:
+  enabled: true
+  max-size: 5                 # Maximum number of players per team
+
+# === Admin Settings ===
+admin:
+  enabled: true               # Enable admin features (global enable/disable, give items, etc)
+  enable-gui: true            # If false, admin GUI and /backpackadmin gui are disabled
+  auto-snapshot: true        # If true, a snapshot of a backpack is saved before admin edits are persisted
+
+# === Command Visibility ===
+show-team-commands: true      # Show/hide all team commands
+show-admin-commands: true     # Show/hide all admin commands
+
+# === Feature Flags ===
+enable-sharing: true         # Enable /backpackshare command and temporary sharing
+
+# === Update Checker ===
+update-checker:
+  enabled: true              # Master switch; if false, no update check is performed at all
+  notify-ops: true           # Include operators (without the admin permission) as update notification recipients
+  notify-chat: true          # Send update notifications in chat
+
+# === Messaging ===
+messages-enabled: true        # If false, no messages will be sent to players
+                              # Translations live in lang/messages_en.yml and lang/messages_de.yml
+                              # (MiniMessage <aqua>, <bold>, ... or legacy § codes)
