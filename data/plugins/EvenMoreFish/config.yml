@@ -33,7 +33,7 @@ fishing:
   # Should custom rods be required?
   require-custom-rod: false
   # Should the plugin only override fish, keeping treasure like enchanted books?
-  only-fish: false
+  only-fish: true
   
   # Should fish be caught by killing fish entities?
   hunt-enabled: false
@@ -150,7 +150,7 @@ item-protection:
   prevent-furnace-burn: true
   # Should the plugin prevent EMF items being cooked?
   # For example, when the player tries to cook an atlantic cod.
-  prevent-cooking: true
+  prevent-cooking: false
   # Should the plugin prevent EMF items being placed?
   # For example, when the player tries to place a Spongebob.
   prevent-placing: true

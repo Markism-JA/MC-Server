@@ -1,0 +1,35 @@
+# The default sunday competition.
+# This is a special competition that only runs twice every sunday.
+# See _example.yml for all options.
+
+id: sundayCompetition
+disabled: false
+type: MOST_FISH
+duration: 45
+minimum-players: 2
+days:
+  Sunday:
+  - 00:00
+  - 12:00
+alerts:
+- 30:00
+- 15:00
+- 5:00
+bossbar-colour: RED
+bossbar-prefix: '<bold><red>Sunday Fishing Contest: '
+
+rewards:
+  '1':
+  - MESSAGE:<green>Congratulations for coming 1st! You have received $1,500 and 400 XP!
+  - MONEY:1500
+  - EXP:400
+  '2':
+  - MESSAGE:<green>Congratulations for coming 2nd! You have received $900 and 250 XP!
+  - MONEY:900
+  - EXP:250
+  '3':
+  - MESSAGE:<yellow>Congratulations for coming 3rd! You have received $450 and 150 XP!
+  - MONEY:450
+  - EXP:150
+  participation:
+  - MESSAGE:<yellow>Unfortunately only the top 3 players receive awards for fishing. Better luck next time. :)

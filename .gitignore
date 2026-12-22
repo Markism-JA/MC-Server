@@ -123,6 +123,11 @@ data/plugins/SimpleBackpack/*
 !data/plugins/EvenMoreFish/
 data/plugins/EvenMoreFish/*
 !data/plugins/EvenMoreFish/config.yml
+!data/plugins/EvenMoreFish/competitions/
+data/plugins/EvenMoreFish/competitions/*
+!data/plugins/EvenMoreFish/competitions/main.yml
+!data/plugins/EvenMoreFish/competitions/weekend.yml
+!data/plugins/EvenMoreFish/competitions/sunday.yml
 
 !data/plugins/NeatSort/
 data/plugins/NeatSort/*
@@ -131,6 +136,10 @@ data/plugins/NeatSort/*
 !data/plugins/CommandBlocker/
 data/plugins/CommandBlocker/*
 !data/plugins/CommandBlocker/config.yml
+
+!data/plugins/ODailyQuests/
+data/plugins/ODailyQuests/*
+!data/plugins/ODailyQuests/config.yml
 
 .idea/
 .vscode/
