@@ -1,0 +1,71 @@
+default-language: en
+
+menu:
+  enabled: true
+
+  # Exclude plugins that already have native Bedrock Forms (EconomyShopGUI /shop)
+  # or require players to put/take real items (sell boxes, trades, backpacks, graves, shulkers).
+  excluded-plugins:
+    - EconomyShopGUI
+    - SimpleBackpack
+    - AxTrade
+    - AxShulkers
+    - AxGraves
+    - Essentials
+    - QuickShop-Hikari
+
+  only-plugins: []
+
+  # Exclude specific sub-GUIs inside otherwise-converted plugins (e.g. EvenMoreFish & CrazyEnchantments)
+  # that require putting real items into slots, plus deposit/storage titles as defense-in-depth.
+  excluded-titles:
+    - "SellGUI"
+    - "Sell Fish"
+    - "Apply Baits"
+    - "The Black Smith"
+    - "Crazy Tinkerer"
+    - "Rolling the Scrambler"
+    - "Simple Backpack"
+
+  # Items mentioning right/shift click open a full-lore detail screen with dedicated click buttons.
+  detail-screen: true
+
+  click-words:
+    right: ["right", "right-click", "right click"]
+    shift: ["shift", "shift-click", "shift click", "sneak"]
+    left: ["left", "left-click", "left click"]
+
+  # Safer: never allow yanking display icons out of converted button menus.
+  item-taking: false
+
+  # Prioritize price/reward/progress/status lines beneath the item name on every button.
+  important-line: "(?i)(price|cost|buy|sell|reward|progress|balance|status|level|xp|\\$|unlocked|click)"
+
+  button-images: true
+  head-image-url: "https://mc-heads.net/head/{texture}/64"
+
+close-stale-forms: true
+
+# Convert clickable chat prompts (/tpa, /trade) into native Bedrock Accept/Deny popup forms.
+chat-buttons:
+  enabled: true
+  commands:
+    - "^/([a-z0-9_.-]+:)?(tpaccept|tpyes|tpdeny|tpno)( \\S+)?$"
+    - "^/([a-z0-9_.-]+:)?(trade|axtrade) (accept|deny)( \\S+)?$"
+    - "^/([a-z0-9_.-]+:)?(party|p|friend|friends|f|duel)( \\S+)? (accept|deny|decline)( \\S+){0,2}$"
+  titles:
+    tpaccept: teleport
+    tpyes: teleport
+    tpdeny: teleport
+    tpno: teleport
+    trade: trade
+    axtrade: trade
+    party: party
+    p: party
+    friend: friend
+    friends: friend
+    f: friend
+    duel: duel
+
+debug:
+  fake-bedrock-players: []

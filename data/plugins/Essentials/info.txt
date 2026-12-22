@@ -10,6 +10,7 @@
   &f/guide rpg     &7- /skills, /dq, AuraMobs, Nether/End & Bosses
   &f/guide qol     &7- /bp, Elevators, VeinMiner, Frames & Graves
   &f/guide vip     &7- $25,000 in-game VIP unlock & perks
+  &f/guide mobile  &7- Android/Bedrock UI tips & Classic UI setup
 
 #economy
 &b&l=== Economy, Shops & Trading ===
@@ -88,3 +89,13 @@
 &7  • &f/workbench &7anywhere & &f/hat
 &7  • &f10 /ah listings &7(vs. 5) & &f2% /ah tax &7(vs. 5%)
 &7  • Green &a[VIP] &7prefix in chat & tab list
+
+#mobile
+&b&l=== Android / Bedrock UI Tips ===
+&eNative Mobile Menus: &7/menu, /shop, /ah, /dq, /skills, /ce & /emf gui
+&7  automatically open as touch-friendly Bedrock Forms with item names & icons!
+&ePopup Prompts: &7Incoming &f/tpa &7and &f/trade &7requests pop up as Accept/Deny buttons.
+&eBest Setting for Storage/Sell GUIs (/sellgui, /bp, /trade, /emf shop):
+&7  Go to Minecraft &fSettings → Video → UI Profile → Classic&7.
+&7  (Fixes hidden tooltips & squashed chests on phones!)
+&eQuick Selling on Mobile: &7Hold an item and run &f/sellall hand &7(or &f/sellall&7).

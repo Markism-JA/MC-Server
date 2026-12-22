@@ -154,7 +154,7 @@ gameplay:
   # Which item to use to mark unavailable slots in a Bedrock player inventory. Examples of this are the 2x2 crafting grid while in creative,
   # or custom inventory menus with sizes different from the usual 3x9. A barrier block is the default item.
   # This config option can be set to any Bedrock item identifier. If you want to set this to a custom item, make sure that you specify the item in the following format: "geyser_custom:<mapping-name>"
-  unusable-space-block: minecraft:barrier
+  unusable-space-block: minecraft:gray_stained_glass_pane
 
   # Whether to add any items and blocks which normally does not exist in Bedrock Edition.
   # This should only need to be disabled if using a proxy that does not use the "transfer packet" style of server switching.
@@ -166,7 +166,7 @@ gameplay:
   # Force clients to load all resource packs if there are any.
   # If set to false, it allows the user to connect to the server even if they don't
   # want to download the resource packs.
-  force-resource-packs: false
+  force-resource-packs: true
 
   # Whether to automatically serve a resource pack that is required for some Geyser features to all connecting Bedrock players.
   # If enabled, force-resource-packs will be enabled.

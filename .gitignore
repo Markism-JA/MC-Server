@@ -141,6 +141,10 @@ data/plugins/CommandBlocker/*
 data/plugins/ODailyQuests/*
 !data/plugins/ODailyQuests/config.yml
 
+!data/plugins/BedrockMenus/
+data/plugins/BedrockMenus/*
+!data/plugins/BedrockMenus/config.yml
+
 .idea/
 .vscode/
 .nvim/

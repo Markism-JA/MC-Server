@@ -49,6 +49,7 @@ services:
         https://cdn.modrinth.com/data/vlh7rLCf/versions/YBuU2wq7/EvenMoreFish-2.6.0.jar
         https://cdn.modrinth.com/data/33qSvL4o/versions/htemxGPY/Elevator.jar
         https://cdn.modrinth.com/data/2BFDqF3g/versions/eoMYs8bw/InvisibleItemFramesLite-3.2.3.jar
+        https://hangarcdn.papermc.io/plugins/mrpunky/BedrockMenus/versions/1.0.0/PAPER/BedrockMenus-1.0.0.jar
       MODRINTH_ALLOWED_VERSION_TYPE: "release"
       MODRINTH_DOWNLOAD_DEPENDENCIES: "none"
       MODRINTH_PROJECTS: |

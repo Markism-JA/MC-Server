@@ -5,3 +5,4 @@
 &eNav & Storage: &f/sb &7• &f/bp &7• &f/sethome &7• &f/spawn &7(paid TP, free for &aVIP&7) • &f/lock
 &eQoL: &f/neatsort &7• &f/sit &7• &fIron Elevators &7• &fSneak-Mine (VeinMiner) &7• &fTimber
 &7Read server rules with &f/rules &7• Right-click shulkers in hand to open!
+&eAndroid/Bedrock Tip: &7Set &fVideo → UI Profile → Classic &7for best GUIs • &f/guide mobile
