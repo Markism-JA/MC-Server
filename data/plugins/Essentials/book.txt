@@ -20,6 +20,8 @@
 &2/dq &0- Daily quests
 &2/ce &0- 80+ enchants
 &2/emf shop &0- Rare fish
+&0(/emf toggle fishing
+&0for vanilla /dq fish)
 
 &0Auction House:
 &2/ah &0- Browse items
@@ -46,10 +48,13 @@
 &2/sethome <name>
 &2/home <name>
 
+&0Waypoints (free):
+&2/wsave &0| &2/wlist
+
 &0VIP Perks ($25k):
 &0Unlock in &2/menu&0!
 &0- 36-Slot &2/bp
-&0- Waypoints (&2/wtp&0)
+&0- &2/wtp &0teleporting
 &0- Free &2/home &0& &2/tpa
 &0- 10 Homes & 6-Row EC
 &0- &2/workbench &0& &2/hat
@@ -104,6 +109,10 @@
 
 &0Totem on pet =
 &0Undying Pet!
+
+&0Auto-Sort on close:
+&2/neatsort toggle
+&0(works on Android!)
 
 &0Sneak+mine VeinMiner,
 &0chop bottom log = tree.

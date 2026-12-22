@@ -3,5 +3,5 @@
 &a&lQuick Start: &f/menu &7(clickable hub) • &f/guide &7(commands) • &f/kit guide &7(handbook)
 &eEconomy & Gear: &f/shop &7• &f/sellgui &7• &f/ah &7• &f/ce &7• &f/emf &7• &f/dq &7• &f/trade
 &eNav & Storage: &f/sb &7• &f/bp &7• &f/sethome &7• &f/spawn &7(paid TP, free for &aVIP&7) • &f/lock
-&eQoL: &f/chestsort &7• &f/sit &7• &fIron Elevators &7• &fSneak-Mine (VeinMiner) &7• &fTimber
+&eQoL: &f/neatsort &7• &f/sit &7• &fIron Elevators &7• &fSneak-Mine (VeinMiner) &7• &fTimber
 &7Read server rules with &f/rules &7• Right-click shulkers in hand to open!

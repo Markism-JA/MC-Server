@@ -123,8 +123,10 @@ items:
     display_name: '&b&lFishing Hub &7(/emf)'
     lore:
       - '&7Rare custom fish, baits, and'
-      - '&7timed fishing competitions!'
+      - '&7timed fishing competitions ($ cash)!'
       - '&7Sell fish with &f/emf shop&7.'
+      - '&8Need vanilla fish for /dq?'
+      - '&8Run &f/emf toggle fishing'
       - ''
       - '&e▶ Click to open /emf'
     left_click_commands:
@@ -231,9 +233,8 @@ items:
     slot: 23
     display_name: '&3&lSaved Waypoints &7(/wlist)'
     lore:
-      - '&a[VIP Perk] &7Unlimited saved'
-      - '&7waypoints & /wtp teleporting.'
-      - '&7Save current spot: &f/wsave <name>'
+      - '&7Save & view coords free (/wsave, /wlist).'
+      - '&a[VIP Perk] &7Teleport with /wtp'
       - ''
       - '&e▶ Click to list waypoints'
     left_click_commands:
@@ -324,8 +325,8 @@ items:
     slot: 32
     display_name: '&f&lGathering & QoL Guide'
     lore:
-      - '&7Covers /bp, Elevators, VeinMiner,'
-      - '&7Timber, Grindstone & Invisible Frames.'
+      - '&7Covers /bp, Elevators, Auto-Sort (/neatsort),'
+      - '&7VeinMiner, Timber, Grindstone & Frames.'
       - ''
       - '&e▶ Click to read in chat'
     left_click_commands:

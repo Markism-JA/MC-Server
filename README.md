@@ -4,19 +4,19 @@ A production-ready **Purpur `26.3`** Minecraft server running in Docker Compose 
 
 ---
 
-## Feature & Plugin Stack (44 Plugins + 6 Datapacks)
+## Feature & Plugin Stack (45 Plugins + 6 Datapacks)
 
 | Category | Plugins / Datapacks | Purpose |
 | :--- | :--- | :--- |
 | **Core & Ops** | Purpur `26.3`, `itzg/mc-backup`, `playit-agent` | High-performance server with Aikar's GC flags, scheduled backups, and NAT traversal |
 | **Crossplay** | Geyser-Spigot (`nethernet`), Floodgate, ViaVersion | Java + Bedrock crossplay (`26.40`–`26.71` Bedrock, `26.1`–`26.4.1` Java) |
 | **Authentication** | AuthMeReloaded, FloodPass | Secure `/register` & `/login` for offline Java; automatic Xbox Live login for Bedrock |
-| **Core & Polish** | LuckPerms, VaultUnlocked, PlaceholderAPI, PacketEvents, EssentialsX (Core/Chat/Spawn), DeluxeMenus, TAB, MiniMOTD | Ranks, economy bridge, clickable `/menu` hub, `/guide` & starter book, live `/sb` HUD, styled chat/tab list, gradient MOTD |
+| **Core & Polish** | LuckPerms, VaultUnlocked, PlaceholderAPI, PacketEvents, EssentialsX (Core/Chat/Spawn), DeluxeMenus, CommandBlocker, TAB, MiniMOTD | Ranks, economy bridge, clickable `/menu` hub, `/guide` & starter book, VIP command gating (`/wtp`), live `/sb` HUD, styled chat/tab list, gradient MOTD |
 | **Economy & Market** | EconomyShopGUI, QuickShop-Hikari, Modern Auction, AxTrade | `/shop`, `/sellgui`, `/sell`, chest shops (`/qs`), global `/ah`, safe `/trade`, `$500` starter balance, `/buyclaimblocks` sink |
 | **RPG, Enchants & Quests** | AuraSkills, AuraMobs, CrazyEnchantments, EvenMoreFish, ODailyQuests | Leveling skills with `$` rewards, scaled leveled mobs, 80+ custom enchants (`/ce`), custom fishing & competitions (`/emf`), & daily quests (`/dq`) |
 | **Navigation** | Squaremap (`:8080`), Waypoints, TAB `/sb` HUD, Purpur `/compass`, 5 named homes | Live 2D browser map, saved landmarks with pointer, on-screen coords/biome/balance HUD, RPG bossbar compass |
 | **Protection & Rollback** | GriefPrevention, Bolt, CoreProtect, WorldEdit, WorldGuard | Land claims, individual `/lock` chest/door locking, block logging & rollback |
-| **Gathering & QoL** | VeinMiner, BetterTimber, FastLeafDecay, AxShulkers, ChestSort, SimpleBackpack, BlockElevator, GrindEnchantments, InvisibleItemFrames, UndyingPets, GSit, AxGraves | Sneak-mine veins, tree felling, fast leaf decay, handheld shulkers, `/chestsort`, `/bp` backpacks (18/36 VIP), Iron Block elevators, grindstone enchant extraction, invisible frames, pet totems, `/sit`, 30-min death graves |
+| **Gathering & QoL** | VeinMiner, BetterTimber, FastLeafDecay, AxShulkers, NeatSort, SimpleBackpack, BlockElevator, GrindEnchantments, InvisibleItemFrames, UndyingPets, GSit, AxGraves | Sneak-mine veins, tree felling, fast leaf decay, handheld shulkers, auto-sort chests on close (`/neatsort`, Android/Bedrock & Java), `/bp` backpacks (18/36 VIP), Iron Block elevators, grindstone enchant extraction, invisible frames, pet totems, `/sit`, 30-min death graves |
 | **World Generation** | Dungeons and Taverns v6.2.0, Structory v1.3.18+26.3, Explorify v1.6.6, Incendium v5.5.4+26.3, Nullscape v2.0.1+26.3, True Ending v1.1.4d *(Datapacks)* | Overworld dungeons/ruins, Nether overhaul with custom bosses/weapons, End terrain overhaul, and multi-phase Ender Dragon fight |
 | **Performance** | Chunky, Anti-Xray Mode 1, `ALTERNATE_CURRENT` redstone, `VIEW_DISTANCE=8` | Low-lag chunk streaming over playit.gg UDP and pre-generation |
 
@@ -56,12 +56,12 @@ docker compose exec mc-server rcon-cli "lp user <YourUsername> parent set admin"
 
 - **Onboarding & Hub:** `/menu` (clickable server hub — also `/hub`), `/guide [topic]` (command reference), `/kit guide` (written handbook, auto-given to new players)
 - **Authentication:** Java `/register <pw> <pw>` then `/login <pw>` • Bedrock auto-signs in via FloodPass (`.` prefix)
-- **Economy & Market:** `/bal`, `/pay`, `/shop`, `/sellgui`, `/sell hand`, `/sell all`, `/worth`, `/ah`, `/ah sell <price>`, `/ce` (80+ custom enchants), `/emf` & `/emf shop` (rare fish & competitions), hit a chest with an item for QuickShop (`/qs remove` to delete), `/trade <player>`
-- **Quests & Skills:** `/dq` (daily quests), `/skills` (AuraSkills RPG progression)
-- **Navigation:** `/sb` (toggle coords/biome/balance HUD), `/compass` (or hold a compass), `/sethome <name>` (5 homes for Members, 10 for VIP), `/home <name>` (`$100`, free for VIP), `/tpa <player>` (`$150`, free for VIP), `/back` (`$300`), `/spawn` (free) — 5s warmup / 30s cooldown
-- **VIP Rank (`$25,000` in `/menu`):** Unlocks 36-slot Backpack (`/bp`), unlimited Waypoints (`/wsave`, `/wlist`, `/wtp`, `/wdelete`), free `/home` & `/tpa`, 10 homes, 6-row Ender Chest, `/workbench`, `/hat`, 10 `/ah` listings & 2% `/ah` tax
+- **Economy & Market:** `/bal`, `/pay`, `/shop`, `/sellgui`, `/sell hand`, `/sell all`, `/worth`, `/ah`, `/ah sell <price>`, `/ce` (80+ custom enchants), `/emf` & `/emf shop` (rare fish & `$` cash competitions; `/emf toggle fishing` for vanilla fish), hit a chest with an item for QuickShop (`/qs remove` to delete), `/trade <player>`
+- **Quests & Skills:** `/dq` (daily quests, pure `$` cash rewards), `/skills` (AuraSkills RPG progression)
+- **Navigation:** `/sb` (toggle coords/biome/balance HUD), `/compass` (or hold a compass), `/wsave <name>` & `/wlist` (free coordinate notebook), `/sethome <name>` (5 homes for Members, 10 for VIP), `/home <name>` (`$100`, free for VIP), `/tpa <player>` (`$150`, free for VIP), `/back` (`$300`), `/spawn` (free) — 5s warmup / 30s cooldown
+- **VIP Rank (`$25,000` in `/menu`):** Unlocks 36-slot Backpack (`/bp`), waypoint teleporting (`/wtp`), free `/home` & `/tpa`, 10 homes, 6-row Ender Chest, `/workbench`, `/hat`, 10 `/ah` listings & 2% `/ah` tax
 - **Protection:** Golden Shovel (right-click two corners to claim), `/claimlist`, `/trust <player>`, `/buyclaimblocks`, `/lock` / `/unlock` (individual chests/doors)
-- **QoL:** `/bp` (18-slot Backpack, 36 for VIP), Iron Block Elevators (Jump = Up, Crouch = Down), Grindstone + blank Book (extract enchants), Invisible Item Frames (8 frames + Phantom Membrane), Totem of Undying on pets, `/chestsort`, `/sit` / `/lay` / `/crawl`, sneak-mine ores (`VeinMiner`), chop bottom log (`BetterTimber`), right-click shulkers in hand (`AxShulkers`), `/rules`
+- **QoL:** `/bp` (18-slot Backpack, 36 for VIP), Auto-Sort chests on close (`/neatsort toggle`, works on Android/Bedrock & Java), Iron Block Elevators (Jump = Up, Crouch = Down), Grindstone + blank Book (extract enchants), Invisible Item Frames (8 frames + Phantom Membrane), Totem of Undying on pets, `/sit` / `/lay` / `/crawl`, sneak-mine ores (`VeinMiner`), chop bottom log (`BetterTimber`), right-click shulkers in hand (`AxShulkers`), `/rules`
 
 ---
 
