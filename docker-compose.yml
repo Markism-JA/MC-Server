@@ -81,6 +81,7 @@ services:
         fastleafdecay
         axshulkers
         neatsort
+        commandblocker
         odailyquests-continued
         modern-auction
         crazyenchantments
