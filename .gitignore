@@ -155,6 +155,12 @@ data/plugins/EconomyShopGUI/shops/Magic/*
 !data/plugins/EconomyShopGUI/shops/Magic/potions.yml
 !data/plugins/EconomyShopGUI/shops/music.yml
 
+!data/plugins/ConditionalEvents/
+data/plugins/ConditionalEvents/*
+!data/plugins/ConditionalEvents/events/
+data/plugins/ConditionalEvents/events/*
+!data/plugins/ConditionalEvents/events/wtp_cost.yml
+
 .idea/
 .vscode/
 .nvim/

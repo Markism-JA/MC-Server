@@ -89,6 +89,7 @@ services:
         simplebackpack
         grindenchantments
         undying-pets-atlasplays
+        conditionalevents
     volumes:
       - ./data:/data
     healthcheck:

@@ -1,0 +1,25 @@
+Events:
+  wtp_cost_deny:
+    type: player_command
+    ignore_with_permission: essentials.nocommandcost.wtp
+    conditions:
+    - '%main_command% equalsIgnoreCase /wtp'
+    - '%args_length% >= 1'
+    - '%vault_eco_balance% < 200'
+    actions:
+      default:
+      - 'cancel_event: true'
+      - 'message: &cYou need &e$200 &cto use &f/wtp&c! &7(Free for &a[VIP]&7)'
+    enabled: true
+  wtp_cost_charge:
+    type: player_command
+    ignore_with_permission: essentials.nocommandcost.wtp
+    conditions:
+    - '%main_command% equalsIgnoreCase /wtp'
+    - '%args_length% >= 1'
+    - '%vault_eco_balance% >= 200'
+    actions:
+      default:
+      - 'console_command: essentials:eco take %player% 200'
+      - 'message: &7Paid &e$200 &7for waypoint teleport. &8(Free for &a[VIP]&8)'
+    enabled: true
