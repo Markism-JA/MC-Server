@@ -124,6 +124,10 @@ data/plugins/SimpleBackpack/*
 data/plugins/EvenMoreFish/*
 !data/plugins/EvenMoreFish/config.yml
 
+!data/plugins/NeatSort/
+data/plugins/NeatSort/*
+!data/plugins/NeatSort/config.yml
+
 .idea/
 .vscode/
 .nvim/

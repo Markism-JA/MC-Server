@@ -1,0 +1,31 @@
+containers:
+  types:
+    - CHEST
+    - BARREL
+    - SHULKER_BOX
+  blocked-holders:
+    - "^(?!org\\.bukkit\\.(craftbukkit\\.block\\.|block\\.DoubleChest))"
+
+auto-sort:
+  containers: true
+  containers-default: true
+  player-inventory: true
+  player-inventory-default: false
+  include-hotbar: false
+
+hotkeys:
+  enabled: true
+  middle-click: true
+  double-click: false
+  cooldown-seconds: 0.3
+
+disabled-worlds: []
+
+messages:
+  container-sorted: "<gray>Sorted.</gray>"
+  inventory-sorted: "<gray>Inventory sorted.</gray>"
+  containers-enabled: "<gray>Auto-sort chests on close: <green>ON</green>.</gray>"
+  containers-disabled: "<gray>Auto-sort chests on close: <red>OFF</red>.</gray>"
+  inventory-enabled: "<gray>Auto-sort personal inventory: <green>ON</green>.</gray>"
+  inventory-disabled: "<gray>Auto-sort personal inventory: <red>OFF</red>.</gray>"
+  aborted: "<red>Sort aborted; contents unchanged.</red>"

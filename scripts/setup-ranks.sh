@@ -115,7 +115,9 @@ DEFAULT_PERMS=(
   veinminer.use
   veinminer.toggle
   bettertimber.use
-  chestsort.use
+  neatsort.use
+  neatsort.inventory
+  neatsort.hotkey
   axshulkers.use
   axshulkers.modify
   # Bolt individual chest/door locking (/lock, /unlock)
