@@ -145,6 +145,16 @@ data/plugins/ODailyQuests/*
 data/plugins/BedrockMenus/*
 !data/plugins/BedrockMenus/config.yml
 
+!data/plugins/EconomyShopGUI/
+data/plugins/EconomyShopGUI/*
+!data/plugins/EconomyShopGUI/shops/
+data/plugins/EconomyShopGUI/shops/*
+!data/plugins/EconomyShopGUI/shops/Magic/
+data/plugins/EconomyShopGUI/shops/Magic/*
+!data/plugins/EconomyShopGUI/shops/Magic/enchanting.yml
+!data/plugins/EconomyShopGUI/shops/Magic/potions.yml
+!data/plugins/EconomyShopGUI/shops/music.yml
+
 .idea/
 .vscode/
 .nvim/
