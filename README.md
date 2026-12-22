@@ -67,7 +67,7 @@ docker compose exec mc-server rcon-cli "lp user <YourUsername> parent set admin"
 
 ## Backups & Troubleshooting
 
-- **Automatic backups:** `mc-backup` snapshots `./data` every `BACKUP_INTERVAL` (default `6h`) into `./backups/`, pausing when empty and pruning after `BACKUP_RETENTION_DAYS` (default `7`).
+- **Automatic backups:** `mc-backup` snapshots `./data` every `BACKUP_INTERVAL` (default `6h`) into `./backups/`, pruning after `BACKUP_RETENTION_DAYS` (default `7`).
 - **Restore:** `make down`, extract archive from `./backups/` into `./data/` (preserving `.env`), then `make up`.
 - **Connectivity check:**
   ```bash

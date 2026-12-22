@@ -108,7 +108,7 @@ services:
       BACKUP_INTERVAL: "${BACKUP_INTERVAL:-6h}"
       INITIAL_DELAY: "5m"
       PRUNE_BACKUPS_DAYS: "${BACKUP_RETENTION_DAYS:-7}"
-      PAUSE_IF_NO_PLAYERS: "true"
+      PAUSE_IF_NO_PLAYERS: "false"
       EXCLUDES: "*.jar,cache,logs,libraries,versions,plugins/CoreProtect/database.db-journal"
       TZ: "${TZ:-UTC}"
     volumes:
