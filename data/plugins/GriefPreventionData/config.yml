@@ -103,7 +103,7 @@ GriefPrevention:
   BlockLandClaimExplosions: true
   BlockSurfaceCreeperExplosions: true
   BlockSurfaceOtherExplosions: true
-  LimitSkyTrees: true
+  LimitSkyTrees: false
   LimitTreeGrowth: false
   PistonMovement: CLAIMS_ONLY
   PistonExplosionSound: true
