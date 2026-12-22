@@ -1282,14 +1282,14 @@ respawn-listener-priority: high
 spawn-join-listener-priority: high
 
 # When players die, should they respawn at their first home or bed instead of the spawnpoint?
-respawn-at-home: false
+respawn-at-home: true
 
 # When players die, should they respawn at their bed instead of their first home or the spawnpoint?
 # The 'respawn-at-home' setting above must also be true for this to take effect.
 respawn-at-home-bed: true
 
 # When players die, should Essentials respect their respawn anchors?
-respawn-at-anchor: false
+respawn-at-anchor: true
 
 # If configured, players will spawn at a random location instead of their spawnpoint.
 # This will override the newbies spawnpoint set above.
