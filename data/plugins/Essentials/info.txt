@@ -34,10 +34,10 @@
 &eCoords HUD: &f/sb &7(live X/Y/Z, direction, biome, cash & ping)
 &eCompass Bar: &7Hold a &fCompass &7for a top-screen direction bar
 &eTeleport Costs (5s stand-still warmup, 30s cooldown):
-&7  &f/spawn &7Free • &f/home &7$100 • &f/tpa &7$150 • &f/back &7$300
+&7  &f/spawn &7Free • &f/home &7$100 • &f/tpa &7$150 • &f/wtp &7$200 • &f/back &7$300
 &eHomes: &f/sethome <name> &7• &f/home [name] &7• &f/delhome <name> &7(5 default, 10 VIP)
 &eWaypoints: &f/wsave <name> &7• &f/wlist &7• &f/wdelete <name> &7(free for everyone)
-&7  &f/wtp <name> &7teleporting is a &a[VIP Perk]&7! VIPs also get free &f/home &7& &f/tpa&7.
+&7  &f/wtp <name> &7costs &e$200 &7(&afree for [VIP]&7, along with &f/home &7& &f/tpa&7).
 &eLive 2D Web Map: &fhttp://192.168.100.3:8080 &7(or 127.0.0.1:8080 on host)
 
 #claims
@@ -83,8 +83,7 @@
 &eHow to Unlock: &7Open &f/menu &7and click &aUnlock [VIP] Rank &7for &a$25,000&7!
 &ePermanent Perks:
 &7  • &f36-Slot Backpack &7(/bp, vs. 18 for Members)
-&7  • Waypoint teleporting (&f/wtp&7; &f/wsave&7 & &f/wlist&7 are free for everyone)
-&7  • &aFree &f/home &7and &f/tpa &7teleports
+&7  • &aFree &f/home&7, &f/tpa &7& &f/wtp &7teleports
 &7  • &f10 Homes &7(vs. 5) & &f6-Row Ender Chest &7(54 slots)
 &7  • &f/workbench &7anywhere & &f/hat
 &7  • &f10 /ah listings &7(vs. 5) & &f2% /ah tax &7(vs. 5%)

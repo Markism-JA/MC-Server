@@ -855,6 +855,7 @@ starting-balance: 500
 command-costs:
   home: 100
   tpa: 150
+  wtp: 200
   back: 300
   # To make /example cost $1000 PER USE:
   #example: 1000

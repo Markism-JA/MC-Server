@@ -1,12 +1,11 @@
 Mode: BLACKLIST
-Message: "<green><bold>[VIP Perk]</bold> <dark_gray>» <gray>Waypoint teleporting (<white>/wtp</white>) requires <green>[VIP]</green>! Unlock it in <white>/menu</white> for <green>$25,000</green> (you can still save & view coords with <white>/wsave</white> and <white>/wlist</white>)."
+Message: "<red><bold>Blocked</bold> <dark_gray>» <gray>Use <white>/wtp</white>, <white>/home</white>, or <white>/spawn</white> directly instead."
 ActionBar: ""
 Sound:
   Sound: ENTITY_VILLAGER_NO
   Pitch: 1.0
   Volume: 0.7
 Commands:
-  - /wtp
   - /waypoints:wtp
   - /whome
   - /waypoints:whome

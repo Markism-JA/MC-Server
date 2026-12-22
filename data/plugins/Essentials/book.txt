@@ -54,8 +54,7 @@
 &0VIP Perks ($25k):
 &0Unlock in &2/menu&0!
 &0- 36-Slot &2/bp
-&0- &2/wtp &0teleporting
-&0- Free &2/home &0& &2/tpa
+&0- Free &2/home&0, &2/tpa &0& &2/wtp
 &0- 10 Homes & 6-Row EC
 &0- &2/workbench &0& &2/hat
 &0- 2% &2/ah &0tax

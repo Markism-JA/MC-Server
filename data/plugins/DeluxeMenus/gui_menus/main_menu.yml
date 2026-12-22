@@ -180,8 +180,7 @@ items:
     lore:
       - '&7Your active perks:'
       - '&a✓ &f36-Slot Backpack &7(/bp)'
-      - '&a✓ &fWaypoints &7(/wsave & /wtp)'
-      - '&a✓ &fFree &7/home &f& &7/tpa'
+      - '&a✓ &fFree &7/home&f, &7/tpa &f& &7/wtp'
       - '&a✓ &f10 Homes & 6-Row Ender Chest'
       - '&a✓ &f/workbench & /hat'
       - '&a✓ &f10 /ah listings & 2% tax'
@@ -205,8 +204,7 @@ items:
       - '&7Permanent rank upgrade with'
       - '&7in-game cash:'
       - '&a+ &f36-Slot Backpack &7(/bp)'
-      - '&a+ &fWaypoints &7(/wsave & /wtp)'
-      - '&a+ &fFree &7/home &f& &7/tpa'
+      - '&a+ &fFree &7/home&f, &7/tpa &f& &7/wtp'
       - '&a+ &f10 Homes & 6-Row Ender Chest'
       - '&a+ &f/workbench & /hat'
       - '&a+ &f10 /ah listings & 2% tax'
@@ -234,7 +232,7 @@ items:
     display_name: '&3&lSaved Waypoints &7(/wlist)'
     lore:
       - '&7Save & view coords free (/wsave, /wlist).'
-      - '&a[VIP Perk] &7Teleport with /wtp'
+      - '&7Teleport with &f/wtp &7($200, &afree for VIP&7)'
       - ''
       - '&e▶ Click to list waypoints'
     left_click_commands:
