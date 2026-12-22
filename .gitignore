@@ -161,6 +161,10 @@ data/plugins/ConditionalEvents/*
 data/plugins/ConditionalEvents/events/*
 !data/plugins/ConditionalEvents/events/wtp_cost.yml
 
+!data/plugins/QuickShop-Hikari/
+data/plugins/QuickShop-Hikari/*
+!data/plugins/QuickShop-Hikari/interaction.yml
+
 .idea/
 .vscode/
 .nvim/

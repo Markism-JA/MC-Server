@@ -25,7 +25,7 @@
 &eAuction House: &f/ah &7(browse, search & buy orders)
 &7  List an item: hold it in main hand, run &f/ah sell <price> [amt]
 &7  5% upfront listing fee • Max 5 active listings (10 for VIP)
-&eChest Shops: &7Hit a chest while holding an item, then type price in chat.
+&eChest Shops: &7Shift + Left-click a chest while holding an item, then type price in chat.
 &7  Manage: &f/qs price <price> &7• &f/qs buy &7• &f/qs sell &7• &f/qs remove
 &eSafe Trade: &f/trade <player> &7(or Shift + Right-click a player)
 
