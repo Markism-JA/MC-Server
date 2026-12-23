@@ -1,0 +1,31 @@
+name: CrossplayNav
+version: 1.0.0
+main: com.crossplaysmp.nav.CrossplayNavPlugin
+api-version: '1.21'
+author: CrossplaySMP
+description: Unified /wtp waypoint teleport, /nav coordinate GPS, and cohesive 5s teleport countdown UX.
+depend: [JWaypoints, Vault]
+softdepend: [Essentials]
+
+commands:
+  wtp:
+    description: Teleport to one of your /wp waypoints (or open the Waypoint TP GUI)
+    aliases: [wptp, waypointtp]
+    usage: /wtp [waypoint]
+    permission: crossplaynav.wtp
+  nav:
+    description: Navigate temporarily to specific coordinates using JWaypoints 3D GPS
+    aliases: [navigate, gps]
+    usage: /nav <x> [y] <z> | /nav off
+    permission: crossplaynav.nav
+
+permissions:
+  crossplaynav.wtp:
+    description: Allow using /wtp
+    default: true
+  crossplaynav.nav:
+    description: Allow using /nav
+    default: true
+  crossplaynav.wtp.bypasscooldown:
+    description: Bypass /wtp 30s cooldown
+    default: op

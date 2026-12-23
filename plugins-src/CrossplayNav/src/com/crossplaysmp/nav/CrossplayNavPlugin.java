@@ -1,0 +1,105 @@
+package com.crossplaysmp.nav;
+
+import me.jWaypoints.JWaypoints;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.milkbowl.vault.economy.Economy;
+import org.bukkit.Particle;
+import org.bukkit.Sound;
+import org.bukkit.command.PluginCommand;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.RegisteredServiceProvider;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public final class CrossplayNavPlugin extends JavaPlugin {
+    public static final MiniMessage MM = MiniMessage.miniMessage();
+
+    private WaypointTpManager waypointTpManager;
+    private TeleportFeedbackListener teleportFeedbackListener;
+
+    @Override
+    public void onEnable() {
+        JWaypoints jwp = (JWaypoints) getServer().getPluginManager().getPlugin("JWaypoints");
+        if (jwp == null) {
+            getLogger().severe("JWaypoints plugin not found! Disabling CrossplayNav.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
+        RegisteredServiceProvider<Economy> rsp = getServer().getServicesManager().getRegistration(Economy.class);
+        if (rsp == null || rsp.getProvider() == null) {
+            getLogger().severe("Vault Economy provider not found! Disabling CrossplayNav.");
+            getServer().getPluginManager().disablePlugin(this);
+            return;
+        }
+
+        Economy economy = rsp.getProvider();
+        this.waypointTpManager = new WaypointTpManager(this, jwp, economy);
+
+        PluginCommand wtpCmd = getCommand("wtp");
+        if (wtpCmd != null) {
+            wtpCmd.setExecutor(waypointTpManager);
+            wtpCmd.setTabCompleter(waypointTpManager);
+        }
+        getServer().getPluginManager().registerEvents(waypointTpManager, this);
+
+        NavCommand navCmdExecutor = new NavCommand(jwp);
+        PluginCommand navCmd = getCommand("nav");
+        if (navCmd != null) {
+            navCmd.setExecutor(navCmdExecutor);
+            navCmd.setTabCompleter(navCmdExecutor);
+        }
+
+        boolean essHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("Essentials")) {
+            this.teleportFeedbackListener = new TeleportFeedbackListener(this);
+            getServer().getPluginManager().registerEvents(teleportFeedbackListener, this);
+            essHooked = true;
+        }
+
+        getLogger().info("CrossplayNav 1.0.0 enabled (JWaypoints + Vault"
+                + (essHooked ? " + Essentials countdown sync" : "") + ")");
+    }
+
+    @Override
+    public void onDisable() {
+        if (waypointTpManager != null) {
+            waypointTpManager.shutdown();
+        }
+        if (teleportFeedbackListener != null) {
+            teleportFeedbackListener.shutdown();
+        }
+    }
+
+    public static void sendCountdownTick(Player player, String label, int seconds) {
+        Component msg;
+        if (label != null && !label.isEmpty()) {
+            msg = MM.deserialize("<white>Teleporting to <aqua>" + escapeMiniMessage(label)
+                    + "</aqua> in <#E8D72D>" + seconds + "s</#E8D72D>...</white>");
+        } else {
+            msg = MM.deserialize("<white>Teleporting in <#E8D72D>" + seconds + "s</#E8D72D>...</white>");
+        }
+        player.sendActionBar(msg);
+        player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.6f, 1.0f);
+        player.spawnParticle(
+                Particle.HAPPY_VILLAGER,
+                player.getLocation().add(0.0, 1.0, 0.0),
+                12, 0.5, 0.5, 0.5, 0.0
+        );
+    }
+
+    public static void sendComplete(Player player) {
+        player.sendActionBar(MM.deserialize("<white>Teleport complete.</white>"));
+        player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 0.8f, 1.0f);
+    }
+
+    public static void sendCancelled(Player player, String reason) {
+        String text = (reason != null && !reason.isEmpty()) ? reason : "Teleport cancelled.";
+        player.sendActionBar(MM.deserialize("<#FF6B6B>" + escapeMiniMessage(text) + "</#FF6B6B>"));
+        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+    }
+
+    public static String escapeMiniMessage(String input) {
+        return input.replace("\\", "\\\\").replace("<", "\\<");
+    }
+}

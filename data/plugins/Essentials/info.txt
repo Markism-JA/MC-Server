@@ -34,9 +34,11 @@
 &eCoords HUD: &f/sb &7(live X/Y/Z, direction, biome, cash & ping)
 &eCompass Bar: &7Hold a &fCompass &7for a top-screen direction bar
 &eTeleport Costs (5s stand-still warmup, 30s cooldown):
-&7  &f/spawn &7Free • &f/home &7$100 (&afree for VIP&7) • &f/tpa &7$150 (&afree for VIP&7) • &f/back &7$300
+&7  &f/spawn &7Free • &f/home &7$100 (&afree for VIP&7) • &f/tpa &7$150 (&afree for VIP&7)
+&7  &f/wtp &7$200 (&afree for VIP&7) • &f/back &7$300
 &eHomes: &f/home &7(clickable Homes GUI) • &f/sethome <name> &7• &f/delhome <name> &7(8 default, 15 VIP)
-&eWaypoints & 3D GPS: &f/wp gui &7• &f/wp set <name> &7• &f/wp activate <name> &7• &f/wp deactivate
+&eWaypoints & 3D GPS: &f/wp gui &7• &f/wp set <name> [x y z] &7• &f/wp activate <name> &7• &f/wp deactivate
+&7  Direct TP: &f/wtp [name] &7(GUI or name) • One-shot GPS: &f/nav <x> [y] <z> &7(&f/nav off&7)
 &7  Up to 20 free spots, 3D arrow + distance bar, portal coords & &f/wp share <name> <player>&7!
 &eLive 2D Web Map: &fhttp://192.168.100.3:8080 &7(or 127.0.0.1:8080 on host)
 
@@ -85,7 +87,7 @@
 &eHow to Unlock: &7Open &f/menu &7and click &aUnlock [VIP] Rank &7for &a$25,000&7!
 &ePermanent Perks:
 &7  • &f36-Slot Backpack &7(/bp, vs. 18 for Members)
-&7  • &aFree &f/home &7& &f/tpa &7teleports
+&7  • &aFree &f/home&7, &f/tpa &7& &f/wtp &7teleports
 &7  • &f15 Homes &7(vs. 8) & &f6-Row Ender Chest &7(54 slots)
 &7  • &f/workbench &7anywhere & &f/hat
 &7  • &f10 /ah listings &7(vs. 5) & &f2% /ah tax &7(vs. 5%)
@@ -93,7 +95,7 @@
 
 #mobile
 &b&l=== Android / Bedrock UI Tips ===
-&eNative Mobile Menus: &7/menu, /shop, /ah, /dq, /skills, /ce, /emf gui, /claim, /home & /wp gui
+&eNative Mobile Menus: &7/menu, /shop, /ah, /dq, /skills, /ce, /emf gui, /claim, /home, /wp gui & /wtp
 &7  automatically open as touch-friendly Bedrock Forms with item names & icons!
 &ePopup Prompts: &7Incoming &f/tpa &7and &f/trade &7requests pop up as Accept/Deny buttons.
 &eBest Setting for Storage/Sell GUIs (/sellgui, /bp, /trade, /emf shop):

@@ -46,7 +46,9 @@ Events:
     - '%main_command% equalsIgnoreCase /spawn or %main_command% equalsIgnoreCase /home
       or %main_command% equalsIgnoreCase /back or %main_command% equalsIgnoreCase
       /tpa or %main_command% equalsIgnoreCase /tpaccept or %main_command% equalsIgnoreCase
-      /tpyes or %main_command% equalsIgnoreCase /trapped'
+      /tpyes or %main_command% equalsIgnoreCase /trapped or %main_command% equalsIgnoreCase
+      /wtp or %main_command% equalsIgnoreCase /wptp or %main_command% equalsIgnoreCase
+      /waypointtp'
     actions:
       default:
       - 'console_command: lp user %player% permission unsettemp homegui.pending_charge'

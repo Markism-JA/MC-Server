@@ -77,8 +77,9 @@ DEFAULT_PERMS=(
   # AuraSkills (/skills)
   auraskills.command.user
   auraskills.skill.*
-  # Waypoints (/wsave, /wlist, /wdelete — /wtp blocked for non-VIPs via CommandBlocker)
-  zoink.waypoints
+  # Purpur Silk-Touch spawners
+  purpur.drop.spawners
+  purpur.place.spawners
   # ODailyQuests (/dq)
   odailyquests.use
   odailyquests.show
@@ -159,16 +160,16 @@ for perm in "${DEFAULT_PERMS[@]}"; do
   rcon "lp group default permission set ${perm} true"
 done
 
-# VIP permissions (includes Purpur 6-row ender chest, 36-slot Backpack, /wtp bypass & free /home + /tpa)
+# VIP permissions (includes Purpur 6-row ender chest, 36-slot Backpack, & free /home + /tpa + /wtp)
 VIP_PERMS=(
   essentials.sethome.multiple.vip
   essentials.workbench
   essentials.hat
   essentials.nocommandcost.home
   essentials.nocommandcost.tpa
+  essentials.nocommandcost.wtp
   purpur.enderchest.rows.six
   simplebackpack.size.36
-  commandblocker.bypass
   modernauction.limit.vip
   modernauction.tax.vip
 )
@@ -184,7 +185,6 @@ MOD_PERMS=(
   coreprotect.rollback
   coreprotect.restore
   quickshop.moderator
-  zoink.waypoints.admin
   bolt.mod
   modernauction.admin.logs
   essentials.kick

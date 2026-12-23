@@ -26,7 +26,6 @@ items:
       - 35
       - 36
       - 37
-      - 38
       - 42
       - 43
       - 44
@@ -180,7 +179,7 @@ items:
     lore:
       - '&7Your active perks:'
       - '&a✓ &f36-Slot Backpack &7(/bp)'
-      - '&a✓ &fFree &7/home &f& &7/tpa'
+      - '&a✓ &fFree &7/home&f, &7/tpa &f& &7/wtp'
       - '&a✓ &f15 Homes & 6-Row Ender Chest'
       - '&a✓ &f/workbench & /hat'
       - '&a✓ &f10 /ah listings & 2% tax'
@@ -204,7 +203,7 @@ items:
       - '&7Permanent rank upgrade with'
       - '&7in-game cash:'
       - '&a+ &f36-Slot Backpack &7(/bp)'
-      - '&a+ &fFree &7/home &f& &7/tpa'
+      - '&a+ &fFree &7/home&f, &7/tpa &f& &7/wtp'
       - '&a+ &f15 Homes & 6-Row Ender Chest'
       - '&a+ &f/workbench & /hat'
       - '&a+ &f10 /ah listings & 2% tax'
@@ -233,8 +232,8 @@ items:
     lore:
       - '&7Toggleable 3D guiding arrow &'
       - '&7distance bar to saved spots!'
-      - '&7Share waypoints with friends.'
-      - '&7Commands: &f/wp set&7, &f/wp activate'
+      - '&7Temp GPS: &f/nav <x> [y] <z>'
+      - '&7Direct TP: &f/wtp &7($200, Free VIP)'
       - ''
       - '&e▶ Click to open Waypoints GUI'
     left_click_commands:
@@ -260,7 +259,8 @@ items:
     slot: 25
     display_name: '&a&lTeleport to Spawn &7(/spawn)'
     lore:
-      - '&7Return to world spawn (Free).'
+      - '&7Return to world spawn.'
+      - '&7(Free • 5s warmup)'
       - ''
       - '&e▶ Click to teleport'
     left_click_commands:
@@ -359,7 +359,22 @@ items:
       - '[close]'
       - '[player] rules'
 
-  # Row 5: Leaderboard, Player Card & VIP Guide
+  # Row 5: Waypoint TP, Leaderboard, Player Card & VIP Guide
+  waypoint_tp:
+    material: ENDER_PEARL
+    slot: 38
+    display_name: '&b&lWaypoint TP &7(/wtp)'
+    lore:
+      - '&7Teleport straight to any of'
+      - '&7your saved &f/wp &7waypoints!'
+      - '&7Members: &e$200 &8| &aVIP: Free'
+      - '&7(5s warmup • 30s cooldown)'
+      - ''
+      - '&e▶ Click to open Waypoint TP GUI'
+    left_click_commands:
+      - '[close]'
+      - '[player] wtp'
+
   baltop:
     material: SUNFLOWER
     slot: 39

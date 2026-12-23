@@ -164,6 +164,9 @@ data/plugins/GriefPreventionEasyGUI/*
 !data/plugins/HomeGUI/
 data/plugins/HomeGUI/*
 !data/plugins/HomeGUI/config.yml
+!data/plugins/HomeGUI/languages/
+data/plugins/HomeGUI/languages/*
+!data/plugins/HomeGUI/languages/en_US.yml
 
 !data/plugins/JWaypoints/
 data/plugins/JWaypoints/*

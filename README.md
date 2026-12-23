@@ -4,17 +4,17 @@ A production-ready **Purpur `26.3`** Minecraft server running in Docker Compose 
 
 ---
 
-## Feature & Plugin Stack (45 Plugins + 6 Datapacks)
+## Feature & Plugin Stack (49 Plugins + 6 Datapacks)
 
 | Category | Plugins / Datapacks | Purpose |
 | :--- | :--- | :--- |
 | **Core & Ops** | Purpur `26.3`, `itzg/mc-backup`, `playit-agent` | High-performance server with Aikar's GC flags, scheduled backups, and NAT traversal |
 | **Crossplay** | Geyser-Spigot (`nethernet`), Floodgate, ViaVersion | Java + Bedrock crossplay (`26.40`–`26.71` Bedrock, `26.1`–`26.4.1` Java) |
 | **Authentication** | AuthMeReloaded, FloodPass | Secure `/register` & `/login` for offline Java; automatic Xbox Live login for Bedrock |
-| **Core & Polish** | LuckPerms, VaultUnlocked, PlaceholderAPI, PacketEvents, EssentialsX (Core/Chat/Spawn), DeluxeMenus, ConditionalEvents, TAB, MiniMOTD | Ranks, economy bridge, clickable `/menu` hub, `/guide` & starter book, custom command fee rules, live `/sb` HUD, styled chat/tab list, gradient MOTD |
+| **Core & Polish** | LuckPerms, VaultUnlocked, PlaceholderAPI, PacketEvents, EssentialsX (Core/Chat/Spawn), DeluxeMenus, ConditionalEvents, BedrockMenus, TAB, MiniMOTD | Ranks, economy bridge, clickable `/menu` hub, `/guide` & starter book, custom command fee rules, native Bedrock Forms, live `/sb` HUD, styled chat/tab list, gradient MOTD |
 | **Economy & Market** | EconomyShopGUI, QuickShop-Hikari, Modern Auction, AxTrade | `/shop`, `/sellgui`, `/sell`, chest shops (`/qs`), global `/ah`, safe `/trade`, `$500` starter balance, `/buyclaimblocks` sink |
 | **RPG, Enchants & Quests** | AuraSkills, AuraMobs, CrazyEnchantments, EvenMoreFish, ODailyQuests | Leveling skills with `$` rewards, scaled leveled mobs, 80+ custom enchants (`/ce`), custom fishing & competitions (`/emf`), & daily quests (`/dq`) |
-| **Navigation** | Squaremap (`:8080`), JWaypoints (`/wp`), HomeGUI (`/home`), TAB `/sb` HUD, Purpur `/compass` | Live 2D browser map, 3D GPS arrow + waypoint sharing (`/wp gui`), visual Homes GUI (8 default / 15 VIP), on-screen coords/biome/balance HUD, RPG bossbar compass |
+| **Navigation** | Squaremap (`:8080`), JWaypoints (`/wp`), CrossplayNav (`/wtp`, `/nav`), HomeGUI (`/home`), TAB `/sb` HUD, Purpur `/compass` | Live 2D browser map, 3D GPS arrow + waypoint sharing (`/wp gui`), direct waypoint TP (`/wtp`, `$200`, Free VIP), temp coordinate GPS (`/nav`), unified 5s countdown UX across all teleports, visual Homes GUI (8 default / 15 VIP), on-screen coords/biome/balance HUD, RPG bossbar compass |
 | **Protection & Rollback** | GriefPrevention, Bolt, CoreProtect, WorldEdit, WorldGuard | Land claims, individual `/lock` chest/door locking, block logging & rollback |
 | **Gathering & QoL** | VeinMiner, BetterTimber, FastLeafDecay, AxShulkers, NeatSort, SimpleBackpack, BlockElevator, GrindEnchantments, InvisibleItemFrames, UndyingPets, GSit, AxGraves | Sneak-mine veins, tree felling, fast leaf decay, handheld shulkers, auto-sort chests on close (`/neatsort`, Android/Bedrock & Java), `/bp` backpacks (18/36 VIP), Iron Block elevators, grindstone enchant extraction, invisible frames, pet totems, `/sit`, 30-min death graves |
 | **World Generation** | Dungeons and Taverns v6.2.0, Structory v1.3.18+26.3, Explorify v1.6.6, Incendium v5.5.4+26.3, Nullscape v2.0.1+26.3, True Ending v1.1.4d *(Datapacks)* | Overworld dungeons/ruins, Nether overhaul with custom bosses/weapons, End terrain overhaul, and multi-phase Ender Dragon fight |
@@ -58,8 +58,8 @@ docker compose exec mc-server rcon-cli "lp user <YourUsername> parent set admin"
 - **Authentication:** Java `/register <pw> <pw>` then `/login <pw>` • Bedrock auto-signs in via FloodPass (`.` prefix)
 - **Economy & Market:** `/bal`, `/pay`, `/shop`, `/sellgui`, `/sell hand`, `/sell all`, `/worth`, `/ah`, `/ah sell <price>`, `/ce` (80+ custom enchants), `/emf` & `/emf shop` (rare fish & `$` cash competitions; `/emf toggle fishing` for vanilla fish), hit a chest with an item for QuickShop (`/qs remove` to delete), `/trade <player>`
 - **Quests & Skills:** `/dq` (daily quests, pure `$` cash rewards), `/skills` (AuraSkills RPG progression)
-- **Navigation:** `/sb` (toggle coords/biome/balance HUD), `/compass` (or hold a compass), `/wp gui` / `/wp set <name>` / `/wp activate <name>` / `/wp share` (unified 3D GPS waypoints, 20 free spots + friend sharing), `/home` (clickable Homes GUI, `$100`, free for VIP; `/sethome <name>`, 8 default / 15 VIP), `/tpa <player>` (`$150`, free for VIP), `/back` (`$300`), `/spawn` (free) — 5s warmup / 30s cooldown
-- **VIP Rank (`$25,000` in `/menu`):** Unlocks 36-slot Backpack (`/bp`), free `/home` & `/tpa`, 15 homes, 6-row Ender Chest, `/workbench`, `/hat`, 10 `/ah` listings & 2% `/ah` tax
+- **Navigation:** `/sb` (toggle coords/biome/balance HUD), `/compass` (or hold a compass), `/wp gui` / `/wp set <name> [x y z]` / `/wp activate <name>` / `/wp share` (unified 3D GPS waypoints, 20 free spots + friend sharing), `/wtp [name]` (direct waypoint TP GUI/command, `$200`, free for VIP), `/nav <x> [y] <z>` / `/nav off` (temporary 3D GPS), `/home` (clickable Homes GUI, `$100`, free for VIP; `/sethome <name>`, 8 default / 15 VIP), `/tpa <player>` (`$150`, free for VIP), `/back` (`$300`), `/spawn` (free) — unified 5s countdown warmup & 30s cooldown
+- **VIP Rank (`$25,000` in `/menu`):** Unlocks 36-slot Backpack (`/bp`), free `/home`, `/tpa` & `/wtp`, 15 homes, 6-row Ender Chest, `/workbench`, `/hat`, 10 `/ah` listings & 2% `/ah` tax
 - **Protection:** `/claim` (`/claimhelp`) for toggleable particle borders, claim info/resize/trust & Golden Shovel, plus right-click two corners directly, `/claimlist`, `/trust <player>`, `/buyclaimblocks`, `/lock` / `/unlock` (individual chests/doors)
 - **QoL:** `/bp` (18-slot Backpack, 36 for VIP), Auto-Sort chests on close (`/neatsort toggle`, works on Android/Bedrock & Java), Iron Block Elevators (Jump = Up, Crouch = Down), Grindstone + blank Book (extract enchants), Invisible Item Frames (8 frames + Phantom Membrane), Totem of Undying on pets, `/sit` / `/lay` / `/crawl`, sneak-mine ores (`VeinMiner`), chop bottom log (`BetterTimber`), right-click shulkers in hand (`AxShulkers`), `/rules`
 
