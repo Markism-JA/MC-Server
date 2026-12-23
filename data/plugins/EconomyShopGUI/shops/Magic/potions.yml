@@ -991,7 +991,7 @@ pages:
       glass_bottle:
         material: GLASS_BOTTLE
         buy: 19.86
-        sell: 14.94
+        sell: 4.95
         stack-size: 3
       nether_wart:
         material: NETHER_WART
@@ -1000,8 +1000,8 @@ pages:
         stack-size: 4
       blaze_powder:
         material: BLAZE_POWDER
-        buy: 42.08
-        sell: 10.56
+        buy: 256
+        sell: 64
         stack-size: 16
       glowstone_dust:
         material: GLOWSTONE_DUST
