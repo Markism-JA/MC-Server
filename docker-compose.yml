@@ -19,8 +19,9 @@ services:
     stop_grace_period: 60s
     environment:
       EULA: "TRUE"
-      TYPE: "PURPUR"
-      VERSION: "${MC_VERSION:-26.3}"
+      # Already downloaded locally — switch back to TYPE: "PURPUR" (and uncomment PLUGINS/MODRINTH_PROJECTS below) whenever you want to check for updates.
+      TYPE: "CUSTOM"
+      CUSTOM_SERVER: "/data/purpur-26.3-2662.jar"
       MEMORY: "${MC_MEMORY:-8G}"
       USE_AIKAR_FLAGS: "TRUE"
       TZ: "${TZ:-UTC}"
@@ -37,60 +38,61 @@ services:
       MOTD: "§b§lCrossplay SMP §7| §aEnhanced Vanilla+ §8(Java + Bedrock)"
       ENABLE_RCON: "TRUE"
       RCON_PASSWORD: "${RCON_PASSWORD:?Set RCON_PASSWORD in .env}"
-      USES_PROXY_PROTOCOL: "TRUE"
+      USES_PROXY_PROTOCOL: "FALSE"
       SYNC_GEYSER_KEY: "TRUE"
-      PLUGINS: |
-        https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
-        https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot
-        https://cdn.modrinth.com/data/hXiIvTyT/versions/nY6VN1XH/EssentialsX-2.22.0.jar
-        https://cdn.modrinth.com/data/2qgyQbO1/versions/2k7YvKOk/EssentialsXChat-2.22.0.jar
-        https://cdn.modrinth.com/data/sYpvDxGJ/versions/lc5JHiNJ/EssentialsXSpawn-2.22.0.jar
-        https://cdn.modrinth.com/data/kKZkPgJ7/versions/PNKQ6RMs/DeluxeMenus-1.14.1-Release.jar
-        https://cdn.modrinth.com/data/vlh7rLCf/versions/YBuU2wq7/EvenMoreFish-2.6.0.jar
-        https://cdn.modrinth.com/data/33qSvL4o/versions/htemxGPY/Elevator.jar
-        https://cdn.modrinth.com/data/2BFDqF3g/versions/eoMYs8bw/InvisibleItemFramesLite-3.2.3.jar
-        https://hangarcdn.papermc.io/plugins/mrpunky/BedrockMenus/versions/1.0.0/PAPER/BedrockMenus-1.0.0.jar
-      MODRINTH_ALLOWED_VERSION_TYPE: "release"
-      MODRINTH_DOWNLOAD_DEPENDENCIES: "none"
-      MODRINTH_PROJECTS: |
-        luckperms
-        vaultunlocked
-        placeholderapi
-        packetevents
-        authmereloaded
-        floodpass
-        griefprevention
-        coreprotect
-        worldedit
-        worldguard
-        chunky
-        gsit
-        axgraves
-        quickshop-hikari
-        axtrade
-        tab-was-taken
-        minimotd
-        viaversion
-        squaremap
-        economyshopgui
-        auraskills
-        auramobs
-        bolt
-        veinminer
-        bettertimber
-        fastleafdecay
-        axshulkers
-        neatsort
-        odailyquests-continued
-        modern-auction
-        crazyenchantments
-        simplebackpack
-        grindenchantments
-        undying-pets-atlasplays
-        conditionalevents
-        griefpreventioneasygui
-        homeguis
-        jwaypoints
+      JAVA_TOOL_OPTIONS: "-Djava.net.preferIPv4Stack=true -Dsun.net.client.defaultConnectTimeout=20000 -Dsun.net.client.defaultReadTimeout=30000"
+      # PLUGINS: |
+      #   https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
+      #   https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot
+      #   https://cdn.modrinth.com/data/hXiIvTyT/versions/nY6VN1XH/EssentialsX-2.22.0.jar
+      #   https://cdn.modrinth.com/data/2qgyQbO1/versions/2k7YvKOk/EssentialsXChat-2.22.0.jar
+      #   https://cdn.modrinth.com/data/sYpvDxGJ/versions/lc5JHiNJ/EssentialsXSpawn-2.22.0.jar
+      #   https://cdn.modrinth.com/data/kKZkPgJ7/versions/PNKQ6RMs/DeluxeMenus-1.14.1-Release.jar
+      #   https://cdn.modrinth.com/data/vlh7rLCf/versions/YBuU2wq7/EvenMoreFish-2.6.0.jar
+      #   https://cdn.modrinth.com/data/33qSvL4o/versions/htemxGPY/Elevator.jar
+      #   https://cdn.modrinth.com/data/2BFDqF3g/versions/eoMYs8bw/InvisibleItemFramesLite-3.2.3.jar
+      #   https://hangarcdn.papermc.io/plugins/mrpunky/BedrockMenus/versions/1.0.0/PAPER/BedrockMenus-1.0.0.jar
+      # MODRINTH_ALLOWED_VERSION_TYPE: "release"
+      # MODRINTH_DOWNLOAD_DEPENDENCIES: "none"
+      # MODRINTH_PROJECTS: |
+      #   luckperms
+      #   vaultunlocked
+      #   placeholderapi
+      #   packetevents
+      #   authmereloaded
+      #   floodpass
+      #   griefprevention
+      #   coreprotect
+      #   worldedit
+      #   worldguard
+      #   chunky
+      #   gsit
+      #   axgraves
+      #   quickshop-hikari
+      #   axtrade
+      #   tab-was-taken
+      #   minimotd
+      #   viaversion
+      #   squaremap
+      #   economyshopgui
+      #   auraskills
+      #   auramobs
+      #   bolt
+      #   veinminer
+      #   bettertimber
+      #   fastleafdecay
+      #   axshulkers
+      #   neatsort
+      #   odailyquests-continued
+      #   modern-auction
+      #   crazyenchantments
+      #   simplebackpack
+      #   grindenchantments
+      #   undying-pets-atlasplays
+      #   conditionalevents
+      #   griefpreventioneasygui
+      #   homeguis
+      #   jwaypoints
     volumes:
       - ./data:/data
     healthcheck:
@@ -126,6 +128,7 @@ services:
   playit-agent:
     image: ghcr.io/playit-cloud/playit-agent:latest
     container_name: playit-agent
+    profiles: ["playit"]
     networks:
       - mc-net
     environment:

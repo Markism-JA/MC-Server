@@ -24,12 +24,12 @@ bedrock:
   # The UDP port used for NetherNet connections. When set to 0, Geyser uses the "port" value set above.
   # Players connect to it directly, so forward it when behind a router. With "nxs" signaling and
   # assisted-joins off, they cannot connect otherwise.
-  webrtc-port: 0
+  webrtc-port: 19133
 
   # How Bedrock players can connect. Changes require a restart.
   # "nethernet": the new connection method for Bedrock Edition. It needs signaling, see "signaling" below.
   # "both": accepts NetherNet and RakNet. Each needs its own UDP port, see "port" and "webrtc-port".
-  transport: nethernet
+  transport: both
 
   # Some hosting services change your Java port everytime you start the server and require the same port to be used for Bedrock.
   # This option makes the Bedrock port the same as the Java port every time you start the server.
@@ -44,7 +44,7 @@ bedrock:
     # uses the same port (for example with "clone-remote-port"). In that case, Geyser automatically falls back to "nxs".
     # "nxs": Geyser registers this server with the external signaling service configured in "nxs.endpoint" below.
     # "hybrid": uses "builtin" and "nxs" at the same time.
-    mode: nxs
+    mode: builtin
 
     # The addresses sent to connecting players for the NetherNet WebRTC connection, by both built-in and external signaling,
     # e.g. play.example.com, 198.51.100.1 or [2001:db8::1]:19133. If no port is given, the NetherNet UDP port is used.
@@ -53,8 +53,7 @@ bedrock:
     # to this machine. You need to set up the port forwarding yourself.
     # With "webrtc-proxy-protocol-relays" set under "advanced.bedrock", list the relays here instead.
     # Leave empty to use this machine's own addresses, plus the public address found with "stun-discovery".
-    advertise-addresses:
-      - 147.185.221.220:42835
+    advertise-addresses: []
 
     # Finds this server's public address through STUN when "advertise-addresses" is empty.
     # Built-in signaling asks public STUN servers, and the external signaling service asks its own.
@@ -80,7 +79,7 @@ bedrock:
     # Settings for the external signaling service. Only used in the "nxs" and "hybrid" modes, or when built-in signaling cannot run.
     nxs:
       # Access token for the signaling service, or file:/path/to/token to read it from a file. Leave empty to register without an account.
-      token: 'file:/data/plugins/Geyser-Spigot/nxs.token'
+      token: ''
 
       # Address of the external signaling service (NXS).
       endpoint: https://nethernet.playit.gg
@@ -248,7 +247,7 @@ advanced:
     # 1) Your Java server supports HAPROXY protocol (it probably doesn't)
     # 2) You run Velocity or BungeeCord with the option enabled in the proxy's main config.
     # IF YOU DON'T KNOW WHAT THIS IS, DON'T TOUCH IT!
-    use-haproxy-protocol: true
+    use-haproxy-protocol: false
 
     # Whether to connect directly into the Java server without creating a TCP connection.
     # This should only be disabled if a plugin that interfaces with packets or the network does not work correctly with Geyser.

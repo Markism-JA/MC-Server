@@ -1,8 +1,9 @@
-&b&lWelcome to Crossplay SMP, {PLAYER}!
+&r
+&b&lCrossplay SMP &8> &fWelcome back, &b{PLAYER}&f!
 &7Enhanced Vanilla+ for &aJava &7& &aBedrock &7players.
-&a&lServer Update: &f/home &7(8/15 VIP) • &f/wp &7(3D GPS) • &f/wtp &7(WP TP) • &f/nav &7(Coords) • &f/claim
-&a&lQuick Start: &f/menu &7(clickable hub) • &f/guide &7(commands) • &f/kit guide &7(handbook)
-&eEconomy & Gear: &f/shop &7• &f/sellgui &7• &f/ah &7• &f/ce &7• &f/emf &7• &f/dq &7• &f/trade
-&eNav & Storage: &f/sb &7• &f/wp gui &7• &f/wtp &7• &f/nav &7• &f/home &7• &f/claim &7• &f/bp &7• &f/lock
-&eQoL: &f/neatsort &7• &f/sit &7• &fIron Elevators &7• &fSneak-Mine (VeinMiner) &7• &fTimber
-&eAndroid/Bedrock Tip: &7Set &fVideo → UI Profile → Classic &7for best GUIs • &f/guide mobile
+&r
+&eQuick Start: &f/menu &8(Hub) &8| &f/guide &8(Tutorials) &8| &f/rules
+&eDaily Quests: &7Check today's tasks & rewards with &f/dailyquests &8(/dq)
+&eShortcuts: &f/shop &8| &f/homes &8| &f/claims &8| &f/backpack &8| &f/sidebar
+&8Mobile tip: Use Classic UI in Video settings (/guide mobile)
+&r

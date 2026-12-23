@@ -1,125 +1,260 @@
 #Guide
 &1&lCrossplay SMP
-&8&m------------------
-&0Welcome to Enhanced
-&0Vanilla+ Crossplay!
-
-&0Type &2/menu &0for the
-&0clickable hub menu.
-
-&0Type &2/guide &0for
-&0topic commands.
-
-&0Need a new book?
-&2/kit guide
-
-&1&lEconomy & Gear
-&8&m------------------
-&2/shop &0- Server shop
-&2/sellgui &0- Drop & sell
-&2/dq &0- Daily quests
-&2/ce &0- 80+ enchants
-&2/emf shop &0- Rare fish
-&0(/emf toggle fishing
-&0for vanilla /dq fish)
-
-&0Auction House:
-&2/ah &0- Browse items
-&2/ah sell <price>
-
-&0Chest Shops:
-&0Shift + Left-click chest
-&0with item, type price.
+&8&m--------------
+&r 
+&0Welcome! This book
+&0walks you through
+&0every feature on
+&0the server.
+&r 
+&0Open &2/menu &0anytime
+&0for the hub, or
+&2/guide &0in chat.
+&r 
+&8Lost it? &2/kit guide
+&2&lServer Shop
+&8&m--------------
+&0Buy and sell items
+&0directly with the
+&0server shop!
+&r 
+&2/shop
+&0Browse all items.
+&2/sellbox &8(/sellgui)
+&0Drop items in safely
+&0to sell for 25% of
+&0their shop price.
+&2/sellall &8(Fast sell)
+&2&lAuctions
+&8&m--------------
+&0Buy from players or
+&0sell your own gear!
+&r 
+&2/auctions &8(/ah)
+&0Hold an item and run
+&8/ah sell <price>
+&8(5% fee, 5 slots)
+&r 
+&0&lSafe Player Trade
 &2/trade <player>
-
-&1&lNavigation
-&8&m------------------
-&2/sb &0- Coords HUD
-&0Hold a &2Compass &0for
-&0direction bar.
-
-&0TP Costs (5s warmup):
-&2/spawn &0- Free
-&2/home &0- $100
-&2/tpa &0- $150
-&2/wtp &0- $200
-&2/back &0- $300
-
-&0Homes (8 slots):
+&8Or Shift+Right-click
+&2&lChest Shops
+&8&m--------------
+&0Turn any chest into
+&0your own player shop
+&0that sells even when
+&0you are offline!
+&r 
+&0&lHow to Create:
+&0Hold an item, then
+&0Shift + Left-click a
+&0chest and type your
+&0price in chat.
+&2/quickshop &8(/qs)
+&5&lRPG Skills
+&8&m--------------
+&0Level up Mining,
+&0Farming, Combat and
+&0more just by playing!
+&r 
+&0Higher levels unlock
+&0permanent stat buffs
+&0and active abilities.
+&r 
+&0Your &0&lSkill Total &0is
+&0all skills combined.
+&2/skills
+&5&lDaily Quests
+&8&m--------------
+&0Every day you get 9
+&0fresh tasks split by
+&0difficulty for cash
+&0rewards!
+&r 
+&0Finish all 3 in a
+&0tier for bonus cash,
+&0or all 9 for a big
+&0daily payout.
+&r 
+&2/dailyquests &8(/dq)
+&5&lCustom Enchants
+&8&m--------------
+&0Unlock over 80 new
+&0enchantments for
+&0tools, weapons and
+&0armor!
+&r 
+&2/enchantments &8(/ce)
+&0Open the menu.
+&r 
+&2/tinkerer
+&0Salvage old gear.
+&2/blacksmith
+&5&lCustom Fishing
+&8&m--------------
+&0Go fishing to catch
+&0rare custom fish and
+&0join timed contests
+&0for cash prizes!
+&r 
+&2/fish &8(/emf)
+&0Open fishing hub.
+&2/emf shop
+&0Sell your catch.
+&8Need vanilla fish?
+&8/emf toggle fishing
+&4&lExpanded Worlds
+&8&m--------------
+&0&lScaled Enemies
+&0Mobs grow stronger
+&0as your Skill Total
+&0rises and give bonus
+&0XP when defeated.
+&r 
+&0&lCustom Terrain
+&0Explore Overworld
+&0dungeons, Nether
+&0castles and a harder
+&0End Dragon fight!
+&3&lHomes
+&8&m--------------
+&0Save your bases and
+&0teleport back from
+&0anywhere!
+&r 
+&2/homes &8(/home)
+&0Open visual menu.
 &2/sethome <name>
-&2/home <name> &0(or &2/home&0)
-
-&0Waypoints (3D GPS):
-&2/wp gui &0| &2/wp set
-&2/wp activate <name>
-&2/wtp [name] &0- WP TP
-&2/nav <x> [y] <z>
-&2/nav off &0- Stop GPS
-
-&0VIP Perks ($25k):
-&0Unlock in &2/menu&0!
-&0- 36-Slot &2/bp
-&0- Free &2/home&0/&2/tpa&0/&2/wtp
-&0- 15 Homes & 6-Row EC
-&0- &2/workbench &0& &2/hat
-&0- 2% &2/ah &0tax
-
-&1&lClaims & Locks
-&8&m------------------
-&0Claim land with a
-&6Golden Shovel&0:
-&0Right-click 2 corners.
-
-&0Start: 150 blocks
-&0(+120/hr played)
-
-&2/trust <player>
-&2/claimlist
-&2/abandonclaim
-&2/buyclaimblocks <amt>
-
-&0Lock single chest:
-&2/lock &0| &2/unlock
-
-&1&lRPG & Worlds
-&8&m------------------
-&2/skills &0- AuraSkills
-&2/ce &0- Custom Enchants
-&2/emf &0- Fishing contests
-
-&0AuraMobs scales mobs
-&0with skill levels.
-
-&0New Dimensions:
-&0- &cIncendium &0(Nether)
-&0- &5Nullscape &0(End)
-&0- &5True Ending &0Dragon
-&0- &2Explorify &0ruins!
-
-&1&lQoL & Graves
-&8&m------------------
-&2/bp &0- Backpack
-&0(18 slots | 36 VIP)
-
-&0Iron Block Elevators:
-&0Stack 2 Iron Blocks;
-&0Jump=Up, Crouch=Down.
-
-&0Grindstone + Book =
-&0extract enchants!
-
-&08 Frames + Phantom
-&0Membrane = Invisible.
-
-&0Totem on pet =
-&0Undying Pet!
-
-&0Auto-Sort on close:
-&2/neatsort toggle
-&0(works on Android!)
-
-&0Sneak+mine VeinMiner,
-&0chop bottom log = tree.
-
-&0Graves: &c30m &0(75% XP)
-&2/axgraves list
+&2/delhome <name>
+&r 
+&08 slots ($100/tp)
+&r 
+&3&lWaypoints + GPS
+&8&m--------------
+&0Mark up to 20 spots
+&0and follow a glowing
+&03D arrow straight to
+&0your destination!
+&r 
+&2/waypoints &8(/wp)
+&0Save or share spots.
+&2/waypointtp &8(/wtp)
+&0Direct TP ($200)
+&2/navigate <x> <z>
+&0Temp GPS (&2/nav off&0)
+&3&lTeleports + HUD
+&8&m--------------
+&0All teleports have a
+&05s warmup and 30s
+&0cooldown.
+&r 
+&2/spawn &8(Free)
+&2/tpa <player> &8($150)
+&2/back &8($300)
+&r 
+&2/sidebar &8(/sb)
+&0Toggle the HUD.
+&0Hold a Compass!
+&6&lLand Claims
+&8&m--------------
+&0Protect your base
+&0from griefing! Hold
+&0a Golden Shovel and
+&0right-click two
+&0opposite corners.
+&r 
+&0Start: 150 (+120/hr)
+&2/claims &0- Claims GUI
+&2/trust &8/ &2/untrust
+&2/claimslist
+&2/buyclaimblocks &8($5)
+&6&lChest Locks
+&8&m--------------
+&0Protect individual
+&0chests, doors and
+&0furnaces even outside
+&0a land claim!
+&r 
+&2/lock
+&0Then hit a container
+&0to lock it.
+&2/unlock
+&0Remove a lock.
+&2/bolt trust <name>
+&6&lBackpack
+&8&m--------------
+&0Carry an extra
+&0portable chest with
+&0you everywhere!
+&r 
+&0Everything inside
+&0your backpack stays
+&0safe even if you die.
+&r 
+&018 extra slots!
+&2/backpack &8(/bp)
+&r 
+&6&lDeath Graves
+&8&m--------------
+&0When you die, a
+&0grave spawns to hold
+&0your items and 75%
+&0of your XP for 30
+&0minutes!
+&r 
+&0Walk up and click
+&0your grave to get
+&0everything back.
+&r 
+&2/graves list
+&6&lFast Gathering
+&8&m--------------
+&0&lOre Veins
+&0Crouch while mining
+&0an ore to break the
+&0whole vein at once.
+&2/veinminer toggle
+&r 
+&0&lTree Felling
+&0Chop the bottom log
+&0to fell the tree.
+&r 
+&2/sort &0- Auto-sort
+&6&lElevators + More
+&8&m--------------
+&0&lIron Elevators
+&0Stack 2 Iron Blocks:
+&0Jump Up, Crouch Down.
+&r 
+&0&lGrindstone
+&0Put gear + a Book in
+&0to extract enchants!
+&r 
+&0&lPets + Poses
+&0Totems save pets!
+&2/sit &0| &2/lay &0| &2/crawl
+&2&lVIP Rank ($25k)
+&8&m--------------
+&0Permanent rank
+&0bought with in-game
+&0cash inside &2/menu&0!
+&r 
+&2+ &036-slot Backpack
+&2+ &06-row Ender Chest
+&2+ &015 Homes (vs. 8)
+&2+ &0Free /homes, /tpa
+&0  and /waypointtp
+&2+ &0/workbench + /hat
+&2+ &010 /ah + 2% fee
+&3&lMobile + Bedrock
+&8&m--------------
+&0On phone or console?
+&r 
+&0Core menus open as
+&0easy touch Forms and
+&0/tpa + /trade pop up
+&0as Accept buttons!
+&r 
+&0&lBest UI Tip:
+&0Settings > Video >
+&0UI Profile > Classic

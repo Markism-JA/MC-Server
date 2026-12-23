@@ -161,15 +161,15 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                         .decoration(TextDecoration.ITALIC, false));
                 if (free) {
                     lore.add(CrossplayNavPlugin.MM
-                            .deserialize("<gray>Cost: <green>FREE [VIP]")
+                            .deserialize("<gray>Cost: <green>FREE")
                             .decoration(TextDecoration.ITALIC, false));
                 } else {
                     lore.add(CrossplayNavPlugin.MM
-                            .deserialize("<gray>Cost: <yellow>$" + (int) COST + " <dark_gray>(Free for [VIP])")
+                            .deserialize("<gray>Cost: <yellow>$" + (int) COST)
                             .decoration(TextDecoration.ITALIC, false));
                 }
                 lore.add(CrossplayNavPlugin.MM
-                        .deserialize("<green>▸ Click to teleport")
+                        .deserialize("<green>> Click to teleport")
                         .decoration(TextDecoration.ITALIC, false));
 
                 meta.lore(lore);

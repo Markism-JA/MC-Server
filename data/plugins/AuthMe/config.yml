@@ -352,12 +352,12 @@ settings:
     # {MAXPLAYERS}: display server slots, {IP}: player ip, {LOGINS}: number of players logged,
     # {WORLD}: player current world, {SERVER}: server name
     # {VERSION}: get current bukkit version, {COUNTRY}: player country
-    useWelcomeMessage: true
+    useWelcomeMessage: false
     # Broadcast the welcome message to the server or only to the player?
     # set true for server or false for player
     broadcastWelcomeMessage: false
     # Should we delay the join message and display it once the player has logged in?
-    delayJoinMessage: false
+    delayJoinMessage: true
     # The custom join message that will be sent after a successful login,
     # keep empty to use the original one.
     # Available variables:
@@ -366,7 +366,7 @@ settings:
     # {DISPLAYNAMENOCOLOR}: the player display name (without colors)
     customJoinMessage: ''
     # Should we remove the leave messages of unlogged users?
-    removeUnloggedLeaveMessage: false
+    removeUnloggedLeaveMessage: true
     # Should we remove join messages altogether?
     removeJoinMessage: false
     # Should we remove leave messages altogether?

@@ -1,0 +1,19 @@
+enable: true
+title: '      &8<---- &d&lPotions &8---->'
+slot: 0
+hidden: true
+sub-section: true
+item:
+  displayname: '&d&lPotions'
+  material: POTION
+  bedrock-texture: 'textures/items/potion_bottle_drinkable'
+fill-item:
+  material: GRAY_STAINED_GLASS_PANE
+  displayname: ' '
+item-layout:
+  - '0 0 0 0 0 0 0 0 0'
+  - '0 1 1 1 1 1 1 1 0'
+  - '0 1 1 1 1 1 1 1 0'
+  - '0 1 1 1 1 1 1 1 0'
+  - '0 1 1 1 1 1 1 1 0'
+  - '0 0 0 0 0 0 0 0 0'

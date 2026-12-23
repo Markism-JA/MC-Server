@@ -5,7 +5,7 @@ api-version: '1.21'
 author: CrossplaySMP
 description: Unified /wtp waypoint teleport, /nav coordinate GPS, and cohesive 5s teleport countdown UX.
 depend: [JWaypoints, Vault]
-softdepend: [Essentials]
+softdepend: [Essentials, floodgate, PlaceholderAPI, EconomyShopGUI]
 
 commands:
   wtp:
@@ -18,6 +18,14 @@ commands:
     aliases: [navigate, gps]
     usage: /nav <x> [y] <z> | /nav off
     permission: crossplaynav.nav
+  bguide:
+    description: Open a Bedrock-native tutorial guide form with a single Back button
+    usage: /bguide <topic> [returnMenu]
+    permission: crossplaynav.bguide
+  bshop:
+    description: Open the Bedrock-native server shop form
+    usage: /bshop [section] [page]
+    permission: crossplaynav.bshop
 
 permissions:
   crossplaynav.wtp:
@@ -25,6 +33,12 @@ permissions:
     default: true
   crossplaynav.nav:
     description: Allow using /nav
+    default: true
+  crossplaynav.bguide:
+    description: Allow viewing Bedrock tutorial guide forms
+    default: true
+  crossplaynav.bshop:
+    description: Allow using the Bedrock-native server shop form
     default: true
   crossplaynav.wtp.bypasscooldown:
     description: Bypass /wtp 30s cooldown

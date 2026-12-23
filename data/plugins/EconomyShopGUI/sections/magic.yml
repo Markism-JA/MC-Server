@@ -1,0 +1,10 @@
+enable: true
+title: ' &8<-- <#AA00FF><bold>Enchants &8& &d&lPotions &8-->'
+slot: 25
+item:
+  displayname: '<#AA00FF><bold>Enchants &8& &d&lPotions'
+  material: ENCHANTING_TABLE
+  bedrock-texture: 'textures/blocks/enchanting_table_side'
+fill-item:
+  material: GRAY_STAINED_GLASS_PANE
+  displayname: ' '

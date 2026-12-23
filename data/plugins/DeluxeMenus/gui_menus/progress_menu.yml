@@ -1,0 +1,268 @@
+menu_title: '&b&lCrossplay SMP &8| &dProgress'
+open_command:
+  - progress
+register_command: true
+size: 54
+items:
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 45
+      - 46
+      - 52
+      - 53
+    display_name: ' '
+
+  border_accent:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
+
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 22
+      - 24
+      - 25
+      - 28
+      - 29
+      - 31
+      - 33
+      - 34
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    display_name: ' '
+
+  # Centered 2x2 Grid (Rows 3 & 4)
+  skills_bedrock:
+    material: NETHER_STAR
+    slot: 21
+    priority: 1
+    display_name: '&d&lSkills'
+    lore:
+      - '&7Level stats & perks'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] skills<delay=2>'
+
+  skills:
+    material: NETHER_STAR
+    slot: 21
+    priority: 2
+    display_name: '&d&lSkills'
+    lore:
+      - '&7Level skills for buffs and abilities.'
+      - ''
+      - '&8/skills &8• &e▸ Click to open'
+    click_commands:
+      - '[player] skills'
+
+  enchants_bedrock:
+    material: ENCHANTING_TABLE
+    slot: 23
+    priority: 1
+    display_name: '&5&lEnchants'
+    lore:
+      - '&780+ custom enchants'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] crazyenchantments<delay=2>'
+
+  enchants:
+    material: ENCHANTING_TABLE
+    slot: 23
+    priority: 2
+    display_name: '&5&lEnchants'
+    lore:
+      - '&7Unlock 80+ custom gear enchantments.'
+      - ''
+      - '&8/ce &8• &e▸ Click to open'
+    click_commands:
+      - '[player] crazyenchantments'
+
+  quests_bedrock:
+    material: WRITABLE_BOOK
+    slot: 30
+    priority: 1
+    display_name: '&b&lQuests'
+    lore:
+      - '&7Daily tasks & rewards'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] dq<delay=2>'
+
+  quests:
+    material: WRITABLE_BOOK
+    slot: 30
+    priority: 2
+    display_name: '&b&lQuests'
+    lore:
+      - '&7Finish daily tasks for cash rewards.'
+      - ''
+      - '&8/dq &8• &e▸ Click to view'
+    click_commands:
+      - '[player] dq'
+
+  fishing_bedrock:
+    material: TROPICAL_FISH
+    slot: 32
+    priority: 1
+    display_name: '&b&lFishing'
+    lore:
+      - '&7Rare fish & contests'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] emf gui<delay=2>'
+
+  fishing:
+    material: TROPICAL_FISH
+    slot: 32
+    priority: 2
+    display_name: '&b&lFishing'
+    lore:
+      - '&7Catch rare fish and join cash contests.'
+      - '&8Sell fish: &f/emf shop'
+      - ''
+      - '&8/emf &8• &e▸ Click to open'
+    click_commands:
+      - '[player] emf gui'
+
+  # Row 6: Navigation
+  back_to_menu_bedrock:
+    material: ARROW
+    slot: 50
+    priority: 1
+    display_name: '&e&l< Back'
+    lore:
+      - '&7Return to Hub'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] main_menu<delay=2>'
+
+  back_to_menu:
+    material: ARROW
+    slot: 48
+    priority: 2
+    display_name: '&e&l← Back'
+    lore:
+      - '&7Return to the main hub.'
+    click_commands:
+      - '[openguimenu] main_menu'
+
+  close_menu:
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lClose'
+    lore:
+      - '&7Close this menu.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: '!regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+
+  topic_guide_bedrock:
+    material: BOOK
+    slot: 48
+    priority: 1
+    display_name: '&b&lProgress Guide'
+    lore:
+      - '&7Skills, quests & fish'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] bguide rpg progress<delay=2>'
+
+  topic_guide:
+    material: BOOK
+    slot: 50
+    priority: 2
+    display_name: '&b&lProgress Guide'
+    lore:
+      - '&7Level RPG skills for permanent buffs,'
+      - '&7finish daily quests for cash, unlock'
+      - '&780+ custom enchants & join fish contests.'
+      - '&8• Mobs scale with your Skill Total (+XP)'
+      - '&8• Custom worlds: Overworld ruins,'
+      - '&8  Nether castles & tougher End dimension'
+      - ''
+      - '&eCommands:'
+      - '&f/skills &8• &f/dailyquests &8(/dq)'
+      - '&f/enchantments &8(/ce) &8• &f/tinkerer &8• &f/blacksmith'
+      - '&f/fish &8(/emf shop, /emf toggle fishing)'
+      - ''
+      - '&8/guide rpg &8• &7Click to print in chat'
+    click_commands:
+      - '[close]'
+      - '[player] guide rpg'

@@ -11,3 +11,13 @@ check_updates: false
 gui_menus:
   main_menu:
     file: main_menu.yml
+  market_menu:
+    file: market_menu.yml
+  progress_menu:
+    file: progress_menu.yml
+  travel_menu:
+    file: travel_menu.yml
+  tools_menu:
+    file: tools_menu.yml
+  guides_menu:
+    file: guides_menu.yml

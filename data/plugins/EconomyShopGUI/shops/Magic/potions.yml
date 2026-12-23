@@ -3,6 +3,7 @@ pages:
     items:
       fire_resistance_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Fire Resistance'
         buy: 11.9
         sell: 2.98
@@ -10,6 +11,7 @@ pages:
         - fire_resistance
       harming_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Harming'
         buy: 21.62
         sell: 5.41
@@ -17,6 +19,7 @@ pages:
         - harming
       healing_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Healing'
         buy: 11.89
         sell: 2.98
@@ -24,6 +27,7 @@ pages:
         - healing
       invisibility_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Invisibility'
         buy: 27.46
         sell: 6.87
@@ -31,6 +35,7 @@ pages:
         - invisibility
       leaping_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Leaping'
         buy: 194.22
         sell: 48.56
@@ -38,6 +43,7 @@ pages:
         - leaping
       night_vision_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Night Vision'
         buy: 16.34
         sell: 4.09
@@ -45,6 +51,7 @@ pages:
         - night_vision
       poison_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Poison'
         buy: 10.84
         sell: 2.71
@@ -52,6 +59,7 @@ pages:
         - poison
       regeneration_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Regeneration'
         buy: 45.82
         sell: 11.46
@@ -59,6 +67,7 @@ pages:
         - regeneration
       slow_falling_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Slow Falling'
         buy: 136.07
         sell: 34.02
@@ -66,6 +75,7 @@ pages:
         - slow_falling
       slowness_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Slowness'
         buy: 13.87
         sell: 3.47
@@ -73,6 +83,7 @@ pages:
         - slowness
       strength_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Strength'
         buy: 6.2
         sell: 1.55
@@ -80,6 +91,7 @@ pages:
         - strength
       swiftness_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Swiftness'
         buy: 3.53
         sell: 0.89
@@ -87,6 +99,7 @@ pages:
         - swiftness
       turtle_master_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of the Turtle Master'
         buy: 2952.87
         sell: 738.22
@@ -94,6 +107,7 @@ pages:
         - turtle_master
       water_breathing_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Water Breathing'
         buy: 9.78
         sell: 2.45
@@ -101,6 +115,7 @@ pages:
         - water_breathing
       weakness_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Weakness'
         buy: 10.18
         sell: 2.55
@@ -108,6 +123,7 @@ pages:
         - weakness
       strong_harming_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Harming II'
         buy: 54.08
         sell: 13.52
@@ -115,6 +131,7 @@ pages:
         - strong_harming
       strong_healing_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Healing II'
         buy: 43.77
         sell: 10.95
@@ -122,6 +139,7 @@ pages:
         - strong_healing
       strong_leaping_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Leaping II'
         buy: 237.03
         sell: 59.26
@@ -129,6 +147,7 @@ pages:
         - strong_leaping
       strong_poison_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Poison II'
         buy: 42.65
         sell: 10.67
@@ -136,6 +155,7 @@ pages:
         - strong_poison
       strong_regeneration_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Regeneration II'
         buy: 79.73
         sell: 19.94
@@ -143,6 +163,7 @@ pages:
         - strong_regeneration
       strong_strength_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Strength II'
         buy: 37.73
         sell: 9.44
@@ -150,6 +171,7 @@ pages:
         - strong_strength
       strong_swiftness_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Swiftness II'
         buy: 34.9
         sell: 8.73
@@ -157,6 +179,7 @@ pages:
         - strong_swiftness
       strong_turtle_master_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of the Turtle Master II'
         buy: 3161.2
         sell: 790.3
@@ -164,6 +187,7 @@ pages:
         - strong_turtle_master
       long_fire_resistance_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Fire Resistance (Extended)'
         buy: 16.33
         sell: 4.09
@@ -171,6 +195,7 @@ pages:
         - long_fire_resistance
       long_invisibility_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Invisibility (Extended)'
         buy: 32.81
         sell: 8.21
@@ -178,6 +203,7 @@ pages:
         - long_invisibility
       long_night_vision_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Night Vision (Extended)'
         buy: 21.03
         sell: 5.26
@@ -185,6 +211,7 @@ pages:
         - long_night_vision
       long_poison_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Poison (Extended)'
         buy: 15.2
         sell: 3.8
@@ -192,6 +219,7 @@ pages:
         - long_poison
       long_regeneration_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Regeneration (Extended)'
         buy: 52.27
         sell: 13.07
@@ -201,6 +229,7 @@ pages:
     items:
       long_slow_falling_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Slow Falling (Extended)'
         buy: 147.95
         sell: 36.99
@@ -208,6 +237,7 @@ pages:
         - long_slow_falling
       long_slowness_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Slowness (Extended)'
         buy: 18.41
         sell: 4.61
@@ -215,6 +245,7 @@ pages:
         - long_slowness
       long_strength_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Strength (Extended)'
         buy: 10.28
         sell: 2.57
@@ -222,6 +253,7 @@ pages:
         - long_strength
       long_swiftness_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Swiftness (Extended)'
         buy: 7.45
         sell: 1.87
@@ -229,6 +261,7 @@ pages:
         - long_swiftness
       long_turtle_master_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of the Turtle Master (Extended)'
         buy: 3133.75
         sell: 783.44
@@ -236,6 +269,7 @@ pages:
         - long_turtle_master
       long_water_breathing_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Water Breathing (Extended)'
         buy: 14.07
         sell: 3.52
@@ -243,6 +277,7 @@ pages:
         - long_water_breathing
       long_weakness_pot:
         material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
         displayname: '&bPotion of Weakness (Extended)'
         buy: 14.5
         sell: 3.63
@@ -250,6 +285,7 @@ pages:
         - long_weakness
       fire_resistance_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Fire Resistance'
         buy: 29.05
         sell: 7.27
@@ -257,6 +293,7 @@ pages:
         - fire_resistance
       harming_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Harming'
         buy: 39.35
         sell: 9.84
@@ -264,6 +301,7 @@ pages:
         - harming
       healing_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Healing'
         buy: 29.03
         sell: 7.26
@@ -271,6 +309,7 @@ pages:
         - healing
       invisibility_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Invisibility'
         buy: 45.53
         sell: 11.39
@@ -278,6 +317,7 @@ pages:
         - invisibility
       leaping_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Leaping'
         buy: 222.3
         sell: 55.58
@@ -285,6 +325,7 @@ pages:
         - leaping
       night_vision_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Night Vision'
         buy: 33.75
         sell: 8.44
@@ -292,6 +333,7 @@ pages:
         - night_vision
       poison_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Poison'
         buy: 27.92
         sell: 6.98
@@ -299,6 +341,7 @@ pages:
         - poison
       regeneration_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Regeneration'
         buy: 64.99
         sell: 16.25
@@ -306,6 +349,7 @@ pages:
         - regeneration
       slow_falling_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Slow Falling'
         buy: 160.67
         sell: 40.17
@@ -313,6 +357,7 @@ pages:
         - slow_falling
       slowness_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Slowness'
         buy: 31.13
         sell: 7.79
@@ -320,6 +365,7 @@ pages:
         - slowness
       strength_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Strength'
         buy: 23
         sell: 5.75
@@ -327,6 +373,7 @@ pages:
         - strength
       swiftness_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Swiftness'
         buy: 20.17
         sell: 5.05
@@ -334,6 +381,7 @@ pages:
         - swiftness
       turtle_master_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of the Turtle Master'
         buy: 3146.47
         sell: 786.62
@@ -341,6 +389,7 @@ pages:
         - turtle_master
       water_breathing_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Water Breathing'
         buy: 26.79
         sell: 6.7
@@ -348,6 +397,7 @@ pages:
         - water_breathing
       weakness_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Weakness'
         buy: 27.22
         sell: 6.81
@@ -355,6 +405,7 @@ pages:
         - weakness
       strong_harming_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Harming II'
         buy: 73.75
         sell: 18.44
@@ -362,6 +413,7 @@ pages:
         - strong_harming
       strong_healing_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Healing II'
         buy: 62.82
         sell: 15.71
@@ -369,6 +421,7 @@ pages:
         - strong_healing
       strong_leaping_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Leaping II'
         buy: 267.68
         sell: 66.92
@@ -376,6 +429,7 @@ pages:
         - strong_leaping
       strong_poison_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Poison II'
         buy: 61.64
         sell: 15.41
@@ -383,6 +437,7 @@ pages:
         - strong_poison
       strong_regeneration_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Regeneration II'
         buy: 100.94
         sell: 25.24
@@ -390,6 +445,7 @@ pages:
         - strong_regeneration
       strong_strength_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Strength II'
         buy: 56.43
         sell: 14.11
@@ -399,6 +455,7 @@ pages:
     items:
       strong_swiftness_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Swiftness II'
         buy: 53.43
         sell: 13.36
@@ -406,6 +463,7 @@ pages:
         - strong_swiftness
       strong_turtle_master_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of the Turtle Master II'
         buy: 3367.3
         sell: 841.83
@@ -413,6 +471,7 @@ pages:
         - strong_turtle_master
       long_fire_resistance_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Fire Resistance (Extended)'
         buy: 33.74
         sell: 8.44
@@ -420,6 +479,7 @@ pages:
         - long_fire_resistance
       long_invisibility_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Invisibility (Extended)'
         buy: 51.21
         sell: 12.81
@@ -427,6 +487,7 @@ pages:
         - long_invisibility
       long_night_vision_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Night Vision (Extended)'
         buy: 38.72
         sell: 9.68
@@ -434,6 +495,7 @@ pages:
         - long_night_vision
       long_poison_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Poison (Extended)'
         buy: 32.54
         sell: 8.14
@@ -441,6 +503,7 @@ pages:
         - long_poison
       long_regeneration_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Regeneration (Extended)'
         buy: 71.84
         sell: 17.96
@@ -448,6 +511,7 @@ pages:
         - long_regeneration
       long_slow_falling_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Slow Falling (Extended)'
         buy: 173.26
         sell: 43.32
@@ -455,6 +519,7 @@ pages:
         - long_slow_falling
       long_slowness_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Slowness (Extended)'
         buy: 35.95
         sell: 8.99
@@ -462,6 +527,7 @@ pages:
         - long_slowness
       long_strength_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Strength (Extended)'
         buy: 27.33
         sell: 6.84
@@ -469,6 +535,7 @@ pages:
         - long_strength
       long_swiftness_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Swiftness (Extended)'
         buy: 24.32
         sell: 6.08
@@ -476,6 +543,7 @@ pages:
         - long_swiftness
       long_turtle_master_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of the Turtle Master (Extended)'
         buy: 3338.2
         sell: 834.55
@@ -483,6 +551,7 @@ pages:
         - long_turtle_master
       long_water_breathing_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Water Breathing (Extended)'
         buy: 31.35
         sell: 7.84
@@ -490,6 +559,7 @@ pages:
         - long_water_breathing
       long_weakness_splash:
         material: SPLASH_POTION
+        bedrock-texture: 'textures/items/potion_bottle_splash'
         displayname: '&3Splash Potion of Weakness (Extended)'
         buy: 31.8
         sell: 7.95
@@ -497,6 +567,7 @@ pages:
         - long_weakness
       fire_resistance_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Fire Resistance'
         buy: 147.31
         sell: 36.83
@@ -504,6 +575,7 @@ pages:
         - fire_resistance
       harming_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Harming'
         buy: 158.22
         sell: 39.56
@@ -511,6 +583,7 @@ pages:
         - harming
       healing_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Healing'
         buy: 147.29
         sell: 36.83
@@ -518,6 +591,7 @@ pages:
         - healing
       invisibility_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Invisibility'
         buy: 164.78
         sell: 41.2
@@ -525,6 +599,7 @@ pages:
         - invisibility
       leaping_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Leaping'
         buy: 352.15
         sell: 88.04
@@ -532,6 +607,7 @@ pages:
         - leaping
       night_vision_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Night Vision'
         buy: 152.3
         sell: 38.08
@@ -539,6 +615,7 @@ pages:
         - night_vision
       poison_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Poison'
         buy: 146.11
         sell: 36.53
@@ -546,6 +623,7 @@ pages:
         - poison
       regeneration_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Regeneration'
         buy: 185.41
         sell: 46.36
@@ -553,6 +631,7 @@ pages:
         - regeneration
       slow_falling_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Slow Falling'
         buy: 286.83
         sell: 71.71
@@ -560,6 +639,7 @@ pages:
         - slow_falling
       slowness_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Slowness'
         buy: 149.52
         sell: 37.38
@@ -567,6 +647,7 @@ pages:
         - slowness
       strength_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Strength'
         buy: 140.9
         sell: 35.23
@@ -574,6 +655,7 @@ pages:
         - strength
       swiftness_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Swiftness'
         buy: 137.9
         sell: 34.48
@@ -581,6 +663,7 @@ pages:
         - swiftness
       turtle_master_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of the Turtle Master'
         buy: 3451.77
         sell: 862.95
@@ -588,6 +671,7 @@ pages:
         - turtle_master
       water_breathing_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Water Breathing'
         buy: 144.92
         sell: 36.23
@@ -597,6 +681,7 @@ pages:
     items:
       weakness_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Weakness'
         buy: 145.37
         sell: 36.35
@@ -604,6 +689,7 @@ pages:
         - weakness
       strong_harming_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Harming II'
         buy: 194.7
         sell: 48.68
@@ -611,6 +697,7 @@ pages:
         - strong_harming
       strong_healing_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Healing II'
         buy: 183.11
         sell: 45.78
@@ -618,6 +705,7 @@ pages:
         - strong_healing
       strong_leaping_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Leaping II'
         buy: 400.26
         sell: 100.07
@@ -625,6 +713,7 @@ pages:
         - strong_leaping
       strong_poison_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Poison II'
         buy: 181.85
         sell: 45.47
@@ -632,6 +721,7 @@ pages:
         - strong_poison
       strong_regeneration_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Regeneration II'
         buy: 223.52
         sell: 55.88
@@ -639,6 +729,7 @@ pages:
         - strong_regeneration
       strong_strength_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Strength II'
         buy: 176.33
         sell: 44.09
@@ -646,6 +737,7 @@ pages:
         - strong_strength
       strong_swiftness_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Swiftness II'
         buy: 173.15
         sell: 43.29
@@ -653,6 +745,7 @@ pages:
         - strong_swiftness
       strong_turtle_master_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of the Turtle Master II'
         buy: 3685.86
         sell: 921.47
@@ -660,6 +753,7 @@ pages:
         - strong_turtle_master
       long_fire_resistance_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Fire Resistance (Extended)'
         buy: 152.28
         sell: 38.07
@@ -667,6 +761,7 @@ pages:
         - long_fire_resistance
       long_invisibility_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Invisibility (Extended)'
         buy: 170.8
         sell: 42.7
@@ -674,6 +769,7 @@ pages:
         - long_invisibility
       long_night_vision_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Night Vision (Extended)'
         buy: 157.57
         sell: 39.4
@@ -681,6 +777,7 @@ pages:
         - long_night_vision
       long_poison_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Poison (Extended)'
         buy: 151.01
         sell: 37.76
@@ -688,6 +785,7 @@ pages:
         - long_poison
       long_regeneration_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Regeneration (Extended)'
         buy: 192.67
         sell: 48.17
@@ -695,6 +793,7 @@ pages:
         - long_regeneration
       long_slow_falling_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Slow Falling (Extended)'
         buy: 300.17
         sell: 75.05
@@ -702,6 +801,7 @@ pages:
         - long_slow_falling
       long_slowness_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Slowness (Extended)'
         buy: 154.62
         sell: 38.66
@@ -709,6 +809,7 @@ pages:
         - long_slowness
       long_strength_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Strength (Extended)'
         buy: 145.48
         sell: 36.37
@@ -716,6 +817,7 @@ pages:
         - long_strength
       long_swiftness_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Swiftness (Extended)'
         buy: 142.3
         sell: 35.58
@@ -723,6 +825,7 @@ pages:
         - long_swiftness
       long_turtle_master_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of the Turtle Master (Extended)'
         buy: 3655.01
         sell: 913.76
@@ -730,6 +833,7 @@ pages:
         - long_turtle_master
       long_water_breathing_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Water Breathing (Extended)'
         buy: 149.74
         sell: 37.44
@@ -737,6 +841,7 @@ pages:
         - long_water_breathing
       long_weakness_ling:
         material: LINGERING_POTION
+        bedrock-texture: 'textures/items/potion_bottle_lingering'
         displayname: '&dLingering Potion of Weakness (Extended)'
         buy: 150.22
         sell: 37.56
@@ -744,6 +849,7 @@ pages:
         - long_weakness
       fire_resistance_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Fire Resistance'
         buy: 21.7
         sell: 5.43
@@ -751,6 +857,7 @@ pages:
         - fire_resistance
       harming_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Harming'
         buy: 23.14
         sell: 5.79
@@ -758,6 +865,7 @@ pages:
         - harming
       healing_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Healing'
         buy: 21.7
         sell: 5.43
@@ -765,6 +873,7 @@ pages:
         - healing
       invisibility_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Invisibility'
         buy: 24
         sell: 6
@@ -772,6 +881,7 @@ pages:
         - invisibility
       leaping_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Leaping'
         buy: 48.59
         sell: 12.15
@@ -779,6 +889,7 @@ pages:
         - leaping
       poison_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Poison'
         buy: 21.55
         sell: 5.39
@@ -786,6 +897,7 @@ pages:
         - poison
       regeneration_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Regeneration'
         buy: 26.7
         sell: 6.68
@@ -795,6 +907,7 @@ pages:
     items:
       slow_falling_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Slow Falling'
         buy: 40.01
         sell: 10.01
@@ -802,6 +915,7 @@ pages:
         - slow_falling
       slowness_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Slowness'
         buy: 21.99
         sell: 5.5
@@ -809,6 +923,7 @@ pages:
         - slowness
       strength_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Strength'
         buy: 20.86
         sell: 5.22
@@ -816,6 +931,7 @@ pages:
         - strength
       swiftness_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Swiftness'
         buy: 20.47
         sell: 5.12
@@ -823,6 +939,7 @@ pages:
         - swiftness
       turtle_master_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of the Turtle Master'
         buy: 455.41
         sell: 113.86
@@ -830,6 +947,7 @@ pages:
         - turtle_master
       water_breathing_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Water Breathing'
         buy: 21.39
         sell: 5.35
@@ -837,6 +955,7 @@ pages:
         - water_breathing
       weakness_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Weakness'
         buy: 21.45
         sell: 5.37
@@ -844,6 +963,7 @@ pages:
         - weakness
       strong_harming_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Harming II'
         buy: 27.92
         sell: 5.59
@@ -851,6 +971,7 @@ pages:
         - strong_harming
       strong_healing_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Healing II'
         buy: 26.4
         sell: 6.6
@@ -858,6 +979,7 @@ pages:
         - strong_healing
       strong_leaping_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Leaping II'
         buy: 54.9
         sell: 13.73
@@ -865,6 +987,7 @@ pages:
         - strong_leaping
       strong_poison_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Poison II'
         buy: 26.24
         sell: 6.56
@@ -872,6 +995,7 @@ pages:
         - strong_poison
       strong_regeneration_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Regeneration II'
         buy: 31.71
         sell: 7.93
@@ -879,6 +1003,7 @@ pages:
         - strong_regeneration
       strong_strength_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Strength II'
         buy: 25.51
         sell: 6.38
@@ -886,6 +1011,7 @@ pages:
         - strong_strength
       strong_swiftness_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Swiftness II'
         buy: 25.09
         sell: 6.28
@@ -893,6 +1019,7 @@ pages:
         - strong_swiftness
       strong_turtle_master_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of the Turtle Master II'
         buy: 486.14
         sell: 121.54
@@ -900,6 +1027,7 @@ pages:
         - strong_turtle_master
       long_fire_resistance_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Fire Resistance (Extended)'
         buy: 22.36
         sell: 5.59
@@ -907,6 +1035,7 @@ pages:
         - long_fire_resistance
       long_invisibility_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Invisibility (Extended)'
         buy: 24.79
         sell: 6.2
@@ -914,6 +1043,7 @@ pages:
         - long_invisibility
       long_night_vision_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Night Vision (Extended)'
         buy: 23.05
         sell: 5.77
@@ -921,6 +1051,7 @@ pages:
         - long_night_vision
       long_poison_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Poison (Extended)'
         buy: 22.19
         sell: 5.55
@@ -928,6 +1059,7 @@ pages:
         - long_poison
       long_regeneration_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Regeneration (Extended)'
         buy: 27.66
         sell: 6.92
@@ -935,6 +1067,7 @@ pages:
         - long_regeneration
       long_slow_falling_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Slow Falling (Extended)'
         buy: 41.77
         sell: 10.45
@@ -942,6 +1075,7 @@ pages:
         - long_slow_falling
       long_slowness_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Slowness (Extended)'
         buy: 22.66
         sell: 5.67
@@ -949,6 +1083,7 @@ pages:
         - long_slowness
       long_strength_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Strength (Extended)'
         buy: 21.46
         sell: 5.37
@@ -956,6 +1091,7 @@ pages:
         - long_strength
       long_swiftness_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Swiftness (Extended)'
         buy: 21.05
         sell: 5.27
@@ -963,6 +1099,7 @@ pages:
         - long_swiftness
       long_turtle_master_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of the Turtle Master (Extended)'
         buy: 482.09
         sell: 120.53
@@ -970,6 +1107,7 @@ pages:
         - long_turtle_master
       long_water_breathing_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Water Breathing (Extended)'
         buy: 22.02
         sell: 5.51
@@ -977,6 +1115,7 @@ pages:
         - long_water_breathing
       long_weakness_arrow:
         material: TIPPED_ARROW
+        bedrock-texture: 'textures/items/tipped_arrow'
         displayname: '&eArrow of Weakness (Extended)'
         buy: 22.09
         sell: 5.53
@@ -984,27 +1123,32 @@ pages:
         - long_weakness
       brewing_stand:
         material: BREWING_STAND
+        bedrock-texture: 'textures/items/brewing_stand'
         buy: 7.4
         sell: 1.85
   page6:
     items:
       glass_bottle:
         material: GLASS_BOTTLE
+        bedrock-texture: 'textures/items/potion_bottle_empty'
         buy: 19.86
         sell: 14.94
         stack-size: 3
       nether_wart:
         material: NETHER_WART
+        bedrock-texture: 'textures/items/nether_wart'
         buy: 12
         sell: 3
         stack-size: 4
       blaze_powder:
         material: BLAZE_POWDER
+        bedrock-texture: 'textures/items/blaze_powder'
         buy: 42.08
         sell: 10.56
         stack-size: 16
       glowstone_dust:
         material: GLOWSTONE_DUST
+        bedrock-texture: 'textures/items/glowstone_dust'
         buy: 63
         sell: 15.75
         stack-size: 8

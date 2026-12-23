@@ -1,4 +1,4 @@
-menu_title: '&8&lCrossplay SMP &8» &bServer Hub'
+menu_title: '&b&lCrossplay SMP &8| &fHub'
 open_command:
   - menu
   - hub
@@ -6,15 +6,12 @@ open_command:
 register_command: true
 size: 54
 items:
-  border:
-    material: GRAY_STAINED_GLASS_PANE
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
     slots:
       - 0
       - 1
       - 2
-      - 3
-      - 4
-      - 5
       - 6
       - 7
       - 8
@@ -25,192 +22,238 @@ items:
       - 27
       - 35
       - 36
-      - 37
-      - 42
-      - 43
       - 44
       - 45
       - 46
-      - 47
-      - 48
-      - 50
-      - 51
       - 52
       - 53
     display_name: ' '
 
-  # Row 2: Economy, Gear & Activities
-  shop:
-    material: EMERALD
-    slot: 10
-    display_name: '&a&lServer Shop &7(/shop)'
-    lore:
-      - '&7Buy & sell items across 27'
-      - '&7server shop categories.'
-      - ''
-      - '&e▶ Click to open /shop'
-    left_click_commands:
-      - '[player] shop'
+  border_accent:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
 
-  sellgui:
-    material: HOPPER
-    slot: 11
-    display_name: '&6&lQuick Sell Box &7(/sellgui)'
-    lore:
-      - '&7Drop items in to sell them'
-      - '&7safely at /shop sell prices.'
-      - '&8(Safer than /sellall with shulkers!)'
-      - ''
-      - '&e▶ Click to open /sellgui'
-    left_click_commands:
-      - '[player] sellgui'
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 28
+      - 34
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    display_name: ' '
 
-  auction:
-    material: GOLD_INGOT
-    slot: 12
-    display_name: '&e&lAuction House &7(/ah)'
-    lore:
-      - '&7Browse player-listed items'
-      - '&7and escrowed Buy Orders.'
-      - '&7To list: hold item & run'
-      - '&f/ah sell <price> [amount]'
-      - ''
-      - '&e▶ Click to open /ah'
-    left_click_commands:
-      - '[player] ah'
-
-  quests:
-    material: WRITABLE_BOOK
+  # Row 2: Player Profile Card
+  stats_card_bedrock:
+    material: head-%player_name%
     slot: 13
-    display_name: '&b&lDaily Quests &7(/dq)'
-    lore:
-      - '&7Complete daily tasks to earn'
-      - '&7cash and item rewards!'
-      - ''
-      - '&e▶ Click to open /dq'
-    left_click_commands:
-      - '[player] dq'
-
-  skills:
-    material: NETHER_STAR
-    slot: 14
-    display_name: '&d&lRPG Skills &7(/skills)'
-    lore:
-      - '&7Level Mining, Farming, Combat'
-      - '&7& more for stats & abilities.'
-      - ''
-      - '&e▶ Click to open /skills'
-    left_click_commands:
-      - '[player] skills'
-
-  enchants:
-    material: ENCHANTING_TABLE
-    slot: 15
-    display_name: '&5&lCustom Enchants &7(/ce)'
-    lore:
-      - '&780+ custom enchantments:'
-      - '&7Blast 3x3, Telepathy, AutoSmelt,'
-      - '&7Lifesteal, Glowing, Overload & more.'
-      - ''
-      - '&e▶ Click to open /ce'
-    left_click_commands:
-      - '[player] crazyenchantments'
-
-  fishing:
-    material: TROPICAL_FISH
-    slot: 16
-    display_name: '&b&lFishing Hub &7(/emf)'
-    lore:
-      - '&7Rare custom fish, baits, and'
-      - '&7timed fishing competitions ($ cash)!'
-      - '&7Sell fish with &f/emf shop&7.'
-      - '&8Need vanilla fish for /dq?'
-      - '&8Run &f/emf toggle fishing'
-      - ''
-      - '&e▶ Click to open /emf'
-    left_click_commands:
-      - '[player] emf gui'
-
-  # Row 3: Utility, VIP & Travel
-  backpack:
-    material: BARREL
-    slot: 19
-    display_name: '&6&lPersonal Backpack &7(/bp)'
-    lore:
-      - '&7Portable storage kept on death!'
-      - '&7Members: &f18 slots &8| &aVIP: 36 slots'
-      - ''
-      - '&e▶ Click to open /bp'
-    left_click_commands:
-      - '[player] bp'
-
-  hud_toggle:
-    material: COMPASS
-    slot: 20
-    display_name: '&3&lToggle Coords HUD &7(/sb)'
-    lore:
-      - '&7Show or hide your live sidebar'
-      - '&7with XYZ, direction, biome,'
-      - '&7balance, and ping.'
-      - ''
-      - '&e▶ Click to toggle /sb'
-    left_click_commands:
-      - '[close]'
-      - '[player] sb'
-
-  graves:
-    material: SKELETON_SKULL
-    slot: 21
-    display_name: '&c&lMy Death Graves &7(/axgraves)'
-    lore:
-      - '&7View coordinates & timers for'
-      - '&7your active 30-min graves.'
-      - ''
-      - '&e▶ Click to list graves'
-    left_click_commands:
-      - '[close]'
-      - '[player] axgraves list'
-
-  vip_unlocked:
-    material: DIAMOND
-    slot: 22
     priority: 1
-    display_name: '&a&l[VIP] Rank Active!'
+    display_name: '&b&l%player_name%'
     lore:
-      - '&7Your active perks:'
-      - '&a✓ &f36-Slot Backpack &7(/bp)'
-      - '&a✓ &fFree &7/home&f, &7/tpa &f& &7/wtp'
-      - '&a✓ &f15 Homes & 6-Row Ender Chest'
-      - '&a✓ &f/workbench & /hat'
-      - '&a✓ &f10 /ah listings & 2% tax'
-      - ''
-      - '&e▶ Click to open /workbench'
+      - '&a$%vault_eco_balance_formatted% &8| &dLv. %auraskills_power%'
+      - '&7Rank: %vault_prefix%'
+      - '&7Claims: &6%griefprevention_remainingclaims% &7blocks'
     view_requirement:
       requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[refresh]'
+
+  stats_card:
+    material: head-%player_name%
+    slot: 13
+    priority: 2
+    display_name: '&b&l%player_name%'
+    lore:
+      - '&7Rank: %vault_prefix%'
+      - '&7Balance: &a$%vault_eco_balance_formatted%'
+      - '&7Claims: &6%griefprevention_remainingclaims% &7blocks'
+      - '&7Skill Total: &dLv. %auraskills_power%'
+      - ''
+      - '&8Click to refresh'
+    click_commands:
+      - '[refresh]'
+
+  # Row 4: 5 Core Categories
+  market_bedrock:
+    material: EMERALD
+    slot: 29
+    priority: 1
+    display_name: '&a&lMarket'
+    lore:
+      - '&7Shop, sell & auctions'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] market_menu<delay=2>'
+
+  market:
+    material: EMERALD
+    slot: 29
+    priority: 2
+    display_name: '&a&lMarket'
+    lore:
+      - '&7Shop, quick sell, auctions & top balances.'
+      - ''
+      - '&8/market &8• &e▸ Click to open'
+    click_commands:
+      - '[openguimenu] market_menu'
+
+  progress_bedrock:
+    material: NETHER_STAR
+    slot: 30
+    priority: 1
+    display_name: '&d&lProgress'
+    lore:
+      - '&7Skills, quests & fish'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] progress_menu<delay=2>'
+
+  progress:
+    material: NETHER_STAR
+    slot: 30
+    priority: 2
+    display_name: '&d&lProgress'
+    lore:
+      - '&7Skills, custom enchants, quests & fishing.'
+      - ''
+      - '&8/progress &8• &e▸ Click to open'
+    click_commands:
+      - '[openguimenu] progress_menu'
+
+  travel_bedrock:
+    material: COMPASS
+    slot: 31
+    priority: 1
+    display_name: '&b&lTravel'
+    lore:
+      - '&7Homes, GPS & claims'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] travel_menu<delay=2>'
+
+  travel:
+    material: COMPASS
+    slot: 31
+    priority: 2
+    display_name: '&b&lTravel'
+    lore:
+      - '&7Homes, waypoints, spawn & land claims.'
+      - ''
+      - '&8/travel &8• &e▸ Click to open'
+    click_commands:
+      - '[openguimenu] travel_menu'
+
+  tools_bedrock:
+    material: CHEST
+    slot: 32
+    priority: 1
+    display_name: '&6&lTools'
+    lore:
+      - '&7Backpack & graves'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] tools_menu<delay=2>'
+
+  tools:
+    material: CHEST
+    slot: 32
+    priority: 2
+    display_name: '&6&lTools'
+    lore:
+      - '&7Backpack and death graves.'
+      - ''
+      - '&8/tools &8• &e▸ Click to open'
+    click_commands:
+      - '[openguimenu] tools_menu'
+
+  vip_unlocked_bedrock:
+    material: DIAMOND
+    slot: 33
+    priority: 1
+    display_name: '&a&l[VIP] Active'
+    lore:
+      - '&7Open crafting table'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
         is_vip:
           type: has permission
           permission: 'group.vip'
-    left_click_commands:
+    click_commands:
       - '[close]'
-      - '[player] workbench'
+      - '[player] workbench<delay=2>'
 
-  vip_buy:
+  vip_buy_bedrock:
     material: EMERALD_BLOCK
-    slot: 22
+    slot: 33
     priority: 2
-    display_name: '&a&lUnlock [VIP] Rank &7($25,000)'
+    display_name: '&a&l[VIP] Rank'
     lore:
-      - '&7Permanent rank upgrade with'
-      - '&7in-game cash:'
-      - '&a+ &f36-Slot Backpack &7(/bp)'
-      - '&a+ &fFree &7/home&f, &7/tpa &f& &7/wtp'
-      - '&a+ &f15 Homes & 6-Row Ender Chest'
-      - '&a+ &f/workbench & /hat'
-      - '&a+ &f10 /ah listings & 2% tax'
-      - ''
-      - '&7Price: &a$25,000'
-      - '&a▶ Click to unlock permanently!'
-    left_click_requirement:
+      - '&a$25,000 &7- Unlock perks'
+      - '&736-slot Backpack, 15 Homes,'
+      - '&7Free /homes, /tpa & /wtp,'
+      - '&76-row Ender Chest, /workbench'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_requirement:
       requirements:
         enough_money:
           type: has money
@@ -218,208 +261,132 @@ items:
       deny_commands:
         - '[close]'
         - '[message] &cYou need &e$25,000 &cto unlock &a[VIP]&c! (Balance: &e$%vault_eco_balance_formatted%&c)'
-    left_click_commands:
+    click_commands:
+      - '[takemoney] 25000'
+      - '[console] lp user %player_uuid% parent add vip'
+      - '[close]'
+      - '[message] &a&lCongrats! &fYou unlocked the &a[VIP] &frank!'
+      - '[broadcast] &a&lVIP &8> &f%player_name% &7just unlocked &a[VIP] &7with in-game cash!'
+
+  vip_unlocked:
+    material: DIAMOND
+    slot: 33
+    priority: 3
+    display_name: '&a&l[VIP] Active'
+    lore:
+      - '&a✓ &f36-slot Backpack & 15 Homes'
+      - '&a✓ &fFree /home, /tpa & /wtp'
+      - '&a✓ &f6-row Ender Chest, /workbench & /hat'
+      - '&a✓ &f10 /ah listings & 2% tax'
+      - ''
+      - '&8/workbench &8• &e▸ Click to open'
+    view_requirement:
+      requirements:
+        is_vip:
+          type: has permission
+          permission: 'group.vip'
+    click_commands:
+      - '[player] workbench'
+
+  vip_buy:
+    material: EMERALD_BLOCK
+    slot: 33
+    priority: 4
+    display_name: '&a&l[VIP] Rank'
+    lore:
+      - '&7Permanent upgrade with in-game cash:'
+      - '&a+ &f36-slot Backpack & 15 Homes'
+      - '&a+ &fFree /home, /tpa & /wtp'
+      - '&a+ &f6-row Ender Chest, /workbench & /hat'
+      - '&a+ &f10 /ah listings & 2% tax'
+      - ''
+      - '&a▸ Click to unlock ($25,000)'
+    click_requirement:
+      requirements:
+        enough_money:
+          type: has money
+          amount: 25000
+      deny_commands:
+        - '[close]'
+        - '[message] &cYou need &e$25,000 &cto unlock &a[VIP]&c! (Balance: &e$%vault_eco_balance_formatted%&c)'
+    click_commands:
       - '[takemoney] 25000'
       - '[console] lp user %player_uuid% parent add vip'
       - '[close]'
       - '[message] &a&lCongrats! &fYou unlocked the &a[VIP] &frank!'
       - '[broadcast] &a&lVIP &8» &f%player_name% &7just unlocked &a[VIP] &7with in-game cash!'
 
-  waypoints:
-    material: RECOVERY_COMPASS
-    slot: 23
-    display_name: '&b&lWaypoints & 3D GPS &7(/wp gui)'
-    lore:
-      - '&7Toggleable 3D guiding arrow &'
-      - '&7distance bar to saved spots!'
-      - '&7Temp GPS: &f/nav <x> [y] <z>'
-      - '&7Direct TP: &f/wtp &7($200, Free VIP)'
-      - ''
-      - '&e▶ Click to open Waypoints GUI'
-    left_click_commands:
-      - '[close]'
-      - '[player] wp gui'
-
-  homes:
-    material: RED_BED
-    slot: 24
-    display_name: '&e&lMy Homes &7(/home)'
-    lore:
-      - '&7Visual clickable Homes GUI!'
-      - '&7Members: 8 homes ($100/tp)'
-      - '&aVIP: 15 homes (Free)'
-      - ''
-      - '&e▶ Click to open Homes GUI'
-    left_click_commands:
-      - '[close]'
-      - '[player] home'
-
-  spawn:
-    material: OAK_DOOR
-    slot: 25
-    display_name: '&a&lTeleport to Spawn &7(/spawn)'
-    lore:
-      - '&7Return to world spawn.'
-      - '&7(Free • 5s warmup)'
-      - ''
-      - '&e▶ Click to teleport'
-    left_click_commands:
-      - '[close]'
-      - '[player] spawn'
-
-  # Row 4: Onboarding & Topic Guides
-  guide_book:
+  # Row 6: Guide, Close & Rules
+  guides_bedrock:
     material: ENCHANTED_BOOK
-    slot: 28
-    display_name: '&b&lStarter Guide Book &7(/kit guide)'
+    slot: 48
+    priority: 1
+    display_name: '&b&lGuide'
     lore:
-      - '&7Receive a written handbook'
-      - '&7you can keep and read anytime.'
-      - ''
-      - '&a▶ Click to receive book'
-    left_click_commands:
+      - '&7Handbook & tutorials'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
       - '[close]'
-      - '[player] kit guide'
+      - '[openguimenu] guides_menu<delay=2>'
 
-  guide_economy:
-    material: CHEST
-    slot: 29
-    display_name: '&e&lEconomy & Shops Guide'
+  guides:
+    material: ENCHANTED_BOOK
+    slot: 48
+    priority: 2
+    display_name: '&b&lGuide'
     lore:
-      - '&7Covers /shop, /sellgui, /ah,'
-      - '&7/ce, /emf shop, QuickShop & /trade.'
+      - '&7Starter handbook and server guides.'
       - ''
-      - '&e▶ Click to read in chat'
-    left_click_commands:
-      - '[close]'
-      - '[player] guide economy'
+      - '&8/tutorials &8• &e▸ Click to open'
+    click_commands:
+      - '[openguimenu] guides_menu'
 
-  guide_nav:
-    material: MAP
-    slot: 30
-    display_name: '&a&lNavigation & Homes Guide'
-    lore:
-      - '&7Covers /sb HUD, Compass bar,'
-      - '&7homes, waypoints & Squaremap.'
-      - ''
-      - '&e▶ Click to read in chat'
-    left_click_commands:
-      - '[close]'
-      - '[player] guide nav'
-
-  guide_claims:
-    material: GOLDEN_SHOVEL
-    slot: 31
-    display_name: '&6&lLand Claims & Borders &7(/claim)'
-    lore:
-      - '&7Toggle particle borders, view claim'
-      - '&7dimensions, resize, trust & get a'
-      - '&7Golden Shovel in one click!'
-      - ''
-      - '&e▶ Click to open Claims GUI'
-    left_click_commands:
-      - '[close]'
-      - '[player] claimhelp'
-
-  guide_qol:
-    material: IRON_PICKAXE
-    slot: 32
-    display_name: '&f&lGathering & QoL Guide'
-    lore:
-      - '&7Covers /bp, Elevators, Auto-Sort (/neatsort),'
-      - '&7VeinMiner, Timber, Grindstone & Frames.'
-      - ''
-      - '&e▶ Click to read in chat'
-    left_click_commands:
-      - '[close]'
-      - '[player] guide qol'
-
-  guide_rpg:
-    material: DIAMOND_SWORD
-    slot: 33
-    display_name: '&d&lRPG, Bosses & Dimensions'
-    lore:
-      - '&7Covers AuraSkills, AuraMobs,'
-      - '&7Incendium, Nullscape & True Ending.'
-      - ''
-      - '&e▶ Click to read in chat'
-    left_click_commands:
-      - '[close]'
-      - '[player] guide rpg'
-
-  rules:
-    material: PAPER
-    slot: 34
-    display_name: '&c&lServer Rules &7(/rules)'
-    lore:
-      - '&7Review the Crossplay SMP rules.'
-      - ''
-      - '&e▶ Click to view /rules'
-    left_click_commands:
-      - '[close]'
-      - '[player] rules'
-
-  # Row 5: Waypoint TP, Leaderboard, Player Card & VIP Guide
-  waypoint_tp:
-    material: ENDER_PEARL
-    slot: 38
-    display_name: '&b&lWaypoint TP &7(/wtp)'
-    lore:
-      - '&7Teleport straight to any of'
-      - '&7your saved &f/wp &7waypoints!'
-      - '&7Members: &e$200 &8| &aVIP: Free'
-      - '&7(5s warmup • 30s cooldown)'
-      - ''
-      - '&e▶ Click to open Waypoint TP GUI'
-    left_click_commands:
-      - '[close]'
-      - '[player] wtp'
-
-  baltop:
-    material: SUNFLOWER
-    slot: 39
-    display_name: '&6&lBalance Top &7(/baltop)'
-    lore:
-      - '&7View the richest players.'
-      - ''
-      - '&e▶ Click to view /baltop'
-    left_click_commands:
-      - '[close]'
-      - '[player] baltop'
-
-  stats_card:
-    material: NAME_TAG
-    slot: 40
-    display_name: '&b&l%player_name%'
-    lore:
-      - '&7Balance: &a$%vault_eco_balance_formatted%'
-      - '&7World: &f%player_world%'
-      - '&7Coords: &f%player_x% %player_y% %player_z%'
-      - '&7Ping: &f%player_ping%ms'
-      - ''
-      - '&8Click to refresh'
-    left_click_commands:
-      - '[refresh]'
-
-  guide_vip:
-    material: EXPERIENCE_BOTTLE
-    slot: 41
-    display_name: '&a&lVIP Perks Guide &7(/guide vip)'
-    lore:
-      - '&7See all perks unlocked with'
-      - '&7the permanent $25,000 [VIP] rank.'
-      - ''
-      - '&e▶ Click to read in chat'
-    left_click_commands:
-      - '[close]'
-      - '[player] guide vip'
-
-  # Row 6: Close
   close_menu:
     material: BARRIER
     slot: 49
     display_name: '&c&lClose'
     lore:
-      - '&7Exit the server hub.'
-    left_click_commands:
+      - '&7Close this menu.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: '!regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
       - '[close]'
+
+  rules_bedrock:
+    material: PAPER
+    slot: 50
+    priority: 1
+    display_name: '&c&lRules'
+    lore:
+      - '&7Read server rules'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] rules'
+
+  rules:
+    material: PAPER
+    slot: 50
+    priority: 2
+    display_name: '&c&lRules'
+    lore:
+      - '&7Read the server rules in chat.'
+      - ''
+      - '&8/rules &8• &e▸ Click to view'
+    click_commands:
+      - '[close]'
+      - '[player] rules'

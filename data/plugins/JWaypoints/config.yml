@@ -65,7 +65,7 @@ quick_creation:
 gui:
   # Title of the waypoint list. Leave empty for the built-in "ᴡᴀʏᴘᴏɪɴᴛꜱ › ʟɪꜱᴛ".
   # Supports legacy (&6, &a) and hex colors (&#7FD3FF), e.g. "&#7FD3FFMy Waypoints"
-  title: ""
+  title: "&bWaypoints"
 
 # ========================================
 # Update Checker
@@ -236,7 +236,7 @@ messages:
   #   Short:    "&#7FD3FFᴡᴘ &#5A6A70› "
   # Servers still on the old default "&e[JWP]: " automatically get the new default.
   # To keep the classic look on purpose, write it slightly differently, e.g. "&e[JWP] » ".
-  prefix: "&#7FD3FFᴡᴀʏᴘᴏɪɴᴛꜱ &#5A6A70› "
+  prefix: "&bWaypoints &8> "
 
 # ========================================
 # Performance Settings

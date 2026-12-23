@@ -152,7 +152,7 @@ sounds:
     pitch: 1.2
 
 format:
-  chat-prefix: '<gradient:#FFD66B:#FF8C42><bold>AUCTION</bold></gradient> <dark_gray>»</dark_gray> '
+  chat-prefix: '<gradient:#FFD66B:#FF8C42><bold>AUCTION</bold></gradient> <dark_gray>></dark_gray> '
   money-prefix: $
   money-suffix: ''
   money-pattern: '#,##0.00'
@@ -199,13 +199,13 @@ commands:
   messages:
     module-unavailable: <red>Auction module is currently unavailable.
     no-economy: <red>No compatible Vault economy provider was found.
-    usage-search: <yellow>Usage <dark_gray>» <gold>/ah search <item name>
+    usage-search: <yellow>Usage <dark_gray>> <gold>/ah search <item name>
     invalid-price: '<red>Invalid price format. <gray>Examples: <white>10000<gray>,
       <white>10k<gray>, <white>1.5m'
-    usage-main: <yellow>Usage <dark_gray>» <gold>/ah <gray>| <gold>/ah sell <price>
+    usage-main: <yellow>Usage <dark_gray>> <gold>/ah <gray>| <gold>/ah sell <price>
       <gray>| <gold>/ah search <item> <gray>| <gold>/ah history <gray>| <gold>/ah
       bin <gray>| <gold>/ah claimall
-    usage-sell: <yellow>Usage <dark_gray>» <gold>/ah sell <startingPrice> [binPrice]</gold>
+    usage-sell: <yellow>Usage <dark_gray>> <gold>/ah sell <startingPrice> [binPrice]</gold>
       <gray>to list an item.
 
 messages:
@@ -224,7 +224,7 @@ messages:
   
   sell:
     created: '<green><bold>Listing posted!</bold></green> <gray>Price: <gold>%price%</gold>
-      <dark_gray>•</dark_gray> <gray>Tax: <gold>%tax%</gold> <dark_gray>(%tax_percent%%)</dark_gray>.'
+      <dark_gray>|</dark_gray> <gray>Tax: <gold>%tax%</gold> <dark_gray>(%tax_percent%%)</dark_gray>.'
     price-prompt: '<yellow>Type the price in chat. <gray>Examples: <white>1000</white>,
       <white>10k</white>, <white>1.5m</white>. Type <white>cancel</white> to stop.'
     price-cancelled: <yellow>Listing cancelled.
@@ -300,13 +300,13 @@ gui:
   preview:
     shulker-title: Shulker Preview
     bundle-title: Bundle Preview
-    available-java: §9▶ Right-click to Preview Contents
-    available-bedrock: §9▶ Right-click or Sneak+Left to Preview
+    available-java: §9> Right-click to Preview Contents
+    available-bedrock: §9> Right-click or Sneak+Left to Preview
     disabled-java: '§8Right-click preview: Containers only'
     disabled-bedrock: '§8Preview: Containers only (Right / Sneak+Left)'
   
   main:
-    title: Auction House • %page%/%max_pages%
+    title: Auction House | %page%/%max_pages%
     
     no-listings:
       title: §eNo Listings
@@ -315,8 +315,8 @@ gui:
     
     listing:
       title: §e%item%
-      purchase-hint: §6▶ Left-click to Review Purchase
-      owner-hint: §a▶ Click to Manage Auction
+      purchase-hint: §6> Left-click to Review Purchase
+      owner-hint: §a> Click to Manage Auction
       
       owner-lore:
       - §8Auction Listing
@@ -346,7 +346,7 @@ gui:
       - §7Manage active, expired,
       - §7and sold auction listings.
       - ''
-      - §6▶ Click to Browse
+      - §6> Click to Browse
     
     search:
       name: §bSearch Item
@@ -354,42 +354,42 @@ gui:
       - §7Click to search by item name
       - §7or merchant (e.g. §f@Player§7).
       - ''
-      - §6▶ Click to Search
+      - §6> Click to Search
     
     create-listing:
-      name: §a§l➕ Sell Item
+      name: §a§l+ Sell Item
       lore:
       - §7Hold an item in your main
       - §7hand and click here to list
       - §7it on the auction house!
       - ''
-      - §a▶ Click to Create Listing
+      - §a> Click to Create Listing
     
     previous-page:
       name: §cPrevious Page
       lore:
       - §7Go back one page.
       - ''
-      - §6▶ Click to Continue
+      - §6> Click to Continue
     
     next-page:
       name: §aNext Page
       lore:
       - §7View more listings.
       - ''
-      - §6▶ Click to Continue
+      - §6> Click to Continue
     
     refresh:
       name: §eRefresh Listings
       lore:
       - §7Reload current auction data.
       - ''
-      - §6▶ Click to Refresh
+      - §6> Click to Refresh
     
     filter:
       name: §bSort Listings
-      selected-prefix: '§b» '
-      unselected-prefix: §8» §7
+      selected-prefix: '§b> '
+      unselected-prefix: §8> §7
       option-newest: Newest to Oldest
       option-oldest: Oldest to Newest
       option-cheapest: Cheapest to Priciest
@@ -404,7 +404,7 @@ gui:
       - §7reclaimed items when your
       - §7inventory was full!
       - ''
-      - §6▶ Click to Open Collection Bin
+      - §6> Click to Open Collection Bin
   
   confirm-purchase:
     title: Confirm Purchase
@@ -414,13 +414,13 @@ gui:
       - '§7Price: §a$%price%'
       - §8This transaction cannot be undone.
       - ''
-      - §a▶ Click to Buy Instantly
+      - §a> Click to Buy Instantly
     cancel-button:
       name: §c§lCANCEL
       lore:
       - §7Abort purchase and return.
       - ''
-      - §c▶ Click to Cancel
+      - §c> Click to Cancel
   
   my-items:
     title: 'Auction: My Listings'
@@ -436,7 +436,7 @@ gui:
       name: §cBack
       lore:
       - §7Return to auction main page.
-      - §6▶ Click to Continue
+      - §6> Click to Continue
     
     claim-all:
       name: §a§lClaim All Expired
@@ -444,27 +444,27 @@ gui:
       - §7Collect all expired and won items
       - §7directly into your inventory.
       - ''
-      - §a▶ Click to Claim All
+      - §a> Click to Claim All
     
     previous-page:
       name: §cPrevious Page
       lore:
-      - §6▶ Click to Continue
+      - §6> Click to Continue
     
     next-page:
       name: §aNext Page
       lore:
-      - §6▶ Click to Continue
+      - §6> Click to Continue
     
     refresh:
       name: §ePage Refresh
       lore:
-      - §6▶ Click to Refresh
+      - §6> Click to Refresh
     
     listing:
       title: §e%item%
-      reclaim-active-hint: §6▶ Left-click to remove and reclaim
-      reclaim-expired-hint: §6▶ Left-click to reclaim item
+      reclaim-active-hint: §6> Left-click to remove and reclaim
+      reclaim-expired-hint: §6> Left-click to reclaim item
       
       active-lore:
       - '§7Status: §aActive'

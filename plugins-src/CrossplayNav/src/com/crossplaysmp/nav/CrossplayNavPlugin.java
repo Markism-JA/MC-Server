@@ -16,6 +16,7 @@ public final class CrossplayNavPlugin extends JavaPlugin {
 
     private WaypointTpManager waypointTpManager;
     private TeleportFeedbackListener teleportFeedbackListener;
+    private QuestSummaryExpansion questSummaryExpansion;
 
     @Override
     public void onEnable() {
@@ -50,6 +51,24 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             navCmd.setTabCompleter(navCmdExecutor);
         }
 
+        PluginCommand bguideCmd = getCommand("bguide");
+        if (bguideCmd != null) {
+            bguideCmd.setExecutor(new BedrockGuideCommand(this));
+        }
+
+        boolean shopHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("EconomyShopGUI")
+                && getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            BedrockShopCommand bedrockShop = new BedrockShopCommand(this, economy);
+            PluginCommand bshopCmd = getCommand("bshop");
+            if (bshopCmd != null) {
+                bshopCmd.setExecutor(bedrockShop);
+            }
+            getServer().getPluginManager().registerEvents(bedrockShop, this);
+            getServer().getScheduler().runTask(this, bedrockShop::logShopAudit);
+            shopHooked = true;
+        }
+
         boolean essHooked = false;
         if (getServer().getPluginManager().isPluginEnabled("Essentials")) {
             this.teleportFeedbackListener = new TeleportFeedbackListener(this);
@@ -57,12 +76,24 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             essHooked = true;
         }
 
+        boolean papiHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
+            this.questSummaryExpansion = new QuestSummaryExpansion();
+            papiHooked = this.questSummaryExpansion.register();
+        }
+
         getLogger().info("CrossplayNav 1.0.0 enabled (JWaypoints + Vault"
-                + (essHooked ? " + Essentials countdown sync" : "") + ")");
+                + (essHooked ? " + Essentials countdown sync" : "")
+                + (papiHooked ? " + PAPI quest summary" : "")
+                + (shopHooked ? " + Bedrock /shop forms" : "") + ")");
     }
 
     @Override
     public void onDisable() {
+        if (questSummaryExpansion != null) {
+            questSummaryExpansion.unregister();
+            questSummaryExpansion = null;
+        }
         if (waypointTpManager != null) {
             waypointTpManager.shutdown();
         }

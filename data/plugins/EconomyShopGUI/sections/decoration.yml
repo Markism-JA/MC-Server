@@ -1,0 +1,10 @@
+enable: true
+title: '&8<--- &9&lDecoration &8& <#FF4FCB><bold>Dyes &8--->'
+slot: 31
+item:
+  displayname: '&9&lDecoration &8& <#FF4FCB><bold>Dyes'
+  material: TUBE_CORAL
+  bedrock-texture: 'textures/blocks/coral_plant_blue'
+fill-item:
+  material: GRAY_STAINED_GLASS_PANE
+  displayname: ' '

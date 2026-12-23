@@ -1,0 +1,10 @@
+enable: true
+title: ' &8<---- &c&lTools &8& &c&lCombat &8---->'
+slot: 23
+item:
+  displayname: '&c&lTools &8& &c&lCombat'
+  material: DIAMOND_SWORD
+  bedrock-texture: 'textures/items/diamond_sword'
+fill-item:
+  material: GRAY_STAINED_GLASS_PANE
+  displayname: ' '

@@ -66,6 +66,7 @@ data/plugins/floodgate/*
 !data/plugins/AuthMe/
 data/plugins/AuthMe/*
 !data/plugins/AuthMe/config.yml
+!data/plugins/AuthMe/commands.yml
 
 !data/plugins/MiniMOTD/
 data/plugins/MiniMOTD/*
@@ -74,6 +75,7 @@ data/plugins/MiniMOTD/*
 !data/plugins/AxGraves/
 data/plugins/AxGraves/*
 !data/plugins/AxGraves/config.yml
+!data/plugins/AxGraves/messages.yml
 
 !data/plugins/GriefPreventionData/
 data/plugins/GriefPreventionData/*
@@ -87,6 +89,9 @@ data/plugins/Essentials/*
 !data/plugins/Essentials/info.txt
 !data/plugins/Essentials/rules.txt
 !data/plugins/Essentials/motd.txt
+!data/plugins/Essentials/messages/
+data/plugins/Essentials/messages/*
+!data/plugins/Essentials/messages/messages_en.properties
 
 !data/plugins/DeluxeMenus/
 data/plugins/DeluxeMenus/*
@@ -94,6 +99,11 @@ data/plugins/DeluxeMenus/*
 !data/plugins/DeluxeMenus/gui_menus/
 data/plugins/DeluxeMenus/gui_menus/*
 !data/plugins/DeluxeMenus/gui_menus/main_menu.yml
+!data/plugins/DeluxeMenus/gui_menus/guides_menu.yml
+!data/plugins/DeluxeMenus/gui_menus/market_menu.yml
+!data/plugins/DeluxeMenus/gui_menus/progress_menu.yml
+!data/plugins/DeluxeMenus/gui_menus/travel_menu.yml
+!data/plugins/DeluxeMenus/gui_menus/tools_menu.yml
 
 !data/plugins/FloodPass/
 data/plugins/FloodPass/*
@@ -132,14 +142,28 @@ data/plugins/NeatSort/*
 !data/plugins/ODailyQuests/
 data/plugins/ODailyQuests/*
 !data/plugins/ODailyQuests/config.yml
+!data/plugins/ODailyQuests/messages.yml
+!data/plugins/ODailyQuests/quests/
+data/plugins/ODailyQuests/quests/*
+!data/plugins/ODailyQuests/quests/easy.yml
+!data/plugins/ODailyQuests/quests/medium.yml
+!data/plugins/ODailyQuests/quests/hard.yml
 
 !data/plugins/BedrockMenus/
 data/plugins/BedrockMenus/*
 !data/plugins/BedrockMenus/config.yml
+!data/plugins/BedrockMenus/messages_en.properties
 
 !data/plugins/EconomyShopGUI/
 data/plugins/EconomyShopGUI/*
+!data/plugins/EconomyShopGUI/config.yml
+!data/plugins/EconomyShopGUI/LanguageFiles/
+data/plugins/EconomyShopGUI/LanguageFiles/*
+!data/plugins/EconomyShopGUI/LanguageFiles/lang-en.yml
+!data/plugins/EconomyShopGUI/sections/
+!data/plugins/EconomyShopGUI/sections/**
 !data/plugins/EconomyShopGUI/shops/
+!data/plugins/EconomyShopGUI/shops/**
 data/plugins/EconomyShopGUI/shops/*
 !data/plugins/EconomyShopGUI/shops/Magic/
 data/plugins/EconomyShopGUI/shops/Magic/*
@@ -160,6 +184,7 @@ data/plugins/QuickShop-Hikari/*
 !data/plugins/GriefPreventionEasyGUI/
 data/plugins/GriefPreventionEasyGUI/*
 !data/plugins/GriefPreventionEasyGUI/config.yml
+!data/plugins/GriefPreventionEasyGUI/lang.yml
 
 !data/plugins/HomeGUI/
 data/plugins/HomeGUI/*

@@ -1,0 +1,300 @@
+menu_title: '&b&lCrossplay SMP &8| &bTravel'
+open_command:
+  - travel
+register_command: true
+size: 54
+items:
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 45
+      - 46
+      - 52
+      - 53
+    display_name: ' '
+
+  border_accent:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
+
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 21
+      - 23
+      - 25
+      - 28
+      - 29
+      - 31
+      - 33
+      - 34
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    display_name: ' '
+
+  # Centered 3-over-2 Layout (Rows 3 & 4)
+  homes_bedrock:
+    material: RED_BED
+    slot: 20
+    priority: 1
+    display_name: '&e&lHomes'
+    lore:
+      - '&78 slots | $100 / TP'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] home<delay=2>'
+
+  homes:
+    material: RED_BED
+    slot: 20
+    priority: 2
+    display_name: '&e&lHomes'
+    lore:
+      - '&7Teleport to your saved homes.'
+      - '&8Up to 8 slots • $100 per teleport'
+      - ''
+      - '&8/home &8• &e▸ Click to open'
+    click_commands:
+      - '[player] home'
+
+  waypoints_bedrock:
+    material: RECOVERY_COMPASS
+    slot: 22
+    priority: 1
+    display_name: '&b&lWaypoints'
+    lore:
+      - '&7Saved spots & 3D GPS'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] wp gui<delay=2>'
+
+  waypoints:
+    material: RECOVERY_COMPASS
+    slot: 22
+    priority: 2
+    display_name: '&b&lWaypoints'
+    lore:
+      - '&7Save spots and follow a 3D GPS arrow.'
+      - '&8Coords GPS: &f/nav <x> [y] <z>'
+      - ''
+      - '&8/wp gui &8• &e▸ Click to open'
+    click_commands:
+      - '[player] wp gui'
+
+  waypoint_tp_bedrock:
+    material: ENDER_PEARL
+    slot: 24
+    priority: 1
+    display_name: '&b&lWaypoint TP'
+    lore:
+      - '&7Cost: &e$200 &7/ TP'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] wtp<delay=2>'
+
+  waypoint_tp:
+    material: ENDER_PEARL
+    slot: 24
+    priority: 2
+    display_name: '&b&lWaypoint TP'
+    lore:
+      - '&7Teleport straight to a saved waypoint.'
+      - '&8Cost: &e$200 &8per teleport'
+      - ''
+      - '&8/wtp &8• &e▸ Click to open'
+    click_commands:
+      - '[player] wtp'
+
+  spawn_bedrock:
+    material: OAK_DOOR
+    slot: 30
+    priority: 1
+    display_name: '&a&lSpawn'
+    lore:
+      - '&7Go to spawn (Free)'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] spawn'
+
+  spawn:
+    material: OAK_DOOR
+    slot: 30
+    priority: 2
+    display_name: '&a&lSpawn'
+    lore:
+      - '&7Return to world spawn &8(Free).'
+      - ''
+      - '&8/spawn &8• &e▸ Click to teleport'
+    click_commands:
+      - '[close]'
+      - '[player] spawn'
+
+  claims_bedrock:
+    material: GOLDEN_SHOVEL
+    slot: 32
+    priority: 1
+    display_name: '&6&lClaims'
+    lore:
+      - '&7Land & chest locks'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] claimhelp<delay=2>'
+
+  claims:
+    material: GOLDEN_SHOVEL
+    slot: 32
+    priority: 2
+    display_name: '&6&lClaims'
+    lore:
+      - '&7Protect your land, toggle borders, and'
+      - '&7manage trusted friends.'
+      - ''
+      - '&8/claim &8• &e▸ Click to open'
+    click_commands:
+      - '[player] claimhelp'
+
+  # Row 6: Navigation
+  back_to_menu_bedrock:
+    material: ARROW
+    slot: 50
+    priority: 1
+    display_name: '&e&l< Back'
+    lore:
+      - '&7Return to Hub'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] main_menu<delay=2>'
+
+  back_to_menu:
+    material: ARROW
+    slot: 48
+    priority: 2
+    display_name: '&e&l← Back'
+    lore:
+      - '&7Return to the main hub.'
+    click_commands:
+      - '[openguimenu] main_menu'
+
+  close_menu:
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lClose'
+    lore:
+      - '&7Close this menu.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: '!regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+
+  topic_guide_bedrock:
+    material: BOOK
+    slot: 48
+    priority: 1
+    display_name: '&b&lTravel Guide'
+    lore:
+      - '&7Homes, GPS & teleports'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] bguide nav travel<delay=2>'
+
+  topic_guide:
+    material: BOOK
+    slot: 50
+    priority: 2
+    display_name: '&b&lTravel Guide'
+    lore:
+      - '&7Save homes, mark up to 20 waypoints'
+      - '&7with a 3D GPS arrow, or teleport to'
+      - '&7spawn, waypoints, and friends.'
+      - '&8• Up to 8 Homes ($100 per teleport)'
+      - '&8• Waypoint TP: $200 • TPA: $150 • Back: $300'
+      - '&8• All teleports have a 5s warmup'
+      - ''
+      - '&eCommands:'
+      - '&f/homes &8(/sethome, /delhome)'
+      - '&f/waypoints &8• &f/waypointtp &8• &f/navigate <x> <z>'
+      - '&f/spawn &8• &f/tpa &8• &f/back &8• &f/sidebar'
+      - ''
+      - '&8/guide nav &8• &7Click to print in chat'
+    click_commands:
+      - '[close]'
+      - '[player] guide nav'

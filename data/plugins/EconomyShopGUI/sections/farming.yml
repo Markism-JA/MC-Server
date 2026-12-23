@@ -1,0 +1,10 @@
+enable: true
+title: ' &8<---- &a&lFarming &8& &6&lFood &8---->'
+slot: 21
+item:
+  displayname: '&a&lFarming &8& &6&lFood'
+  material: WHEAT
+  bedrock-texture: 'textures/items/wheat'
+fill-item:
+  material: GRAY_STAINED_GLASS_PANE
+  displayname: ' '

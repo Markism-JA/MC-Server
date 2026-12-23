@@ -1,0 +1,125 @@
+package com.crossplaysmp.nav;
+
+import me.clip.placeholderapi.PlaceholderAPI;
+import me.clip.placeholderapi.expansion.PlaceholderExpansion;
+import org.bukkit.entity.Player;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.regex.Pattern;
+
+public final class QuestSummaryExpansion extends PlaceholderExpansion {
+    private static final Pattern LEGACY_COLOR = Pattern.compile("(?i)[\u00A7&][0-9a-fk-or]");
+    private static final Pattern HEX_TAG = Pattern.compile("(?i)</?#[0-9a-f]{6}>");
+    private static final Pattern LEADING_MARKERS = Pattern.compile("^[|\\-\\s]+");
+    private static final Pattern NON_ASCII = Pattern.compile("[^\\x20-\\x7E]");
+
+    @Override
+    public String getIdentifier() {
+        return "crossplay";
+    }
+
+    @Override
+    public String getAuthor() {
+        return "CrossplaySMP";
+    }
+
+    @Override
+    public String getVersion() {
+        return "1.0.0";
+    }
+
+    @Override
+    public boolean persist() {
+        return true;
+    }
+
+    @Override
+    public String onPlaceholderRequest(Player player, String params) {
+        if (player == null) {
+            return "";
+        }
+        if (params == null) {
+            return null;
+        }
+
+        String key = params.toLowerCase(Locale.ROOT);
+        int slotIndex = switch (key) {
+            case "quest_header" -> -1;
+            case "quest_1" -> 0;
+            case "quest_2" -> 1;
+            case "quest_3" -> 2;
+            default -> -2;
+        };
+        if (slotIndex == -2) {
+            return null;
+        }
+
+        List<String> undone = collectUndoneQuests(player);
+        if (slotIndex == -1) {
+            if (undone.isEmpty()) {
+                return "";
+            }
+            String achieved = PlaceholderAPI.setPlaceholders(player, "%odailyquests_achieved%");
+            if (achieved == null || achieved.isBlank() || achieved.startsWith("%")) {
+                achieved = "0";
+            }
+            return "&b&lQuests &7(" + achieved.trim() + "/9)";
+        }
+
+        return undone.size() > slotIndex ? undone.get(slotIndex) : "";
+    }
+
+    private static List<String> collectUndoneQuests(Player player) {
+        List<String> undone = new ArrayList<>(3);
+        for (int i = 1; i <= 9; i++) {
+            String done = PlaceholderAPI.setPlaceholders(player, "%odailyquests_iscompleted_" + i + "%");
+            if (done == null || done.isBlank() || done.startsWith("%")) {
+                continue;
+            }
+            String doneLow = done.trim().toLowerCase(Locale.ROOT);
+            if (doneLow.contains("invalid") || doneLow.equals("true")) {
+                continue;
+            }
+
+            String rawDesc = PlaceholderAPI.setPlaceholders(player, "%odailyquests_desc_" + i + "_4%");
+            if (rawDesc == null || rawDesc.isBlank() || rawDesc.startsWith("%")
+                    || rawDesc.toLowerCase(Locale.ROOT).contains("invalid")) {
+                continue;
+            }
+
+            String task = cleanTask(rawDesc);
+            if (task.isEmpty()) {
+                continue;
+            }
+            if (task.length() > 19) {
+                task = task.substring(0, 17).trim() + "..";
+            }
+
+            String prog = PlaceholderAPI.setPlaceholders(player, "%odailyquests_progress_" + i + "%");
+            String req = PlaceholderAPI.setPlaceholders(player, "%odailyquests_requiredamount_" + i + "%");
+            if (prog == null || prog.isBlank() || prog.startsWith("%")) {
+                prog = "0";
+            }
+            if (req == null || req.isBlank() || req.startsWith("%")) {
+                req = "0";
+            }
+
+            undone.add(" &7- &f" + task + " &8(&e" + prog.trim() + "&7/" + req.trim() + "&8)");
+            if (undone.size() >= 3) {
+                break;
+            }
+        }
+        return undone;
+    }
+
+    private static String cleanTask(String raw) {
+        String s = HEX_TAG.matcher(raw).replaceAll("");
+        s = LEGACY_COLOR.matcher(s).replaceAll("");
+        s = s.trim();
+        s = LEADING_MARKERS.matcher(s).replaceAll("");
+        s = NON_ASCII.matcher(s).replaceAll("");
+        return s.trim();
+    }
+}

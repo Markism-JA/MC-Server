@@ -1,0 +1,213 @@
+menu_title: '&b&lCrossplay SMP &8| &6Tools'
+open_command:
+  - tools
+register_command: true
+size: 54
+items:
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 45
+      - 46
+      - 52
+      - 53
+    display_name: ' '
+
+  border_accent:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
+
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 22
+      - 24
+      - 25
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    display_name: ' '
+
+  # Centered 2-Button Row (Row 3)
+  backpack_bedrock:
+    material: CHEST
+    slot: 21
+    priority: 1
+    display_name: '&6&lBackpack'
+    lore:
+      - '&718-slot portable bag'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] bp<delay=2>'
+
+  backpack:
+    material: CHEST
+    slot: 21
+    priority: 2
+    display_name: '&6&lBackpack'
+    lore:
+      - '&7Portable storage kept on death.'
+      - '&818 extra storage slots'
+      - ''
+      - '&8/bp &8• &e▸ Click to open'
+    click_commands:
+      - '[player] bp'
+
+  graves_bedrock:
+    material: SKELETON_SKULL
+    slot: 23
+    priority: 1
+    display_name: '&c&lGraves'
+    lore:
+      - '&7Active death graves'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] axgraves list'
+
+  graves:
+    material: SKELETON_SKULL
+    slot: 23
+    priority: 2
+    display_name: '&c&lGraves'
+    lore:
+      - '&7Check coords and timers for active graves.'
+      - ''
+      - '&8/axgraves list &8• &e▸ Click to view'
+    click_commands:
+      - '[close]'
+      - '[player] axgraves list'
+
+  # Row 6: Navigation
+  back_to_menu_bedrock:
+    material: ARROW
+    slot: 50
+    priority: 1
+    display_name: '&e&l< Back'
+    lore:
+      - '&7Return to Hub'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] main_menu<delay=2>'
+
+  back_to_menu:
+    material: ARROW
+    slot: 48
+    priority: 2
+    display_name: '&e&l← Back'
+    lore:
+      - '&7Return to the main hub.'
+    click_commands:
+      - '[openguimenu] main_menu'
+
+  close_menu:
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lClose'
+    lore:
+      - '&7Close this menu.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: '!regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+
+  topic_guide_bedrock:
+    material: BOOK
+    slot: 48
+    priority: 1
+    display_name: '&b&lTools Guide'
+    lore:
+      - '&7Backpack & survival'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: 'regex matches'
+          input: '%player_name%'
+          regex: '^\.'
+    click_commands:
+      - '[close]'
+      - '[player] bguide qol tools<delay=2>'
+
+  topic_guide:
+    material: BOOK
+    slot: 50
+    priority: 2
+    display_name: '&b&lTools Guide'
+    lore:
+      - '&7Quality-of-life tools and survival extras.'
+      - '&8• 18-slot Backpack kept on death'
+      - '&8• 30-min death graves (items + 75% XP)'
+      - '&8• Crouch-mine ores & chop bottom tree log'
+      - '&8• Auto-sort chests on close & 2-Iron elevators'
+      - '&8• Grindstone + Book salvages enchants'
+      - '&8• Give a pet a Totem to save it from death'
+      - ''
+      - '&eCommands:'
+      - '&f/backpack &8• &f/graves list &8• &f/sort'
+      - '&f/veinminer toggle &8• &f/sit &8• &f/lay &8• &f/crawl'
+      - ''
+      - '&8/guide qol &8• &7Click to print in chat'
+    click_commands:
+      - '[close]'
+      - '[player] guide qol'

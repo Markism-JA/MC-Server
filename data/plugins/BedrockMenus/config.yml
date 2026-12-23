@@ -46,7 +46,7 @@ menu:
   item-taking: false
 
   # Prioritize price/reward/progress/status lines beneath the item name on every button.
-  important-line: "(?i)(price|cost|buy|sell|reward|progress|balance|status|level|xp|\\$|unlocked|click)"
+  important-line: "(?i)(^\\$|cost:|balance:|world:|location:|coords:)"
 
   button-images: true
   head-image-url: "https://mc-heads.net/head/{texture}/64"
