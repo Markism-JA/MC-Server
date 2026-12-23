@@ -95,10 +95,10 @@
 
 #mobile
 &b&l=== Android / Bedrock UI Tips ===
-&eNative Mobile Menus: &7/menu, /shop, /ah, /dq, /skills, /ce, /emf gui, /claim, /home, /wp gui & /wtp
+&eNative Mobile Menus: &7/menu, /home, /wp gui, /wtp & /claim
 &7  automatically open as touch-friendly Bedrock Forms with item names & icons!
 &ePopup Prompts: &7Incoming &f/tpa &7and &f/trade &7requests pop up as Accept/Deny buttons.
-&eBest Setting for Storage/Sell GUIs (/sellgui, /bp, /trade, /emf shop):
+&eBest Setting for Lore/Storage GUIs (/dq, /skills, /ah, /ce, /emf, /sellgui, /bp, /trade):
 &7  Go to Minecraft &fSettings → Video → UI Profile → Classic&7.
 &7  (Fixes hidden tooltips & squashed chests on phones!)
 &eQuick Selling on Mobile: &7Hold an item and run &f/sellall hand &7(or &f/sellall&7).

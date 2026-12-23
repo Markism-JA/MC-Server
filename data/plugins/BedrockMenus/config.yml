@@ -14,7 +14,14 @@ menu:
     - Essentials
     - QuickShop-Hikari
 
-  only-plugins: []
+  # Only convert clean action-button menus into Bedrock Forms; keep lore-heavy
+  # menus (/dq, /skills, /ah, /ce, /emf) as full Classic UI chest GUIs.
+  only-plugins:
+    - DeluxeMenus
+    - HomeGUI
+    - JWaypoints
+    - GriefPreventionEasyGUI
+    - CrossplayNav
 
   # Exclude specific sub-GUIs inside otherwise-converted plugins (e.g. EvenMoreFish & CrazyEnchantments)
   # that require putting real items into slots, plus deposit/storage titles as defense-in-depth.
