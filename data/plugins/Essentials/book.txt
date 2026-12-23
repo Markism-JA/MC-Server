@@ -28,8 +28,8 @@
 &2/ah sell <price>
 
 &0Chest Shops:
-&0Hit chest with item,
-&0type price in chat.
+&0Shift + Left-click chest
+&0with item, type price.
 &2/trade <player>
 
 &1&lNavigation
@@ -44,18 +44,19 @@
 &2/tpa &0- $150
 &2/back &0- $300
 
-&0Homes (5 slots):
+&0Homes (8 slots):
 &2/sethome <name>
-&2/home <name>
+&2/home <name> &0(or &2/home&0)
 
-&0Waypoints (free):
-&2/wsave &0| &2/wlist
+&0Waypoints (3D GPS):
+&2/wp gui &0| &2/wp set
+&2/wp activate <name>
 
 &0VIP Perks ($25k):
 &0Unlock in &2/menu&0!
 &0- 36-Slot &2/bp
-&0- Free &2/home&0, &2/tpa &0& &2/wtp
-&0- 10 Homes & 6-Row EC
+&0- Free &2/home &0& &2/tpa
+&0- 15 Homes & 6-Row EC
 &0- &2/workbench &0& &2/hat
 &0- 2% &2/ah &0tax
 

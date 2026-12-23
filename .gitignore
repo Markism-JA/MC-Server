@@ -112,10 +112,6 @@ data/plugins/ModernAuction/*
 !data/plugins/ModernAuction/config.yml
 !data/plugins/ModernAuction/auction.yml
 
-!data/plugins/Waypoints/
-data/plugins/Waypoints/*
-!data/plugins/Waypoints/config.yml
-
 !data/plugins/SimpleBackpack/
 data/plugins/SimpleBackpack/*
 !data/plugins/SimpleBackpack/config.yml
@@ -132,10 +128,6 @@ data/plugins/EvenMoreFish/competitions/*
 !data/plugins/NeatSort/
 data/plugins/NeatSort/*
 !data/plugins/NeatSort/config.yml
-
-!data/plugins/CommandBlocker/
-data/plugins/CommandBlocker/*
-!data/plugins/CommandBlocker/config.yml
 
 !data/plugins/ODailyQuests/
 data/plugins/ODailyQuests/*
@@ -159,7 +151,6 @@ data/plugins/EconomyShopGUI/shops/Magic/*
 data/plugins/ConditionalEvents/*
 !data/plugins/ConditionalEvents/events/
 data/plugins/ConditionalEvents/events/*
-!data/plugins/ConditionalEvents/events/wtp_cost.yml
 !data/plugins/ConditionalEvents/events/homegui_cost.yml
 
 !data/plugins/QuickShop-Hikari/

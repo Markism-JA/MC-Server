@@ -34,17 +34,15 @@
 &eCoords HUD: &f/sb &7(live X/Y/Z, direction, biome, cash & ping)
 &eCompass Bar: &7Hold a &fCompass &7for a top-screen direction bar
 &eTeleport Costs (5s stand-still warmup, 30s cooldown):
-&7  &f/spawn &7Free • &f/home &7$100 • &f/tpa &7$150 • &f/wtp &7$200 • &f/back &7$300
-&eHomes: &f/home &7(clickable Homes GUI) • &f/sethome <name> &7• &f/delhome <name> &7(5 default, 10 VIP)
-&e3D GPS Arrow: &f/wp gui &7• &f/wp set <name> &7• &f/wp activate <name> &7• &f/wp deactivate
-&7  Toggleable 3D guiding arrow + distance bar + share spots with friends!
-&eWaypoints: &f/wsave <name> &7• &f/wlist &7• &f/wdelete <name> &7(free for everyone)
-&7  &f/wtp <name> &7costs &e$200 &7(&afree for [VIP]&7, along with &f/home &7& &f/tpa&7).
+&7  &f/spawn &7Free • &f/home &7$100 (&afree for VIP&7) • &f/tpa &7$150 (&afree for VIP&7) • &f/back &7$300
+&eHomes: &f/home &7(clickable Homes GUI) • &f/sethome <name> &7• &f/delhome <name> &7(8 default, 15 VIP)
+&eWaypoints & 3D GPS: &f/wp gui &7• &f/wp set <name> &7• &f/wp activate <name> &7• &f/wp deactivate
+&7  Up to 20 free spots, 3D arrow + distance bar, portal coords & &f/wp share <name> <player>&7!
 &eLive 2D Web Map: &fhttp://192.168.100.3:8080 &7(or 127.0.0.1:8080 on host)
 
 #claims
 &b&l=== Land Claims & Chest Locks ===
-&eClaims GUI & Visual Borders: &f/claimhelp &7(or &f/menu&7) — toggle particle borders,
+&eClaims GUI & Visual Borders: &f/claim &7(or &f/claimhelp&7, &f/menu&7) — toggle particle borders,
 &7  view size, resize, trust & grab a Golden Shovel!
 &eClaim Land (GriefPrevention):
 &7  Hold a &6Golden Shovel &7and right-click two opposite corners.
@@ -87,15 +85,15 @@
 &eHow to Unlock: &7Open &f/menu &7and click &aUnlock [VIP] Rank &7for &a$25,000&7!
 &ePermanent Perks:
 &7  • &f36-Slot Backpack &7(/bp, vs. 18 for Members)
-&7  • &aFree &f/home&7, &f/tpa &7& &f/wtp &7teleports
-&7  • &f10 Homes &7(vs. 5) & &f6-Row Ender Chest &7(54 slots)
+&7  • &aFree &f/home &7& &f/tpa &7teleports
+&7  • &f15 Homes &7(vs. 8) & &f6-Row Ender Chest &7(54 slots)
 &7  • &f/workbench &7anywhere & &f/hat
 &7  • &f10 /ah listings &7(vs. 5) & &f2% /ah tax &7(vs. 5%)
 &7  • Green &a[VIP] &7prefix in chat & tab list
 
 #mobile
 &b&l=== Android / Bedrock UI Tips ===
-&eNative Mobile Menus: &7/menu, /shop, /ah, /dq, /skills, /ce, /emf gui, /claimhelp, /home & /wp gui
+&eNative Mobile Menus: &7/menu, /shop, /ah, /dq, /skills, /ce, /emf gui, /claim, /home & /wp gui
 &7  automatically open as touch-friendly Bedrock Forms with item names & icons!
 &ePopup Prompts: &7Incoming &f/tpa &7and &f/trade &7requests pop up as Accept/Deny buttons.
 &eBest Setting for Storage/Sell GUIs (/sellgui, /bp, /trade, /emf shop):

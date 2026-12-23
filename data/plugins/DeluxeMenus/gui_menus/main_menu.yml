@@ -180,8 +180,8 @@ items:
     lore:
       - '&7Your active perks:'
       - '&a✓ &f36-Slot Backpack &7(/bp)'
-      - '&a✓ &fFree &7/home&f, &7/tpa &f& &7/wtp'
-      - '&a✓ &f10 Homes & 6-Row Ender Chest'
+      - '&a✓ &fFree &7/home &f& &7/tpa'
+      - '&a✓ &f15 Homes & 6-Row Ender Chest'
       - '&a✓ &f/workbench & /hat'
       - '&a✓ &f10 /ah listings & 2% tax'
       - ''
@@ -204,8 +204,8 @@ items:
       - '&7Permanent rank upgrade with'
       - '&7in-game cash:'
       - '&a+ &f36-Slot Backpack &7(/bp)'
-      - '&a+ &fFree &7/home&f, &7/tpa &f& &7/wtp'
-      - '&a+ &f10 Homes & 6-Row Ender Chest'
+      - '&a+ &fFree &7/home &f& &7/tpa'
+      - '&a+ &f15 Homes & 6-Row Ender Chest'
       - '&a+ &f/workbench & /hat'
       - '&a+ &f10 /ah listings & 2% tax'
       - ''
@@ -227,17 +227,19 @@ items:
       - '[broadcast] &a&lVIP &8» &f%player_name% &7just unlocked &a[VIP] &7with in-game cash!'
 
   waypoints:
-    material: SPYGLASS
+    material: RECOVERY_COMPASS
     slot: 23
-    display_name: '&3&lSaved Waypoints &7(/wlist)'
+    display_name: '&b&lWaypoints & 3D GPS &7(/wp gui)'
     lore:
-      - '&7Save & view coords free (/wsave, /wlist).'
-      - '&7Teleport with &f/wtp &7($200, &afree for VIP&7)'
+      - '&7Toggleable 3D guiding arrow &'
+      - '&7distance bar to saved spots!'
+      - '&7Share waypoints with friends.'
+      - '&7Commands: &f/wp set&7, &f/wp activate'
       - ''
-      - '&e▶ Click to list waypoints'
+      - '&e▶ Click to open Waypoints GUI'
     left_click_commands:
       - '[close]'
-      - '[player] wlist'
+      - '[player] wp gui'
 
   homes:
     material: RED_BED
@@ -245,8 +247,8 @@ items:
     display_name: '&e&lMy Homes &7(/home)'
     lore:
       - '&7Visual clickable Homes GUI!'
-      - '&7Members: 5 homes ($100/tp)'
-      - '&aVIP: 10 homes (Free)'
+      - '&7Members: 8 homes ($100/tp)'
+      - '&aVIP: 15 homes (Free)'
       - ''
       - '&e▶ Click to open Homes GUI'
     left_click_commands:
@@ -308,7 +310,7 @@ items:
   guide_claims:
     material: GOLDEN_SHOVEL
     slot: 31
-    display_name: '&6&lLand Claims & Borders &7(/claimhelp)'
+    display_name: '&6&lLand Claims & Borders &7(/claim)'
     lore:
       - '&7Toggle particle borders, view claim'
       - '&7dimensions, resize, trust & get a'
@@ -357,21 +359,7 @@ items:
       - '[close]'
       - '[player] rules'
 
-  # Row 5: GPS, Leaderboard, Player Card & VIP Guide
-  gps_arrow:
-    material: RECOVERY_COMPASS
-    slot: 38
-    display_name: '&b&l3D GPS Arrow &7(/wp gui)'
-    lore:
-      - '&7Toggleable 3D guiding arrow &'
-      - '&7distance bar to saved spots!'
-      - '&7Share waypoints with friends.'
-      - ''
-      - '&e▶ Click to open GPS menu'
-    left_click_commands:
-      - '[close]'
-      - '[player] wp gui'
-
+  # Row 5: Leaderboard, Player Card & VIP Guide
   baltop:
     material: SUNFLOWER
     slot: 39

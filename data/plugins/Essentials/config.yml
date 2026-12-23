@@ -820,8 +820,8 @@ world-home-permissions: false
 # Remember, they must have BOTH permission nodes in order to be able to set multiple homes.
 # For more information, visit https://wiki.ess3.net/wiki/Multihome
 sethome-multiple:
-  default: 5
-  vip: 10
+  default: 8
+  vip: 15
   staff: 20
 
 # Controls whether players need the permission 'essentials.home.compass' in order to point

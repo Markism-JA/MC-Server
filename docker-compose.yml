@@ -75,14 +75,12 @@ services:
         economyshopgui
         auraskills
         auramobs
-        waypointsplugin
         bolt
         veinminer
         bettertimber
         fastleafdecay
         axshulkers
         neatsort
-        commandblocker
         odailyquests-continued
         modern-auction
         crazyenchantments
