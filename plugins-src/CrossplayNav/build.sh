@@ -40,7 +40,10 @@ for pattern in \
   "${REPO_ROOT}/data/plugins/EssentialsX-"[0-9]*.jar \
   "${REPO_ROOT}/data/plugins/floodgate-"*.jar \
   "${REPO_ROOT}/data/plugins/PlaceholderAPI-"*.jar \
-  "${REPO_ROOT}/data/plugins/EconomyShopGUI-"*.jar; do
+  "${REPO_ROOT}/data/plugins/EconomyShopGUI-"*.jar \
+  "${REPO_ROOT}/data/plugins/ODailyQuests-"*.jar \
+  "${REPO_ROOT}/data/plugins/AuraSkills-"*.jar \
+  "${REPO_ROOT}/data/plugins/EvenMoreFish-"*.jar; do
   for jar in ${pattern}; do
     if [ -f "${jar}" ]; then
       CP_JARS+=("${jar}")

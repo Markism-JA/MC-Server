@@ -82,7 +82,7 @@ items:
           regex: '^\.'
     click_commands:
       - '[close]'
-      - '[player] skills<delay=2>'
+      - '[player] bskills<delay=2>'
 
   skills:
     material: NETHER_STAR
@@ -140,7 +140,7 @@ items:
           regex: '^\.'
     click_commands:
       - '[close]'
-      - '[player] dq<delay=2>'
+      - '[player] bquests<delay=2>'
 
   quests:
     material: WRITABLE_BOOK
@@ -169,7 +169,7 @@ items:
           regex: '^\.'
     click_commands:
       - '[close]'
-      - '[player] emf gui<delay=2>'
+      - '[player] bfish<delay=2>'
 
   fishing:
     material: TROPICAL_FISH

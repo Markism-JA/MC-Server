@@ -5,7 +5,7 @@ api-version: '1.21'
 author: CrossplaySMP
 description: Unified /wtp waypoint teleport, /nav coordinate GPS, and cohesive 5s teleport countdown UX.
 depend: [JWaypoints, Vault]
-softdepend: [Essentials, floodgate, PlaceholderAPI, EconomyShopGUI]
+softdepend: [Essentials, floodgate, PlaceholderAPI, EconomyShopGUI, ODailyQuests, AuraSkills, EvenMoreFish]
 
 commands:
   wtp:
@@ -26,6 +26,22 @@ commands:
     description: Open the Bedrock-native server shop form
     usage: /bshop [section] [page]
     permission: crossplaynav.bshop
+  bquests:
+    description: Open the Bedrock-native Daily Quests form
+    usage: /bquests
+    permission: crossplaynav.bquests
+  bskills:
+    description: Open the Bedrock-native RPG Skills form
+    usage: /bskills
+    permission: crossplaynav.bskills
+  bstats:
+    description: Open the Bedrock-native RPG Stats form
+    usage: /bstats
+    permission: crossplaynav.bstats
+  bfish:
+    description: Open the Bedrock-native Custom Fishing form
+    usage: /bfish
+    permission: crossplaynav.bfish
 
 permissions:
   crossplaynav.wtp:
@@ -39,6 +55,18 @@ permissions:
     default: true
   crossplaynav.bshop:
     description: Allow using the Bedrock-native server shop form
+    default: true
+  crossplaynav.bquests:
+    description: Allow using the Bedrock-native Daily Quests form
+    default: true
+  crossplaynav.bskills:
+    description: Allow using the Bedrock-native RPG Skills form
+    default: true
+  crossplaynav.bstats:
+    description: Allow using the Bedrock-native RPG Stats form
+    default: true
+  crossplaynav.bfish:
+    description: Allow using the Bedrock-native Custom Fishing form
     default: true
   crossplaynav.wtp.bypasscooldown:
     description: Bypass /wtp 30s cooldown

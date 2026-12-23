@@ -69,6 +69,48 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             shopHooked = true;
         }
 
+        boolean questsHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("ODailyQuests")
+                && getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            BedrockQuestsCommand bedrockQuests = new BedrockQuestsCommand(this);
+            PluginCommand bquestsCmd = getCommand("bquests");
+            if (bquestsCmd != null) {
+                bquestsCmd.setExecutor(bedrockQuests);
+            }
+            getServer().getPluginManager().registerEvents(bedrockQuests, this);
+            questsHooked = true;
+        }
+
+        boolean skillsHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("AuraSkills")
+                && getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            BedrockSkillsCommand bedrockSkills = new BedrockSkillsCommand(this);
+            PluginCommand bskillsCmd = getCommand("bskills");
+            if (bskillsCmd != null) {
+                bskillsCmd.setExecutor(bedrockSkills);
+            }
+            PluginCommand bstatsCmd = getCommand("bstats");
+            if (bstatsCmd != null) {
+                bstatsCmd.setExecutor(bedrockSkills);
+            }
+            getServer().getPluginManager().registerEvents(bedrockSkills, this);
+            getServer().getScheduler().runTask(this, bedrockSkills::logSkillsAudit);
+            skillsHooked = true;
+        }
+
+        boolean fishingHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("EvenMoreFish")
+                && getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            BedrockFishingCommand bedrockFishing = new BedrockFishingCommand(this);
+            PluginCommand bfishCmd = getCommand("bfish");
+            if (bfishCmd != null) {
+                bfishCmd.setExecutor(bedrockFishing);
+            }
+            getServer().getPluginManager().registerEvents(bedrockFishing, this);
+            getServer().getScheduler().runTask(this, bedrockFishing::logFishingAudit);
+            fishingHooked = true;
+        }
+
         boolean essHooked = false;
         if (getServer().getPluginManager().isPluginEnabled("Essentials")) {
             this.teleportFeedbackListener = new TeleportFeedbackListener(this);
@@ -85,7 +127,10 @@ public final class CrossplayNavPlugin extends JavaPlugin {
         getLogger().info("CrossplayNav 1.0.0 enabled (JWaypoints + Vault"
                 + (essHooked ? " + Essentials countdown sync" : "")
                 + (papiHooked ? " + PAPI quest summary" : "")
-                + (shopHooked ? " + Bedrock /shop forms" : "") + ")");
+                + (shopHooked ? " + Bedrock /shop forms" : "")
+                + (questsHooked ? " + Bedrock /dq forms" : "")
+                + (skillsHooked ? " + Bedrock /skills forms" : "")
+                + (fishingHooked ? " + Bedrock /emf forms" : "") + ")");
     }
 
     @Override
