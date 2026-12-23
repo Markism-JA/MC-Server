@@ -1,0 +1,36 @@
+# GriefPreventionEasyGUI Configuration
+
+language: "en"
+
+# ---- Feature Toggles ----
+onboarding-enabled: false
+onboarding-delay-seconds: 3
+autoclaim-enabled: true
+shovel-enabled: true
+resize-enabled: true
+# Keep disabled so paid /home ($100) and /wtp ($200) economy is never bypassed.
+teleport-enabled: false
+abandon-enabled: true
+
+# ---- Shovel Settings ----
+shovel-cooldown-seconds: 3600
+
+# ---- Teleport Settings ----
+teleport-delay-seconds: 3
+
+# ---- AutoClaim Preset Sizes ----
+autoclaim-sizes:
+  small: 10
+  medium: 20
+  large: 30
+
+# ---- Visualizer Settings ----
+visualizer-enabled: true
+visualizer-radius: 60
+visualizer-interval-ticks: 10
+visualizer-max-particles: 1000
+visualizer-wall-height: 2
+
+# ---- Chat Input Settings ----
+chat-input-timeout-seconds: 60
+chat-input-max-failures: 2

@@ -1,0 +1,273 @@
+# JWaypoints Configuration File
+# Plugin by J2D - Full-featured waypoint navigation system
+
+# ========================================
+# Arrow Appearance & Positioning
+# ========================================
+arrow:
+  # compass: the arrow floats flat just above where you look and points at the waypoint.
+  #          Made for first person. Tip: a negative compass_height puts it below your view instead,
+  #          like a sat-nav arrow on the road.
+  # world:   the arrow hovers above you in the direction of the waypoint. Best in F5.
+  style: compass
+  # Compass style: size, height compared to your eyes (negative = below) and distance in front of you
+  compass_scale: 0.6
+  compass_height: 0.8
+  compass_distance: 2.8
+  # World style: height of the arrow above your eyes and how far ahead it floats (blocks)
+  eye_height: 0.8
+  distance: 3.0
+  # Size of every arrow (each design in designs.yml can also have its own scale)
+  scale: 1.0
+  # Tilt the arrow up or down towards waypoints above or below you
+  # (compass style: all the way up or down; world style: up to max_tilt_degrees)
+  tilt: true
+  max_tilt_degrees: 35
+  # Fallback materials for designs that leave a material out
+  default_material: "LIME_CONCRETE"
+  head_material: "YELLOW_CONCRETE"
+  tail_material: "RED_CONCRETE"
+  # Show each player's arrow to other players too (false = only the owner sees their arrow)
+  visible_to_others: false
+  # Render the arrow at full brightness so it stays visible at night and in caves
+  full_bright: true
+
+# ========================================
+# Plugin Settings
+# ========================================
+settings:
+  allow_sharing: true
+  waypoint_limit: 20
+
+  distance_display_default: true
+  silent_mode_default: false
+  sound_disabled_default: false
+  particles_disabled_default: false
+  guidance_messages_default: true
+
+  absolute_max_waypoints: 100
+
+# ========================================
+# Quick Waypoint Creation
+# ========================================
+quick_creation:
+  enabled: true
+  timeout_seconds: 30
+  particle_effect: true
+  sound_effects: true
+  warning_at_seconds: [10, 5]
+  center_on_block: true
+  height_offset: 1
+
+# ========================================
+# GUI Settings
+# ========================================
+gui:
+  # Title of the waypoint list. Leave empty for the built-in "ᴡᴀʏᴘᴏɪɴᴛꜱ › ʟɪꜱᴛ".
+  # Supports legacy (&6, &a) and hex colors (&#7FD3FF), e.g. "&#7FD3FFMy Waypoints"
+  title: ""
+
+# ========================================
+# Update Checker
+# ========================================
+update_checker:
+  enabled: true
+  github_user: "TheRealJ2D"
+  github_repo: "JWayPoints"
+  notify_ops_only: true
+  check_interval_hours: 6
+
+# ========================================
+# Arrow Designs
+# ========================================
+designs:
+  # Design new players start with. All designs (and how to make your own) are in designs.yml.
+  default: "standard"
+
+# ========================================
+# Arrival Sounds
+# ========================================
+sounds:
+  default: "levelup"
+
+  available:
+    levelup: "entity.player.levelup"
+    ender_dragon: "entity.ender_dragon.growl"
+    bell: "block.bell.use"
+    portal: "block.portal.travel"
+    firework: "entity.firework_rocket.large_blast"
+    anvil: "block.anvil.land"
+    note_pling: "block.note_block.pling"
+    experience: "entity.experience_orb.pickup"
+    chicken: "entity.chicken.egg"
+    cat: "entity.cat.purreow"
+
+# ========================================
+# Arrival Particles
+# ========================================
+particles:
+  default: "FIREWORK"
+
+  available:
+    FIREWORK: "Explosive celebration"
+    FLAME: "Fiery arrival"
+    SOUL: "Mystical soul flames"
+    HAPPY_VILLAGER: "Cheerful green sparkles"
+    HEART: "Lovely pink hearts"
+    NOTE: "Musical notes"
+    ENCHANT: "Magical enchantment"
+    EXPLOSION: "Powerful blast"
+    TOTEM_OF_UNDYING: "Golden celebration"
+    END_ROD: "Mystical end energy"
+    DRAGON_BREATH: "Dragon's mystical breath"
+    BUBBLE_POP: "Playful bubble bursts"
+    CAMPFIRE_COSY_SMOKE: "Cozy campfire smoke"
+    ELECTRIC_SPARK: "Electric energy"
+    GLOW: "Soft glowing light"
+    SCRAPE: "Metallic sparks"
+    SCULK_SOUL: "Deep sculk energy"
+    SONIC_BOOM: "Warden's sonic blast"
+    CHERRY_LEAVES: "Gentle cherry petals"
+
+# ========================================
+# Waypoint Icon Suggestions
+# ========================================
+icon_suggestions:
+  home:
+    - "RED_BED"
+    - "WHITE_BED"
+    - "OAK_DOOR"
+    - "CAMPFIRE"
+    - "LANTERN"
+    - "TORCH"
+    - "CRAFTING_TABLE"
+
+  mining:
+    - "DIAMOND_PICKAXE"
+    - "IRON_ORE"
+    - "COAL_ORE"
+    - "DIAMOND"
+    - "EMERALD"
+    - "GOLD_INGOT"
+    - "ANCIENT_DEBRIS"
+    - "DEEPSLATE"
+
+  farming:
+    - "WHEAT"
+    - "CARROT"
+    - "POTATO"
+    - "MELON"
+    - "PUMPKIN"
+    - "SUGAR_CANE"
+    - "BAMBOO"
+    - "HAY_BLOCK"
+
+  animals:
+    - "BEEF"
+    - "PORKCHOP"
+    - "CHICKEN"
+    - "MUTTON"
+    - "EGG"
+    - "MILK_BUCKET"
+    - "LEATHER"
+    - "SADDLE"
+
+  combat:
+    - "DIAMOND_SWORD"
+    - "BOW"
+    - "SHIELD"
+    - "TNT"
+    - "NETHERITE_HELMET"
+    - "TOTEM_OF_UNDYING"
+    - "TRIDENT"
+
+  trading:
+    - "EMERALD"
+    - "GOLD_INGOT"
+    - "CHEST"
+    - "BARREL"
+    - "GOLD_BLOCK"
+    - "DIAMOND_BLOCK"
+    - "BEACON"
+
+  exploration:
+    - "MAP"
+    - "COMPASS"
+    - "ENDER_PEARL"
+    - "ENDER_EYE"
+    - "ELYTRA"
+    - "SPYGLASS"
+    - "LODESTONE"
+
+  structures:
+    - "NETHER_BRICK"
+    - "END_STONE"
+    - "OBSIDIAN"
+    - "DRAGON_HEAD"
+    - "WITHER_SKELETON_SKULL"
+    - "STONE_BRICKS"
+
+  nether:
+    - "NETHERRACK"
+    - "SOUL_SAND"
+    - "GLOWSTONE"
+    - "NETHER_WART"
+    - "BLAZE_ROD"
+    - "MAGMA_CREAM"
+
+  end:
+    - "END_STONE"
+    - "PURPUR_BLOCK"
+    - "CHORUS_FRUIT"
+    - "SHULKER_SHELL"
+    - "DRAGON_EGG"
+    - "ELYTRA"
+
+# ========================================
+# Messages & Formatting
+# ========================================
+messages:
+  # Shown in front of every chat message. Supports legacy (&a, &e, &c) and hex colours (&#RRGGBB).
+  # The rest of each message uses the plugin's built-in style (soft blue, mint highlights,
+  # clickable choices), so a prefix in similar colours fits best.
+  # Examples:
+  #   Default:  "&#7FD3FFᴡᴀʏᴘᴏɪɴᴛꜱ &#5A6A70› "
+  #   Classic:  "&e[JWP] » "
+  #   Short:    "&#7FD3FFᴡᴘ &#5A6A70› "
+  # Servers still on the old default "&e[JWP]: " automatically get the new default.
+  # To keep the classic look on purpose, write it slightly differently, e.g. "&e[JWP] » ".
+  prefix: "&#7FD3FFᴡᴀʏᴘᴏɪɴᴛꜱ &#5A6A70› "
+
+# ========================================
+# Performance Settings
+# ========================================
+performance:
+  # How often arrows update position (in ticks, 20 ticks = 1 second)
+  # The arrow is smoothly interpolated between updates, so 2-3 already looks fluid.
+  # Lower = more responsive but more CPU usage
+  arrow_update_ticks: 2
+
+  # How often the distance boss bar updates (in ticks)
+  # Lower = more frequent updates but more CPU usage
+  distance_update_ticks: 20
+
+# ========================================
+# Storage
+# ========================================
+# Where waypoints and player settings are kept.
+#   sqlite: a single file (plugins/JWaypoints/data.db). No setup needed. Good for most servers.
+#   mysql:  a MySQL or MariaDB server. Use it for networks, or to share waypoints between servers.
+# On first start, old waypoints.yml and user_preferences.yml are imported automatically and kept
+# as *.yml.migrated. Restart the server after changing these settings.
+storage:
+  type: sqlite
+  table_prefix: "jwp_"
+  sqlite:
+    file: "data.db"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "minecraft"
+    username: "root"
+    password: ""
+    use_ssl: false

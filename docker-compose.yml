@@ -90,6 +90,9 @@ services:
         grindenchantments
         undying-pets-atlasplays
         conditionalevents
+        griefpreventioneasygui
+        homeguis
+        jwaypoints
     volumes:
       - ./data:/data
     healthcheck:

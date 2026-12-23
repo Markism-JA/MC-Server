@@ -244,11 +244,11 @@ items:
     slot: 24
     display_name: '&e&lMy Homes &7(/home)'
     lore:
+      - '&7Visual clickable Homes GUI!'
       - '&7Members: 5 homes ($100/tp)'
       - '&aVIP: 10 homes (Free)'
-      - '&7Save spot: &f/sethome <name>'
       - ''
-      - '&e▶ Click to view homes'
+      - '&e▶ Click to open Homes GUI'
     left_click_commands:
       - '[close]'
       - '[player] home'
@@ -308,15 +308,16 @@ items:
   guide_claims:
     material: GOLDEN_SHOVEL
     slot: 31
-    display_name: '&6&lLand Claims & Chest Locks'
+    display_name: '&6&lLand Claims & Borders &7(/claimhelp)'
     lore:
-      - '&7Covers Golden Shovel claims,'
-      - '&7/trust, /buyclaimblocks & /lock.'
+      - '&7Toggle particle borders, view claim'
+      - '&7dimensions, resize, trust & get a'
+      - '&7Golden Shovel in one click!'
       - ''
-      - '&e▶ Click to read in chat'
+      - '&e▶ Click to open Claims GUI'
     left_click_commands:
       - '[close]'
-      - '[player] guide claims'
+      - '[player] claimhelp'
 
   guide_qol:
     material: IRON_PICKAXE
@@ -356,7 +357,21 @@ items:
       - '[close]'
       - '[player] rules'
 
-  # Row 5: Leaderboard, Player Card & VIP Guide
+  # Row 5: GPS, Leaderboard, Player Card & VIP Guide
+  gps_arrow:
+    material: RECOVERY_COMPASS
+    slot: 38
+    display_name: '&b&l3D GPS Arrow &7(/wp gui)'
+    lore:
+      - '&7Toggleable 3D guiding arrow &'
+      - '&7distance bar to saved spots!'
+      - '&7Share waypoints with friends.'
+      - ''
+      - '&e▶ Click to open GPS menu'
+    left_click_commands:
+      - '[close]'
+      - '[player] wp gui'
+
   baltop:
     material: SUNFLOWER
     slot: 39

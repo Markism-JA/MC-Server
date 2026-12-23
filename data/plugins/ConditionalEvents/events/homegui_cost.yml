@@ -1,0 +1,84 @@
+Events:
+  # 1. Immediately deny HomeGUI left-click teleport if Member has < $100.
+  homegui_cost_deny:
+    type: player_click_inventory
+    ignore_with_permission: essentials.nocommandcost.home
+    conditions:
+    - '%inventory_title% startsWith Homes | '
+    - '%inventory_title% != Homes | Delete'
+    - '%click_type% == LEFT'
+    - '%slot% >= 19'
+    - '%slot% <= 34'
+    - '%item% != AIR'
+    - '%vault_eco_balance% < 100'
+    actions:
+      default:
+      - 'cancel_event: true'
+      - 'close_inventory: true'
+      - 'message: &cYou need &e$100 &cto teleport home! &7(Free for &a[VIP]&7)'
+    enabled: true
+  
+  # 2. Arm a 7-second pending flag (covers HomeGUI's 5s warmup) without charging yet.
+  #    Moving, taking damage, or being on cooldown expires with $0 charged.
+  homegui_cost_arm:
+    type: player_click_inventory
+    ignore_with_permission: essentials.nocommandcost.home
+    conditions:
+    - '%inventory_title% startsWith Homes | '
+    - '%inventory_title% != Homes | Delete'
+    - '%click_type% == LEFT'
+    - '%slot% >= 19'
+    - '%slot% <= 34'
+    - '%item% != AIR'
+    - '%vault_eco_balance% >= 100'
+    actions:
+      default:
+      - 'console_command: lp user %player% permission settemp homegui.pending_charge
+        true 7s'
+    enabled: true
+  
+  # 3. Disarm immediately if the player runs another teleport command instead.
+  homegui_cost_disarm:
+    type: player_command
+    ignore_with_permission: essentials.nocommandcost.home
+    conditions:
+    - '%player_has_permission_homegui.pending_charge% == yes'
+    - '%main_command% equalsIgnoreCase /spawn or %main_command% equalsIgnoreCase /home
+      or %main_command% equalsIgnoreCase /back or %main_command% equalsIgnoreCase
+      /tpa or %main_command% equalsIgnoreCase /tpaccept or %main_command% equalsIgnoreCase
+      /tpyes or %main_command% equalsIgnoreCase /wtp or %main_command% equalsIgnoreCase
+      /trapped'
+    actions:
+      default:
+      - 'console_command: lp user %player% permission unsettemp homegui.pending_charge'
+    enabled: true
+  
+  # 4. Prevent dodging the fee by spending cash during the 5s warmup.
+  homegui_cost_charge_deny:
+    type: player_teleport
+    ignore_with_permission: essentials.nocommandcost.home
+    conditions:
+    - '%cause% == PLUGIN'
+    - '%player_has_permission_homegui.pending_charge% == yes'
+    - '%vault_eco_balance% < 100'
+    actions:
+      default:
+      - 'cancel_event: true'
+      - 'console_command: lp user %player% permission unsettemp homegui.pending_charge'
+      - 'message: &cTeleport cancelled: you need &e$100 &cto teleport home!'
+    enabled: true
+  
+  # 5. Charge $100 ONLY when the HomeGUI teleport actually succeeds.
+  homegui_cost_charge:
+    type: player_teleport
+    ignore_with_permission: essentials.nocommandcost.home
+    conditions:
+    - '%cause% == PLUGIN'
+    - '%player_has_permission_homegui.pending_charge% == yes'
+    - '%vault_eco_balance% >= 100'
+    actions:
+      default:
+      - 'console_command: lp user %player% permission unsettemp homegui.pending_charge'
+      - 'console_command: essentials:eco take %player% 100'
+      - 'message: &7Paid &e$100 &7for home teleport. &8(Free for &a[VIP]&8)'
+    enabled: true

@@ -160,10 +160,23 @@ data/plugins/ConditionalEvents/*
 !data/plugins/ConditionalEvents/events/
 data/plugins/ConditionalEvents/events/*
 !data/plugins/ConditionalEvents/events/wtp_cost.yml
+!data/plugins/ConditionalEvents/events/homegui_cost.yml
 
 !data/plugins/QuickShop-Hikari/
 data/plugins/QuickShop-Hikari/*
 !data/plugins/QuickShop-Hikari/interaction.yml
+
+!data/plugins/GriefPreventionEasyGUI/
+data/plugins/GriefPreventionEasyGUI/*
+!data/plugins/GriefPreventionEasyGUI/config.yml
+
+!data/plugins/HomeGUI/
+data/plugins/HomeGUI/*
+!data/plugins/HomeGUI/config.yml
+
+!data/plugins/JWaypoints/
+data/plugins/JWaypoints/*
+!data/plugins/JWaypoints/config.yml
 
 .idea/
 .vscode/

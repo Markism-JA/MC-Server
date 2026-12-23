@@ -1,0 +1,36 @@
+# HomeGUI 4 - main configuration
+config-version: 1
+language: en_US
+
+integrations:
+  essentials: true
+  craftengine: true
+  itemsadder: true
+  nexo: true
+  oraxen: true
+
+items:
+  fallback: 'vanilla:barrier'
+
+home-creation:
+  timeout-seconds: 60
+  cancel-word: cancel
+  name-pattern: '^[a-zA-Z0-9_]{1,16}$'
+
+teleport:
+  delay-seconds: 5
+  cooldown-seconds: 30
+  sound: ENTITY_ENDERMAN_TELEPORT
+  cancel-sound: ENTITY_VILLAGER_NO
+  tick-sound: UI_BUTTON_CLICK
+  particle: HAPPY_VILLAGER
+  particle-count: 12
+
+feedback:
+  home-created-sound: ENTITY_PLAYER_LEVELUP
+  home-deleted-sound: BLOCK_ANVIL_LAND
+  icon-selected-sound: UI_BUTTON_CLICK
+
+icons:
+  max-recent: 12
+
