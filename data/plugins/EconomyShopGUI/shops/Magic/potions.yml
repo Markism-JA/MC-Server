@@ -990,8 +990,8 @@ pages:
     items:
       glass_bottle:
         material: GLASS_BOTTLE
-        buy: 19.86
-        sell: 4.95
+        buy: 4.56
+        sell: 1.14
         stack-size: 3
       nether_wart:
         material: NETHER_WART
