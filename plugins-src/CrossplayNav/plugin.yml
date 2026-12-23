@@ -5,7 +5,7 @@ api-version: '1.21'
 author: CrossplaySMP
 description: Unified /wtp waypoint teleport, /nav coordinate GPS, and cohesive 5s teleport countdown UX.
 depend: [JWaypoints, Vault]
-softdepend: [Essentials]
+softdepend: [Essentials, SimpleBackpack, NeatSort]
 
 commands:
   wtp:

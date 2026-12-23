@@ -139,6 +139,7 @@ items:
     lore:
       - '&7Portable storage kept on death!'
       - '&7Members: &f18 slots &8| &aVIP: 36 slots'
+      - '&7Auto-sorts on close (&f/neatsort toggle&7)'
       - ''
       - '&e▶ Click to open /bp'
     left_click_commands:

@@ -57,8 +57,22 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             essHooked = true;
         }
 
+        boolean bpSortHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("SimpleBackpack")
+                && getServer().getPluginManager().isPluginEnabled("NeatSort")) {
+            org.bukkit.plugin.Plugin neatSort = getServer().getPluginManager().getPlugin("NeatSort");
+            if (neatSort != null) {
+                BackpackSortListener bpSortListener = new BackpackSortListener(this, neatSort);
+                if (bpSortListener.isHooked()) {
+                    getServer().getPluginManager().registerEvents(bpSortListener, this);
+                    bpSortHooked = true;
+                }
+            }
+        }
+
         getLogger().info("CrossplayNav 1.0.0 enabled (JWaypoints + Vault"
-                + (essHooked ? " + Essentials countdown sync" : "") + ")");
+                + (essHooked ? " + Essentials countdown sync" : "")
+                + (bpSortHooked ? " + Backpack sort" : "") + ")");
     }
 
     @Override

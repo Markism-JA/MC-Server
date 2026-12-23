@@ -76,8 +76,8 @@
 &eVeinMiner: &7Crouch while mining an ore to break the entire vein (&f/veinminer toggle&7).
 &eBetterTimber: &7Chop the bottom log with an axe to fell the whole tree + fast leaf decay.
 &eAxShulkers: &7Right-click a Shulker Box in your hand to open it without placing.
-&eAuto-Sort (NeatSort): &7Chests, barrels & shulkers auto-sort when closed (Android/Bedrock & Java)!
-&7  &f/neatsort toggle &7(chests) • &f/neatsort inv toggle &7(inventory) • middle-click (Java)
+&eAuto-Sort (NeatSort): &7Chests, barrels, shulkers & &f/bp &7backpacks auto-sort on close!
+&7  &f/neatsort toggle &7(chests & /bp) • &f/neatsort inv toggle &7(inventory) • middle-click (Java)
 &eSitting & Poses: &f/sit &7(or right-click stairs/slabs) • &f/lay &7• &f/crawl
 &ePurpur Tweaks: &7Silk Touch spawners (diamond/netherite), no anvil cap, 30% sleep rule.
 &eDeath Graves: &7Saves items + 75% XP for 30 min. Check coords with &f/axgraves list
