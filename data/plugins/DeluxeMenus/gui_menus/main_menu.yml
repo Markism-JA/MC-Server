@@ -50,7 +50,7 @@ items:
       - ''
       - '&e▶ Click to open /shop'
     left_click_commands:
-      - '[player] shop'
+      - '[player] economyshopgui:shop'
 
   sellgui:
     material: HOPPER
