@@ -114,6 +114,10 @@ DEFAULT_PERMS=(
   # Purpur compass bar
   purpur.command.compass
   bukkit.command.compass
+  # Squaremap web map commands
+  squaremap.command.link
+  squaremap.command.hide
+  squaremap.command.show
   # Gathering & Inventory QoL
   veinminer.use
   veinminer.toggle

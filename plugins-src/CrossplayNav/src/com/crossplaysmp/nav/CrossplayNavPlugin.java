@@ -16,6 +16,7 @@ public final class CrossplayNavPlugin extends JavaPlugin {
 
     private WaypointTpManager waypointTpManager;
     private TeleportFeedbackListener teleportFeedbackListener;
+    private SquaremapIntegration squaremapIntegration;
 
     @Override
     public void onEnable() {
@@ -70,9 +71,33 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             }
         }
 
+        PublicPinStore pinStore = new PublicPinStore(this);
+        PluginCommand pinCmd = getCommand("pin");
+        if (pinCmd != null) {
+            pinCmd.setExecutor(pinStore);
+            pinCmd.setTabCompleter(pinStore);
+        }
+        PluginCommand unpinCmd = getCommand("unpin");
+        if (unpinCmd != null) {
+            unpinCmd.setExecutor(pinStore);
+            unpinCmd.setTabCompleter(pinStore);
+        }
+
+        boolean mapHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("squaremap")) {
+            try {
+                this.squaremapIntegration = new SquaremapIntegration(this, pinStore);
+                pinStore.setOnChange(squaremapIntegration::refreshPins);
+                mapHooked = true;
+            } catch (Throwable ex) {
+                getLogger().warning("Could not initialize Squaremap integration: " + ex.getMessage());
+            }
+        }
+
         getLogger().info("CrossplayNav 1.0.0 enabled (JWaypoints + Vault"
                 + (essHooked ? " + Essentials countdown sync" : "")
-                + (bpSortHooked ? " + Backpack sort" : "") + ")");
+                + (bpSortHooked ? " + Backpack sort" : "")
+                + (mapHooked ? " + Squaremap layers" : "") + ")");
     }
 
     @Override
@@ -82,6 +107,9 @@ public final class CrossplayNavPlugin extends JavaPlugin {
         }
         if (teleportFeedbackListener != null) {
             teleportFeedbackListener.shutdown();
+        }
+        if (squaremapIntegration != null) {
+            squaremapIntegration.shutdown();
         }
     }
 

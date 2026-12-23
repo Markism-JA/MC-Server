@@ -40,7 +40,9 @@
 &eWaypoints & 3D GPS: &f/wp gui &7• &f/wp set <name> [x y z] &7• &f/wp activate <name> &7• &f/wp deactivate
 &7  Direct TP: &f/wtp [name] &7(GUI or name) • One-shot GPS: &f/nav <x> [y] <z> &7(&f/nav off&7)
 &7  Up to 20 free spots, 3D arrow + distance bar, portal coords & &f/wp share <name> <player>&7!
-&eLive 2D Web Map: &fhttp://192.168.100.3:8080 &7(or 127.0.0.1:8080 on host)
+&eLive 2D Web Map: &fhttp://192.168.100.3:8080 &7(Overworld, Nether & End!)
+&7  Layers: Land Claims, Player Shops & Public Pins (&f/pin <name>&7, &f/unpin&7)
+&7  Map cmds: &f/map link &7(link to your spot) • &f/map hide &7/ &f/map show
 
 #claims
 &b&l=== Land Claims & Chest Locks ===

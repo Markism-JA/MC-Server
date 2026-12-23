@@ -301,7 +301,7 @@ items:
     display_name: '&a&lNavigation & Homes Guide'
     lore:
       - '&7Covers /sb HUD, Compass bar,'
-      - '&7homes, waypoints & Squaremap.'
+      - '&7homes, waypoints, /pin & 2D map.'
       - ''
       - '&e▶ Click to read in chat'
     left_click_commands:

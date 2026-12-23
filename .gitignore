@@ -168,6 +168,13 @@ data/plugins/HomeGUI/*
 data/plugins/HomeGUI/languages/*
 !data/plugins/HomeGUI/languages/en_US.yml
 
+!data/plugins/squaremap/
+data/plugins/squaremap/*
+!data/plugins/squaremap/config.yml
+!data/plugins/squaremap/locale/
+data/plugins/squaremap/locale/*
+!data/plugins/squaremap/locale/lang-en.yml
+
 !data/plugins/JWaypoints/
 data/plugins/JWaypoints/*
 !data/plugins/JWaypoints/config.yml
