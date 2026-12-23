@@ -169,8 +169,10 @@ public final class BackpackSortListener implements Listener {
                 return;
             }
             if (result == 1) {
+                CrossplayNavPlugin.markPriorityActionBar(player, 1500L);
                 player.sendActionBar(CrossplayNavPlugin.MM.deserialize("<gray>Backpack sorted.</gray>"));
             } else if (result == 2) {
+                CrossplayNavPlugin.markPriorityActionBar(player, 1500L);
                 plugin.getLogger().warning("NeatSort aborted backpack sort for " + player.getName() + "; contents unchanged.");
                 player.sendActionBar(CrossplayNavPlugin.MM.deserialize("<red>Sort aborted; contents unchanged.</red>"));
             }
