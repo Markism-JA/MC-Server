@@ -1,0 +1,307 @@
+pages:
+  page1:
+    items:
+      dirt:
+        material: DIRT
+        buy: 0.6
+        sell: 0.15
+      coarse_dirt:
+        material: COARSE_DIRT
+        buy: 0.88
+        sell: 0.22
+      rooted_dirt:
+        material: ROOTED_DIRT
+        buy: 0.8
+        sell: 0.2
+      grass_block:
+        material: GRASS_BLOCK
+        buy: 1.4
+        sell: 0.35
+      moss_block:
+        material: MOSS_BLOCK
+        buy: 1
+        sell: 0.25
+      podzol:
+        material: PODZOL
+        buy: 2
+        sell: 0.5
+      mycelium:
+        material: MYCELIUM
+        buy: 2.4
+        sell: 0.6
+      sand:
+        material: SAND
+        buy: 1
+        sell: 0.25
+      red_sand:
+        material: RED_SAND
+        buy: 1.4
+        sell: 0.35
+      gravel:
+        material: GRAVEL
+        buy: 1
+        sell: 0.25
+      clay:
+        material: CLAY
+        buy: 5.8
+        sell: 1.45
+      mud:
+        material: MUD
+        buy: 0.72
+        sell: 0.18
+      packed_mud:
+        material: PACKED_MUD
+        buy: 1.6
+        sell: 0.4
+      mud_bricks:
+        material: MUD_BRICKS
+        buy: 1.8
+        sell: 0.45
+      mud_brick_stairs:
+        material: MUD_BRICK_STAIRS
+        buy: 1.92
+        sell: 0.48
+      mud_brick_slab:
+        material: MUD_BRICK_SLAB
+        buy: 0.92
+        sell: 0.23
+      crying_obsidian:
+        material: CRYING_OBSIDIAN
+        buy: 62.5
+        sell: 15.63
+      obsidian:
+        material: OBSIDIAN
+        buy: 31.25
+        sell: 7.82
+      netherrack:
+        material: NETHERRACK
+        buy: 0.2
+        sell: 0.05
+      crimson_nylium:
+        material: CRIMSON_NYLIUM
+        buy: 6
+        sell: 1.5
+      warped_nylium:
+        material: WARPED_NYLIUM
+        buy: 6
+        sell: 1.5
+      soul_sand:
+        material: SOUL_SAND
+        buy: 1.4
+        sell: 0.35
+      soul_soil:
+        material: SOUL_SOIL
+        buy: 1.4
+        sell: 0.35
+      ice:
+        material: ICE
+        buy: 1
+        sell: 0.25
+      packed_ice:
+        material: PACKED_ICE
+        buy: 6
+        sell: 1.5
+      blue_ice:
+        material: BLUE_ICE
+        buy: 24
+        sell: 6
+      sea_lantern:
+        material: SEA_LANTERN
+        buy: 66.15
+        sell: 16.54
+      snow_block:
+        material: SNOW_BLOCK
+        buy: 0.88
+        sell: 0.22
+  page2:
+    items:
+      ochre_froglight:
+        material: OCHRE_FROGLIGHT
+        buy: 6
+        sell: 1.5
+      pearlescent_froglight:
+        material: PEARLESCENT_FROGLIGHT
+        buy: 6
+        sell: 1.5
+      verdant_froglight:
+        material: VERDANT_FROGLIGHT
+        buy: 6
+        sell: 1.5
+      mangrove_roots:
+        material: MANGROVE_ROOTS
+        buy: 3
+        sell: 0.75
+      muddy_mangrove_roots:
+        material: MUDDY_MANGROVE_ROOTS
+        buy: 3
+        sell: 0.75
+      acacia_leaves:
+        material: ACACIA_LEAVES
+        buy: 0.4
+        sell: 0.1
+      azalea_leaves:
+        material: AZALEA_LEAVES
+        buy: 0.4
+        sell: 0.1
+      birch_leaves:
+        material: BIRCH_LEAVES
+        buy: 0.4
+        sell: 0.1
+      cherry_leaves:
+        material: CHERRY_LEAVES
+        buy: 0.4
+        sell: 0.1
+      dark_oak_leaves:
+        material: DARK_OAK_LEAVES
+        buy: 0.4
+        sell: 0.1
+      flowering_azalea_leaves:
+        material: FLOWERING_AZALEA_LEAVES
+        buy: 0.4
+        sell: 0.1
+      jungle_leaves:
+        material: JUNGLE_LEAVES
+        buy: 0.4
+        sell: 0.1
+      oak_leaves:
+        material: OAK_LEAVES
+        buy: 0.4
+        sell: 0.1
+      spruce_leaves:
+        material: SPRUCE_LEAVES
+        buy: 0.4
+        sell: 0.1
+      mangrove_leaves:
+        material: MANGROVE_LEAVES
+        buy: 0.4
+        sell: 0.1
+      dripstone_block:
+        material: DRIPSTONE_BLOCK
+        buy: 1
+        sell: 0.25
+      sponge:
+        material: SPONGE
+        buy: 525
+        sell: 131.25
+      slime_block:
+        material: SLIME_BLOCK
+        buy: 47.25
+        sell: 11.82
+      honey_block:
+        material: HONEY_BLOCK
+        buy: 33.34
+        sell: 8.34
+      honeycomb_block:
+        material: HONEYCOMB_BLOCK
+        buy: 13.23
+        sell: 3.31
+      magma_block:
+        material: MAGMA_BLOCK
+        buy: 3.4
+        sell: 0.85
+      resin_bricks:
+        material: RESIN_BRICKS
+        buy: 16.16
+        sell: 1.62
+      resin_brick_stairs:
+        material: RESIN_BRICK_STAIRS
+        buy: 16.16
+        sell: 1.62
+      resin_brick_slab:
+        material: RESIN_BRICK_SLAB
+        buy: 16.16
+        sell: 1.62
+      chiseled_sandstone:
+        material: CHISELED_SANDSTONE
+        buy: 1.8
+        sell: 0.45
+      sandstone:
+        material: SANDSTONE
+        buy: 1.6
+        sell: 0.4
+      sandstone_stairs:
+        material: SANDSTONE_STAIRS
+        buy: 1.8
+        sell: 0.45
+      sandstone_slab:
+        material: SANDSTONE_SLAB
+        buy: 0.84
+        sell: 0.21
+  page3:
+    items:
+      smooth_sandstone:
+        material: SMOOTH_SANDSTONE
+        buy: 1.8
+        sell: 0.45
+      smooth_sandstone_stairs:
+        material: SMOOTH_SANDSTONE_STAIRS
+        buy: 1.8
+        sell: 0.45
+      smooth_sandstone_slab:
+        material: SMOOTH_SANDSTONE_SLAB
+        buy: 0.84
+        sell: 0.21
+      chiseled_red_sandstone:
+        material: CHISELED_RED_SANDSTONE
+        buy: 3
+        sell: 0.75
+      red_sandstone:
+        material: RED_SANDSTONE
+        buy: 2.6
+        sell: 0.65
+      red_sandstone_stairs:
+        material: RED_SANDSTONE_STAIRS
+        buy: 3
+        sell: 0.75
+      red_sandstone_slab:
+        material: RED_SANDSTONE_SLAB
+        buy: 1.4
+        sell: 0.35
+      smooth_red_sandstone:
+        material: SMOOTH_RED_SANDSTONE
+        buy: 3
+        sell: 0.75
+      smooth_red_sandstone_stairs:
+        material: SMOOTH_RED_SANDSTONE_STAIRS
+        buy: 3
+        sell: 0.75
+      smooth_red_sandstone_slab:
+        material: SMOOTH_RED_SANDSTONE_SLAB
+        buy: 1.4
+        sell: 0.35
+      prismarine:
+        material: PRISMARINE
+        buy: 10
+        sell: 2.5
+      prismarine_stairs:
+        material: PRISMARINE_STAIRS
+        buy: 10.6
+        sell: 2.65
+      prismarine_slab:
+        material: PRISMARINE_SLAB
+        buy: 5.2
+        sell: 1.3
+      prismarine_bricks:
+        material: PRISMARINE_BRICKS
+        buy: 22.4
+        sell: 5.6
+      prismarine_brick_stairs:
+        material: PRISMARINE_BRICK_STAIRS
+        buy: 23.6
+        sell: 5.9
+      prismarine_brick_slab:
+        material: PRISMARINE_BRICK_SLAB
+        buy: 11.6
+        sell: 2.9
+      dark_prismarine:
+        material: DARK_PRISMARINE
+        buy: 20.8
+        sell: 5.2
+      dark_prismarine_stairs:
+        material: DARK_PRISMARINE_STAIRS
+        buy: 22
+        sell: 5.5
+      dark_prismarine_slab:
+        material: DARK_PRISMARINE_SLAB
+        buy: 10.8
+        sell: 2.7
