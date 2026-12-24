@@ -1,5 +1,6 @@
 .env
 *.env
+docker-compose.override.yml
 playit/playit.token
 playit/secret.key
 backups/
