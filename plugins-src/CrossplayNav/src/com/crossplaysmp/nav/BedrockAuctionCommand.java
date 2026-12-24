@@ -236,7 +236,7 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
 
         if (normalizedQuery != null) {
             form.button("\u00A7cClear Search (" + normalizedQuery + ")",
-                    FormImage.Type.PATH, "textures/items/barrier");
+                    FormImage.Type.PATH, "textures/blocks/barrier");
             actions.add(() -> openBrowseForm(player, filter, null, 1));
         }
 
@@ -362,7 +362,7 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
         }
 
         if (isOwner) {
-            form.button("\u00A7cCancel & Reclaim Listing", FormImage.Type.PATH, "textures/items/barrier");
+            form.button("\u00A7cCancel & Reclaim Listing", FormImage.Type.PATH, "textures/blocks/barrier");
             actions.add(() -> {
                 AuctionManager.ReclaimResult res = am.reclaimOwnListing(player, entryId);
                 sendReclaimFeedback(player, res);

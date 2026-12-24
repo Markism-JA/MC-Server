@@ -106,7 +106,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
 
         if (hasActive) {
             form.button("\u00A7c\u00A7lStop Active GPS\n\u00A77Clear current arrow",
-                    FormImage.Type.PATH, "textures/items/barrier");
+                    FormImage.Type.PATH, "textures/blocks/barrier");
             actions.add(() -> {
                 jwp.getNavigationManager().removeActiveWaypoint(player);
                 player.sendMessage("\u00A7eGPS navigation stopped.");
@@ -249,7 +249,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                 .button("\u00A7e\u00A7lTeleport Here\n\u00A77" + subCost,
                         FormImage.Type.PATH, "textures/items/ender_pearl")
                 .button("\u00A7cDelete Waypoint\n\u00A77Remove this spot",
-                        FormImage.Type.PATH, "textures/items/barrier")
+                        FormImage.Type.PATH, "textures/blocks/barrier")
                 .button("\u00A7e\u00A7l< Back to Waypoints",
                         FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> {
@@ -279,7 +279,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         SimpleForm.Builder form = SimpleForm.builder()
                 .title("\u00A7c\u00A7lDelete Waypoint")
                 .content("\u00A77Delete waypoint '\u00A7f" + cleanName + "\u00A77'?\n\u00A78This cannot be undone.")
-                .button("\u00A7c\u00A7lYes, Delete", FormImage.Type.PATH, "textures/items/barrier")
+                .button("\u00A7c\u00A7lYes, Delete", FormImage.Type.PATH, "textures/blocks/barrier")
                 .button("\u00A7e< Cancel", FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (!player.isOnline()) {

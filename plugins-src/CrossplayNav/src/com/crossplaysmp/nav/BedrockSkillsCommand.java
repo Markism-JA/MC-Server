@@ -434,7 +434,7 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
             case "ENCHANTING" -> "textures/blocks/enchanting_table_side";
             case "SORCERY" -> "textures/items/blaze_powder";
             case "HEALING" -> "textures/items/potion_bottle_splash";
-            case "FORGING" -> "textures/blocks/anvil_top_damaged_0";
+            case "FORGING" -> "textures/blocks/anvil_base";
             default -> "textures/items/nether_star";
         };
     }

@@ -199,7 +199,7 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
         actions.add(() -> openBaitShopForm(player));
 
         form.button("\u00A7d\u00A7lApply Bait to Rod\n\u00A77Attach bait on mobile",
-                FormImage.Type.PATH, "textures/items/fishing_rod_cast");
+                FormImage.Type.PATH, "textures/items/fishing_rod_uncast");
         actions.add(() -> openApplyBaitForm(player));
 
         form.button("\u00A7fCustom Fishing: " + (fishOn ? "\u00A7aON" : "\u00A7cOFF") + "\n\u00A77Tap to toggle",

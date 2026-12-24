@@ -197,7 +197,7 @@ public final class BedrockHomesCommand implements CommandExecutor, Listener {
                 .button("\u00A76Move Home Here\n\u00A77Update to current spot",
                         FormImage.Type.PATH, "textures/items/bed_red")
                 .button("\u00A7cDelete Home\n\u00A77Remove this saved home",
-                        FormImage.Type.PATH, "textures/items/barrier")
+                        FormImage.Type.PATH, "textures/blocks/barrier")
                 .button("\u00A7e\u00A7l< Back to Homes",
                         FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
@@ -228,7 +228,7 @@ public final class BedrockHomesCommand implements CommandExecutor, Listener {
                 .content("\u00A77Are you sure you want to delete home \u00A7f'"
                         + BedrockTextUtil.cleanText(homeName) + "'\u00A77?\n\u00A77This cannot be undone.")
                 .button("\u00A7c\u00A7lYes, Delete '" + BedrockTextUtil.cleanText(homeName) + "'",
-                        FormImage.Type.PATH, "textures/items/barrier")
+                        FormImage.Type.PATH, "textures/blocks/barrier")
                 .button("\u00A7e< Cancel", FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (!player.isOnline()) {

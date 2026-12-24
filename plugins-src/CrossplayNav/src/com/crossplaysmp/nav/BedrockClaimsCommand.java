@@ -370,7 +370,7 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
                 .button("\u00A76\u00A7lUntrust a Player\n\u00A77Remove friend access",
                         FormImage.Type.PATH, "textures/items/paper")
                 .button("\u00A7c\u00A7lAbandon Claim\n\u00A77Delete & refund blocks",
-                        FormImage.Type.PATH, "textures/items/barrier")
+                        FormImage.Type.PATH, "textures/blocks/barrier")
                 .button("\u00A7e\u00A7l< Back to My Claims",
                         FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> {
@@ -477,7 +477,7 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
             String rawId = entry.getKey();
             String label = entry.getValue();
             form.button("\u00A7c" + label + "\n\u00A77Tap to remove",
-                    FormImage.Type.PATH, "textures/items/barrier");
+                    FormImage.Type.PATH, "textures/blocks/barrier");
             actions.add(() -> {
                 claim.dropPermission(rawId);
                 GriefPrevention.instance.dataStore.saveClaim(claim);
@@ -512,7 +512,7 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
                 .title("\u00A7c\u00A7lAbandon Claim #" + index)
                 .content("\u00A77Delete Claim #" + index + " (" + claim.getWidth() + "x" + claim.getHeight()
                         + ")?\n\u00A7aYour " + claim.getArea() + " claim blocks will be refunded.")
-                .button("\u00A7c\u00A7lYes, Abandon Claim", FormImage.Type.PATH, "textures/items/barrier")
+                .button("\u00A7c\u00A7lYes, Abandon Claim", FormImage.Type.PATH, "textures/blocks/barrier")
                 .button("\u00A7e< Cancel", FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (!player.isOnline() || !isGpReady()) {
