@@ -25,14 +25,13 @@ public final class BedrockGuideCommand implements CommandExecutor {
                     String.join("\n",
                             "§7Buy & sell items in the server shop,",
                             "§7drop items in the sell box, or trade",
-                            "§7with players via auctions & chest shops.",
+                            "§7with players via chest shops & trading.",
                             "§8- Server shop pays 25% of buy price",
                             "§8- Chest shop: Crouch + hit a chest",
                             "§8- Player trade: Crouch + tap player",
                             "",
                             "§eCommands:",
                             "§f/shop | /sellbox | /sellall",
-                            "§f/auctions (/ah sell <price>)",
                             "§f/quickshop | /trade | /balance | /pay"
                     )
             ),
@@ -106,7 +105,6 @@ public final class BedrockGuideCommand implements CommandExecutor {
                             "§7from the main hub ($25,000).",
                             "§a+ §f36-slot Backpack & 6-row Ender Chest",
                             "§a+ §f15 Homes & Free /homes, /tpa & /wtp",
-                            "§a+ §f10 Auction slots & 2% fee (vs. 5%)",
                             "§a+ §fGreen [VIP] tag in chat & tab list",
                             "",
                             "§eCommands:",

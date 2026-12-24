@@ -107,7 +107,7 @@ items:
     priority: 1
     display_name: '&a&lMarket'
     lore:
-      - '&7Shop, sell & auctions'
+      - '&7Shop, sell & trade'
     view_requirement:
       requirements:
         is_bedrock:
@@ -124,7 +124,7 @@ items:
     priority: 2
     display_name: '&a&lMarket'
     lore:
-      - '&7Shop, quick sell, auctions & top balances.'
+      - '&7Shop, quick sell, chest shops & top balances.'
       - ''
       - '&8/market &8• &e▸ Click to open'
     click_commands:
@@ -277,7 +277,6 @@ items:
       - '&a✓ &f36-slot Backpack & 15 Homes'
       - '&a✓ &fFree /home, /tpa & /wtp'
       - '&a✓ &f6-row Ender Chest, /workbench & /hat'
-      - '&a✓ &f10 /ah listings & 2% tax'
       - ''
       - '&8/workbench &8• &e▸ Click to open'
     view_requirement:
@@ -298,7 +297,6 @@ items:
       - '&a+ &f36-slot Backpack & 15 Homes'
       - '&a+ &fFree /home, /tpa & /wtp'
       - '&a+ &f6-row Ender Chest, /workbench & /hat'
-      - '&a+ &f10 /ah listings & 2% tax'
       - ''
       - '&a▸ Click to unlock ($25,000)'
     click_requirement:

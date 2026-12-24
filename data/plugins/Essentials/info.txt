@@ -1,7 +1,7 @@
 &r
 &b&lCrossplay SMP &8> &fPlayer Tutorials
 &7New here? Open &f/menu &7for a clickable hub, or pick a guide below:
-&e> &f/guide economy &8- &7Server shop, selling, auctions & chest shops
+&e> &f/guide economy &8- &7Server shop, selling, chest shops & trading
 &e> &f/guide nav &8- &7Homes, waypoints, 3D GPS & teleports
 &e> &f/guide claims &8- &7Protecting your base & locking chests
 &e> &f/guide rpg &8- &7Skills, daily quests, custom enchants & worlds
@@ -11,7 +11,6 @@
 &b&lTutorial &8> &aMarket & Economy
 &e> Server Shop: &7Buy or sell items with &f/shop&7, or drop items safely into &f/sellbox &8(pays 25% of buy price)&7.
 &e> Fast Selling: &7Use &f/sell hand &7or &f/sellall &7to sell straight from your inventory.
-&e> Auctions: &7Browse player listings in &f/auctions&7, or hold an item and run &f/ah sell <price> &8(5% fee)&7.
 &e> Chest Shops: &7Hold an item, &fShift + Left-click &7a chest, and type your price in chat &8(edit with /quickshop)&7.
 &e> Trading & Cash: &7Use &f/trade <player> &8(or Shift + Right-click them)&7, &f/balance&7, &f/balancetop &7& &f/pay&7.
 &8Tip: Open /market anytime for quick access to all economy menus.
@@ -58,13 +57,12 @@
 &7VIP is a permanent rank earned purely through gameplay - save &a$25,000 &7in-game cash and unlock it inside &f/menu&7!
 &e> Bigger Storage: &7Upgrades your &f/backpack &7from 18 to &f36 slots &7and expands your Ender Chest to &f6 rows (54 slots)&7.
 &e> Better Travel: &7Increases your limit from 8 to &f15 Homes &7and makes &f/homes&7, &f/tpa &7& &f/waypointtp &a100% free&7.
-&e> Auction Perks: &7List up to &f10 items &7at once &8(vs. 5) &7with a reduced &a2% &7listing fee &8(vs. 5%)&7.
 &e> Handy Commands: &7Open a portable crafting table anywhere with &f/workbench &7and wear held items with &f/hat&7.
 &e> Chat & Tab Tag: &7Stand out with a green &a[VIP] &7tag next to your name in chat and the player list.
 #mobile
 &r
 &b&lTutorial &8> &bMobile & Console Tips
-&e> Native Touch Menus: &7Core menus &8(/menu, /shop, /dq, /skills, /emf, /sellbox, /ah, /homes, /waypoints, /claims) &7open as clean touch Forms.
+&e> Native Touch Menus: &7Core menus &8(/menu, /shop, /dq, /skills, /emf, /sellbox, /homes, /waypoints, /claims) &7open as clean touch Forms.
 &e> Easy Popups: &7Incoming &f/tpa &7teleport requests and &f/trade &7offers appear as quick Accept / Deny popups on screen.
 &e> 3D GPS on Mobile: &f/wp &7and &f/nav &7show a glowing particle arrow + live ActionBar pointer right on screen!
 &e> Best Video Setting: &7Go to Minecraft &fSettings > Video > UI Profile > Classic &7for any remaining chest menus.

@@ -117,11 +117,6 @@ data/plugins/TAB/*
 data/plugins/AuraMobs/*
 !data/plugins/AuraMobs/config.yml
 
-!data/plugins/ModernAuction/
-data/plugins/ModernAuction/*
-!data/plugins/ModernAuction/config.yml
-!data/plugins/ModernAuction/auction.yml
-
 !data/plugins/SimpleBackpack/
 data/plugins/SimpleBackpack/*
 !data/plugins/SimpleBackpack/config.yml

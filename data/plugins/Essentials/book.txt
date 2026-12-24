@@ -51,32 +51,6 @@
 &0Quick-sell items
 &0from inventory.
 &r 
-&2&lAuctions
-&8&m-------------
-&r 
-&0Buy rare gear
-&0from players or
-&0sell your own
-&0items for cash!
-&r 
-&2/auctions &8(/ah)
-&0Open the player
-&0auction market.
-&r 
-&r 
-&2&lAuctions (2)
-&8&m-------------
-&r 
-&0&lHow to Sell:
-&0Hold an item in
-&0your hand, then
-&0run this command:
-&r 
-&2/ah sell <price>
-&r 
-&8Fee: 5% on sales
-&8Limit: 5 slots
-&r 
 &2&lPlayer Trade
 &8&m-------------
 &r 
@@ -539,11 +513,11 @@
 &2+ &0Free /homes,
 &0  /tpa & /wtp
 &r 
-&0&lPerks & Shop:
+&0&lBonus Commands:
 &2+ &0/workbench
 &2+ &0/hat
-&2+ &010 /ah slots
-&0  and 2% fee
+&r 
+&r 
 &r 
 &3&lMobile + Bedrock
 &8&m-------------

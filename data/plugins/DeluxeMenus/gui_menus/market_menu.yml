@@ -48,13 +48,14 @@ items:
       - 15
       - 16
       - 19
-      - 20
-      - 22
-      - 24
+      - 21
+      - 23
       - 25
       - 28
       - 29
+      - 30
       - 31
+      - 32
       - 33
       - 34
       - 37
@@ -66,10 +67,10 @@ items:
       - 43
     display_name: ' '
 
-  # Centered 2x2 Grid (Rows 3 & 4)
+  # Centered 3-item Row (Row 3)
   shop_bedrock:
     material: EMERALD
-    slot: 21
+    slot: 20
     priority: 1
     display_name: '&a&lShop'
     lore:
@@ -86,7 +87,7 @@ items:
 
   shop:
     material: EMERALD
-    slot: 21
+    slot: 20
     priority: 2
     display_name: '&a&lShop'
     lore:
@@ -98,7 +99,7 @@ items:
 
   sellgui_bedrock:
     material: HOPPER
-    slot: 23
+    slot: 22
     priority: 1
     display_name: '&6&lSell Box'
     lore:
@@ -115,7 +116,7 @@ items:
 
   sellgui:
     material: HOPPER
-    slot: 23
+    slot: 22
     priority: 2
     display_name: '&6&lSell Box'
     lore:
@@ -125,39 +126,9 @@ items:
     click_commands:
       - '[player] sellgui'
 
-  auction_bedrock:
-    material: GOLD_INGOT
-    slot: 30
-    priority: 1
-    display_name: '&e&lAuctions'
-    lore:
-      - '&7Player auctions (/ah)'
-    view_requirement:
-      requirements:
-        is_bedrock:
-          type: string equals
-          input: '%crossplay_is_bedrock%'
-          output: 'yes'
-    click_commands:
-      - '[close]'
-      - '[player] bah<delay=2>'
-
-  auction:
-    material: GOLD_INGOT
-    slot: 30
-    priority: 2
-    display_name: '&e&lAuctions'
-    lore:
-      - '&7Trade items with other players.'
-      - '&8List item: &f/ah sell <price>'
-      - ''
-      - '&8/ah &8• &e▸ Click to browse'
-    click_commands:
-      - '[player] ah'
-
   baltop_bedrock:
     material: SUNFLOWER
-    slot: 32
+    slot: 24
     priority: 1
     display_name: '&6&lRichest'
     lore:
@@ -174,7 +145,7 @@ items:
 
   baltop:
     material: SUNFLOWER
-    slot: 32
+    slot: 24
     priority: 2
     display_name: '&6&lRichest'
     lore:
@@ -234,7 +205,7 @@ items:
     priority: 1
     display_name: '&b&lMarket Guide'
     lore:
-      - '&7Shop, auctions & trade'
+      - '&7Shop, sell & trade'
     view_requirement:
       requirements:
         is_bedrock:
@@ -253,14 +224,13 @@ items:
     lore:
       - '&7Buy & sell items in the server shop,'
       - '&7drop items in the sell box, or trade'
-      - '&7with players via auctions & chest shops.'
+      - '&7with players via chest shops & trading.'
       - '&8• Server shop pays 25% of buy price'
       - '&8• Chest shop: Shift + Left-click a chest'
       - '&8• Player trade: Shift + Right-click player'
       - ''
       - '&eCommands:'
       - '&f/shop &8• &f/sellbox &8• &f/sellall'
-      - '&f/auctions &8(/ah sell <price>)'
       - '&f/quickshop &8• &f/trade &8• &f/balance &8• &f/pay'
       - ''
       - '&8/guide economy &8• &7Click to print in chat'

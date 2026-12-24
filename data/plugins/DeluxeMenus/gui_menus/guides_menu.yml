@@ -102,7 +102,7 @@ items:
     priority: 1
     display_name: '&e&lMarket'
     lore:
-      - '&7Shop, auctions & trade'
+      - '&7Shop, sell & trade'
     view_requirement:
       requirements:
         is_bedrock:
@@ -121,14 +121,13 @@ items:
     lore:
       - '&7Buy & sell items in the server shop,'
       - '&7drop items in the sell box, or trade'
-      - '&7with players via auctions & chest shops.'
+      - '&7with players via chest shops & trading.'
       - '&8• Server shop pays 25% of buy price'
       - '&8• Chest shop: Shift + Left-click a chest'
       - '&8• Player trade: Shift + Right-click player'
       - ''
       - '&eCommands:'
       - '&f/shop &8• &f/sellbox &8• &f/sellall'
-      - '&f/auctions &8(/ah sell <price>)'
       - '&f/quickshop &8• &f/trade &8• &f/balance &8• &f/pay'
       - ''
       - '&8/guide economy &8• &7Click to print in chat'
@@ -322,7 +321,6 @@ items:
       - '&7in-game cash from the main hub.'
       - '&a+ &f36-slot Backpack & 6-row Ender Chest'
       - '&a+ &f15 Homes & Free /homes, /tpa & /waypointtp'
-      - '&a+ &f10 Auction slots & 2% fee (vs. 5%)'
       - '&a+ &fGreen &a[VIP] &ftag in chat & tab list'
       - ''
       - '&eCommands:'

@@ -19,8 +19,6 @@ aliases:
   - economyshopgui:shop $1-
   sellbox:
   - economyshopgui:sellgui $1-
-  auctions:
-  - modernauction:ah $1-
   guide:
   - essentials:info $1-
   ce:

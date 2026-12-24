@@ -46,8 +46,7 @@ for pattern in \
   "${REPO_ROOT}/data/plugins/EconomyShopGUI-"*.jar \
   "${REPO_ROOT}/data/plugins/ODailyQuests-"*.jar \
   "${REPO_ROOT}/data/plugins/AuraSkills-"*.jar \
-  "${REPO_ROOT}/data/plugins/EvenMoreFish-"*.jar \
-  "${REPO_ROOT}/data/plugins/ModernAuction-"*.jar; do
+  "${REPO_ROOT}/data/plugins/EvenMoreFish-"*.jar; do
   for jar in ${pattern}; do
     if [ -f "${jar}" ]; then
       CP_JARS+=("${jar}")

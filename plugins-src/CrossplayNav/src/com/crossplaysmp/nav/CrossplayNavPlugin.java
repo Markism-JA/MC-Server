@@ -129,19 +129,6 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             sellboxHooked = true;
         }
 
-        boolean ahHooked = false;
-        if (getServer().getPluginManager().isPluginEnabled("ModernAuction")
-                && getServer().getPluginManager().isPluginEnabled("floodgate")) {
-            BedrockAuctionCommand bedrockAh = new BedrockAuctionCommand(this, economy);
-            PluginCommand bahCmd = getCommand("bah");
-            if (bahCmd != null) {
-                bahCmd.setExecutor(bedrockAh);
-            }
-            getServer().getPluginManager().registerEvents(bedrockAh, this);
-            getServer().getScheduler().runTaskLater(this, bedrockAh::logAuctionAudit, 20L);
-            ahHooked = true;
-        }
-
         boolean homesHooked = false;
         if (getServer().getPluginManager().isPluginEnabled("Essentials")
                 && getServer().getPluginManager().isPluginEnabled("floodgate")) {
@@ -247,7 +234,6 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 + (skillsHooked ? " + Bedrock /skills forms" : "")
                 + (fishingHooked ? " + Bedrock /emf forms" : "")
                 + (sellboxHooked ? " + Bedrock /sellbox forms" : "")
-                + (ahHooked ? " + Bedrock /ah forms" : "")
                 + (homesHooked ? " + Bedrock /homes forms" : "")
                 + (wpHooked ? " + Bedrock /wp forms" : "")
                 + (claimsHooked ? " + Bedrock /claims forms" : "") + ")");

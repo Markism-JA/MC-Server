@@ -70,10 +70,6 @@ DEFAULT_PERMS=(
   EconomyShopGUI.sellall
   EconomyShopGUI.sellall.hand
   EconomyShopGUI.sellgui
-  # ModernAuction (/ah)
-  modernauction.use
-  modernauction.sell
-  modernauction.orders
   # AuraSkills (/skills)
   auraskills.command.user
   auraskills.skill.*
@@ -174,8 +170,6 @@ VIP_PERMS=(
   essentials.nocommandcost.wtp
   purpur.enderchest.rows.six
   simplebackpack.size.36
-  modernauction.limit.vip
-  modernauction.tax.vip
 )
 
 for perm in "${VIP_PERMS[@]}"; do
@@ -190,7 +184,6 @@ MOD_PERMS=(
   coreprotect.restore
   quickshop.moderator
   bolt.mod
-  modernauction.admin.logs
   essentials.kick
   essentials.mute
   essentials.tempban

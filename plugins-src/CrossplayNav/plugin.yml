@@ -5,7 +5,7 @@ api-version: '1.21'
 author: CrossplaySMP
 description: Unified /wtp waypoint teleport, /nav coordinate GPS, and cohesive 5s teleport countdown UX.
 depend: [JWaypoints, Vault]
-softdepend: [Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, PlaceholderAPI, EconomyShopGUI, ODailyQuests, AuraSkills, EvenMoreFish, ModernAuction]
+softdepend: [Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, PlaceholderAPI, EconomyShopGUI, ODailyQuests, AuraSkills, EvenMoreFish]
 
 commands:
   wtp:
@@ -56,10 +56,6 @@ commands:
     description: Open the Bedrock-native Sell Box form
     usage: /bsellbox
     permission: crossplaynav.bsellbox
-  bah:
-    description: Open the Bedrock-native Auction House form
-    usage: /bah
-    permission: crossplaynav.bah
   bhomes:
     description: Open the Bedrock-native Homes form
     usage: /bhomes
@@ -106,9 +102,6 @@ permissions:
     default: true
   crossplaynav.bsellbox:
     description: Allow using the Bedrock-native Sell Box form
-    default: true
-  crossplaynav.bah:
-    description: Allow using the Bedrock-native Auction House form
     default: true
   crossplaynav.bhomes:
     description: Allow using the Bedrock-native Homes form
