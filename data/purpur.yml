@@ -278,7 +278,7 @@ world-settings:
         allow-mob-spawns: true
         allow-snow-formation: true
       lava:
-        infinite-required-sources: 2
+        infinite-required-sources: 0
         speed:
           nether: 10
           not-nether: 30
