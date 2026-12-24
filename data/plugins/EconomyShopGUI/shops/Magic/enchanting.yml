@@ -5,196 +5,196 @@ pages:
         material: ENCHANTED_BOOK
         displayname: '&dAqua Affinity'
         buy: 160
-        sell: 40
+        sell: -1
         enchantments:
         - WATER_WORKER:1
       damage_arthropods:
         material: ENCHANTED_BOOK
         displayname: '&dBane of Arthropods V'
         buy: 1944.81
-        sell: 486.21
+        sell: -1
         enchantments:
         - DAMAGE_ARTHROPODS:5
       binding_curse:
         material: ENCHANTED_BOOK
         displayname: '&cCurse of Binding'
         buy: 200
-        sell: 50
+        sell: -1
         enchantments:
         - BINDING_CURSE:1
       breach:
         material: ENCHANTED_BOOK
         displayname: '&dBreach IV'
         buy: 1852.2
-        sell: 463.05
+        sell: -1
         enchantments:
         - BREACH:4
       protection_explosions:
         material: ENCHANTED_BOOK
         displayname: '&dBlast Protection IV'
         buy: 1481.76
-        sell: 370.44
+        sell: -1
         enchantments:
         - PROTECTION_EXPLOSIONS:4
       channeling:
         material: ENCHANTED_BOOK
         displayname: '&dChanneling'
         buy: 200
-        sell: 50
+        sell: -1
         enchantments:
         - CHANNELING:1
       density:
         material: ENCHANTED_BOOK
         displayname: '&dDensity V'
         buy: 3889.62
-        sell: 972.41
+        sell: -1
         enchantments:
         - DENSITY:5
       depth_strider:
         material: ENCHANTED_BOOK
         displayname: '&dDepth Strider III'
         buy: 705.6
-        sell: 176.4
+        sell: -1
         enchantments:
         - DEPTH_STRIDER:3
       dig_speed:
         material: ENCHANTED_BOOK
         displayname: '&dEfficiency V'
         buy: 972.41
-        sell: 243.11
+        sell: -1
         enchantments:
         - DIG_SPEED:5
       protection_fall:
         material: ENCHANTED_BOOK
         displayname: '&dFeather Falling IV'
         buy: 926.1
-        sell: 231.53
+        sell: -1
         enchantments:
         - PROTECTION_FALL:4
       fire_aspect:
         material: ENCHANTED_BOOK
         displayname: '&dFire Aspect II'
         buy: 336
-        sell: 84
+        sell: -1
         enchantments:
         - FIRE_ASPECT:2
       protection_fire:
         material: ENCHANTED_BOOK
         displayname: '&dFire Protection IV'
         buy: 926.1
-        sell: 231.53
+        sell: -1
         enchantments:
         - PROTECTION_FIRE:4
       arrow_fire:
         material: ENCHANTED_BOOK
         displayname: '&dFlame'
         buy: 160
-        sell: 40
+        sell: -1
         enchantments:
         - ARROW_FIRE:1
       loot_bonus_blocks:
         material: ENCHANTED_BOOK
         displayname: '&dFortune III'
         buy: 705.6
-        sell: 176.4
+        sell: -1
         enchantments:
         - LOOT_BONUS_BLOCKS:3
       frost_walker:
         material: ENCHANTED_BOOK
         displayname: '&dFrost Walker II'
         buy: 336
-        sell: 84
+        sell: -1
         enchantments:
         - FROST_WALKER:2
       impaling:
         material: ENCHANTED_BOOK
         displayname: '&dImpaling V'
         buy: 3111.7
-        sell: 777.93
+        sell: -1
         enchantments:
         - IMPALING:5
       arrow_infinite:
         material: ENCHANTED_BOOK
         displayname: '&dInfinity'
         buy: 200
-        sell: 50
+        sell: -1
         enchantments:
         - ARROW_INFINITE:1
       knockback:
         material: ENCHANTED_BOOK
         displayname: '&dKnockback II'
         buy: 210
-        sell: 52.5
+        sell: -1
         enchantments:
         - KNOCKBACK:2
       loot_bonus_mobs:
         material: ENCHANTED_BOOK
         displayname: '&dLooting III'
         buy: 705.6
-        sell: 176.4
+        sell: -1
         enchantments:
         - LOOT_BONUS_MOBS:3
       loyalty:
         material: ENCHANTED_BOOK
         displayname: '&dLoyalty III'
         buy: 441
-        sell: 110.25
+        sell: -1
         enchantments:
         - LOYALTY:3
       luck:
         material: ENCHANTED_BOOK
         displayname: '&dLuck of the Sea III'
         buy: 705.6
-        sell: 176.4
+        sell: -1
         enchantments:
         - LUCK:3
       lure:
         material: ENCHANTED_BOOK
         displayname: '&dLure III'
         buy: 705.6
-        sell: 176.4
+        sell: -1
         enchantments:
         - LURE:3
       mending:
         material: ENCHANTED_BOOK
         displayname: '&dMending'
         buy: 160
-        sell: 40
+        sell: -1
         enchantments:
         - MENDING:1
       multishot:
         material: ENCHANTED_BOOK
         displayname: '&dMultishot'
         buy: 160
-        sell: 40
+        sell: -1
         enchantments:
         - MULTISHOT:1
       piercing:
         material: ENCHANTED_BOOK
         displayname: '&dPiercing IV'
         buy: 463.05
-        sell: 115.77
+        sell: -1
         enchantments:
         - PIERCING:4
       arrow_damage:
         material: ENCHANTED_BOOK
         displayname: '&dPower V'
         buy: 972.41
-        sell: 243.11
+        sell: -1
         enchantments:
         - ARROW_DAMAGE:5
       protection_projectile:
         material: ENCHANTED_BOOK
         displayname: '&dProjectile Protection IV'
         buy: 926.1
-        sell: 231.53
+        sell: -1
         enchantments:
         - PROTECTION_PROJECTILE:4
       protection_environmental:
         material: ENCHANTED_BOOK
         displayname: '&dProtection IV'
         buy: 463.05
-        sell: 115.77
+        sell: -1
         enchantments:
         - PROTECTION_ENVIRONMENTAL:4
   page2:
@@ -203,104 +203,104 @@ pages:
         material: ENCHANTED_BOOK
         displayname: '&dPunch II'
         buy: 336
-        sell: 84
+        sell: -1
         enchantments:
         - ARROW_KNOCKBACK:2
       quick_charge:
         material: ENCHANTED_BOOK
         displayname: '&dQuick Charge III'
         buy: 441
-        sell: 110.25
+        sell: -1
         enchantments:
         - QUICK_CHARGE:3
       oxygen:
         material: ENCHANTED_BOOK
         displayname: '&dRespiration III'
         buy: 705.6
-        sell: 176.4
+        sell: -1
         enchantments:
         - OXYGEN:3
       riptide:
         material: ENCHANTED_BOOK
         displayname: '&dRiptide III'
         buy: 705.6
-        sell: 176.4
+        sell: -1
         enchantments:
         - RIPTIDE:3
       damage_all:
         material: ENCHANTED_BOOK
         displayname: '&dSharpness V'
         buy: 972.41
-        sell: 243.11
+        sell: -1
         enchantments:
         - DAMAGE_ALL:5
       silk_touch:
         material: ENCHANTED_BOOK
         displayname: '&dSilk Touch'
         buy: 200
-        sell: 50
+        sell: -1
         enchantments:
         - SILK_TOUCH:1
       damage_undead:
         material: ENCHANTED_BOOK
         displayname: '&dSmite V'
         buy: 1944.81
-        sell: 486.21
+        sell: -1
         enchantments:
         - DAMAGE_UNDEAD:5
       soul_speed:
         material: ENCHANTED_BOOK
         displayname: '&dSoul Speed III'
         buy: 1102.5
-        sell: 275.63
+        sell: -1
         enchantments:
         - SOUL_SPEED:3
       sweeping_edge:
         material: ENCHANTED_BOOK
         displayname: '&dSweeping Edge III'
         buy: 705.6
-        sell: 176.4
+        sell: -1
         enchantments:
         - SWEEPING_EDGE:3
       swift_sneak:
         material: ENCHANTED_BOOK
         displayname: '&dSwift Sneak III'
         buy: 275.63
-        sell: 68.91
+        sell: -1
         enchantments:
         - SWIFT_SNEAK:3
       thorns:
         material: ENCHANTED_BOOK
         displayname: '&dThorns III'
         buy: 882
-        sell: 220.5
+        sell: -1
         enchantments:
         - THORNS:3
       durability:
         material: ENCHANTED_BOOK
         displayname: '&dUnbreaking III'
         buy: 441
-        sell: 110.25
+        sell: -1
         enchantments:
         - DURABILITY:3
       vanishing_curse:
         material: ENCHANTED_BOOK
         displayname: '&cCurse of Vanishing'
         buy: 200
-        sell: 50
+        sell: -1
         enchantments:
         - VANISHING_CURSE:1
       wind_burst:
         material: ENCHANTED_BOOK
         displayname: '&dWind Burst III'
         buy: 24255
-        sell: 6063.75
+        sell: -1
         enchantments:
         - WIND_BURST:3
       lunge:
         material: ENCHANTED_BOOK
         displayname: '&dLunge III'
         buy: 18020
-        sell: 4450
+        sell: -1
         enchantments:
           - LUNGE:3

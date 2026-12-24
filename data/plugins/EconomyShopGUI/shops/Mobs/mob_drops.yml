@@ -88,8 +88,8 @@ pages:
         stack-size: 4
       scute:
         material: SCUTE
-        buy: 530
-        sell: 132.5
+        buy: 40.0
+        sell: 5.0
       armadillo_scute:
         material: ARMADILLO_SCUTE
         buy: 16

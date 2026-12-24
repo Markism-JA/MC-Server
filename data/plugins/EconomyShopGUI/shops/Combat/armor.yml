@@ -64,22 +64,22 @@ pages:
       iron_helmet:
         material: IRON_HELMET
         buy: 28.95
-        sell: 7.24
+        sell: 2.5
         slot: 14
       iron_chestplate:
         material: IRON_CHESTPLATE
         buy: 46.31
-        sell: 11.58
+        sell: 4.0
         slot: 23
       iron_leggings:
         material: IRON_LEGGINGS
         buy: 40.52
-        sell: 10.13
+        sell: 3.5
         slot: 32
       iron_boots:
         material: IRON_BOOTS
         buy: 23.16
-        sell: 5.79
+        sell: 2.0
         slot: 41
       golden_helmet:
         material: GOLDEN_HELMET
@@ -104,22 +104,22 @@ pages:
       diamond_helmet:
         material: DIAMOND_HELMET
         buy: 275.63
-        sell: 68.91
+        sell: 12.0
         slot: 16
       diamond_chestplate:
         material: DIAMOND_CHESTPLATE
         buy: 441
-        sell: 110.25
+        sell: 18.0
         slot: 25
       diamond_leggings:
         material: DIAMOND_LEGGINGS
         buy: 385.88
-        sell: 96.47
+        sell: 16.0
         slot: 34
       diamond_boots:
         material: DIAMOND_BOOTS
         buy: 220.5
-        sell: 55.13
+        sell: 10.0
         slot: 43
       netherite_helmet:
         material: NETHERITE_HELMET
@@ -145,8 +145,8 @@ pages:
     items:
       leather_horse_armor:
         material: LEATHER_HORSE_ARMOR
-        buy: 85
-        sell: 21.25
+        buy: 45.0
+        sell: 2.5
       copper_horse_armor:
         material: COPPER_HORSE_ARMOR
         buy: 75
@@ -173,8 +173,8 @@ pages:
         sell: 6.0
       turtle_helmet:
         material: TURTLE_HELMET
-        buy: 2782.5
-        sell: 695.63
+        buy: 200.0
+        sell: 25.0
       copper_nautilus_armor:
         material: COPPER_NAUTILUS_ARMOR
         buy: 125

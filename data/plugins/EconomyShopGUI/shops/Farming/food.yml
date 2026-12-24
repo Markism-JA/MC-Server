@@ -3,13 +3,13 @@ pages:
     items:
       cookie:
         material: COOKIE
-        buy: 33.6
-        sell: 8.48
+        buy: 8.0
+        sell: 2.08
         stack-size: 16
       bread:
         material: BREAD
-        buy: 252
-        sell: 63.04
+        buy: 64.0
+        sell: 6.4
         stack-size: 16
       baked_potato:
         material: BAKED_POTATO
@@ -29,22 +29,22 @@ pages:
       cooked_porkchop:
         material: COOKED_PORKCHOP
         buy: 50.4
-        sell: 12.64
+        sell: 4.0
         stack-size: 8
       cooked_chicken:
         material: COOKED_CHICKEN
         buy: 50.4
-        sell: 12.64
+        sell: 2.4
         stack-size: 8
       cooked_cod:
         material: COOKED_COD
         buy: 50.4
-        sell: 12.64
+        sell: 3.2
         stack-size: 8
       cooked_salmon:
         material: COOKED_SALMON
         buy: 50.4
-        sell: 12.64
+        sell: 3.2
         stack-size: 8
       cooked_rabbit:
         material: COOKED_RABBIT
@@ -53,18 +53,18 @@ pages:
         stack-size: 4
       apple:
         material: APPLE
-        buy: 40
-        sell: 10
+        buy: 12.0
+        sell: 2.4
         stack-size: 4
       pumpkin_pie:
         material: PUMPKIN_PIE
         buy: 16
-        sell: 4
+        sell: 2.4
         stack-size: 4
       golden_carrot:
         material: GOLDEN_CARROT
         buy: 48.8
-        sell: 12.2
+        sell: 3.6
         stack-size: 4
       golden_apple:
         material: GOLDEN_APPLE
@@ -121,8 +121,8 @@ pages:
       rabbit_stew:
         material: RABBIT_STEW
         buy: 20.39
-        sell: 5.1
+        sell: 2.5
       cake:
         material: CAKE
-        buy: 79.32
-        sell: 19.83
+        buy: 25.0
+        sell: 2.5

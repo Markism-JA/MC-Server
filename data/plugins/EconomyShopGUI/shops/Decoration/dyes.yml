@@ -43,8 +43,8 @@ pages:
         stack-size: 4
       lime_dye:
         material: LIME_DYE
-        buy: 25.2
-        sell: 4.32
+        buy: 4.2
+        sell: 1.08
         stack-size: 4
       green_dye:
         material: GREEN_DYE

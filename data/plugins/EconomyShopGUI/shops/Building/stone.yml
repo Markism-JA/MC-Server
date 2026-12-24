@@ -35,16 +35,16 @@ pages:
         sell: 0.09
       mossy_cobblestone:
         material: MOSSY_COBBLESTONE
-        buy: 7.57
-        sell: 1.52
+        buy: 1.6
+        sell: 0.35
       mossy_cobblestone_stairs:
         material: MOSSY_COBBLESTONE_STAIRS
-        buy: 7.97
-        sell: 1.62
+        buy: 1.7
+        sell: 0.35
       mossy_cobblestone_slab:
         material: MOSSY_COBBLESTONE_SLAB
-        buy: 3.74
-        sell: 0.56
+        buy: 0.85
+        sell: 0.18
       stone_bricks:
         material: STONE_BRICKS
         buy: 0.75
@@ -59,16 +59,16 @@ pages:
         sell: 0.1
       mossy_stone_bricks:
         material: MOSSY_STONE_BRICKS
-        buy: 7.64
-        sell: 1.54
+        buy: 1.7
+        sell: 0.38
       mossy_stone_brick_stairs:
         material: MOSSY_STONE_BRICK_STAIRS
-        buy: 8.05
-        sell: 1.64
+        buy: 1.8
+        sell: 0.38
       mossy_stone_brick_slab:
         material: MOSSY_STONE_BRICK_SLAB
-        buy: 0.4
-        sell: 0.1
+        buy: 0.9
+        sell: 0.19
       cracked_stone_bricks:
         material: CRACKED_STONE_BRICKS
         buy: 0.79
@@ -365,13 +365,13 @@ pages:
         sell: 0.5
       bricks:
         material: BRICKS
-        buy: 6.6
-        sell: 1.65
+        buy: 2.0
+        sell: 0.25
       brick_stairs:
         material: BRICK_STAIRS
-        buy: 7
-        sell: 1.75
+        buy: 2.1
+        sell: 0.25
       brick_slab:
         material: BRICK_SLAB
-        buy: 3.4
-        sell: 0.85
+        buy: 1.05
+        sell: 0.12

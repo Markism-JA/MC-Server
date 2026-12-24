@@ -285,8 +285,8 @@ pages:
         sell: 0.99
       lectern:
         material: LECTERN
-        buy: 127.51
-        sell: 31.88
+        buy: 20.0
+        sell: 3.0
       loom:
         material: LOOM
         buy: 17.02
@@ -361,8 +361,8 @@ pages:
         sell: 0.87
       black_banner:
         material: BLACK_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
   page3:
     items:
       black_bed:
@@ -379,8 +379,8 @@ pages:
         sell: 0.2
       blue_banner:
         material: BLUE_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       blue_bed:
         material: BLUE_BED
         buy: 28
@@ -403,16 +403,16 @@ pages:
         sell: 0.22
       brick:
         material: BRICK
-        buy: 1.6
-        sell: 0.4
+        buy: 0.6
+        sell: 0.06
       brick_wall:
         material: BRICK_WALL
-        buy: 7
-        sell: 1.75
+        buy: 2.1
+        sell: 0.25
       brown_banner:
         material: BROWN_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       brown_bed:
         material: BROWN_BED
         buy: 28
@@ -451,8 +451,8 @@ pages:
         sell: 0.18
       conduit:
         material: CONDUIT
-        buy: 2090.82
-        sell: 522.71
+        buy: 1200.0
+        sell: 250.0
       copper_door:
         material: COPPER_DOOR
         buy: 2
@@ -515,8 +515,8 @@ pages:
         sell: 0.21
       cyan_banner:
         material: CYAN_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       cyan_bed:
         material: CYAN_BED
         buy: 28
@@ -681,8 +681,8 @@ pages:
         sell: 0.1
       gray_banner:
         material: GRAY_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       gray_bed:
         material: GRAY_BED
         buy: 28
@@ -693,8 +693,8 @@ pages:
         sell: 1.4
       green_banner:
         material: GREEN_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       green_bed:
         material: GREEN_BED
         buy: 28
@@ -751,8 +751,8 @@ pages:
         sell: 1.75
       light_blue_banner:
         material: LIGHT_BLUE_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       light_blue_bed:
         material: LIGHT_BLUE_BED
         buy: 28
@@ -763,8 +763,8 @@ pages:
         sell: 1.4
       light_gray_banner:
         material: LIGHT_GRAY_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       light_gray_bed:
         material: LIGHT_GRAY_BED
         buy: 28
@@ -775,8 +775,8 @@ pages:
         sell: 1.4
       lime_banner:
         material: LIME_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       lime_bed:
         material: LIME_BED
         buy: 28
@@ -787,8 +787,8 @@ pages:
         sell: 1.4
       magenta_banner:
         material: MAGENTA_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       magenta_bed:
         material: MAGENTA_BED
         buy: 28
@@ -807,12 +807,12 @@ pages:
         sell: 0.18
       mossy_cobblestone_wall:
         material: MOSSY_COBBLESTONE_WALL
-        buy: 7.72
-        sell: 1.52
+        buy: 1.7
+        sell: 0.35
       mossy_stone_brick_wall:
         material: MOSSY_STONE_BRICK_WALL
-        buy: 7.75
-        sell: 1.54
+        buy: 1.8
+        sell: 0.38
       mushroom_stem:
         material: MUSHROOM_STEM
         buy: 0.4
@@ -851,12 +851,12 @@ pages:
         sell: 0.58
       ominous_trial_key:
         material: OMINOUS_TRIAL_KEY
-        buy: 15000
-        sell: 3750
+        buy: 1500.0
+        sell: 150.0
       orange_banner:
         material: ORANGE_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       orange_bed:
         material: ORANGE_BED
         buy: 28
@@ -903,8 +903,8 @@ pages:
         sell: 150
       pink_banner:
         material: PINK_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       pink_bed:
         material: PINK_BED
         buy: 28
@@ -977,8 +977,8 @@ pages:
         sell: 1.5
       purple_banner:
         material: PURPLE_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       purple_bed:
         material: PURPLE_BED
         buy: 28
@@ -1013,8 +1013,8 @@ pages:
         sell: 12.41
       red_banner:
         material: RED_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       red_carpet:
         material: RED_CARPET
         buy: 5.6
@@ -1155,8 +1155,8 @@ pages:
         sell: 3.43
       trial_key:
         material: TRIAL_KEY
-        buy: 10000
-        sell: 2500
+        buy: 800.0
+        sell: 80.0
       tropical_fish:
         material: TROPICAL_FISH
         buy: 6
@@ -1313,8 +1313,8 @@ pages:
         sell: 125
       white_banner:
         material: WHITE_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       white_bed:
         material: WHITE_BED
         buy: 28
@@ -1325,8 +1325,8 @@ pages:
         sell: 1.4
       yellow_banner:
         material: YELLOW_BANNER
-        buy: 50
-        sell: 12.5
+        buy: 16.0
+        sell: 2.5
       yellow_bed:
         material: YELLOW_BED
         buy: 28

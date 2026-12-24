@@ -586,39 +586,39 @@ pages:
       quartz_block:
         material: QUARTZ_BLOCK
         buy: 14
-        sell: 3.5
+        sell: 2.5
       quartz_stairs:
         material: QUARTZ_STAIRS
         buy: 14.8
-        sell: 3.7
+        sell: 2.5
       quartz_slab:
         material: QUARTZ_SLAB
         buy: 7.4
-        sell: 1.85
+        sell: 1.25
       quartz_bricks:
         material: QUARTZ_BRICKS
         buy: 14.8
-        sell: 3.7
+        sell: 2.5
       chiseled_quartz_block:
         material: CHISELED_QUARTZ_BLOCK
         buy: 14.8
-        sell: 3.7
+        sell: 2.5
       quartz_pillar:
         material: QUARTZ_PILLAR
         buy: 14.8
-        sell: 3.7
+        sell: 2.5
       smooth_quartz:
         material: SMOOTH_QUARTZ
         buy: 14.8
-        sell: 3.7
+        sell: 2.5
       smooth_quartz_stairs:
         material: SMOOTH_QUARTZ_STAIRS
         buy: 14.8
-        sell: 3.7
+        sell: 2.5
       smooth_quartz_slab:
         material: SMOOTH_QUARTZ_SLAB
         buy: 7.4
-        sell: 1.85
+        sell: 1.25
       purpur_pillar:
         material: PURPUR_PILLAR
         buy: 3.48
@@ -653,8 +653,8 @@ pages:
         sell: 0.75
       bookshelf:
         material: BOOKSHELF
-        buy: 44
-        sell: 11
+        buy: 16.0
+        sell: 2.5
       jack_o_lantern:
         material: JACK_O_LANTERN
         buy: 4

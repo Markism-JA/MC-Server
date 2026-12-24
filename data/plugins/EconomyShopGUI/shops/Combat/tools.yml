@@ -24,7 +24,7 @@ pages:
       diamond_pickaxe:
         material: DIAMOND_PICKAXE
         buy: 166.6
-        sell: 41.65
+        sell: 10.0
       netherite_pickaxe:
         material: NETHERITE_PICKAXE
         buy: 2660.92
@@ -52,7 +52,7 @@ pages:
       diamond_axe:
         material: DIAMOND_AXE
         buy: 166.6
-        sell: 41.65
+        sell: 10.0
       netherite_axe:
         material: NETHERITE_AXE
         buy: 2660.92
@@ -80,7 +80,7 @@ pages:
       diamond_shovel:
         material: DIAMOND_SHOVEL
         buy: 56.35
-        sell: 14.09
+        sell: 6.0
       netherite_shovel:
         material: NETHERITE_SHOVEL
         buy: 2545.16
@@ -108,7 +108,7 @@ pages:
       diamond_hoe:
         material: DIAMOND_HOE
         buy: 111.47
-        sell: 27.87
+        sell: 8.0
       netherite_hoe:
         material: NETHERITE_HOE
         buy: 2603.04

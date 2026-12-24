@@ -19,8 +19,8 @@ pages:
         sell: 217.05
       scute:
         material: SCUTE
-        buy: 530
-        sell: 132.5
+        buy: 40.0
+        sell: 5.0
       water_bucket:
         material: WATER_BUCKET
         buy: 18.34
@@ -105,8 +105,8 @@ pages:
         sell: 0.54
       saddle:
         material: SADDLE
-        buy: 60
-        sell: 15
+        buy: 40.0
+        sell: 2.5
       nether_star:
         material: NETHER_STAR
         buy: 1400
@@ -200,16 +200,16 @@ pages:
         sell: 137.82
       nautilus_shell:
         material: NAUTILUS_SHELL
-        buy: 180
-        sell: 45
+        buy: 60.0
+        sell: 12.0
       echo_shard:
         material: ECHO_SHARD
         buy: 100
         sell: 25
       bell:
         material: BELL
-        buy: 1000
-        sell: 250
+        buy: 200.0
+        sell: 2.0
       brush:
         material: BRUSH
         buy: 7.88
