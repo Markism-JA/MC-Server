@@ -67,4 +67,5 @@
 &e> 3D GPS on Mobile: &f/wp &7and &f/nav &7show a glowing particle arrow + live ActionBar pointer right on screen!
 &e> Best Video Setting: &7Go to Minecraft &fSettings > Video > UI Profile > Classic &7for any remaining chest menus.
 &e> Fast Selling on Touch: &7Hold an item and run &f/sell hand&7, or open &f/sellbox &7for 1-tap quick selling.
+&e> Quick Menu Item: &7Run &f/menuitem &7(or toggle in &f/tools&7) for a hotbar item that opens &f/menu&7 on tap.
 &8Need help anytime? Tap /menu or claim a handbook with /kit guide.

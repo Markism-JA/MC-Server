@@ -16,6 +16,16 @@ public final class QuestSummaryExpansion extends PlaceholderExpansion {
     private static final Pattern LEADING_MARKERS = Pattern.compile("^[|\\-\\s]+");
     private static final Pattern NON_ASCII = Pattern.compile("[^\\x20-\\x7E]");
 
+    private final MenuItemManager menuItemManager;
+
+    public QuestSummaryExpansion() {
+        this(null);
+    }
+
+    public QuestSummaryExpansion(MenuItemManager menuItemManager) {
+        this.menuItemManager = menuItemManager;
+    }
+
     @Override
     public String getIdentifier() {
         return "crossplay";
@@ -48,6 +58,12 @@ public final class QuestSummaryExpansion extends PlaceholderExpansion {
         String key = params.toLowerCase(Locale.ROOT);
         if (key.equals("is_bedrock")) {
             return isBedrockPlayer(player) ? "yes" : "no";
+        }
+        if (key.equals("menuitem")) {
+            return (menuItemManager != null && menuItemManager.isEnabled(player)) ? "&aON" : "&cOFF";
+        }
+        if (key.equals("menuitem_plain")) {
+            return (menuItemManager != null && menuItemManager.isEnabled(player)) ? "ON" : "OFF";
         }
         int slotIndex = switch (key) {
             case "quest_header" -> -1;

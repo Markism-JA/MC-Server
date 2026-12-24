@@ -194,7 +194,7 @@ items:
     priority: 1
     display_name: '&6&lTools'
     lore:
-      - '&7Backpack & graves'
+      - '&7Backpack, graves & item'
     view_requirement:
       requirements:
         is_bedrock:
@@ -211,7 +211,7 @@ items:
     priority: 2
     display_name: '&6&lTools'
     lore:
-      - '&7Backpack and death graves.'
+      - '&7Backpack, death graves & quick menu item.'
       - ''
       - '&8/tools &8• &e▸ Click to open'
     click_commands:

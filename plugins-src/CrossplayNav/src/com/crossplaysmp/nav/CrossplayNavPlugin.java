@@ -171,9 +171,17 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             essHooked = true;
         }
 
+        MenuItemManager menuItemManager = new MenuItemManager(this);
+        PluginCommand menuItemCmd = getCommand("menuitem");
+        if (menuItemCmd != null) {
+            menuItemCmd.setExecutor(menuItemManager);
+            menuItemCmd.setTabCompleter(menuItemManager);
+        }
+        getServer().getPluginManager().registerEvents(menuItemManager, this);
+
         boolean papiHooked = false;
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
-            this.questSummaryExpansion = new QuestSummaryExpansion();
+            this.questSummaryExpansion = new QuestSummaryExpansion(menuItemManager);
             papiHooked = this.questSummaryExpansion.register();
         }
 
@@ -236,7 +244,8 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 + (sellboxHooked ? " + Bedrock /sellbox forms" : "")
                 + (homesHooked ? " + Bedrock /homes forms" : "")
                 + (wpHooked ? " + Bedrock /wp forms" : "")
-                + (claimsHooked ? " + Bedrock /claims forms" : "") + ")");
+                + (claimsHooked ? " + Bedrock /claims forms" : "")
+                + " + /menuitem" + ")");
     }
 
     @Override

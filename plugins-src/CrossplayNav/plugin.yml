@@ -68,6 +68,11 @@ commands:
     description: Open the Bedrock-native Land Claims form
     usage: /bclaims
     permission: crossplaynav.bclaims
+  menuitem:
+    description: Toggle the hotbar Server Menu quick-access item
+    aliases: [hubitem]
+    usage: /menuitem [on|off]
+    permission: crossplaynav.menuitem
 
 permissions:
   crossplaynav.wtp:
@@ -111,6 +116,9 @@ permissions:
     default: true
   crossplaynav.bclaims:
     description: Allow using the Bedrock-native Land Claims form
+    default: true
+  crossplaynav.menuitem:
+    description: Allow toggling the hotbar Server Menu item
     default: true
   crossplaynav.wtp.bypasscooldown:
     description: Bypass /wtp 30s cooldown

@@ -122,7 +122,7 @@ public final class BedrockGuideCommand implements CommandExecutor {
                             "§fUI Profile > Classic (fixes chest GUIs)",
                             "",
                             "§eQuick Commands:",
-                            "§f/menu | /sell hand | /sellbox"
+                            "§f/menu | /menuitem | /sell hand | /sellbox"
                     )
             )
     );
