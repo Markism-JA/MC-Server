@@ -141,9 +141,11 @@ public final class BedrockRanksCommand implements CommandExecutor, Listener {
                 requiredLabel = null;
                 accentBtn = "\u00A72";
                 perks = List.of(
-                        "\u00A7a+ \u00A7f15 Homes & 27-slot Backpack",
+                        "\u00A7a+ \u00A7f3 Homes & 27-slot Backpack",
                         "\u00A7a+ \u00A7f4-row Ender Chest (36 slots)",
                         "\u00A7a+ \u00A7fFree /home & /tpa teleports",
+                        "\u00A7a+ \u00A7fClaim Flight (/claimfly)",
+                        "\u00A7a+ \u00A7f/wtp ($150+$0.25/m, 10m CD)",
                         "\u00A7a+ \u00A7f/hat & /disposal trash bin",
                         "\u00A7a+ \u00A7fExtra poses (/spin, /bellyflop, sit)",
                         "\u00A7a+ \u00A7f+250 Claim Blocks on unlock",
@@ -161,9 +163,13 @@ public final class BedrockRanksCommand implements CommandExecutor, Listener {
                 accentBtn = "\u00A75";
                 perks = List.of(
                         "\u00A7d+ \u00A7fEverything in [VIP], plus:",
-                        "\u00A7d+ \u00A7f22 Homes & 36-slot Backpack",
+                        "\u00A7d+ \u00A7f5 Homes & 36-slot Backpack",
                         "\u00A7d+ \u00A7f5-row Ender Chest (45 slots)",
-                        "\u00A7d+ \u00A7fFree /wtp & /back (all TP free!)",
+                        "\u00A7d+ \u00A7fFree /back | /wtp (max $500, 5m CD)",
+                        "\u00A7d+ \u00A7f7 portable workstations anywhere:",
+                        "  \u00A7b/workbench, /anvil, /grindstone,",
+                        "  \u00A7b/stonecutter, /loom, /smithingtable,",
+                        "  \u00A7b/cartographytable",
                         "\u00A7d+ \u00A7f/condense ingots & gems to blocks",
                         "\u00A7d+ \u00A7f/nick, colored chat & colored signs",
                         "\u00A7d+ \u00A7f+500 Claim Blocks on unlock",
@@ -181,14 +187,15 @@ public final class BedrockRanksCommand implements CommandExecutor, Listener {
                 accentBtn = "\u00A76";
                 perks = List.of(
                         "\u00A76+ \u00A7fEverything in [VIP+], plus:",
-                        "\u00A76+ \u00A7f30 Homes & 54-slot Backpack",
+                        "\u00A76+ \u00A7f10 Homes & 54-slot Backpack",
                         "\u00A76+ \u00A7f6-row Ender Chest (54 slots)",
-                        "\u00A76+ \u00A7fALL portable stations anywhere:",
-                        "  \u00A7b/workbench, /ec, /anvil, /grindstone,",
-                        "  \u00A7b/stonecutter, /loom, /smithingtable,",
-                        "  \u00A7b/cartographytable",
-                        "\u00A76+ \u00A7fZero TP cooldowns (5s warmup stays)",
-                        "\u00A76+ \u00A7fPersonal /ptime & /pweather",
+                        "\u00A76+ \u00A7fFree /wtp (2m 30s CD, same dim)",
+                        "\u00A76+ \u00A7fUpgraded Homestead in your claims:",
+                        "  \u00A7e+60% crops, +40% spawners,",
+                        "  \u00A7e+50% smelting, 0% fall damage",
+                        "\u00A76+ \u00A7fInstant TPs (outside combat)",
+                        "\u00A76+ \u00A7f40 Waypoints (2x normal limit)",
+                        "\u00A76+ \u00A7fColored anvil item renaming (& codes)",
                         "\u00A76+ \u00A7f+1,000 Claim Blocks on unlock",
                         "\u00A76+ \u00A7fCustom Enchant limit: 6 per item",
                         "\u00A76+ \u00A7fGold \u00A76[VIP++] \u00A7ftag in chat & tab"
@@ -271,17 +278,17 @@ public final class BedrockRanksCommand implements CommandExecutor, Listener {
     private void openStationsMenu(Player player) {
         record Station(String label, String sub, String cmd, String reqPerm, String reqLabel, String tex) {}
         List<Station> stations = List.of(
+                new Station("Claim Flight", "VIP | Fly inside your claims", "claimfly", "group.vip", "VIP", "textures/items/feather"),
                 new Station("Wear Hat", "VIP | Hold item & tap", "hat", "group.vip", "VIP", "textures/items/iron_helmet"),
                 new Station("Disposal Bin", "VIP | Trash unwanted items", "disposal", "group.vip", "VIP", "textures/items/bucket_lava"),
                 new Station("Condense Items", "VIP+ | Ingots to blocks", "condense", "group.vip_plus", "VIP+", "textures/items/sugar"),
-                new Station("Workbench", "VIP++ | Crafting Table", "workbench", "group.vip_plusplus", "VIP++", "textures/blocks/crafting_table_front"),
-                new Station("Ender Chest", "VIP++ | Remote 6-row EC", "enderchest", "group.vip_plusplus", "VIP++", "textures/blocks/ender_chest_front"),
-                new Station("Portable Anvil", "VIP++ | Free repair/rename", "anvil", "group.vip_plusplus", "VIP++", "textures/blocks/anvil_base"),
-                new Station("Grindstone", "VIP++ | Extract/disenchant", "grindstone", "group.vip_plusplus", "VIP++", "textures/blocks/grindstone_side"),
-                new Station("Stonecutter", "VIP++ | Cut stone blocks", "stonecutter", "group.vip_plusplus", "VIP++", "textures/blocks/stonecutter2_side"),
-                new Station("Loom", "VIP++ | Banner patterns", "loom", "group.vip_plusplus", "VIP++", "textures/blocks/loom_side"),
-                new Station("Smithing Table", "VIP++ | Trim & Netherite", "smithingtable", "group.vip_plusplus", "VIP++", "textures/blocks/smithing_table_front"),
-                new Station("Cartography Table", "VIP++ | Clone & lock maps", "cartographytable", "group.vip_plusplus", "VIP++", "textures/blocks/cartography_table_side1")
+                new Station("Workbench", "VIP+ | Crafting Table", "workbench", "group.vip_plus", "VIP+", "textures/blocks/crafting_table_front"),
+                new Station("Portable Anvil", "VIP+ | Free repair/rename", "anvil", "group.vip_plus", "VIP+", "textures/blocks/anvil_base"),
+                new Station("Grindstone", "VIP+ | Extract/disenchant", "grindstone", "group.vip_plus", "VIP+", "textures/blocks/grindstone_side"),
+                new Station("Stonecutter", "VIP+ | Cut stone blocks", "stonecutter", "group.vip_plus", "VIP+", "textures/blocks/stonecutter2_side"),
+                new Station("Loom", "VIP+ | Banner patterns", "loom", "group.vip_plus", "VIP+", "textures/blocks/loom_side"),
+                new Station("Smithing Table", "VIP+ | Trim & Netherite", "smithingtable", "group.vip_plus", "VIP+", "textures/blocks/smithing_table_front"),
+                new Station("Cartography Table", "VIP+ | Clone & lock maps", "cartographytable", "group.vip_plus", "VIP+", "textures/blocks/cartography_table_side1")
         );
 
         SimpleForm.Builder form = SimpleForm.builder()

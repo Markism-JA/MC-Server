@@ -72,7 +72,7 @@ items:
     priority: 1
     display_name: '&2&lHomes'
     lore:
-      - '&88 slots | $100 / TP'
+      - '&81 home (3/5/10 ranks) | $100'
     view_requirement:
       requirements:
         is_bedrock:
@@ -90,7 +90,7 @@ items:
     display_name: '&e&lHomes'
     lore:
       - '&7Teleport to your saved homes.'
-      - '&8Up to 8 slots • $100 per teleport'
+      - '&81 home (3/5/10 with ranks) • $100 / TP'
       - ''
       - '&8/home &8• &e▸ Click to open'
     click_commands:
@@ -132,7 +132,7 @@ items:
     priority: 1
     display_name: '&9&lWaypoint TP'
     lore:
-      - '&8Cost: &6$200 &8/ TP'
+      - '&8VIP+ | Same dim | Dist fee'
     view_requirement:
       requirements:
         is_bedrock:
@@ -149,8 +149,9 @@ items:
     priority: 2
     display_name: '&b&lWaypoint TP'
     lore:
-      - '&7Teleport straight to a saved waypoint.'
-      - '&8Cost: &e$200 &8per teleport'
+      - '&7Same-dimension expedition jump.'
+      - '&8VIP: $150+$0.25/m (10m CD)'
+      - '&8VIP+: max $500 (5m) • VIP++: Free (2m 30s)'
       - ''
       - '&8/wtp &8• &e▸ Click to open'
     click_commands:

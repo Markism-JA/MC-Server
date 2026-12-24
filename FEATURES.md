@@ -157,12 +157,16 @@ Six world-generation packs expand exploration across every dimension while keepi
 - **Consistent Teleport Feel:** All teleports share a **5-second warmup** (don't move or take damage) and a **30-second cooldown**, with a live countdown bar, sound, particles, and 4 seconds of arrival protection.
 - **Core Teleports:**
   - `/spawn` — **Free** return to spawn
-  - `/homes` (`/home`) — Visual homes menu (**`$100`** per teleport, **8 homes** by default; `/sethome <name>`, `/delhome <name>`)
+  - `/homes` (`/home`) — Visual homes menu (**`$100`** per teleport, **1 home** for Members, **3/5/10** with ranks; `/sethome <name>`, `/delhome <name>`)
   - `/tpa <player>` — Request to teleport to a friend (**`$150`**)
   - `/back` — Return to your previous location or death spot (**`$300`**)
 - **Waypoints & 3D GPS (`/waypoints` or `/wp`):**
-  - Save up to **20 personal waypoints**, share them with friends, and follow a **glowing 3D arrow** straight to them.
-  - `/wtp [name]` teleports straight to a saved waypoint (**`$200`**).
+  - Save up to **20 personal waypoints**, share them with friends, and follow a **glowing 3D pulsing chevron arrow** straight to them.
+  - `/wtp [name]` is a **same-dimension expedition jump** unlocked with ranks:
+    - **Member:** Locked — use `/wp` to follow the 3D GPS arrow for free!
+    - **`[VIP]`:** **`$150 + $0.25/block`**, **10-minute** cooldown
+    - **`[VIP+]`:** **`$150 + $0.25/block` (capped at `$500`)**, **5-minute** cooldown
+    - **`[VIP++]`:** **Free**, **2m 30s** cooldown
   - `/nav <x> [y] <z>` starts a temporary 3D GPS arrow to any coordinates (stop with `/nav off`).
 - **Live 2D Web Map (Squaremap, port `8080`):**
   - Browse the **Overworld**, **Nether**, and **End** from your browser.
@@ -175,7 +179,15 @@ Six world-generation packs expand exploration across every dimension while keepi
 ## 8. Land Claims, Locks & Protection
 
 - **Land Claims (`/claim` or `/claims`):**
-  - Protect your base from griefing, explosions, and theft inside the Overworld.
+  - Protect your base from griefing, explosions, and theft inside the Overworld — **plus unlock Homestead Buffs** that make claiming worth it even on a friendly server:
+    - **No natural monster spawns** inside claims *(mob spawners, spawn eggs, and raids still work normally)*
+    - **No crop trampling** on farmland
+    - **Cozy builder comfort** for owners & trusted players: no hunger drain while walking/building *(sprinting/combat still drains hunger)* and **50% less fall damage** *(0% in `VIP++` claims)*
+    - **+40% faster crop & sapling growth** *(+60% in `VIP++` claims)*
+    - **+25% faster mob spawners** *(+40% in `VIP++` claims)*
+    - **+30% faster furnaces, smokers & blast furnaces** *(+50% in `VIP++` claims)*
+    - Clean ActionBar welcome notice when entering/leaving claims
+    - **Claim Builder Flight (`/claimfly`):** Unlocked for all VIP ranks (`VIP`, `VIP+`, `VIP++`) inside own/trusted claims, with safe Slow Falling if you leave the border or enter combat
   - Open the Claims menu for borders, settings, and a free **Golden Shovel** — or just right-click two opposite corners with a Golden Shovel to claim an area.
   - Start with **150 claim blocks**, automatically earn **+120 per hour played**, or buy extra blocks at **`$5` each** (`/buyclaimblocks`).
   - Manage friends with `/trust <player>`, `/untrust <player>`, `/claimslist`, and `/abandonclaim`.
@@ -191,7 +203,9 @@ Six world-generation packs expand exploration across every dimension while keepi
 ## 9. Quality-of-Life (QoL) Features
 
 - **Free Anvil Repairs & Renames:** Repairing gear or renaming items costs **0 XP**. Combining enchantments still costs XP, but it is **capped at 39 levels** so you will never see `"Too Expensive!"`.
-- **Portable Backpack (`/bp` or `/backpack`):** An extra chest you carry everywhere. Items inside stay **safe even when you die**, auto-sort when closed, and can be shared with a team (`/bp team`). Starts at **18 slots** and upgrades up to **54 slots** with ranks.
+- **Portable Backpack (`/bp` or `/backpack`) vs. Ender Chest:**
+  - **`/bp` (Portable Field Bag):** Opens anywhere, auto-sorts on close, supports team sharing (`/bp team`), and holds **18 to 54 slots**. **Shulker Boxes cannot be stored inside**, and personal backpack items **drop into your 30-minute Death Grave** on death.
+  - **Ender Chest (Safe Home Vault):** Must be opened from a **physical Ender Chest block** (no remote command). Always **100% safe on death**, holds Shulker Boxes, and expands from **3 to 6 rows** with ranks.
 - **Death Graves (`/graves list`):** When you die, a grave protects your items and **75% of your XP** for **30 minutes**. Walk up and interact to get everything back.
 - **Auto-Sorting Chests (`/sort`):** Chests and backpacks automatically tidy themselves when you close them (works on mobile/Bedrock and Java). Toggle on/off anytime with `/sort`.
 - **Handheld Shulker Boxes:** Right-click a Shulker Box in your hand to open it without placing it down.
@@ -214,17 +228,21 @@ Ranks are permanent, bought with **in-game money** via **`/ranks`**, and must be
 | Perk | Member (Free) | `[VIP]` (`$25,000`) | `[VIP+]` (`$50,000`) | `[VIP++]` (`$100,000`) |
 | :--- | :---: | :---: | :---: | :---: |
 | **Chat Prefix Color** | Gray | Green | Purple | Gold |
-| **Homes (`/sethome`)** | 8 | 15 | 22 | 30 |
-| **Backpack Slots (`/bp`)** | 18 | 27 | 36 | 54 |
-| **Ender Chest Rows** | 3 | 4 | 5 | 6 |
-| **Free Teleports** | `/spawn` | + `/home`, `/tpa` | + `/wtp`, `/back` | All above |
-| **No Teleport Cooldown** | — | — | — | Yes *(5s warmup stays)* |
-| **Portable Stations** | — | — | — | **All 8** *(see below)* |
+| **Homes (`/sethome`)** | 1 | 3 | 5 | 10 |
+| **Backpack Slots (`/bp`, drops to grave)** | 18 | 27 | 36 | 54 |
+| **Ender Chest Rows (physical safe vault)** | 3 | 4 | 5 | 6 |
+| **Claim Builder Flight (`/claimfly`)** | — | Yes | Yes | Yes |
+| **Free Teleports** | `/spawn` | + `/home`, `/tpa` | + `/back` | + `/wtp` |
+| **Waypoint TP (`/wtp`, same dim)** | Locked *(use 3D GPS)* | `$150+$0.25/m` *(10m CD)* | Max `$500` *(5m CD)* | Free *(2m 30s CD)* |
+| **Instant TPs (outside combat)** | — | — | — | Yes *(+ zero `/home`/`/tpa`/`/back` CD)* |
+| **Portable Workstations (7)** | — | — | **All 7** *(see below)* | All 7 |
 | **Bonus Claim Blocks** | — | `+250` | `+500` | `+1,000` |
+| **Claim Homestead Buffs** | Standard | Standard | Standard | **Upgraded** *(+60% crops, +40% spawners, +50% smelting, 0% fall)* |
+| **Waypoints Limit (`/wp`)** | 20 | 20 | 20 | **40** |
 | **Custom Enchant Limit** | 3 | 4 | 5 | 6 |
-| **Extra Commands & Perks** | Core commands | `/hat`, `/disposal`, `/spin`, `/bellyflop`, sit on players | `/condense`, `/nick`, colored chat & signs | `/ptime`, `/pweather` |
+| **Extra Commands & Perks** | Core commands | `/hat`, `/disposal`, `/spin`, `/bellyflop`, sit on players | `/condense`, `/nick`, colored chat & signs | **Colored `&` anvil item renaming** |
 
-**`VIP++` Portable Stations (open anywhere):** `/workbench`, `/enderchest`, `/anvil`, `/grindstone`, `/stonecutter`, `/loom`, `/smithingtable`, and `/cartographytable`.
+**`VIP+` Portable Workstations (open anywhere):** `/workbench`, `/anvil`, `/grindstone`, `/stonecutter`, `/loom`, `/smithingtable`, and `/cartographytable`. *(Ender Chests stay physical blocks only.)*
 
 ---
 

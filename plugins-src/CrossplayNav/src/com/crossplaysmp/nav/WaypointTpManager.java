@@ -44,13 +44,21 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class WaypointTpManager implements CommandExecutor, TabCompleter, Listener {
-    public static final double COST = 200.0;
+    public enum WtpTier { LOCKED, VIP, VIP_PLUS, VIP_PLUSPLUS }
+
+    public static final double BASE_COST = 150.0;
+    public static final double COST_PER_BLOCK = 0.25;
+    public static final double VIP_PLUS_CAP = 500.0;
     public static final int WARMUP_SECONDS = 5;
-    public static final int COOLDOWN_SECONDS = 30;
-    public static final String FREE_PERM = "essentials.nocommandcost.wtp";
+    public static final int COOLDOWN_VIP_SECONDS = 600;       // 10m
+    public static final int COOLDOWN_VIP_PLUS_SECONDS = 300;  // 5m
+    public static final int COOLDOWN_VIP_PLUSPLUS_SECONDS = 150; // 2m 30s
+
+    public static final String PERM_VIP = "crossplaynav.wtp.vip";
+    public static final String PERM_VIP_PLUS = "crossplaynav.wtp.vip_plus";
+    public static final String PERM_VIP_PLUSPLUS = "crossplaynav.wtp.vip_plusplus";
     public static final String BYPASS_TIMER_PERM = "essentials.teleport.timer.bypass";
-    public static final String BYPASS_COOLDOWN_PERM = "essentials.teleport.cooldown.bypass";
-    public static final String BYPASS_COOLDOWN_ALT_PERM = "crossplaynav.wtp.bypasscooldown";
+    public static final String BYPASS_COOLDOWN_PERM = "crossplaynav.wtp.bypasscooldown";
 
     private static final double MOVE_THRESHOLD_SQ = 0.35 * 0.35;
     private static final Set<String> OTHER_TP_COMMANDS = Set.of(
@@ -73,12 +81,77 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         this.wtpKey = new NamespacedKey(plugin, "wtp_name");
     }
 
-    private boolean isFree(Player player) {
-        return player.hasPermission(FREE_PERM);
+    public static WtpTier getTier(Player player) {
+        if (player.isOp() || player.hasPermission(PERM_VIP_PLUSPLUS)) {
+            return WtpTier.VIP_PLUSPLUS;
+        }
+        if (player.hasPermission(PERM_VIP_PLUS)) {
+            return WtpTier.VIP_PLUS;
+        }
+        if (player.hasPermission(PERM_VIP)) {
+            return WtpTier.VIP;
+        }
+        return WtpTier.LOCKED;
+    }
+
+    public static int getCooldownSeconds(WtpTier tier) {
+        return switch (tier) {
+            case VIP_PLUSPLUS -> COOLDOWN_VIP_PLUSPLUS_SECONDS;
+            case VIP_PLUS -> COOLDOWN_VIP_PLUS_SECONDS;
+            case VIP -> COOLDOWN_VIP_SECONDS;
+            case LOCKED -> 0;
+        };
+    }
+
+    public static boolean isSameDimension(Player player, Location target) {
+        return player.getWorld() != null && target != null && target.getWorld() != null
+                && player.getWorld().equals(target.getWorld());
+    }
+
+    /**
+     * Returns -1.0 if target is in another dimension, 0.0 for VIP++,
+     * rounded ($150 + $0.25/block) for VIP, and capped at $500 for VIP+.
+     */
+    public static double calculateCost(Player player, Location target) {
+        WtpTier tier = getTier(player);
+        if (tier == WtpTier.VIP_PLUSPLUS) {
+            return 0.0;
+        }
+        if (!isSameDimension(player, target)) {
+            return -1.0;
+        }
+        double dist = player.getLocation().distance(target);
+        double raw = Math.round(BASE_COST + COST_PER_BLOCK * dist);
+        if (tier == WtpTier.VIP_PLUS) {
+            return Math.min(VIP_PLUS_CAP, raw);
+        }
+        return raw;
+    }
+
+    public static String formatDuration(long totalSeconds) {
+        if (totalSeconds <= 0) {
+            return "0s";
+        }
+        long mins = totalSeconds / 60;
+        long secs = totalSeconds % 60;
+        if (mins == 0) {
+            return secs + "s";
+        }
+        if (secs == 0) {
+            return mins + "m";
+        }
+        return mins + "m " + secs + "s";
+    }
+
+    public static void sendLockedMessage(Player player) {
+        player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+                "<red>/wtp is a rank perk! <gray>Use <aqua>/wp</aqua> to follow the glowing 3D GPS arrow for free, "
+                        + "use <white>/home</white> for base teleports, or unlock <green>[VIP]</green> in <yellow>/ranks</yellow>."
+        ));
     }
 
     private boolean bypassesCooldown(Player player) {
-        return player.hasPermission(BYPASS_COOLDOWN_PERM) || player.hasPermission(BYPASS_COOLDOWN_ALT_PERM);
+        return player.isOp() || player.hasPermission(BYPASS_COOLDOWN_PERM);
     }
 
     @Override
@@ -116,6 +189,12 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
     }
 
     public void openGui(Player player) {
+        WtpTier tier = getTier(player);
+        if (tier == WtpTier.LOCKED) {
+            sendLockedMessage(player);
+            return;
+        }
+
         Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
         if (wps == null || wps.isEmpty()) {
             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
@@ -133,7 +212,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         Inventory inv = Bukkit.createInventory(holder, size, Component.text("Waypoint TP"));
         holder.inventory = inv;
 
-        boolean free = isFree(player);
+        String cooldownLabel = formatDuration(getCooldownSeconds(tier));
         for (int i = 0; i < count; i++) {
             String name = names.get(i);
             Location loc = wps.get(name);
@@ -159,18 +238,40 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                 lore.add(CrossplayNavPlugin.MM
                         .deserialize("<gray>Coords: <white>" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ())
                         .decoration(TextDecoration.ITALIC, false));
-                if (free) {
+
+                if (!isSameDimension(player, loc)) {
                     lore.add(CrossplayNavPlugin.MM
-                            .deserialize("<gray>Cost: <green>FREE")
+                            .deserialize("<red>Same-dimension only")
+                            .decoration(TextDecoration.ITALIC, false));
+                    lore.add(CrossplayNavPlugin.MM
+                            .deserialize("<gray>Use a portal, /wp GPS, or /home")
                             .decoration(TextDecoration.ITALIC, false));
                 } else {
+                    int dist = (int) Math.round(player.getLocation().distance(loc));
+                    double cost = calculateCost(player, loc);
                     lore.add(CrossplayNavPlugin.MM
-                            .deserialize("<gray>Cost: <yellow>$" + (int) COST)
+                            .deserialize("<gray>Distance: <white>" + dist + "m")
+                            .decoration(TextDecoration.ITALIC, false));
+                    if (tier == WtpTier.VIP_PLUSPLUS) {
+                        lore.add(CrossplayNavPlugin.MM
+                                .deserialize("<gray>Cost: <green>FREE")
+                                .decoration(TextDecoration.ITALIC, false));
+                    } else if (tier == WtpTier.VIP_PLUS) {
+                        lore.add(CrossplayNavPlugin.MM
+                                .deserialize("<gray>Cost: <yellow>$" + (int) cost + " <dark_gray>(max $500)")
+                                .decoration(TextDecoration.ITALIC, false));
+                    } else {
+                        lore.add(CrossplayNavPlugin.MM
+                                .deserialize("<gray>Cost: <yellow>$" + (int) cost)
+                                .decoration(TextDecoration.ITALIC, false));
+                    }
+                    lore.add(CrossplayNavPlugin.MM
+                            .deserialize("<gray>Cooldown: <white>" + cooldownLabel)
+                            .decoration(TextDecoration.ITALIC, false));
+                    lore.add(CrossplayNavPlugin.MM
+                            .deserialize("<green>> Click to teleport")
                             .decoration(TextDecoration.ITALIC, false));
                 }
-                lore.add(CrossplayNavPlugin.MM
-                        .deserialize("<green>> Click to teleport")
-                        .decoration(TextDecoration.ITALIC, false));
 
                 meta.lore(lore);
                 meta.getPersistentDataContainer().set(wtpKey, PersistentDataType.STRING, name);
@@ -183,6 +284,12 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
     }
 
     public void startTeleport(Player player, String inputName) {
+        WtpTier tier = getTier(player);
+        if (tier == WtpTier.LOCKED) {
+            sendLockedMessage(player);
+            return;
+        }
+
         Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
         String matchedName = null;
         Location targetLoc = null;
@@ -209,29 +316,41 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
             return;
         }
 
+        if (!isSameDimension(player, targetLoc)) {
+            player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+                    "<red>Waypoint '<white>" + CrossplayNavPlugin.escapeMiniMessage(matchedName)
+                            + "</white>' is in <yellow>" + formatWorld(targetLoc.getWorld())
+                            + "</yellow>. <gray>/wtp only works in the same dimension — use a portal, /wp GPS, or /home!"
+            ));
+            return;
+        }
+
         if (!bypassesCooldown(player)) {
             long until = cooldownUntil.getOrDefault(player.getUniqueId(), 0L);
             long remainingMs = until - System.currentTimeMillis();
             if (remainingMs > 0) {
                 long secs = (remainingMs + 999L) / 1000L;
                 player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                        "<white>Wait <#E8D72D>" + secs + "s</#E8D72D> before using <white>/wtp</white> again."
+                        "<white>Wait <#E8D72D>" + formatDuration(secs) + "</#E8D72D> before using <white>/wtp</white> again."
                 ));
                 return;
             }
         }
 
-        if (!isFree(player) && !economy.has(player, COST)) {
+        final double cost = calculateCost(player, targetLoc);
+        if (cost > 0 && !economy.has(player, cost)) {
             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                    "<red>You need <yellow>$" + (int) COST + "</yellow> to teleport to a waypoint! <gray>(Free for <green>[VIP]</green>)"
+                    "<red>You need <yellow>$" + (int) cost + "</yellow> to teleport to <aqua>"
+                            + CrossplayNavPlugin.escapeMiniMessage(matchedName) + "</aqua>!"
             ));
             return;
         }
 
         cancelWarmup(player.getUniqueId(), null, false);
 
-        if (player.hasPermission(BYPASS_TIMER_PERM)) {
-            executeTeleport(player, matchedName, targetLoc);
+        if (player.hasPermission(BYPASS_TIMER_PERM)
+                || (player.hasPermission("crossplaynav.tp.instant") && !CrossplayNavPlugin.isInCombat(player.getUniqueId()))) {
+            executeTeleport(player, matchedName, targetLoc, cost);
             return;
         }
 
@@ -259,7 +378,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                     if (removed != null) {
                         removed.task.cancel();
                     }
-                    executeTeleport(player, wpName, wpLoc);
+                    executeTeleport(player, wpName, wpLoc, cost);
                     return;
                 }
                 CrossplayNavPlugin.sendCountdownTick(player, wpName, remaining);
@@ -271,15 +390,21 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         activeWarmups.put(uuid, pending);
     }
 
-    private void executeTeleport(Player player, String wpName, Location rawLoc) {
+    private void executeTeleport(Player player, String wpName, Location rawLoc, double cost) {
         if (!player.isOnline() || rawLoc.getWorld() == null) {
             return;
         }
-        boolean free = isFree(player);
-        if (!free && !economy.has(player, COST)) {
-            CrossplayNavPlugin.sendCancelled(player, "Teleport cancelled: you need $" + (int) COST + "!");
+        if (!isSameDimension(player, rawLoc)) {
+            CrossplayNavPlugin.sendCancelled(player, "Teleport cancelled: different dimension.");
             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                    "<red>Teleport cancelled: you need <yellow>$" + (int) COST + "</yellow>!"
+                    "<red>Teleport cancelled: <white>/wtp</white> only works in the same dimension."
+            ));
+            return;
+        }
+        if (cost > 0 && !economy.has(player, cost)) {
+            CrossplayNavPlugin.sendCancelled(player, "Teleport cancelled: you need $" + (int) cost + "!");
+            player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+                    "<red>Teleport cancelled: you need <yellow>$" + (int) cost + "</yellow>!"
             ));
             return;
         }
@@ -295,6 +420,8 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         );
 
         UUID uuid = player.getUniqueId();
+        WtpTier tier = getTier(player);
+        int cdSeconds = getCooldownSeconds(tier);
         executingOwnTeleport.add(uuid);
         player.teleportAsync(dest, PlayerTeleportEvent.TeleportCause.COMMAND).thenAccept(success ->
                 Bukkit.getScheduler().runTask(plugin, () -> {
@@ -310,13 +437,13 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                         return;
                     }
 
-                    if (!isFree(player)) {
-                        EconomyResponse resp = economy.withdrawPlayer(player, COST);
+                    if (cost > 0) {
+                        EconomyResponse resp = economy.withdrawPlayer(player, cost);
                         if (resp.transactionSuccess()) {
                             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                                    "<gray>Paid <yellow>$" + (int) COST + "</yellow> to teleport to <aqua>"
+                                    "<gray>Paid <yellow>$" + (int) cost + "</yellow> to teleport to <aqua>"
                                             + CrossplayNavPlugin.escapeMiniMessage(wpName)
-                                            + "</aqua>. <dark_gray>(Free for <green>[VIP]</green>)"
+                                            + "</aqua>. <dark_gray>(Cooldown: " + formatDuration(cdSeconds) + ")"
                             ));
                         } else {
                             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
@@ -325,12 +452,13 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                         }
                     } else {
                         player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                                "<gray>Teleported to <aqua>" + CrossplayNavPlugin.escapeMiniMessage(wpName) + "</aqua>!"
+                                "<gray>Teleported to <aqua>" + CrossplayNavPlugin.escapeMiniMessage(wpName)
+                                        + "</aqua>! <dark_gray>(Cooldown: " + formatDuration(cdSeconds) + ")"
                         ));
                     }
 
-                    if (!bypassesCooldown(player)) {
-                        cooldownUntil.put(uuid, System.currentTimeMillis() + COOLDOWN_SECONDS * 1000L);
+                    if (!bypassesCooldown(player) && cdSeconds > 0) {
+                        cooldownUntil.put(uuid, System.currentTimeMillis() + cdSeconds * 1000L);
                     }
                     CrossplayNavPlugin.sendComplete(player);
                 })

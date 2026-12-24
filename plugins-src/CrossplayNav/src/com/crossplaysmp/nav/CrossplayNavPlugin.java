@@ -17,6 +17,8 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class CrossplayNavPlugin extends JavaPlugin {
     public static final MiniMessage MM = MiniMessage.miniMessage();
     private static final ConcurrentHashMap<UUID, Long> PRIORITY_ACTIONBAR_UNTIL = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<UUID, Long> LAST_COMBAT_AT = new ConcurrentHashMap<>();
+    private static final long COMBAT_WINDOW_MS = 10_000L;
 
     private WaypointTpManager waypointTpManager;
     private TeleportFeedbackListener teleportFeedbackListener;
@@ -24,6 +26,7 @@ public final class CrossplayNavPlugin extends JavaPlugin {
     private SquaremapIntegration squaremapIntegration;
     private BedrockNavRenderer bedrockNavRenderer;
     private AuthMeLoginVisibilityListener authMeLoginVisibilityListener;
+    private ClaimPerksListener claimPerksListener;
 
     @Override
     public void onEnable() {
@@ -210,6 +213,51 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             ranksHooked = true;
         }
 
+        boolean backpackRulesHooked = false;
+        org.bukkit.plugin.Plugin simpleBp = getServer().getPluginManager().getPlugin("SimpleBackpack");
+        if (simpleBp != null && simpleBp.isEnabled()) {
+            getServer().getPluginManager().registerEvents(new BackpackRulesListener(this, simpleBp), this);
+            backpackRulesHooked = true;
+        }
+
+        boolean claimPerksHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("GriefPrevention")) {
+            this.claimPerksListener = new ClaimPerksListener(this);
+            getServer().getPluginManager().registerEvents(this.claimPerksListener, this);
+            PluginCommand claimflyCmd = getCommand("claimfly");
+            if (claimflyCmd != null) {
+                claimflyCmd.setExecutor(this.claimPerksListener);
+            }
+            claimPerksHooked = true;
+        }
+
+        // Combat tag tracker (used by instant TP & /claimfly combat safety)
+        getServer().getPluginManager().registerEvents(new org.bukkit.event.Listener() {
+            @org.bukkit.event.EventHandler(priority = org.bukkit.event.EventPriority.MONITOR, ignoreCancelled = true)
+            public void onCombat(org.bukkit.event.entity.EntityDamageByEntityEvent event) {
+                if (event.getEntity() instanceof Player victim) {
+                    markCombat(victim.getUniqueId());
+                }
+                org.bukkit.entity.Entity damager = event.getDamager();
+                if (damager instanceof Player attacker) {
+                    markCombat(attacker.getUniqueId());
+                } else if (damager instanceof org.bukkit.entity.Projectile proj
+                        && proj.getShooter() instanceof Player shooter) {
+                    markCombat(shooter.getUniqueId());
+                }
+            }
+
+            @org.bukkit.event.EventHandler
+            public void onQuitClearCombat(org.bukkit.event.player.PlayerQuitEvent event) {
+                LAST_COMBAT_AT.remove(event.getPlayer().getUniqueId());
+            }
+
+            @org.bukkit.event.EventHandler
+            public void onDeathClearCombat(org.bukkit.event.entity.PlayerDeathEvent event) {
+                LAST_COMBAT_AT.remove(event.getEntity().getUniqueId());
+            }
+        }, this);
+
         // Remove any leftover legacy /menuitem Nether Star on join.
         org.bukkit.NamespacedKey legacyMenuKey = new org.bukkit.NamespacedKey(this, "menu_item");
         getServer().getPluginManager().registerEvents(new org.bukkit.event.Listener() {
@@ -297,6 +345,8 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 + (mobAbilitiesHooked ? " + Mob Abilities" : "")
                 + (authMeVanishHooked ? " + AuthMe login vanish" : "")
                 + (ranksHooked ? " + Bedrock /ranks forms" : "")
+                + (backpackRulesHooked ? " + Backpack rules" : "")
+                + (claimPerksHooked ? " + Claim perks & /claimfly" : "")
                 + ")");
     }
 
@@ -322,6 +372,31 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             authMeLoginVisibilityListener.shutdown();
             authMeLoginVisibilityListener = null;
         }
+        if (claimPerksListener != null) {
+            claimPerksListener.shutdown();
+            claimPerksListener = null;
+        }
+    }
+
+    public static void markCombat(UUID uuid) {
+        if (uuid != null) {
+            LAST_COMBAT_AT.put(uuid, System.currentTimeMillis());
+        }
+    }
+
+    public static boolean isInCombat(UUID uuid) {
+        if (uuid == null) {
+            return false;
+        }
+        Long last = LAST_COMBAT_AT.get(uuid);
+        if (last == null) {
+            return false;
+        }
+        if (System.currentTimeMillis() - last >= COMBAT_WINDOW_MS) {
+            LAST_COMBAT_AT.remove(uuid, last);
+            return false;
+        }
+        return true;
     }
 
     public static void markPriorityActionBar(Player player, long durationMs) {

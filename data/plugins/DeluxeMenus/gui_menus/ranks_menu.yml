@@ -83,9 +83,11 @@ items:
     priority: 1
     display_name: '&a&l[VIP] &7(Unlocked)'
     lore:
-      - '&a✓ &f15 Homes & 27-slot Backpack'
+      - '&a✓ &f3 Homes & 27-slot Backpack'
       - '&a✓ &f4-row Ender Chest (36 slots)'
       - '&a✓ &fFree /home & /tpa'
+      - '&a✓ &fClaim Flight (/claimfly)'
+      - '&a✓ &f/wtp ($150+$0.25/m, 10m CD)'
       - '&a✓ &f/hat & /disposal trash bin'
       - '&a✓ &fExtra poses (/spin, /bellyflop, sit)'
       - '&a✓ &f+250 Claim Blocks & 4 CE limit'
@@ -103,9 +105,11 @@ items:
     display_name: '&a&l[VIP] Rank'
     lore:
       - '&7Permanent upgrade (&a$25,000&7):'
-      - '&a+ &f15 Homes & 27-slot Backpack'
+      - '&a+ &f3 Homes & 27-slot Backpack'
       - '&a+ &f4-row Ender Chest (36 slots)'
       - '&a+ &fFree /home & /tpa'
+      - '&a+ &fClaim Flight (/claimfly)'
+      - '&a+ &f/wtp ($150+$0.25/m, 10m CD)'
       - '&a+ &f/hat & /disposal trash bin'
       - '&a+ &fExtra poses (/spin, /bellyflop, sit)'
       - '&a+ &f+250 Claim Blocks & 4 CE limit'
@@ -135,9 +139,13 @@ items:
     display_name: '&d&l[VIP+] &7(Unlocked)'
     lore:
       - '&d✓ &fEverything in [VIP], plus:'
-      - '&d✓ &f22 Homes & 36-slot Backpack'
+      - '&d✓ &f5 Homes & 36-slot Backpack'
       - '&d✓ &f5-row Ender Chest (45 slots)'
-      - '&d✓ &fFree /wtp & /back (all TP free!)'
+      - '&d✓ &fFree /back • /wtp (max $500, 5m CD)'
+      - '&d✓ &f7 portable workstations anywhere!'
+      - '&8  (/workbench, /anvil, /grindstone,'
+      - '&8   /stonecutter, /loom, /smithingtable,'
+      - '&8   /cartographytable)'
       - '&d✓ &f/condense ingots & gems to blocks'
       - '&d✓ &f/nick, colored chat & signs'
       - '&d✓ &f+500 Claim Blocks & 5 CE limit'
@@ -156,9 +164,13 @@ items:
     lore:
       - '&7Permanent upgrade (&d$50,000&7):'
       - '&d+ &fEverything in [VIP], plus:'
-      - '&d+ &f22 Homes & 36-slot Backpack'
+      - '&d+ &f5 Homes & 36-slot Backpack'
       - '&d+ &f5-row Ender Chest (45 slots)'
-      - '&d+ &fFree /wtp & /back (all TP free!)'
+      - '&d+ &fFree /back • /wtp (max $500, 5m CD)'
+      - '&d+ &f7 portable workstations anywhere!'
+      - '&8  (/workbench, /anvil, /grindstone,'
+      - '&8   /stonecutter, /loom, /smithingtable,'
+      - '&8   /cartographytable)'
       - '&d+ &f/condense ingots & gems to blocks'
       - '&d+ &f/nick, colored chat & signs'
       - '&d+ &f+500 Claim Blocks & 5 CE limit'
@@ -195,8 +207,9 @@ items:
       - '&cUnlock &a[VIP] &cfirst!'
       - ''
       - '&7Price: &d$50,000'
-      - '&7Includes 22 Homes, 36-slot Bag,'
-      - '&7Free /wtp & /back, /condense, /nick,'
+      - '&7Includes 5 Homes, 36-slot Bag,'
+      - '&77 portable stations, /condense, /nick,'
+      - '&7Free /back, /wtp (max $500, 5m CD),'
       - '&7colored chat & signs, +500 Claim Blocks.'
     click_commands:
       - '[message] &cYou must unlock &a[VIP] &cfirst before buying &d[VIP+]&c!'
@@ -208,11 +221,14 @@ items:
     display_name: '&6&l[VIP++] &7(Unlocked)'
     lore:
       - '&6✓ &fEverything in [VIP+], plus:'
-      - '&6✓ &f30 Homes & 54-slot Backpack'
+      - '&6✓ &f10 Homes & 54-slot Backpack'
       - '&6✓ &f6-row Ender Chest (54 slots)'
-      - '&6✓ &fALL portable stations anywhere!'
-      - '&6✓ &fNo TP cooldowns (5s warmup stays)'
-      - '&6✓ &fPersonal /ptime & /pweather'
+      - '&6✓ &fFree /wtp (2m 30s CD, same dim)'
+      - '&6✓ &fUpgraded Homestead in your claims:'
+      - '&8  (+60% crops, +40% spawners,'
+      - '&8   +50% smelting, 0% fall damage)'
+      - '&6✓ &fInstant TPs (outside combat)'
+      - '&6✓ &f40 Waypoints & colored anvil renames'
       - '&6✓ &f+1,000 Claim Blocks & 6 CE limit'
       - '&6✓ &fGold &6[VIP++] &ftag'
     view_requirement:
@@ -229,13 +245,14 @@ items:
     lore:
       - '&7Permanent upgrade (&6$100,000&7):'
       - '&6+ &fEverything in [VIP+], plus:'
-      - '&6+ &f30 Homes & 54-slot Backpack'
+      - '&6+ &f10 Homes & 54-slot Backpack'
       - '&6+ &f6-row Ender Chest (54 slots)'
-      - '&6+ &fALL portable stations anywhere!'
-      - '&8  (/workbench, /ec, /anvil, /grindstone,'
-      - '&8   /stonecutter, /loom, /smithingtable,'
-      - '&8   /cartographytable)'
-      - '&6+ &fNo TP cooldowns & /ptime /pweather'
+      - '&6+ &fFree /wtp (2m 30s CD, same dim)'
+      - '&6+ &fUpgraded Homestead in your claims:'
+      - '&8  (+60% crops, +40% spawners,'
+      - '&8   +50% smelting, 0% fall damage)'
+      - '&6+ &fInstant TPs (outside combat)'
+      - '&6+ &f40 Waypoints & colored anvil renames'
       - '&6+ &f+1,000 Claim Blocks & 6 CE limit'
       - '&6+ &fGold &6[VIP++] &ftag'
       - ''
@@ -270,9 +287,10 @@ items:
       - '&cUnlock &d[VIP+] &cfirst!'
       - ''
       - '&7Price: &6$100,000'
-      - '&7Includes 30 Homes, 54-slot Bag,'
-      - '&7ALL portable stations, zero TP cooldown,'
-      - '&7/ptime & /pweather, +1,000 Claim Blocks.'
+      - '&7Includes 10 Homes, 54-slot Bag,'
+      - '&7Free /wtp (2m 30s CD), 40 Waypoints,'
+      - '&7Instant TPs, colored anvil renames,'
+      - '&7upgraded claim buffs & +1,000 Blocks.'
     click_commands:
       - '[message] &cYou must unlock &d[VIP+] &cfirst before buying &6[VIP++]&c!'
 
@@ -302,31 +320,31 @@ items:
   shortcut_workbench:
     material: CRAFTING_TABLE
     slot: 40
-    display_name: '&6Workbench'
+    display_name: '&dWorkbench'
     lore:
-      - '&7Requires &6[VIP++]'
+      - '&7Requires &d[VIP+]'
       - '&8/workbench &8• &eClick to open'
     click_commands:
       - '[close]'
       - '[player] workbench'
 
-  shortcut_enderchest:
-    material: ENDER_CHEST
+  shortcut_claimfly:
+    material: FEATHER
     slot: 41
-    display_name: '&6Ender Chest'
+    display_name: '&aClaim Flight'
     lore:
-      - '&7Requires &6[VIP++]'
-      - '&8/enderchest &8• &eClick to open'
+      - '&7Requires &a[VIP]'
+      - '&8/claimfly &8• &eClick to toggle'
     click_commands:
       - '[close]'
-      - '[player] enderchest'
+      - '[player] claimfly'
 
   shortcut_anvil:
     material: ANVIL
     slot: 42
-    display_name: '&6Portable Anvil'
+    display_name: '&dPortable Anvil'
     lore:
-      - '&7Requires &6[VIP++]'
+      - '&7Requires &d[VIP+]'
       - '&8/anvil &8• &eClick to open'
     click_commands:
       - '[close]'

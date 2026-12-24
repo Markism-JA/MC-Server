@@ -2,8 +2,11 @@ package com.crossplaysmp.nav;
 
 import com.badbones69.crazyenchantments.paper.CrazyEnchantments;
 import com.badbones69.crazyenchantments.paper.api.objects.CEnchantment;
+import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -45,6 +48,20 @@ public final class AnvilMechanicsListener implements Listener {
         }
 
         AnvilView view = event.getView();
+        // VIP++ colored item renaming using & codes
+        if (view.getPlayer() instanceof Player player && player.hasPermission("crossplaynav.anvil.color")) {
+            String rename = view.getRenameText();
+            if (rename != null && !rename.isEmpty() && rename.indexOf('&') >= 0) {
+                ItemMeta meta = result.getItemMeta();
+                if (meta != null) {
+                    meta.displayName(LegacyComponentSerializer.legacyAmpersand()
+                            .deserialize(rename)
+                            .decorationIfAbsent(TextDecoration.ITALIC, TextDecoration.State.FALSE));
+                    result.setItemMeta(meta);
+                    event.setResult(result);
+                }
+            }
+        }
         // Prevent server-side "Too Expensive!" cutoff on high-cost combinations.
         view.setMaximumRepairCost(Integer.MAX_VALUE);
 

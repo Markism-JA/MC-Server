@@ -17,9 +17,9 @@
 #nav
 &r
 &b&lTutorial &8> &bTravel & Navigation
-&e> Homes: &7Save bases with &f/sethome <name> &7and teleport anytime via &f/homes &8(8 slots, $100/tp)&7.
+&e> Homes: &7Save bases with &f/sethome <name> &7and teleport anytime via &f/homes &8(1 home, 3/5/10 with ranks, $100/tp)&7.
 &e> Waypoints & 3D GPS: &7Save up to 20 landmarks in &f/waypoints &7and follow a glowing 3D arrow right to them.
-&e> Direct Teleport: &7Jump straight to a waypoint with &f/waypointtp &8($200)&7, or track coords with &f/navigate <x> <z>&7.
+&e> Waypoint TP: &7Same-dimension jump via &f/waypointtp &8(/wtp — rank perk: VIP $150+$0.25/m & 10m CD, VIP+ max $500 & 5m CD, VIP++ Free & 2m 30s CD)&7. Track coords with &f/navigate <x> <z>&7.
 &e> Quick Travel: &f/spawn &8(Free) &7returns to spawn, &f/tpa <player> &8($150) &7teleports to friends, &f/back &8($300) &7returns to your last spot.
 &e> Web Map & Pins: &7View Overworld, Nether & End on the 2D map with claims, shops & public pins &8(/pin <name>, /unpin, /map link)&7.
 &e> HUD & Compass: &7Toggle the sidebar with &f/sidebar&7, or hold a Compass for a top-screen direction bar.
@@ -30,7 +30,8 @@
 &e> How to Claim: &7Hold a &6Golden Shovel &7and right-click two opposite corners around your build to protect it.
 &e> Claims Menu: &7Open &f/claims &7to toggle glowing claim borders, resize land, manage friends, or grab a free shovel.
 &e> Claim Blocks: &7You start with &f150 blocks &7and earn &f+120/hr &7played. Buy/sell more with &f/buyclaimblocks &8($5) &7or &f/sellclaimblocks &8($2.50)&7.
-&e> Managing Claims: &7Share access with &f/trust <player> &7or &f/untrust&7; view or remove claims with &f/claimslist &7& &f/abandonclaim&7.
+&e> Claim Buffs: &7No natural monster spawns, no trampling, +40% crop growth, +25% spawner speed, +30% smelting, no walk hunger drain & 50% less fall damage! &8(VIP++ upgrades buffs even further.)
+&e> Managing Claims: &7Share access with &f/trust <player> &7or &f/untrust&7; view or remove claims with &f/claimslist &7& &f/abandonclaim&7. Ranks also unlock &f/claimfly&7!
 &e> Chest & Door Locks: &7Run &f/lock &7(or &f/unlock&7) then hit a chest, door, or furnace to protect individual containers.
 &8Your claimed land blocks griefing, stealing, and explosions automatically.
 #rpg
@@ -45,7 +46,7 @@
 #qol
 &r
 &b&lTutorial &8> &6Tools & Survival Perks
-&e> Personal Backpack: &7Open &f/backpack &8(/bp) &7for extra portable storage that stays safe even when you die &8(18 slots)&7.
+&e> Personal Backpack: &7Open &f/backpack &8(/bp) &7for extra portable storage &8(18-54 slots; no Shulker Boxes — drops into your Death Grave on death)&7. Use physical &dEnder Chests &7for 100% safe vaults!
 &e> Death Graves: &7When you die, a grave holds your items and 75% of your XP for 30 minutes &8(check coords with /graves list)&7.
 &e> Fast Gathering: &7Crouch while mining an ore to break the whole vein &8(/veinminer toggle)&7; chop the bottom log with an axe to fell whole trees.
 &e> Smart Storage: &7Chests, barrels & &f/bp &7backpacks auto-sort when closed &8(/sort toggle)&7; right-click a Shulker Box in your hand to open it anywhere.
@@ -55,9 +56,9 @@
 &r
 &b&lTutorial &8> &6Server Ranks (/ranks)
 &7Unlock 3 permanent ranks in order using in-game cash via &f/ranks &7(pure QoL, storage & convenience!):
-&e> &a[VIP] ($25,000): &715 Homes, 27-slot Bag, 4-row Ender Chest, Free /home & /tpa, /hat, /disposal, extra poses, +250 Claim Blocks, 4 CE limit.
-&e> &d[VIP+] ($50,000): &722 Homes, 36-slot Bag, 5-row Ender Chest, Free /wtp & /back, /condense, /nick, colored chat & signs, +500 Claim Blocks, 5 CE limit.
-&e> &6[VIP++] ($100,000): &730 Homes, 54-slot Bag, 6-row Ender Chest, ALL portable stations (/workbench, /ec, /anvil, /grindstone, /stonecutter, /loom, /smithingtable, /cartographytable), no TP cooldowns, /ptime & /pweather, +1,000 Claim Blocks, 6 CE limit.
+&e> &a[VIP] ($25,000): &73 Homes, 27-slot Bag, 4-row Ender Chest, /claimfly, Free /home & /tpa, /wtp ($150+$0.25/m, 10m CD), /hat, /disposal, extra poses, +250 Claim Blocks, 4 CE limit.
+&e> &d[VIP+] ($50,000): &75 Homes, 36-slot Bag, 5-row Ender Chest, 7 portable workstations (/workbench, /anvil, /grindstone, /stonecutter, /loom, /smithingtable, /cartographytable), Free /back, /wtp max $500 (5m CD), /condense, /nick, colored chat & signs, +500 Claim Blocks, 5 CE limit.
+&e> &6[VIP++] ($100,000): &710 Homes, 54-slot Bag, 6-row Ender Chest, Free /wtp (2m 30s CD), Instant TPs (outside combat), 40 Waypoints, colored anvil renaming, upgraded claim buffs (+60% crops, +40% spawners, +50% smelting, 0% fall damage), +1,000 Claim Blocks, 6 CE limit.
 #mobile
 &r
 &b&lTutorial &8> &bMobile & Console Tips

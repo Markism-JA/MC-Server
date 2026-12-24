@@ -76,6 +76,11 @@ commands:
     description: Open the Bedrock-native Ranks form
     usage: /branks
     permission: crossplaynav.branks
+  claimfly:
+    description: Toggle builder flight inside your own or trusted land claims
+    aliases: [cfly]
+    usage: /claimfly
+    permission: crossplaynav.claimfly
 
 permissions:
   crossplaynav.wtp:
@@ -126,6 +131,27 @@ permissions:
   crossplaynav.branks:
     description: Allow using the Bedrock-native Ranks form
     default: true
+  crossplaynav.wtp.vip:
+    description: Unlock same-dimension /wtp ($150 + $0.25/block, 10m cooldown)
+    default: false
+  crossplaynav.wtp.vip_plus:
+    description: Upgrade /wtp (capped at $500 max, 5m cooldown)
+    default: false
+  crossplaynav.wtp.vip_plusplus:
+    description: Upgrade /wtp (free, 2m 30s cooldown)
+    default: false
   crossplaynav.wtp.bypasscooldown:
-    description: Bypass /wtp 30s cooldown
+    description: Bypass /wtp cooldown
     default: op
+  crossplaynav.claimfly:
+    description: Allow toggling builder flight inside own or trusted land claims
+    default: false
+  crossplaynav.claim.tier2:
+    description: Upgraded homestead buffs inside owned land claims (VIP++)
+    default: false
+  crossplaynav.tp.instant:
+    description: Instant teleports outside combat (VIP++)
+    default: false
+  crossplaynav.anvil.color:
+    description: Colored item renaming using & codes in anvils (VIP++)
+    default: false

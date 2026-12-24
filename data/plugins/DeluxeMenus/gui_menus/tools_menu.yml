@@ -75,7 +75,7 @@ items:
     priority: 1
     display_name: '&6&lBackpack'
     lore:
-      - '&8Portable kept-on-death bag'
+      - '&8Portable bag (drops to grave)'
     view_requirement:
       requirements:
         is_bedrock:
@@ -92,8 +92,9 @@ items:
     priority: 2
     display_name: '&6&lBackpack'
     lore:
-      - '&7Portable storage kept on death.'
-      - '&818 slots (up to 54 with ranks!)'
+      - '&7Portable field bag (no Shulkers).'
+      - '&8Drops to grave on death • 18-54 slots'
+      - '&8Use physical Ender Chests for safe storage'
       - ''
       - '&8/bp &8• &e▸ Click to open'
     click_commands:
@@ -196,7 +197,7 @@ items:
     display_name: '&b&lTools Guide'
     lore:
       - '&7Quality-of-life tools and survival extras.'
-      - '&8• 18-slot Backpack kept on death'
+      - '&8• 18-slot Backpack (no Shulkers; drops to grave)'
       - '&8• 30-min death graves (items + 75% XP)'
       - '&8• Crouch-mine ores & chop bottom tree log'
       - '&8• Auto-sort chests on close & 2-Iron elevators'

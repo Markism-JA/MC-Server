@@ -232,14 +232,36 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
     }
 
     private void openWaypointDetail(Player player, String name, Location loc) {
-        boolean free = player.hasPermission(WaypointTpManager.FREE_PERM);
-        String costLabel = free ? "\u00A7aFree" : "\u00A7e$" + (int) WaypointTpManager.COST;
-        String subCost = free ? "Free | 5s warmup" : "$" + (int) WaypointTpManager.COST + " | 5s warmup";
+        WaypointTpManager.WtpTier tier = WaypointTpManager.getTier(player);
+        boolean sameDim = WaypointTpManager.isSameDimension(player, loc);
         String cleanName = BedrockTextUtil.cleanText(name);
+
+        String costLabel;
+        String subCost;
+        if (tier == WaypointTpManager.WtpTier.LOCKED) {
+            costLabel = "\u00A7cUnlocks at \u00A7a[VIP] \u00A77(/ranks)";
+            subCost = "Unlocks at [VIP] | Use 3D GPS above!";
+        } else if (!sameDim) {
+            costLabel = "\u00A7cSame-dimension only";
+            subCost = "Same-dimension only";
+        } else {
+            double cost = WaypointTpManager.calculateCost(player, loc);
+            String cdLabel = WaypointTpManager.formatDuration(WaypointTpManager.getCooldownSeconds(tier));
+            if (tier == WaypointTpManager.WtpTier.VIP_PLUSPLUS) {
+                costLabel = "\u00A7aFree \u00A7f(CD: " + cdLabel + ")";
+                subCost = "Free | " + cdLabel + " CD";
+            } else if (tier == WaypointTpManager.WtpTier.VIP_PLUS) {
+                costLabel = "\u00A7e$" + (int) cost + " \u00A77(max $500, CD: " + cdLabel + ")";
+                subCost = "$" + (int) cost + " (max $500) | " + cdLabel + " CD";
+            } else {
+                costLabel = "\u00A7e$" + (int) cost + " \u00A77(CD: " + cdLabel + ")";
+                subCost = "$" + (int) cost + " | " + cdLabel + " CD";
+            }
+        }
 
         String content = "\u00A7fWorld: \u00A7f" + formatWorld(loc.getWorld())
                 + "\n\u00A7eCoords: \u00A7f" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ()
-                + "\n\u00A7eTeleport Cost: " + costLabel;
+                + "\n\u00A7eWaypoint TP: " + costLabel;
 
         SimpleForm.Builder form = SimpleForm.builder()
                 .title("\u00A71\u00A7l" + cleanName)
@@ -263,7 +285,19 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                                 jwp.getNavigationManager().activateWaypoint(player, name, loc);
                                 player.sendMessage("\u00A7a3D GPS arrow pointing to '\u00A7f" + cleanName + "\u00A7a'.");
                             }
-                            case 1 -> waypointTpManager.startTeleport(player, name);
+                            case 1 -> {
+                                if (tier == WaypointTpManager.WtpTier.LOCKED) {
+                                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                                    WaypointTpManager.sendLockedMessage(player);
+                                } else if (!sameDim) {
+                                    player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                                    player.sendMessage("\u00A7cWaypoint '\u00A7f" + cleanName
+                                            + "\u00A7c' is in \u00A7e" + formatWorld(loc.getWorld())
+                                            + "\u00A7c. \u00A77/wtp only works in the same dimension — use a portal, /wp GPS, or /home!");
+                                } else {
+                                    waypointTpManager.startTeleport(player, name);
+                                }
+                            }
                             case 2 -> openConfirmDelete(player, name);
                             case 3 -> openWaypointsHub(player);
                             default -> {}

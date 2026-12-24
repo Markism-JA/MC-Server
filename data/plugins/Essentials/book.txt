@@ -243,7 +243,7 @@
 &2/delhome <name>
 &0Remove a home.
 &r 
-&88 slots available
+&81 home (3/5/10 ranks)
 &8$100 per teleport
 &r 
 &3&lWaypoints + GPS
@@ -263,8 +263,10 @@
 &8&m-------------
 &r 
 &2/waypointtp
-&8(/wtp) - $200
-&0Direct teleport.
+&8(/wtp) - Rank perk
+&0Same-dim expedition
+&0jump (uses 3D GPS
+&0for free on Member!).
 &r 
 &2/navigate <x> <z>
 &0Start a temp GPS
@@ -312,6 +314,17 @@
 &0opposite corners.
 &r 
 &6&lLand Claims (2)
+&8&m-------------
+&r 
+&0&lClaim Buffs:
+&0- No natural mobs
+&0- Faster crops,
+&0  spawners & ovens
+&0- No trampling or
+&0  walk hunger drain
+&0- Less fall damage
+&r 
+&6&lLand Claims (3)
 &8&m-------------
 &r 
 &0&lClaim Blocks:
@@ -366,13 +379,14 @@
 &6&lBackpack
 &8&m-------------
 &r 
-&0Carry an extra
-&0portable chest
-&0everywhere!
+&0Portable bag for
+&0daily loot (no
+&0Shulker Boxes!).
 &r 
-&0Everything inside
-&0stays safe even
-&0if you die.
+&0Drops into your
+&0Death Grave when
+&0you die. Ender
+&0Chests stay safe!
 &r 
 &2/backpack &8(/bp)
 &818 extra slots!
@@ -495,39 +509,45 @@
 &2&lVIP ($25k)
 &8&m-------------
 &r 
-&2+ &015 Homes &
+&2+ &03 Homes &
 &0  27-slot Bag
 &2+ &04-row Ender
 &0  Chest
-&2+ &0Free /home,
-&0  /tpa, /hat,
-&0  /disposal
+&2+ &0/claimfly
+&2+ &0Free /home, /tpa
+&2+ &0/wtp (10m CD,
+&0  $150+$0.25/m)
+&2+ &0/hat, /disposal
 &2+ &0+250 Claims
 &r 
 &5&lVIP+ ($50k)
 &8&m-------------
 &r 
-&5+ &022 Homes &
+&5+ &05 Homes &
 &0  36-slot Bag
 &5+ &05-row Ender
 &0  Chest
-&5+ &0Free /wtp &
-&0  /back
-&5+ &0/condense,
-&0  /nick & color
+&5+ &07 portable
+&0  workstations
+&5+ &0Free /back
+&5+ &0/wtp max $500
+&0  (5m CD)
+&5+ &0/condense, /nick
 &5+ &0+500 Claims
 &r 
 &6&lVIP++ ($100k)
 &8&m-------------
 &r 
-&6+ &030 Homes &
+&6+ &010 Homes &
 &0  54-slot Bag
 &6+ &06-row Ender
 &0  Chest
-&6+ &0ALL portable
-&0  stations
-&6+ &0No TP cooldown
-&6+ &0/ptime,/pweather
+&6+ &0Free /wtp
+&0  (2m 30s CD)
+&6+ &0Instant TPs
+&6+ &040 Waypoints
+&6+ &0Color renames
+&6+ &0Upgraded claims
 &6+ &0+1,000 Claims
 &r 
 &r 

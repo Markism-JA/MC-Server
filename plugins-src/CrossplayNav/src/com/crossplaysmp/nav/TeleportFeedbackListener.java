@@ -64,6 +64,21 @@ public final class TeleportFeedbackListener implements Listener {
         }
     }
 
+    @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
+    public void onTeleportWarmupInstant(TeleportWarmupEvent event) {
+        if (event.getDelay() <= 0) {
+            return;
+        }
+        IUser user = event.getTeleportee() != null ? event.getTeleportee() : event.getTeleporter();
+        if (user == null || user.getBase() == null) {
+            return;
+        }
+        Player player = user.getBase();
+        if (player.hasPermission("crossplaynav.tp.instant") && !CrossplayNavPlugin.isInCombat(player.getUniqueId())) {
+            event.setDelay(0.0);
+        }
+    }
+
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onTeleportWarmup(TeleportWarmupEvent event) {
         if (timedTeleportField == null || event.getDelay() <= 0) {

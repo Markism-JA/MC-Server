@@ -45,7 +45,7 @@ settings:
   particles_disabled_default: false
   guidance_messages_default: true
 
-  absolute_max_waypoints: 100
+  absolute_max_waypoints: 40
 
 # ========================================
 # Quick Waypoint Creation
