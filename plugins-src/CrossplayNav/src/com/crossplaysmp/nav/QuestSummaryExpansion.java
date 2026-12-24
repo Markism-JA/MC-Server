@@ -3,6 +3,7 @@ package com.crossplaysmp.nav;
 import me.clip.placeholderapi.PlaceholderAPI;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.entity.Player;
+import org.geysermc.floodgate.api.FloodgateApi;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -45,6 +46,9 @@ public final class QuestSummaryExpansion extends PlaceholderExpansion {
         }
 
         String key = params.toLowerCase(Locale.ROOT);
+        if (key.equals("is_bedrock")) {
+            return isBedrockPlayer(player) ? "yes" : "no";
+        }
         int slotIndex = switch (key) {
             case "quest_header" -> -1;
             case "quest_1" -> 0;
@@ -112,6 +116,18 @@ public final class QuestSummaryExpansion extends PlaceholderExpansion {
             }
         }
         return undone;
+    }
+
+    private static boolean isBedrockPlayer(Player player) {
+        try {
+            FloodgateApi api = FloodgateApi.getInstance();
+            if (api != null && api.isFloodgatePlayer(player.getUniqueId())) {
+                return true;
+            }
+        } catch (Throwable ignored) {
+            // Fallback to prefix check if Floodgate API is unavailable
+        }
+        return player.getName().startsWith(".");
     }
 
     private static String cleanTask(String raw) {

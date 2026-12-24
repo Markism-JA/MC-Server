@@ -75,9 +75,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] kit guide'
@@ -106,9 +106,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] bguide economy tutorials<delay=2>'
@@ -146,9 +146,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] bguide nav tutorials<delay=2>'
@@ -186,9 +186,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] bguide claims tutorials<delay=2>'
@@ -225,9 +225,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] bguide rpg tutorials<delay=2>'
@@ -265,9 +265,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] bguide qol tutorials<delay=2>'
@@ -305,9 +305,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] bguide vip tutorials<delay=2>'
@@ -343,9 +343,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] bguide mobile tutorials<delay=2>'
@@ -382,9 +382,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[openguimenu] main_menu<delay=2>'
@@ -408,9 +408,9 @@ items:
     view_requirement:
       requirements:
         java_only:
-          type: '!regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     click_commands:
       - '[close]'
 
@@ -424,9 +424,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] rules'

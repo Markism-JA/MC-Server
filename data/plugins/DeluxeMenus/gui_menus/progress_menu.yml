@@ -77,9 +77,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] bskills<delay=2>'
@@ -106,9 +106,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] crazyenchantments<delay=2>'
@@ -135,9 +135,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] bquests<delay=2>'
@@ -164,9 +164,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] bfish<delay=2>'
@@ -195,9 +195,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[openguimenu] main_menu<delay=2>'
@@ -221,9 +221,9 @@ items:
     view_requirement:
       requirements:
         java_only:
-          type: '!regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     click_commands:
       - '[close]'
 
@@ -237,9 +237,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] bguide rpg progress<delay=2>'

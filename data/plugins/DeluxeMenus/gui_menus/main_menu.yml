@@ -79,9 +79,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[refresh]'
 
@@ -111,9 +111,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[openguimenu] market_menu<delay=2>'
@@ -140,9 +140,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[openguimenu] progress_menu<delay=2>'
@@ -169,9 +169,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[openguimenu] travel_menu<delay=2>'
@@ -198,9 +198,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[openguimenu] tools_menu<delay=2>'
@@ -227,9 +227,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
         is_vip:
           type: has permission
           permission: 'group.vip'
@@ -250,9 +250,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_requirement:
       requirements:
         enough_money:
@@ -327,9 +327,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[openguimenu] guides_menu<delay=2>'
@@ -355,9 +355,9 @@ items:
     view_requirement:
       requirements:
         java_only:
-          type: '!regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     click_commands:
       - '[close]'
 
@@ -371,9 +371,9 @@ items:
     view_requirement:
       requirements:
         is_bedrock:
-          type: 'regex matches'
-          input: '%player_name%'
-          regex: '^\.'
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
     click_commands:
       - '[close]'
       - '[player] rules'
