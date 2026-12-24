@@ -5,7 +5,7 @@ api-version: '1.21'
 author: CrossplaySMP
 description: Unified /wtp waypoint teleport, /nav coordinate GPS, and cohesive 5s teleport countdown UX.
 depend: [JWaypoints, Vault]
-softdepend: [Essentials, floodgate, PlaceholderAPI, EconomyShopGUI, ODailyQuests, AuraSkills, EvenMoreFish]
+softdepend: [Essentials, floodgate, PlaceholderAPI, EconomyShopGUI, ODailyQuests, AuraSkills, EvenMoreFish, ModernAuction]
 
 commands:
   wtp:
@@ -42,6 +42,18 @@ commands:
     description: Open the Bedrock-native Custom Fishing form
     usage: /bfish
     permission: crossplaynav.bfish
+  bsellbox:
+    description: Open the Bedrock-native Sell Box form
+    usage: /bsellbox
+    permission: crossplaynav.bsellbox
+  bah:
+    description: Open the Bedrock-native Auction House form
+    usage: /bah
+    permission: crossplaynav.bah
+  bhomes:
+    description: Open the Bedrock-native Homes form
+    usage: /bhomes
+    permission: crossplaynav.bhomes
 
 permissions:
   crossplaynav.wtp:
@@ -67,6 +79,15 @@ permissions:
     default: true
   crossplaynav.bfish:
     description: Allow using the Bedrock-native Custom Fishing form
+    default: true
+  crossplaynav.bsellbox:
+    description: Allow using the Bedrock-native Sell Box form
+    default: true
+  crossplaynav.bah:
+    description: Allow using the Bedrock-native Auction House form
+    default: true
+  crossplaynav.bhomes:
+    description: Allow using the Bedrock-native Homes form
     default: true
   crossplaynav.wtp.bypasscooldown:
     description: Bypass /wtp 30s cooldown

@@ -111,7 +111,7 @@ items:
           regex: '^\.'
     click_commands:
       - '[close]'
-      - '[player] sellgui<delay=2>'
+      - '[player] bsellbox<delay=2>'
 
   sellgui:
     material: HOPPER
@@ -140,7 +140,7 @@ items:
           regex: '^\.'
     click_commands:
       - '[close]'
-      - '[player] ah<delay=2>'
+      - '[player] bah<delay=2>'
 
   auction:
     material: GOLD_INGOT

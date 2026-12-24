@@ -81,7 +81,7 @@ items:
           regex: '^\.'
     click_commands:
       - '[close]'
-      - '[player] home<delay=2>'
+      - '[player] bhomes<delay=2>'
 
   homes:
     material: RED_BED

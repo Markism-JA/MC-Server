@@ -94,7 +94,7 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 bstatsCmd.setExecutor(bedrockSkills);
             }
             getServer().getPluginManager().registerEvents(bedrockSkills, this);
-            getServer().getScheduler().runTask(this, bedrockSkills::logSkillsAudit);
+            getServer().getScheduler().runTaskLater(this, bedrockSkills::logSkillsAudit, 40L);
             skillsHooked = true;
         }
 
@@ -109,6 +109,43 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             getServer().getPluginManager().registerEvents(bedrockFishing, this);
             getServer().getScheduler().runTask(this, bedrockFishing::logFishingAudit);
             fishingHooked = true;
+        }
+
+        boolean sellboxHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("EconomyShopGUI")
+                && getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            BedrockSellBoxCommand bedrockSellBox = new BedrockSellBoxCommand(this, economy);
+            PluginCommand bsellboxCmd = getCommand("bsellbox");
+            if (bsellboxCmd != null) {
+                bsellboxCmd.setExecutor(bedrockSellBox);
+            }
+            getServer().getPluginManager().registerEvents(bedrockSellBox, this);
+            sellboxHooked = true;
+        }
+
+        boolean ahHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("ModernAuction")
+                && getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            BedrockAuctionCommand bedrockAh = new BedrockAuctionCommand(this, economy);
+            PluginCommand bahCmd = getCommand("bah");
+            if (bahCmd != null) {
+                bahCmd.setExecutor(bedrockAh);
+            }
+            getServer().getPluginManager().registerEvents(bedrockAh, this);
+            getServer().getScheduler().runTaskLater(this, bedrockAh::logAuctionAudit, 20L);
+            ahHooked = true;
+        }
+
+        boolean homesHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("Essentials")
+                && getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            BedrockHomesCommand bedrockHomes = new BedrockHomesCommand(this);
+            PluginCommand bhomesCmd = getCommand("bhomes");
+            if (bhomesCmd != null) {
+                bhomesCmd.setExecutor(bedrockHomes);
+            }
+            getServer().getPluginManager().registerEvents(bedrockHomes, this);
+            homesHooked = true;
         }
 
         boolean essHooked = false;
@@ -130,7 +167,10 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 + (shopHooked ? " + Bedrock /shop forms" : "")
                 + (questsHooked ? " + Bedrock /dq forms" : "")
                 + (skillsHooked ? " + Bedrock /skills forms" : "")
-                + (fishingHooked ? " + Bedrock /emf forms" : "") + ")");
+                + (fishingHooked ? " + Bedrock /emf forms" : "")
+                + (sellboxHooked ? " + Bedrock /sellbox forms" : "")
+                + (ahHooked ? " + Bedrock /ah forms" : "")
+                + (homesHooked ? " + Bedrock /homes forms" : "") + ")");
     }
 
     @Override
