@@ -169,8 +169,8 @@ pages:
         sell: 871
       wolf_armor:
         material: WOLF_ARMOR
-        buy: 3339
-        sell: 834.75
+        buy: 96
+        sell: 6.0
       turtle_helmet:
         material: TURTLE_HELMET
         buy: 2782.5

@@ -67,8 +67,8 @@ pages:
         sell: 10.5
       armadillo_scute:
         material: ARMADILLO_SCUTE
-        buy: 530
-        sell: 132.5
+        buy: 16
+        sell: 1.0
       experience_bottle:
         material: EXPERIENCE_BOTTLE
         buy: 107.94
@@ -97,7 +97,7 @@ pages:
         sell: 1250
       elytra:
         material: ELYTRA
-        buy: 2415.2
+        buy: 25000
         sell: -1
       end_rod:
         material: END_ROD
@@ -121,8 +121,8 @@ pages:
         sell: 27.49
       ominous_bottle:
         material: OMINOUS_BOTTLE
-        buy: 17500
-        sell: 3875
+        buy: 600
+        sell: 60
         ominous-strength: 5
   page2:
     items:

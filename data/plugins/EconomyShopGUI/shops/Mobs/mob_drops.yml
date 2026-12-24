@@ -92,8 +92,8 @@ pages:
         sell: 132.5
       armadillo_scute:
         material: ARMADILLO_SCUTE
-        buy: 530
-        sell: 132.5
+        buy: 16
+        sell: 1.0
       rabbit_hide:
         material: RABBIT_HIDE
         buy: 8
