@@ -27,6 +27,7 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
+import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
@@ -112,30 +113,72 @@ public final class MenuItemManager implements CommandExecutor, TabCompleter, Lis
         }
     }
 
-    private boolean hasMenuItem(Player player) {
+    private int findMenuItemSlot(Player player) {
         PlayerInventory inv = player.getInventory();
         for (int i = 0; i < inv.getSize(); i++) {
             if (isMenuItem(inv.getItem(i))) {
-                return true;
+                return i;
             }
         }
-        return isMenuItem(player.getItemOnCursor());
+        return -1;
     }
 
-    private boolean giveMenuItem(Player player) {
-        removeAllMenuItems(player);
+    private void removeDuplicatesKeepingSlot(Player player, int keepSlot) {
         PlayerInventory inv = player.getInventory();
-        ItemStack existing = inv.getItem(PREFERRED_SLOT);
-        if (existing == null || existing.getType().isAir()) {
+        for (int i = 0; i < inv.getSize(); i++) {
+            if (i != keepSlot && isMenuItem(inv.getItem(i))) {
+                inv.setItem(i, null);
+            }
+        }
+        if (isMenuItem(player.getItemOnCursor())) {
+            player.setItemOnCursor(null);
+        }
+    }
+
+    private boolean ensureLockedInSlot(Player player, boolean fromCommand) {
+        PlayerInventory inv = player.getInventory();
+        ItemStack inSlot = inv.getItem(PREFERRED_SLOT);
+
+        // Already locked in hotbar slot 9
+        if (isMenuItem(inSlot)) {
+            removeDuplicatesKeepingSlot(player, PREFERRED_SLOT);
+            return true;
+        }
+
+        // If player already has a Menu Item in another slot, swap it straight back to slot 9 (zero loss even if full)
+        int existingMenuSlot = findMenuItemSlot(player);
+        if (existingMenuSlot != -1) {
+            removeDuplicatesKeepingSlot(player, existingMenuSlot);
+            ItemStack menuStack = inv.getItem(existingMenuSlot);
+            inv.setItem(existingMenuSlot, inSlot);
+            inv.setItem(PREFERRED_SLOT, menuStack);
+            return true;
+        }
+
+        removeAllMenuItems(player);
+
+        // Fresh placement into empty slot 9
+        if (inSlot == null || inSlot.getType().isAir()) {
             inv.setItem(PREFERRED_SLOT, createMenuItem());
             return true;
         }
+
+        // Move existing slot 9 item to first empty slot
         int empty = inv.firstEmpty();
         if (empty == -1) {
+            if (fromCommand) {
+                player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                player.sendMessage("\u00A7cYour inventory is full! Clear 1 slot before enabling /menuitem.");
+            } else {
+                player.sendMessage("\u00A7eSlot 9 is full - clear 1 slot and run /menuitem on to restore your Server Menu item.");
+            }
             return false;
         }
-        inv.setItem(empty, existing);
+
+        String movedName = BedrockTextUtil.titleCase(inSlot.getType().name());
+        inv.setItem(empty, inSlot);
         inv.setItem(PREFERRED_SLOT, createMenuItem());
+        player.sendMessage("\u00A77Moved \u00A7f" + movedName + " \u00A77out of slot 9 to another slot.");
         return true;
     }
 
@@ -162,14 +205,12 @@ public final class MenuItemManager implements CommandExecutor, TabCompleter, Lis
         }
 
         if (targetState) {
-            if (!giveMenuItem(player)) {
-                player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
-                player.sendMessage("\u00A7cFree up 1 inventory slot before enabling the Server Menu item!");
+            if (!ensureLockedInSlot(player, true)) {
                 return true;
             }
             setEnabled(player, true);
             player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.7f, 1.2f);
-            player.sendMessage("\u00A7aServer Menu item \u00A7lON\u00A7a! Added to hotbar slot 9. \u00A77(Toggle with /menuitem)");
+            player.sendMessage("\u00A7aServer Menu item \u00A7lON\u00A7a! Locked in hotbar slot 9. \u00A77(Toggle with /menuitem)");
         } else {
             setEnabled(player, false);
             removeAllMenuItems(player);
@@ -245,6 +286,13 @@ public final class MenuItemManager implements CommandExecutor, TabCompleter, Lis
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onSwapHandItems(PlayerSwapHandItemsEvent event) {
+        if (isMenuItem(event.getMainHandItem()) || isMenuItem(event.getOffHandItem())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onInventoryClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) {
             return;
@@ -256,43 +304,41 @@ public final class MenuItemManager implements CommandExecutor, TabCompleter, Lis
 
         boolean hotbarIsMenu = false;
         if (event.getClick() == ClickType.NUMBER_KEY && event.getHotbarButton() >= 0) {
-            hotbarIsMenu = isMenuItem(player.getInventory().getItem(event.getHotbarButton()));
+            hotbarIsMenu = event.getHotbarButton() == PREFERRED_SLOT
+                    && isEnabled(player)
+                    && isMenuItem(player.getInventory().getItem(PREFERRED_SLOT));
+            if (!hotbarIsMenu) {
+                hotbarIsMenu = isMenuItem(player.getInventory().getItem(event.getHotbarButton()));
+            }
         } else if (event.getClick() == ClickType.SWAP_OFFHAND) {
             hotbarIsMenu = isMenuItem(player.getInventory().getItemInOffHand());
         }
 
-        if (!currentIsMenu && !cursorIsMenu && !hotbarIsMenu) {
-            return;
-        }
+        boolean clickedLockedSlot = event.getClickedInventory() instanceof PlayerInventory
+                && event.getSlot() == PREFERRED_SLOT
+                && isEnabled(player)
+                && isMenuItem(player.getInventory().getItem(PREFERRED_SLOT));
 
-        InventoryType topType = event.getView().getTopInventory().getType();
-        boolean hasExternalTop = topType != InventoryType.CRAFTING;
-        int topSize = event.getView().getTopInventory().getSize();
-        boolean clickedTop = event.getRawSlot() >= 0 && event.getRawSlot() < topSize;
-        InventoryType.SlotType slotType = event.getSlotType();
-
-        // Block moving into crafting grid or armor slots
-        if (slotType == InventoryType.SlotType.CRAFTING || slotType == InventoryType.SlotType.ARMOR) {
+        if (currentIsMenu || cursorIsMenu || hotbarIsMenu || clickedLockedSlot) {
             event.setCancelled(true);
-            return;
-        }
-
-        // Block moving into any external container/GUI
-        if (hasExternalTop) {
-            if (clickedTop || event.isShiftClick()) {
-                event.setCancelled(true);
-            }
         }
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onInventoryDrag(InventoryDragEvent event) {
-        if (!isMenuItem(event.getOldCursor())) {
+        if (isMenuItem(event.getOldCursor())) {
+            event.setCancelled(true);
             return;
         }
-        int topSize = event.getView().getTopInventory().getSize();
+        if (!(event.getWhoClicked() instanceof Player player) || !isEnabled(player)) {
+            return;
+        }
+        if (!isMenuItem(player.getInventory().getItem(PREFERRED_SLOT))) {
+            return;
+        }
         for (int rawSlot : event.getRawSlots()) {
-            if (rawSlot < topSize) {
+            if (event.getView().getInventory(rawSlot) instanceof PlayerInventory
+                    && event.getView().convertSlot(rawSlot) == PREFERRED_SLOT) {
                 event.setCancelled(true);
                 return;
             }
@@ -321,8 +367,8 @@ public final class MenuItemManager implements CommandExecutor, TabCompleter, Lis
             return;
         }
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
-            if (player.isOnline() && isEnabled(player) && !hasMenuItem(player)) {
-                giveMenuItem(player);
+            if (player.isOnline() && isEnabled(player)) {
+                ensureLockedInSlot(player, false);
             }
         }, 2L);
     }
@@ -335,9 +381,7 @@ public final class MenuItemManager implements CommandExecutor, TabCompleter, Lis
                 return;
             }
             if (isEnabled(player)) {
-                if (!hasMenuItem(player)) {
-                    giveMenuItem(player);
-                }
+                ensureLockedInSlot(player, false);
             } else {
                 removeAllMenuItems(player);
             }
