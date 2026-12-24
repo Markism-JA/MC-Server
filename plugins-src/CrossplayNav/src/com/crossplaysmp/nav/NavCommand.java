@@ -16,9 +16,11 @@ import java.util.Locale;
 
 public final class NavCommand implements CommandExecutor, TabCompleter {
     private final JWaypoints jwp;
+    private final PublicPinStore pinStore;
 
-    public NavCommand(JWaypoints jwp) {
+    public NavCommand(JWaypoints jwp, PublicPinStore pinStore) {
         this.jwp = jwp;
+        this.pinStore = pinStore;
     }
 
     @Override
@@ -35,7 +37,40 @@ public final class NavCommand implements CommandExecutor, TabCompleter {
                 player.sendMessage(CrossplayNavPlugin.MM.deserialize("<gray>Navigation stopped.</gray>"));
                 return true;
             }
-            sendUsage(player);
+            PublicPinStore.PublicPin pin = pinStore.getPin(args[0]);
+            if (pin == null) {
+                player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+                        "<red>Public pin '<white>" + CrossplayNavPlugin.escapeMiniMessage(args[0])
+                                + "</white>' not found. Run <white>/pin list</white> or <white>/nav <x> [y] <z></white>."
+                ));
+                return true;
+            }
+            Location target = pin.toLocation();
+            if (target == null || target.getWorld() == null) {
+                player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+                        "<red>The world for pin '<white>" + CrossplayNavPlugin.escapeMiniMessage(pin.name())
+                                + "</white>' is not loaded."
+                ));
+                return true;
+            }
+            if (!target.getWorld().equals(player.getWorld())) {
+                String portalHint = PublicPinStore.linkedPortalHint(target.getWorld(), pin.x(), pin.z());
+                player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+                        "<#E8D72D>Public pin <white>" + CrossplayNavPlugin.escapeMiniMessage(pin.name())
+                                + "</white> is in <white>" + PublicPinStore.formatWorldName(pin.worldName())
+                                + "</white> (" + pin.x() + ", " + pin.y() + ", " + pin.z() + ")"
+                                + (portalHint.isEmpty() ? "" : " <dark_gray>• " + portalHint + "</dark_gray>")
+                                + ". <gray>Use <white>/wtp " + CrossplayNavPlugin.escapeMiniMessage(pin.name())
+                                + "</white> to teleport directly.</gray>"
+                ));
+                return true;
+            }
+            jwp.getNavigationManager().activateWaypoint(player, "Pin: " + pin.name(), target);
+            player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+                    "<green>Navigating to public pin <gold>" + CrossplayNavPlugin.escapeMiniMessage(pin.name())
+                            + "</gold> <gray>(" + pin.x() + ", " + pin.y() + ", " + pin.z()
+                            + ") by " + CrossplayNavPlugin.escapeMiniMessage(pin.ownerName()) + ".</gray>"
+            ));
             return true;
         }
 
@@ -100,6 +135,12 @@ public final class NavCommand implements CommandExecutor, TabCompleter {
         List<String> suggestions = new ArrayList<>();
         if (args.length == 1) {
             suggestions.add("off");
+            List<String> pinNames = new ArrayList<>();
+            for (PublicPinStore.PublicPin pin : pinStore.getAllPins()) {
+                pinNames.add(pin.name());
+            }
+            pinNames.sort(String.CASE_INSENSITIVE_ORDER);
+            suggestions.addAll(pinNames);
             suggestions.add(String.valueOf(loc.getBlockX()));
         } else if (args.length == 2) {
             suggestions.add(String.valueOf(loc.getBlockY()));
@@ -124,7 +165,8 @@ public final class NavCommand implements CommandExecutor, TabCompleter {
 
     private static void sendUsage(Player player) {
         player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                "<gray>Usage: <white>/nav <x> <y> <z></white> <dark_gray>|</dark_gray> "
+                "<gray>Usage: <white>/nav <pin></white> <dark_gray>|</dark_gray> "
+                        + "<white>/nav <x> <y> <z></white> <dark_gray>|</dark_gray> "
                         + "<white>/nav <x> <z></white> <dark_gray>|</dark_gray> "
                         + "<white>/nav off</white>"
         ));

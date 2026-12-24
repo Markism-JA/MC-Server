@@ -40,7 +40,8 @@ public final class CrossplayNavPlugin extends JavaPlugin {
         }
 
         Economy economy = rsp.getProvider();
-        this.waypointTpManager = new WaypointTpManager(this, jwp, economy);
+        PublicPinStore pinStore = new PublicPinStore(this);
+        this.waypointTpManager = new WaypointTpManager(this, jwp, economy, pinStore);
 
         PluginCommand wtpCmd = getCommand("wtp");
         if (wtpCmd != null) {
@@ -49,7 +50,7 @@ public final class CrossplayNavPlugin extends JavaPlugin {
         }
         getServer().getPluginManager().registerEvents(waypointTpManager, this);
 
-        NavCommand navCmdExecutor = new NavCommand(jwp);
+        NavCommand navCmdExecutor = new NavCommand(jwp, pinStore);
         PluginCommand navCmd = getCommand("nav");
         if (navCmd != null) {
             navCmd.setExecutor(navCmdExecutor);
@@ -76,7 +77,6 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             }
         }
 
-        PublicPinStore pinStore = new PublicPinStore(this);
         PluginCommand pinCmd = getCommand("pin");
         if (pinCmd != null) {
             pinCmd.setExecutor(pinStore);

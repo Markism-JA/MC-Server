@@ -9,14 +9,14 @@ softdepend: [Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, Q
 
 commands:
   wtp:
-    description: Teleport to one of your /wp waypoints (or open the Waypoint TP GUI)
+    description: Teleport to one of your /wp waypoints or a public /pin (or open the TP GUI)
     aliases: [wptp, waypointtp]
-    usage: /wtp [waypoint]
+    usage: /wtp [waypoint|pin]
     permission: crossplaynav.wtp
   nav:
-    description: Navigate temporarily to specific coordinates using JWaypoints 3D GPS
+    description: Navigate temporarily to a public /pin or coordinates using JWaypoints 3D GPS
     aliases: [navigate, gps]
-    usage: /nav <x> [y] <z> | /nav off
+    usage: /nav <pin> | /nav <x> [y] <z> | /nav off
     permission: crossplaynav.nav
   pin:
     description: Create a public landmark pin on the 2D Squaremap (or list pins)

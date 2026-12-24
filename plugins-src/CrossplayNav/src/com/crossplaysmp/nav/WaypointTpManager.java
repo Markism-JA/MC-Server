@@ -36,6 +36,8 @@ import org.bukkit.scheduler.BukkitTask;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -60,17 +62,21 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
     private final CrossplayNavPlugin plugin;
     private final JWaypoints jwp;
     private final Economy economy;
+    private final PublicPinStore pinStore;
     private final NamespacedKey wtpKey;
+    private final NamespacedKey wtpKindKey;
 
     private final Map<UUID, PendingTp> activeWarmups = new ConcurrentHashMap<>();
     private final Map<UUID, Long> cooldownUntil = new ConcurrentHashMap<>();
     private final Set<UUID> executingOwnTeleport = ConcurrentHashMap.newKeySet();
 
-    public WaypointTpManager(CrossplayNavPlugin plugin, JWaypoints jwp, Economy economy) {
+    public WaypointTpManager(CrossplayNavPlugin plugin, JWaypoints jwp, Economy economy, PublicPinStore pinStore) {
         this.plugin = plugin;
         this.jwp = jwp;
         this.economy = economy;
+        this.pinStore = pinStore;
         this.wtpKey = new NamespacedKey(plugin, "wtp_name");
+        this.wtpKindKey = new NamespacedKey(plugin, "wtp_kind");
     }
 
     private boolean isFree(Player player) {
@@ -101,14 +107,27 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
             return Collections.emptyList();
         }
         String prefix = args[0].toLowerCase(Locale.ROOT);
-        Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
-        if (wps == null || wps.isEmpty()) {
-            return Collections.emptyList();
-        }
         List<String> matches = new ArrayList<>();
-        for (String name : wps.keySet()) {
-            if (name.toLowerCase(Locale.ROOT).startsWith(prefix)) {
-                matches.add(name);
+        Set<String> wpLower = new HashSet<>();
+        Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
+        if (wps != null) {
+            for (String name : wps.keySet()) {
+                wpLower.add(name.toLowerCase(Locale.ROOT));
+                if (name.toLowerCase(Locale.ROOT).startsWith(prefix)) {
+                    matches.add(name);
+                }
+            }
+        }
+        for (PublicPinStore.PublicPin pin : pinStore.getAllPins()) {
+            String pName = pin.name();
+            if (pName.toLowerCase(Locale.ROOT).startsWith(prefix) && !wpLower.contains(pName.toLowerCase(Locale.ROOT))) {
+                matches.add(pName);
+            }
+            if (wpLower.contains(pName.toLowerCase(Locale.ROOT))) {
+                String qualified = "pin:" + pName;
+                if (qualified.toLowerCase(Locale.ROOT).startsWith(prefix)) {
+                    matches.add(qualified);
+                }
             }
         }
         matches.sort(String.CASE_INSENSITIVE_ORDER);
@@ -117,25 +136,41 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
 
     public void openGui(Player player) {
         Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
-        if (wps == null || wps.isEmpty()) {
+        List<String> wpNames = new ArrayList<>();
+        if (wps != null) {
+            wpNames.addAll(wps.keySet());
+            wpNames.sort(String.CASE_INSENSITIVE_ORDER);
+        }
+
+        List<PublicPinStore.PublicPin> pins = new ArrayList<>(pinStore.getAllPins());
+        pins.sort(Comparator.comparing(PublicPinStore.PublicPin::name, String.CASE_INSENSITIVE_ORDER));
+
+        if (wpNames.isEmpty() && pins.isEmpty()) {
             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                    "<#E8D72D>You have no waypoints yet! <gray>Save one with <white>/wp set <name></white>."
+                    "<#E8D72D>You have no waypoints or public pins yet! <gray>Save one with <white>/wp set <name></white> or <white>/pin <name></white>."
             ));
             return;
         }
 
-        List<String> names = new ArrayList<>(wps.keySet());
-        names.sort(String.CASE_INSENSITIVE_ORDER);
+        int wpCount = Math.min(wpNames.size(), 54);
+        int pinStart = wpCount;
+        if (wpCount > 0 && !pins.isEmpty()) {
+            int wpRows = (wpCount + 8) / 9;
+            if (wpRows * 9 + pins.size() <= 54) {
+                pinStart = wpRows * 9;
+            }
+        }
+        int pinCount = Math.max(0, Math.min(pins.size(), 54 - pinStart));
+        int totalSlotsUsed = pinCount > 0 ? pinStart + pinCount : wpCount;
+        int size = Math.min(54, Math.max(9, ((totalSlotsUsed + 8) / 9) * 9));
 
-        int count = Math.min(names.size(), 54);
-        int size = Math.min(54, Math.max(9, ((count + 8) / 9) * 9));
         WtpMenuHolder holder = new WtpMenuHolder();
-        Inventory inv = Bukkit.createInventory(holder, size, Component.text("Waypoint TP"));
+        Inventory inv = Bukkit.createInventory(holder, size, Component.text("Waypoints & Public Pins"));
         holder.inventory = inv;
 
         boolean free = isFree(player);
-        for (int i = 0; i < count; i++) {
-            String name = names.get(i);
+        for (int i = 0; i < wpCount; i++) {
+            String name = wpNames.get(i);
             Location loc = wps.get(name);
             if (loc == null || loc.getWorld() == null) {
                 continue;
@@ -174,37 +209,108 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
 
                 meta.lore(lore);
                 meta.getPersistentDataContainer().set(wtpKey, PersistentDataType.STRING, name);
+                meta.getPersistentDataContainer().set(wtpKindKey, PersistentDataType.STRING, "wp");
                 item.setItemMeta(meta);
             }
             inv.setItem(i, item);
+        }
+
+        for (int i = 0; i < pinCount; i++) {
+            PublicPinStore.PublicPin pin = pins.get(i);
+            ItemStack item = new ItemStack(Material.LODESTONE);
+            ItemMeta meta = item.getItemMeta();
+            if (meta != null) {
+                meta.displayName(CrossplayNavPlugin.MM
+                        .deserialize("<gold>★ " + CrossplayNavPlugin.escapeMiniMessage(pin.name()))
+                        .decoration(TextDecoration.ITALIC, false));
+
+                List<Component> lore = new ArrayList<>();
+                lore.add(CrossplayNavPlugin.MM
+                        .deserialize("<dark_gray>Public Pin by <white>" + CrossplayNavPlugin.escapeMiniMessage(pin.ownerName()))
+                        .decoration(TextDecoration.ITALIC, false));
+                lore.add(CrossplayNavPlugin.MM
+                        .deserialize("<gray>World: <white>" + PublicPinStore.formatWorldName(pin.worldName()))
+                        .decoration(TextDecoration.ITALIC, false));
+                lore.add(CrossplayNavPlugin.MM
+                        .deserialize("<gray>Coords: <white>" + pin.x() + ", " + pin.y() + ", " + pin.z())
+                        .decoration(TextDecoration.ITALIC, false));
+                if (free) {
+                    lore.add(CrossplayNavPlugin.MM
+                            .deserialize("<gray>Cost: <green>FREE [VIP]")
+                            .decoration(TextDecoration.ITALIC, false));
+                } else {
+                    lore.add(CrossplayNavPlugin.MM
+                            .deserialize("<gray>Cost: <yellow>$" + (int) COST + " <dark_gray>(Free for [VIP])")
+                            .decoration(TextDecoration.ITALIC, false));
+                }
+                lore.add(CrossplayNavPlugin.MM
+                        .deserialize("<green>▸ Click to teleport")
+                        .decoration(TextDecoration.ITALIC, false));
+
+                meta.lore(lore);
+                meta.getPersistentDataContainer().set(wtpKey, PersistentDataType.STRING, pin.name());
+                meta.getPersistentDataContainer().set(wtpKindKey, PersistentDataType.STRING, "pin");
+                item.setItemMeta(meta);
+            }
+            inv.setItem(pinStart + i, item);
         }
 
         player.openInventory(inv);
     }
 
     public void startTeleport(Player player, String inputName) {
-        Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
+        startTeleport(player, inputName, null);
+    }
+
+    public void startTeleport(Player player, String inputName, String forcedKind) {
+        String kind = forcedKind;
+        String lookupName = inputName;
+        if (kind == null && inputName.toLowerCase(Locale.ROOT).startsWith("pin:")) {
+            kind = "pin";
+            lookupName = inputName.substring(4);
+        }
+
         String matchedName = null;
         Location targetLoc = null;
-        if (wps != null) {
-            if (wps.containsKey(inputName)) {
-                matchedName = inputName;
-                targetLoc = wps.get(inputName);
-            } else {
-                for (Map.Entry<String, Location> entry : wps.entrySet()) {
-                    if (entry.getKey().equalsIgnoreCase(inputName)) {
-                        matchedName = entry.getKey();
-                        targetLoc = entry.getValue();
-                        break;
+        if (kind == null || kind.equals("wp")) {
+            Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
+            if (wps != null) {
+                if (wps.containsKey(lookupName)) {
+                    matchedName = lookupName;
+                    targetLoc = wps.get(lookupName);
+                } else {
+                    for (Map.Entry<String, Location> entry : wps.entrySet()) {
+                        if (entry.getKey().equalsIgnoreCase(lookupName)) {
+                            matchedName = entry.getKey();
+                            targetLoc = entry.getValue();
+                            break;
+                        }
                     }
                 }
             }
         }
 
+        if ((matchedName == null || targetLoc == null || targetLoc.getWorld() == null)
+                && (kind == null || kind.equals("pin"))) {
+            PublicPinStore.PublicPin pin = pinStore.getPin(lookupName);
+            if (pin != null) {
+                Location pinLoc = pin.toLocation();
+                if (pinLoc == null || pinLoc.getWorld() == null) {
+                    player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+                            "<red>The world for pin '<white>" + CrossplayNavPlugin.escapeMiniMessage(pin.name())
+                                    + "</white>' is not loaded."
+                    ));
+                    return;
+                }
+                matchedName = pin.name();
+                targetLoc = pinLoc;
+            }
+        }
+
         if (matchedName == null || targetLoc == null || targetLoc.getWorld() == null) {
             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                    "<red>Waypoint '<white>" + CrossplayNavPlugin.escapeMiniMessage(inputName)
-                            + "</white>' not found. Run <white>/wtp</white> or <white>/wp list</white>."
+                    "<red>Waypoint or public pin '<white>" + CrossplayNavPlugin.escapeMiniMessage(inputName)
+                            + "</white>' not found. Run <white>/wtp</white>, <white>/wp list</white>, or <white>/pin list</white>."
             ));
             return;
         }
@@ -401,8 +507,9 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         if (name == null || name.isEmpty()) {
             return;
         }
+        String kind = clicked.getItemMeta().getPersistentDataContainer().get(wtpKindKey, PersistentDataType.STRING);
         player.closeInventory();
-        startTeleport(player, name);
+        startTeleport(player, name, kind);
     }
 
     @EventHandler(priority = EventPriority.HIGH)

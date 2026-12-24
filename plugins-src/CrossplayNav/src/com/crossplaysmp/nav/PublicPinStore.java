@@ -51,6 +51,13 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
         return Collections.unmodifiableCollection(pins.values());
     }
 
+    public PublicPin getPin(String name) {
+        if (name == null || name.isEmpty()) {
+            return null;
+        }
+        return pins.get(name.toLowerCase(Locale.ROOT));
+    }
+
     private void load() {
         pins.clear();
         if (!file.exists()) {
@@ -150,6 +157,9 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
                             + " <dark_gray>by " + CrossplayNavPlugin.escapeMiniMessage(pin.ownerName()) + "</dark_gray>"
             ));
         }
+        sender.sendMessage(CrossplayNavPlugin.MM.deserialize(
+                "<gray>Use <white>/wtp <name></white> to teleport or <white>/nav <name></white> for 3D GPS.</gray>"
+        ));
     }
 
     private void handlePin(CommandSender sender, String rawName) {
@@ -165,6 +175,12 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
         }
 
         String key = rawName.toLowerCase(Locale.ROOT);
+        if (key.equals("list") || key.equals("off") || key.equals("stop") || key.equals("clear")) {
+            player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+                    "<red>That pin name is reserved. Please pick a different name."
+            ));
+            return;
+        }
         PublicPin existing = pins.get(key);
         boolean isAdmin = player.hasPermission(ADMIN_PERM);
 
@@ -216,6 +232,8 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
                         + "</white> on the map at <gray>" + formatWorldName(world.getName())
                         + " (" + pin.x() + ", " + pin.y() + ", " + pin.z() + ")</gray>"
                         + (portalHint.isEmpty() ? "" : " <dark_gray>• " + portalHint + "</dark_gray>")
+                        + " <gray>• Use <white>/wtp " + CrossplayNavPlugin.escapeMiniMessage(pin.name())
+                        + "</white> or <white>/nav " + CrossplayNavPlugin.escapeMiniMessage(pin.name()) + "</white></gray>"
         ));
     }
 
@@ -324,5 +342,12 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
             int z,
             long createdAt
     ) {
+        public Location toLocation() {
+            World world = Bukkit.getWorld(worldName);
+            if (world == null) {
+                return null;
+            }
+            return new Location(world, x + 0.5, y, z + 0.5);
+        }
     }
 }
