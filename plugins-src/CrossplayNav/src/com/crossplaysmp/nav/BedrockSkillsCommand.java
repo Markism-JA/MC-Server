@@ -154,7 +154,7 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
 
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("\u00A7e\u00A7lView All Stats\n\u00A77Health, Strength, Luck & more",
+        form.button("\u00A7e\u00A7lView All Stats\n\u00A77View all RPG stats",
                 FormImage.Type.PATH, "textures/items/nether_star");
         actions.add(() -> openStatsMenu(player, true));
 
@@ -177,7 +177,7 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
             actions.add(() -> openSkillDetail(player, api, user, skill));
         }
 
-        form.button("\u00A7bSkill Leaderboard\n\u00A77Print /skilltop in chat",
+        form.button("\u00A7bSkill Leaderboard\n\u00A77View top players",
                 FormImage.Type.PATH, "textures/items/gold_ingot");
         actions.add(() -> player.chat("/skilltop"));
 

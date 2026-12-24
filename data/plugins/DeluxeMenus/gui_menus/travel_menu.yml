@@ -111,7 +111,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] wp gui<delay=2>'
+      - '[player] bwp<delay=2>'
 
   waypoints:
     material: RECOVERY_COMPASS
@@ -201,7 +201,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] claimhelp<delay=2>'
+      - '[player] bclaims<delay=2>'
 
   claims:
     material: GOLDEN_SHOVEL

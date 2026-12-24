@@ -154,6 +154,29 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             homesHooked = true;
         }
 
+        boolean wpHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            BedrockWaypointsCommand bedrockWp = new BedrockWaypointsCommand(this, jwp, waypointTpManager);
+            PluginCommand bwpCmd = getCommand("bwp");
+            if (bwpCmd != null) {
+                bwpCmd.setExecutor(bedrockWp);
+            }
+            getServer().getPluginManager().registerEvents(bedrockWp, this);
+            wpHooked = true;
+        }
+
+        boolean claimsHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("GriefPrevention")
+                && getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            BedrockClaimsCommand bedrockClaims = new BedrockClaimsCommand(this, jwp);
+            PluginCommand bclaimsCmd = getCommand("bclaims");
+            if (bclaimsCmd != null) {
+                bclaimsCmd.setExecutor(bedrockClaims);
+            }
+            getServer().getPluginManager().registerEvents(bedrockClaims, this);
+            claimsHooked = true;
+        }
+
         boolean essHooked = false;
         if (getServer().getPluginManager().isPluginEnabled("Essentials")) {
             this.teleportFeedbackListener = new TeleportFeedbackListener(this);
@@ -225,7 +248,9 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 + (fishingHooked ? " + Bedrock /emf forms" : "")
                 + (sellboxHooked ? " + Bedrock /sellbox forms" : "")
                 + (ahHooked ? " + Bedrock /ah forms" : "")
-                + (homesHooked ? " + Bedrock /homes forms" : "") + ")");
+                + (homesHooked ? " + Bedrock /homes forms" : "")
+                + (wpHooked ? " + Bedrock /wp forms" : "")
+                + (claimsHooked ? " + Bedrock /claims forms" : "") + ")");
     }
 
     @Override

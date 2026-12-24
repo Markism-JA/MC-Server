@@ -80,7 +80,7 @@ public final class BedrockSellBoxCommand implements CommandExecutor, Listener {
             return true;
         }
         if (!isBedrockPlayer(player) || !isShopEnabled()) {
-            player.chat("/economyshopgui:sellgui");
+            Bukkit.dispatchCommand(player, "economyshopgui:sellgui");
             return true;
         }
         openSellBoxHub(player);
@@ -174,7 +174,7 @@ public final class BedrockSellBoxCommand implements CommandExecutor, Listener {
                     + " items ($" + BedrockTextUtil.formatMoney(totalWorth) + ")",
                     FormImage.Type.PATH, "textures/blocks/chest_front");
         } else {
-            form.button("\u00A77Sell All Sellable\n\u00A78No sellable items in inv",
+            form.button("\u00A77Sell All Sellable\n\u00A78No sellable items",
                     FormImage.Type.PATH, "textures/blocks/chest_front");
         }
         actions.add(() -> {
@@ -193,7 +193,11 @@ public final class BedrockSellBoxCommand implements CommandExecutor, Listener {
 
         form.button("\u00A7fOpen Chest Sell Box\n\u00A77Manually drop items",
                 FormImage.Type.PATH, "textures/items/hopper");
-        actions.add(() -> player.chat("/economyshopgui:sellgui"));
+        actions.add(() -> Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (player.isOnline()) {
+                Bukkit.dispatchCommand(player, "economyshopgui:sellgui");
+            }
+        }, 2L));
 
         form.button("\u00A7e\u00A7l< Back to Market", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> player.chat("/market"));

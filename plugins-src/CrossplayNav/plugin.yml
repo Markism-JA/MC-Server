@@ -64,6 +64,14 @@ commands:
     description: Open the Bedrock-native Homes form
     usage: /bhomes
     permission: crossplaynav.bhomes
+  bwp:
+    description: Open the Bedrock-native Waypoints form
+    usage: /bwp
+    permission: crossplaynav.bwp
+  bclaims:
+    description: Open the Bedrock-native Land Claims form
+    usage: /bclaims
+    permission: crossplaynav.bclaims
 
 permissions:
   crossplaynav.wtp:
@@ -104,6 +112,12 @@ permissions:
     default: true
   crossplaynav.bhomes:
     description: Allow using the Bedrock-native Homes form
+    default: true
+  crossplaynav.bwp:
+    description: Allow using the Bedrock-native Waypoints form
+    default: true
+  crossplaynav.bclaims:
+    description: Allow using the Bedrock-native Land Claims form
     default: true
   crossplaynav.wtp.bypasscooldown:
     description: Bypass /wtp 30s cooldown
