@@ -118,7 +118,7 @@ pages:
       dragon_breath:
         material: DRAGON_BREATH
         buy: 109.93
-        sell: 27.49
+        sell: 4.0
       ominous_bottle:
         material: OMINOUS_BOTTLE
         buy: 600
@@ -233,11 +233,11 @@ pages:
       sculk_catalyst:
         material: SCULK_CATALYST
         buy: 200
-        sell: 50
+        sell: 15.0
       sculk_shrieker:
         material: SCULK_SHRIEKER
         buy: -1
-        sell: 150
+        sell: 15.0
   page3:
     items:
       spyglass:
@@ -258,8 +258,8 @@ pages:
         sell: 3.75
       sniffer_egg:
         material: SNIFFER_EGG
-        buy: 23
-        sell: 5.75
+        buy: 150.0
+        sell: 15.0
       end_crystal:
         material: END_CRYSTAL
         buy: 240000

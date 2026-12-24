@@ -440,7 +440,7 @@ pages:
       clay_ball:
         material: CLAY_BALL
         buy: 1.4
-        sell: 0.35
+        sell: 0.1
       cobbled_deepslate_wall:
         material: COBBLED_DEEPSLATE_WALL
         buy: 0.72
@@ -804,7 +804,7 @@ pages:
       moss_carpet:
         material: MOSS_CARPET
         buy: 0.7
-        sell: 0.18
+        sell: 0.05
       mossy_cobblestone_wall:
         material: MOSSY_COBBLESTONE_WALL
         buy: 1.7
@@ -918,7 +918,7 @@ pages:
       poisonous_potato:
         material: POISONOUS_POTATO
         buy: -1
-        sell: 15
+        sell: 1.5
       polished_blackstone_brick_wall:
         material: POLISHED_BLACKSTONE_BRICK_WALL
         buy: 0.79
@@ -1041,8 +1041,8 @@ pages:
         sell: 0.1
       sea_pickle:
         material: SEA_PICKLE
-        buy: 6
-        sell: 1.5
+        buy: 2.0
+        sell: 0.25
       seagrass:
         material: SEAGRASS
         buy: 0.4

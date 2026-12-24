@@ -66,7 +66,7 @@ pages:
       spectral_arrow:
         material: SPECTRAL_ARROW
         buy: 127.12
-        sell: 31.84
+        sell: 4.0
         stack-size: 8
         slot: 39
       bow:
@@ -87,7 +87,7 @@ pages:
       trident:
         material: TRIDENT
         buy: 180
-        sell: 45
+        sell: 12.0
         slot: 43
       shield:
         material: SHIELD

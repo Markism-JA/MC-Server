@@ -49,7 +49,7 @@ pages:
       phantom_membrane:
         material: PHANTOM_MEMBRANE
         buy: 500.6
-        sell: 125.16
+        sell: 24.0
         stack-size: 4
       shulker_shell:
         material: SHULKER_SHELL
@@ -101,7 +101,7 @@ pages:
       rabbit_foot:
         material: RABBIT_FOOT
         buy: 180
-        sell: 45
+        sell: 8.0
       glow_ink_sac:
         material: GLOW_INK_SAC
         buy: 5.5

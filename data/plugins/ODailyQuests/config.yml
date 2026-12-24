@@ -261,7 +261,7 @@ progress_bar:
 # ===========================================================
 
 # All blocks that have been placed by a player will not count towards the progress of a BREAK quest.
-store_placed_blocks: false
+store_placed_blocks: true
 
 # All items dropped by a player will not count towards the progress of a PICKUP quest.
 store_dropped_items: false
@@ -361,7 +361,7 @@ take_items_for_get_quests: false
 complete_only_on_click: false
 
 # Determines if the quest can be rerolled even if it has already been completed, when using the reroll command.
-reroll_only_if_not_achieved: false
+reroll_only_if_not_achieved: true
 
 # Determines max amount of times a player can reroll their quest in a day
 reroll_maximum: -1

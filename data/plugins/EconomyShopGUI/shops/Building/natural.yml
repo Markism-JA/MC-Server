@@ -20,7 +20,7 @@ pages:
       moss_block:
         material: MOSS_BLOCK
         buy: 1
-        sell: 0.25
+        sell: 0.08
       podzol:
         material: PODZOL
         buy: 2
@@ -44,7 +44,7 @@ pages:
       clay:
         material: CLAY
         buy: 5.8
-        sell: 1.45
+        sell: 0.4
       mud:
         material: MUD
         buy: 0.72
@@ -68,7 +68,7 @@ pages:
       crying_obsidian:
         material: CRYING_OBSIDIAN
         buy: 62.5
-        sell: 15.63
+        sell: 3.0
       obsidian:
         material: OBSIDIAN
         buy: 31.25

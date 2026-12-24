@@ -20,11 +20,11 @@ pages:
       big_dripleaf:
         material: BIG_DRIPLEAF
         buy: 10
-        sell: 2.5
+        sell: 0.5
       small_dripleaf:
         material: SMALL_DRIPLEAF
         buy: 10
-        sell: 2.5
+        sell: 0.5
       spore_blossom:
         material: SPORE_BLOSSOM
         buy: 3.5

@@ -109,11 +109,11 @@ pages:
       torchflower_seeds:
         material: TORCHFLOWER_SEEDS
         buy: 20.5
-        sell: 5.13
+        sell: 1.5
       pitcher_pod:
         material: PITCHER_POD
         buy: 20.5
-        sell: 5.13
+        sell: 1.5
       brown_mushroom:
         material: BROWN_MUSHROOM
         buy: 2
@@ -125,16 +125,16 @@ pages:
       crimson_fungus:
         material: CRIMSON_FUNGUS
         buy: 6
-        sell: 1.5
+        sell: 0.35
       warped_fungus:
         material: WARPED_FUNGUS
         buy: 6
-        sell: 1.5
+        sell: 0.35
   page2:
     items:
       chorus_flower:
         material: CHORUS_FLOWER
-        buy: 1
+        buy: 20.0
         sell: 0.25
       hay_block:
         material: HAY_BLOCK

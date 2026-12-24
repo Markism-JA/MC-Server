@@ -96,7 +96,7 @@ GriefPrevention:
   Economy:
     ClaimBlocksMaxBonus: 50000
     ClaimBlocksPurchaseCost: 5.0
-    ClaimBlocksSellValue: 2.5
+    ClaimBlocksSellValue: 0.0
   ProtectItemsDroppedOnDeath:
     PvPWorlds: false
     NonPvPWorlds: true
