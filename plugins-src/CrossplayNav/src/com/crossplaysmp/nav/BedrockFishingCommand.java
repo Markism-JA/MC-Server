@@ -132,9 +132,9 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
         if (compActive) {
             Competition comp = cm.getActiveCompetition();
             contestLine = "\u00A7aContest LIVE: \u00A7f" + BedrockTextUtil.cleanText(comp.getCompetitionName())
-                    + " \u00A77(" + BedrockTextUtil.stripColors(FishUtils.timeRaw(comp.getTimeLeft())) + " left)";
+                    + " \u00A7f(" + BedrockTextUtil.stripColors(FishUtils.timeRaw(comp.getTimeLeft())) + " left)";
         } else {
-            contestLine = "\u00A77Contest: \u00A7fNone active";
+            contestLine = "\u00A7fContest: \u00A7fNone active";
         }
 
         int fishCount = countCustomFish(player);
@@ -152,21 +152,21 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
         boolean barOn = toggle == null || !toggle.isBossBarDisabled(player);
 
         String content = contestLine
-                + "\n\u00A77Custom Fish in Inv: \u00A7f" + fishCount
+                + "\n\u00A7fCustom Fish in Inv: \u00A7f" + fishCount
                 + (fishCount > 0 && worth > 0 ? " \u00A7a($" + BedrockTextUtil.formatMoney(worth) + ")" : "")
-                + "\n\u00A77Custom Fish: " + (fishOn ? "\u00A7aON" : "\u00A7cOFF")
-                + " \u00A78| \u00A77Bossbar: " + (barOn ? "\u00A7aON" : "\u00A7cOFF");
+                + "\n\u00A7eCustom Fish: " + (fishOn ? "\u00A7aON" : "\u00A7cOFF")
+                + " \u00A7f| \u00A7eBossbar: " + (barOn ? "\u00A7aON" : "\u00A7cOFF");
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A7bFishing")
+                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A73\u00A7lFishing")
                 .content(content);
 
         List<Runnable> actions = new ArrayList<>();
 
         String sellSub = fishCount > 0
                 ? "\u00A7f" + fishCount + " fish" + (worth > 0 ? " ($" + BedrockTextUtil.formatMoney(worth) + ")" : "")
-                : "\u00A77No custom fish in inv";
-        form.button("\u00A7a\u00A7lSell All Custom Fish\n" + sellSub,
+                : "\u00A7fNo custom fish in inv";
+        form.button("\u00A72\u00A7lSell All Custom Fish\n" + "\u00A7r" + sellSub,
                 FormImage.Type.PATH, "textures/items/gold_ingot");
         actions.add(() -> {
             int liveCount = countCustomFish(player);
@@ -190,19 +190,19 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
             }, 2L);
         });
 
-        form.button("\u00A7b\u00A7lContest Leaderboard\n\u00A77View live standings",
+        form.button("\u00A71\u00A7lContest Leaderboard\n\u00A7r\u00A78View live standings",
                 FormImage.Type.PATH, "textures/items/fishing_rod_uncast");
         actions.add(() -> openContestForm(player));
 
-        form.button("\u00A7e\u00A7lBait Shop\n\u00A77Buy fishing baits",
+        form.button("\u00A76\u00A7lBait Shop\n\u00A7r\u00A78Buy fishing baits",
                 FormImage.Type.PATH, "textures/items/nautilus");
         actions.add(() -> openBaitShopForm(player));
 
-        form.button("\u00A7d\u00A7lApply Bait to Rod\n\u00A77Attach bait on mobile",
+        form.button("\u00A75\u00A7lApply Bait to Rod\n\u00A7r\u00A78Attach bait on mobile",
                 FormImage.Type.PATH, "textures/items/fishing_rod_uncast");
         actions.add(() -> openApplyBaitForm(player));
 
-        form.button("\u00A7fCustom Fishing: " + (fishOn ? "\u00A7aON" : "\u00A7cOFF") + "\n\u00A77Tap to toggle",
+        form.button("\u00A70\u00A7lCustom Fishing: " + (fishOn ? "\u00A72\u00A7lON" : "\u00A74\u00A7lOFF") + "\n\u00A7r\u00A78Tap to toggle",
                 FormImage.Type.PATH, "textures/items/fish_clownfish_raw");
         actions.add(() -> {
             if (toggle != null) {
@@ -216,7 +216,7 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
             }, 2L);
         });
 
-        form.button("\u00A7fContest Bossbar: " + (barOn ? "\u00A7aON" : "\u00A7cOFF") + "\n\u00A77Tap to toggle",
+        form.button("\u00A70\u00A7lContest Bossbar: " + (barOn ? "\u00A72\u00A7lON" : "\u00A74\u00A7lOFF") + "\n\u00A7r\u00A78Tap to toggle",
                 FormImage.Type.PATH, "textures/items/compass_item");
         actions.add(() -> {
             if (toggle != null) {
@@ -230,11 +230,11 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
             }, 2L);
         });
 
-        form.button("\u00A7fFish Rarities & Guide\n\u00A77Browse custom fish tiers",
+        form.button("\u00A70\u00A7lFish Rarities & Guide\n\u00A7r\u00A78Browse custom fish tiers",
                 FormImage.Type.PATH, "textures/items/book_writable");
         actions.add(() -> openRaritiesForm(player));
 
-        form.button("\u00A7e\u00A7l< Back to Progress", FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Progress", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> player.chat("/progress"));
 
         form.validResultHandler(resp -> {
@@ -259,17 +259,17 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
             Competition comp = cm.getActiveCompetition();
             lines.add("\u00A7aLIVE: \u00A7f" + BedrockTextUtil.cleanText(comp.getCompetitionName()));
             if (comp.getCompetitionType() != null) {
-                lines.add("\u00A77Mode: \u00A7e" + BedrockTextUtil.stripColors(
+                lines.add("\u00A7fMode: \u00A7e" + BedrockTextUtil.stripColors(
                         cleanComponent(comp.getCompetitionType().getTypeVariable(comp), "Competition")));
             }
-            lines.add("\u00A77Time Left: \u00A7f" + BedrockTextUtil.stripColors(FishUtils.timeRaw(comp.getTimeLeft())));
+            lines.add("\u00A7fTime Left: \u00A7f" + BedrockTextUtil.stripColors(FishUtils.timeRaw(comp.getTimeLeft())));
             lines.add("");
             lines.add("\u00A7bTop Standings:");
 
             List<CompetitionEntry> entries = (comp.getLeaderboard() != null)
                     ? comp.getLeaderboard().getEntries() : List.of();
             if (entries == null || entries.isEmpty()) {
-                lines.add("\u00A77No entries yet. Cast your rod!");
+                lines.add("\u00A7fNo entries yet. Cast your rod!");
             } else {
                 int rank = 1;
                 for (CompetitionEntry entry : entries) {
@@ -284,16 +284,16 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
                 }
             }
         } else {
-            lines.add("\u00A77No fishing contest is running right now.");
+            lines.add("\u00A7fNo fishing contest is running right now.");
             if (cm != null && cm.getNextCompetition() != null) {
-                lines.add("\u00A77Check back later for the next scheduled contest!");
+                lines.add("\u00A7fCheck back later for the next scheduled contest!");
             }
         }
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7lContest Leaderboard")
+                .title("\u00A71\u00A7lContest Leaderboard")
                 .content(String.join("\n", lines))
-                .button("\u00A7e\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow")
+                .button("\u00A71\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (player.isOnline()) {
                         openFishingHub(player);
@@ -305,8 +305,8 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
 
     private void openBaitShopForm(Player player) {
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7e\u00A7lFishing Bait Shop")
-                .content("\u00A77Tap a bait to purchase it.");
+                .title("\u00A76\u00A7lFishing Bait Shop")
+                .content("\u00A7fTap a bait to purchase it.");
 
         List<Runnable> actions = new ArrayList<>();
         int count = 0;
@@ -319,9 +319,9 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
             if (name.isEmpty()) {
                 name = BedrockTextUtil.titleCase(bait.getId());
             }
-            String sub = "\u00A7a$" + BedrockTextUtil.formatMoney(bait.getPurchasePrice())
-                    + " \u00A77(x" + bait.getPurchaseQuantity() + ")";
-            form.button("\u00A7f" + name + "\n" + sub,
+            String sub = "\u00A72$" + BedrockTextUtil.formatMoney(bait.getPurchasePrice())
+                    + " \u00A7f(x" + bait.getPurchaseQuantity() + ")";
+            form.button("\u00A70\u00A7l" + name + "\n" + "\u00A7r" + sub,
                     FormImage.Type.PATH, "textures/items/nautilus");
             actions.add(() -> {
                 try {
@@ -342,10 +342,10 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
         }
 
         if (count == 0) {
-            form.content("\u00A77No baits are currently listed for sale.");
+            form.content("\u00A7fNo baits are currently listed for sale.");
         }
 
-        form.button("\u00A7e\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> openFishingHub(player));
 
         form.validResultHandler(resp -> {
@@ -366,9 +366,9 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
         int rodSlot = findFishingRodSlot(player);
         if (rodSlot == -1) {
             SimpleForm.Builder noRod = SimpleForm.builder()
-                    .title("\u00A7d\u00A7lApply Bait to Rod")
-                    .content("\u00A7cNo Fishing Rod found!\n\u00A77Hold or carry a Fishing Rod to apply bait.")
-                    .button("\u00A7e\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow")
+                    .title("\u00A75\u00A7lApply Bait to Rod")
+                    .content("\u00A7cNo Fishing Rod found!\n\u00A7fHold or carry a Fishing Rod to apply bait.")
+                    .button("\u00A71\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow")
                     .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                         if (player.isOnline()) {
                             openFishingHub(player);
@@ -395,10 +395,10 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
 
         if (baitCounts.isEmpty()) {
             SimpleForm.Builder noBait = SimpleForm.builder()
-                    .title("\u00A7d\u00A7lApply Bait to Rod")
-                    .content("\u00A77You don't have any fishing baits in your inventory.\n\u00A77Buy some in the Bait Shop!")
-                    .button("\u00A7e\u00A7lOpen Bait Shop", FormImage.Type.PATH, "textures/items/nautilus")
-                    .button("\u00A7e\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow")
+                    .title("\u00A75\u00A7lApply Bait to Rod")
+                    .content("\u00A7fYou don't have any fishing baits in your inventory.\n\u00A7fBuy some in the Bait Shop!")
+                    .button("\u00A76\u00A7lOpen Bait Shop", FormImage.Type.PATH, "textures/items/nautilus")
+                    .button("\u00A71\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow")
                     .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                         if (!player.isOnline()) {
                             return;
@@ -414,8 +414,8 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
         }
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7d\u00A7lApply Bait to Rod")
-                .content("\u00A77Tap a bait below to attach 1 to your Fishing Rod.");
+                .title("\u00A75\u00A7lApply Bait to Rod")
+                .content("\u00A7fTap a bait below to attach 1 to your Fishing Rod.");
 
         List<Runnable> actions = new ArrayList<>();
         for (Map.Entry<String, Integer> e : baitCounts.entrySet()) {
@@ -428,12 +428,12 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
             }
             final String displayBaitName = baitName;
 
-            form.button("\u00A7f" + baitName + "\n\u00A77Owned: " + owned + " | Tap to apply 1",
+            form.button("\u00A70\u00A7l" + baitName + "\n\u00A7r\u00A78Owned: " + owned + " | Tap to apply 1",
                     FormImage.Type.PATH, "textures/items/nautilus");
             actions.add(() -> applyOneBait(player, baitId, displayBaitName));
         }
 
-        form.button("\u00A7e\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> openFishingHub(player));
 
         form.validResultHandler(resp -> {
@@ -515,8 +515,8 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
 
     private void openRaritiesForm(Player player) {
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7lFish Rarities & Guide")
-                .content("\u00A77Tap a rarity tier to browse its custom fish.");
+                .title("\u00A71\u00A7lFish Rarities & Guide")
+                .content("\u00A7fTap a rarity tier to browse its custom fish.");
 
         List<Runnable> actions = new ArrayList<>();
         for (IRarity rarity : FishManager.getInstance().getRarityMap().values()) {
@@ -525,12 +525,12 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
             }
             String rName = cleanComponent(rarity.getDisplayName(), BedrockTextUtil.titleCase(rarity.getId()));
             int fishCount = (rarity.getFishList() != null) ? rarity.getFishList().size() : 0;
-            form.button(rName + "\n\u00A77" + fishCount + " fish species",
+            form.button(rName + "\n\u00A7r\u00A78" + fishCount + " fish species",
                     FormImage.Type.PATH, "textures/items/fish_raw");
             actions.add(() -> openRarityDetail(player, rarity));
         }
 
-        form.button("\u00A7e\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> openFishingHub(player));
 
         form.validResultHandler(resp -> {
@@ -552,21 +552,21 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
         List<String> lines = new ArrayList<>();
         List<? extends IFish> list = rarity.getFishList();
         if (list == null || list.isEmpty()) {
-            lines.add("\u00A77No fish found in this rarity.");
+            lines.add("\u00A7fNo fish found in this rarity.");
         } else {
             for (IFish fish : list) {
                 if (fish == null) {
                     continue;
                 }
                 String fName = cleanComponent(fish.getDisplayName(), BedrockTextUtil.titleCase(fish.getId()));
-                lines.add(" \u00A77- " + fName);
+                lines.add(" \u00A7f- " + fName);
             }
         }
 
         SimpleForm.Builder form = SimpleForm.builder()
                 .title(rName)
                 .content(String.join("\n", lines))
-                .button("\u00A7e\u00A7l< Back to Rarities", FormImage.Type.PATH, "textures/items/arrow")
+                .button("\u00A71\u00A7l< Back to Rarities", FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (player.isOnline()) {
                         openRaritiesForm(player);

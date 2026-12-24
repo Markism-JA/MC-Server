@@ -11,23 +11,30 @@ rcon() {
 }
 
 echo "Configuring LuckPerms groups..."
-for group in default vip mod admin; do
+for group in default vip vip_plus vip_plusplus mod admin; do
   rcon "lp creategroup ${group}"
 done
 
-# Inheritance chain: default -> vip -> mod -> admin
+# Inheritance chain: default -> vip -> vip_plus -> vip_plusplus -> mod -> admin
 rcon "lp group vip parent add default"
-rcon "lp group mod parent add vip"
+rcon "lp group vip_plus parent add vip"
+rcon "lp group vip_plusplus parent add vip_plus"
+rcon "lp group mod parent add vip_plusplus"
+rcon "lp group mod parent remove vip" || true
 rcon "lp group admin parent add mod"
 
 # Prefixes & weights
 rcon "lp group default setweight 10"
 rcon "lp group vip setweight 20"
+rcon "lp group vip_plus setweight 30"
+rcon "lp group vip_plusplus setweight 40"
 rcon "lp group mod setweight 50"
 rcon "lp group admin setweight 100"
 
 rcon 'lp group default meta setprefix 10 "&7[Member] &f"'
 rcon 'lp group vip meta setprefix 20 "&a[VIP] &f"'
+rcon 'lp group vip_plus meta setprefix 30 "&d[VIP+] &f"'
+rcon 'lp group vip_plusplus meta setprefix 40 "&6[VIP++] &f"'
 rcon 'lp group mod meta setprefix 50 "&9[Mod] &f"'
 rcon 'lp group admin meta setprefix 100 "&c[Admin] &f"'
 
@@ -160,20 +167,74 @@ for perm in "${DEFAULT_PERMS[@]}"; do
   rcon "lp group default permission set ${perm} true"
 done
 
-# VIP permissions (includes Purpur 6-row ender chest, 36-slot Backpack, & free /home + /tpa + /wtp)
-VIP_PERMS=(
-  essentials.sethome.multiple.vip
+# Remove moved perks from VIP so existing VIPs keep [VIP] with updated tier perks
+VIP_UNSET_PERMS=(
   essentials.workbench
-  essentials.hat
-  essentials.nocommandcost.home
-  essentials.nocommandcost.tpa
   essentials.nocommandcost.wtp
   purpur.enderchest.rows.six
   simplebackpack.size.36
 )
+for perm in "${VIP_UNSET_PERMS[@]}"; do
+  rcon "lp group vip permission unset ${perm}" || true
+done
 
+# VIP permissions ($25,000 — Green)
+VIP_PERMS=(
+  essentials.sethome.multiple.vip
+  essentials.hat
+  essentials.disposal
+  essentials.nocommandcost.home
+  essentials.nocommandcost.tpa
+  purpur.enderchest.rows.four
+  simplebackpack.size.27
+  gsit.spin
+  gsit.bellyflop
+  gsit.playersit
+  crazyenchantments.limit.4
+)
 for perm in "${VIP_PERMS[@]}"; do
   rcon "lp group vip permission set ${perm} true"
+done
+
+# VIP+ permissions ($50,000 — Purple, inherits VIP)
+VIP_PLUS_PERMS=(
+  essentials.sethome.multiple.vip_plus
+  essentials.nocommandcost.wtp
+  essentials.nocommandcost.back
+  essentials.condense
+  essentials.nick
+  essentials.nick.color
+  essentials.chat.color
+  essentials.signs.color
+  purpur.enderchest.rows.five
+  simplebackpack.size.36
+  crazyenchantments.limit.5
+)
+for perm in "${VIP_PLUS_PERMS[@]}"; do
+  rcon "lp group vip_plus permission set ${perm} true"
+done
+
+# VIP++ permissions ($100,000 — Gold, inherits VIP+, ALL portable stations!)
+VIP_PLUSPLUS_PERMS=(
+  essentials.sethome.multiple.vip_plusplus
+  essentials.workbench
+  essentials.enderchest
+  essentials.anvil
+  essentials.grindstone
+  essentials.stonecutter
+  essentials.loom
+  essentials.smithingtable
+  essentials.cartographytable
+  essentials.ptime
+  essentials.pweather
+  essentials.teleport.cooldown.bypass
+  crossplaynav.wtp.bypasscooldown
+  purpur.enderchest.rows.six
+  simplebackpack.size.54
+  crazyenchantments.limit.6
+)
+for perm in "${VIP_PLUSPLUS_PERMS[@]}"; do
+  rcon "lp group vip_plusplus permission set ${perm} true"
 done
 
 # Moderator permissions (CoreProtect inspection & moderation)

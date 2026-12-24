@@ -48,8 +48,9 @@ items:
       - 15
       - 16
       - 19
-      - 21
-      - 23
+      - 20
+      - 22
+      - 24
       - 25
       - 28
       - 29
@@ -67,14 +68,14 @@ items:
       - 43
     display_name: ' '
 
-  # Centered 3-Button Row (Row 3)
+  # Centered 2-Button Row (Row 3)
   backpack_bedrock:
     material: CHEST
-    slot: 20
+    slot: 21
     priority: 1
     display_name: '&6&lBackpack'
     lore:
-      - '&718-slot portable bag'
+      - '&8Portable kept-on-death bag'
     view_requirement:
       requirements:
         is_bedrock:
@@ -87,12 +88,12 @@ items:
 
   backpack:
     material: CHEST
-    slot: 20
+    slot: 21
     priority: 2
     display_name: '&6&lBackpack'
     lore:
       - '&7Portable storage kept on death.'
-      - '&818 extra storage slots'
+      - '&818 slots (up to 54 with ranks!)'
       - ''
       - '&8/bp &8• &e▸ Click to open'
     click_commands:
@@ -100,11 +101,11 @@ items:
 
   graves_bedrock:
     material: SKELETON_SKULL
-    slot: 22
+    slot: 23
     priority: 1
-    display_name: '&c&lGraves'
+    display_name: '&4&lGraves'
     lore:
-      - '&7Active death graves'
+      - '&8Active death graves'
     view_requirement:
       requirements:
         is_bedrock:
@@ -117,7 +118,7 @@ items:
 
   graves:
     material: SKELETON_SKULL
-    slot: 22
+    slot: 23
     priority: 2
     display_name: '&c&lGraves'
     lore:
@@ -128,47 +129,14 @@ items:
       - '[close]'
       - '[player] axgraves list'
 
-  menu_item_bedrock:
-    material: NETHER_STAR
-    slot: 24
-    priority: 1
-    display_name: '&b&lMenu Item'
-    lore:
-      - '&7Hotbar /menu: %crossplay_menuitem%'
-    view_requirement:
-      requirements:
-        is_bedrock:
-          type: string equals
-          input: '%crossplay_is_bedrock%'
-          output: 'yes'
-    click_commands:
-      - '[close]'
-      - '[player] menuitem'
-      - '[openguimenu] tools_menu<delay=2>'
-
-  menu_item:
-    material: NETHER_STAR
-    slot: 24
-    priority: 2
-    display_name: '&b&lMenu Item'
-    lore:
-      - '&7Keep a quick-access item in your'
-      - '&7hotbar to open &f/menu &7on right-click.'
-      - '&7Status: %crossplay_menuitem%'
-      - ''
-      - '&8/menuitem &8• &e▸ Click to toggle'
-    click_commands:
-      - '[player] menuitem'
-      - '[refresh]'
-
   # Row 6: Navigation
   back_to_menu_bedrock:
     material: ARROW
     slot: 50
     priority: 1
-    display_name: '&e&l< Back'
+    display_name: '&1&l< Back'
     lore:
-      - '&7Return to Hub'
+      - '&8Return to Hub'
     view_requirement:
       requirements:
         is_bedrock:
@@ -208,9 +176,9 @@ items:
     material: BOOK
     slot: 48
     priority: 1
-    display_name: '&b&lTools Guide'
+    display_name: '&3&lTools Guide'
     lore:
-      - '&7Backpack & survival'
+      - '&8Backpack & survival'
     view_requirement:
       requirements:
         is_bedrock:

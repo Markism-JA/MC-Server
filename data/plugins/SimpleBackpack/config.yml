@@ -12,8 +12,12 @@ backpack:
   name: "<aqua>Simple Backpack" # Inventory title (MiniMessage or legacy § codes)
   size: 18                    # Possible values: 9, 18, 27, 36, 45, 54
   permission-sizes:           # Optional size tiers; highest granted tier wins over backpack.size
+    - permission: "simplebackpack.size.27"
+      size: 27
     - permission: "simplebackpack.size.36"
       size: 36
+    - permission: "simplebackpack.size.54"
+      size: 54
   # Example:
   #  - permission: "simplebackpack.size.36"
   #    size: 36

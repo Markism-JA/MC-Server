@@ -107,7 +107,7 @@
 &8&m-------------
 &r 
 &0Leveling up also
-&0unlocks active
+&0unlocks passive
 &0abilities!
 &r 
 &0Your &lSkill Total
@@ -145,8 +145,8 @@
 &5&lCustom Enchants
 &8&m-------------
 &r 
-&0Unlock over 80
-&0new enchantments
+&0Unlock 100+
+&0curated enchants
 &0for your tools,
 &0weapons, and
 &0armor!
@@ -194,18 +194,18 @@
 &8fishing
 &r 
 &r 
-&4&lScaled Enemies
+&4&lLevelled Mobs
 &8&m-------------
 &r 
-&0Expanded Worlds:
-&0Mobs grow
-&0stronger as your
-&0Skill Total
-&0rises!
+&0Mobs spawn from
+&0&lLv. 1 to Lv. 10
+&0based on area
+&0and rarity!
 &r 
-&0Tougher mobs
-&0also drop bonus
-&0XP when slain.
+&0Plains stay easy
+&0(Lv. 1-3); caves,
+&0Nether & End hit
+&0up to Gold Lv.10!
 &r 
 &4&lCustom Terrain
 &8&m-------------
@@ -480,42 +480,55 @@
 &r 
 &2/lay &8| &2/crawl
 &0Lie down or crawl
-&2&lVIP Rank ($25k)
+&6&lServer Ranks
 &8&m-------------
 &r 
-&0Permanent rank
-&0bought with
-&0in-game cash!
+&0Unlock permanent
+&0ranks in order
+&0with in-game
+&0cash via &2/ranks&0!
 &r 
-&0Unlock it right
-&0inside &2/menu&0.
+&2[VIP] &0- $25,000
+&5[VIP+] &0- $50,000
+&6[VIP++] &0- $100,000
 &r 
-&0See next pages
-&0for all perks.
-&r 
-&2&lVIP Perks (2)
+&2&lVIP ($25k)
 &8&m-------------
 &r 
-&0&lMore Storage:
-&2+ &036-slot
-&0  Backpack
-&2+ &06-row Ender
+&2+ &015 Homes &
+&0  27-slot Bag
+&2+ &04-row Ender
 &0  Chest
+&2+ &0Free /home,
+&0  /tpa, /hat,
+&0  /disposal
+&2+ &0+250 Claims
 &r 
-&0&lMore Homes:
-&2+ &015 Homes
-&0  (vs. 8 default)
-&r 
-&2&lVIP Perks (3)
+&5&lVIP+ ($50k)
 &8&m-------------
 &r 
-&0&lFree Travel:
-&2+ &0Free /homes,
-&0  /tpa & /wtp
+&5+ &022 Homes &
+&0  36-slot Bag
+&5+ &05-row Ender
+&0  Chest
+&5+ &0Free /wtp &
+&0  /back
+&5+ &0/condense,
+&0  /nick & color
+&5+ &0+500 Claims
 &r 
-&0&lBonus Commands:
-&2+ &0/workbench
-&2+ &0/hat
+&6&lVIP++ ($100k)
+&8&m-------------
+&r 
+&6+ &030 Homes &
+&0  54-slot Bag
+&6+ &06-row Ender
+&0  Chest
+&6+ &0ALL portable
+&0  stations
+&6+ &0No TP cooldown
+&6+ &0/ptime,/pweather
+&6+ &0+1,000 Claims
 &r 
 &r 
 &r 

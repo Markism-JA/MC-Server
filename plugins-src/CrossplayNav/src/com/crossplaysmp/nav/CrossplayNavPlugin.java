@@ -23,6 +23,7 @@ public final class CrossplayNavPlugin extends JavaPlugin {
     private QuestSummaryExpansion questSummaryExpansion;
     private SquaremapIntegration squaremapIntegration;
     private BedrockNavRenderer bedrockNavRenderer;
+    private AuthMeLoginVisibilityListener authMeLoginVisibilityListener;
 
     @Override
     public void onEnable() {
@@ -164,6 +165,33 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             claimsHooked = true;
         }
 
+        boolean enchantsHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("CrazyEnchantments")
+                && getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            BedrockEnchantsCommand bedrockEnchants = new BedrockEnchantsCommand(this, economy);
+            PluginCommand bceCmd = getCommand("bce");
+            if (bceCmd != null) {
+                bceCmd.setExecutor(bedrockEnchants);
+            }
+            getServer().getPluginManager().registerEvents(bedrockEnchants, this);
+            enchantsHooked = true;
+        }
+
+        getServer().getPluginManager().registerEvents(new AnvilMechanicsListener(this), this);
+
+        boolean mobAbilitiesHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("LevelledMobs")) {
+            getServer().getPluginManager().registerEvents(new MobAbilitiesListener(this), this);
+            mobAbilitiesHooked = true;
+        }
+
+        boolean authMeVanishHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("AuthMe")) {
+            this.authMeLoginVisibilityListener = new AuthMeLoginVisibilityListener(this);
+            getServer().getPluginManager().registerEvents(this.authMeLoginVisibilityListener, this);
+            authMeVanishHooked = true;
+        }
+
         boolean essHooked = false;
         if (getServer().getPluginManager().isPluginEnabled("Essentials")) {
             this.teleportFeedbackListener = new TeleportFeedbackListener(this);
@@ -171,17 +199,36 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             essHooked = true;
         }
 
-        MenuItemManager menuItemManager = new MenuItemManager(this);
-        PluginCommand menuItemCmd = getCommand("menuitem");
-        if (menuItemCmd != null) {
-            menuItemCmd.setExecutor(menuItemManager);
-            menuItemCmd.setTabCompleter(menuItemManager);
+        boolean ranksHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            BedrockRanksCommand bedrockRanks = new BedrockRanksCommand(this, economy);
+            PluginCommand branksCmd = getCommand("branks");
+            if (branksCmd != null) {
+                branksCmd.setExecutor(bedrockRanks);
+            }
+            getServer().getPluginManager().registerEvents(bedrockRanks, this);
+            ranksHooked = true;
         }
-        getServer().getPluginManager().registerEvents(menuItemManager, this);
+
+        // Remove any leftover legacy /menuitem Nether Star on join.
+        org.bukkit.NamespacedKey legacyMenuKey = new org.bukkit.NamespacedKey(this, "menu_item");
+        getServer().getPluginManager().registerEvents(new org.bukkit.event.Listener() {
+            @org.bukkit.event.EventHandler
+            public void onJoinStripLegacyMenuItem(org.bukkit.event.player.PlayerJoinEvent event) {
+                var inv = event.getPlayer().getInventory();
+                for (int i = 0; i < inv.getSize(); i++) {
+                    var stack = inv.getItem(i);
+                    if (stack != null && stack.hasItemMeta()
+                            && stack.getItemMeta().getPersistentDataContainer().has(legacyMenuKey, org.bukkit.persistence.PersistentDataType.BYTE)) {
+                        inv.setItem(i, null);
+                    }
+                }
+            }
+        }, this);
 
         boolean papiHooked = false;
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
-            this.questSummaryExpansion = new QuestSummaryExpansion(menuItemManager);
+            this.questSummaryExpansion = new QuestSummaryExpansion();
             papiHooked = this.questSummaryExpansion.register();
         }
 
@@ -245,7 +292,12 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 + (homesHooked ? " + Bedrock /homes forms" : "")
                 + (wpHooked ? " + Bedrock /wp forms" : "")
                 + (claimsHooked ? " + Bedrock /claims forms" : "")
-                + " + /menuitem" + ")");
+                + (enchantsHooked ? " + Bedrock /ce forms" : "")
+                + " + Anvil QoL"
+                + (mobAbilitiesHooked ? " + Mob Abilities" : "")
+                + (authMeVanishHooked ? " + AuthMe login vanish" : "")
+                + (ranksHooked ? " + Bedrock /ranks forms" : "")
+                + ")");
     }
 
     @Override
@@ -265,6 +317,10 @@ public final class CrossplayNavPlugin extends JavaPlugin {
         }
         if (bedrockNavRenderer != null) {
             bedrockNavRenderer.shutdown();
+        }
+        if (authMeLoginVisibilityListener != null) {
+            authMeLoginVisibilityListener.shutdown();
+            authMeLoginVisibilityListener = null;
         }
     }
 

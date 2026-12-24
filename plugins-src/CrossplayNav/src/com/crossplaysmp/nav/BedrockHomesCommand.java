@@ -97,13 +97,13 @@ public final class BedrockHomesCommand implements CommandExecutor, Listener {
                 || player.hasPermission("essentials.nocommandcost.all");
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A7eHomes")
-                .content("\u00A77Saved Homes: \u00A7e" + homes.size() + "/" + limit
-                        + "\n\u00A77TP Cost: \u00A7f" + (isFree ? "Free (VIP)" : "$100 (5s warmup)"));
+                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A76\u00A7lHomes")
+                .content("\u00A7fSaved Homes: \u00A7e" + homes.size() + "/" + limit
+                        + "\n\u00A7fTP Cost: \u00A7f" + (isFree ? "Free (VIP)" : "$100 (5s warmup)"));
 
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("\u00A7a\u00A7l+ Set New Home Here\n\u00A77Save your current location",
+        form.button("\u00A72\u00A7l+ Set New Home Here\n\u00A7r\u00A78Save your current location",
                 FormImage.Type.PATH, "textures/items/bed_red");
         actions.add(() -> openCreateHomeForm(player));
 
@@ -117,18 +117,18 @@ public final class BedrockHomesCommand implements CommandExecutor, Listener {
             final Location finalLoc = loc;
             String sub;
             if (loc != null && loc.getWorld() != null) {
-                sub = "\u00A77" + formatWorld(loc.getWorld().getName())
+                sub = "\u00A7f" + formatWorld(loc.getWorld().getName())
                         + " (" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ() + ")";
             } else {
-                sub = "\u00A77Tap for options";
+                sub = "\u00A7fTap for options";
             }
 
-            form.button("\u00A7f" + BedrockTextUtil.cleanText(homeName) + "\n" + sub,
+            form.button("\u00A70\u00A7l" + BedrockTextUtil.cleanText(homeName) + "\n" + "\u00A7r" + sub,
                     FormImage.Type.PATH, "textures/items/bed_red");
             actions.add(() -> openHomeActionForm(player, homeName, finalLoc, isFree));
         }
 
-        form.button("\u00A7e\u00A7l< Back to Travel", FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Travel", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> player.chat("/travel"));
 
         form.validResultHandler(resp -> {
@@ -147,7 +147,7 @@ public final class BedrockHomesCommand implements CommandExecutor, Listener {
 
     private void openCreateHomeForm(Player player) {
         CustomForm.Builder form = CustomForm.builder()
-                .title("\u00A7a\u00A7lSet New Home")
+                .title("\u00A72\u00A7lSet New Home")
                 .input("Home Name", "Letters, numbers, _ (max 16)", "")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (!player.isOnline()) {
@@ -184,21 +184,21 @@ public final class BedrockHomesCommand implements CommandExecutor, Listener {
     private void openHomeActionForm(Player player, String homeName, Location loc, boolean isFree) {
         List<String> lines = new ArrayList<>();
         if (loc != null && loc.getWorld() != null) {
-            lines.add("\u00A77World: \u00A7f" + formatWorld(loc.getWorld().getName()));
-            lines.add("\u00A77Coords: \u00A7f" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ());
+            lines.add("\u00A7fWorld: \u00A7f" + formatWorld(loc.getWorld().getName()));
+            lines.add("\u00A7fCoords: \u00A7f" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ());
         }
-        lines.add("\u00A77TP Cost: \u00A7f" + (isFree ? "Free (VIP)" : "$100 (5s warmup)"));
+        lines.add("\u00A7fTP Cost: \u00A7f" + (isFree ? "Free (VIP)" : "$100 (5s warmup)"));
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7e\u00A7lHome: " + BedrockTextUtil.cleanText(homeName))
+                .title("\u00A76\u00A7lHome: " + BedrockTextUtil.cleanText(homeName))
                 .content(String.join("\n", lines))
-                .button("\u00A7a\u00A7lTeleport Here\n\u00A77" + (isFree ? "Free | 5s warmup" : "$100 | 5s warmup"),
+                .button("\u00A72\u00A7lTeleport Here\n\u00A7r\u00A78" + (isFree ? "Free | 5s warmup" : "$100 | 5s warmup"),
                         FormImage.Type.PATH, "textures/items/ender_pearl")
-                .button("\u00A76Move Home Here\n\u00A77Update to current spot",
+                .button("\u00A76\u00A7lMove Home Here\n\u00A7r\u00A78Update to current spot",
                         FormImage.Type.PATH, "textures/items/bed_red")
-                .button("\u00A7cDelete Home\n\u00A77Remove this saved home",
+                .button("\u00A74\u00A7lDelete Home\n\u00A7r\u00A78Remove this saved home",
                         FormImage.Type.PATH, "textures/blocks/barrier")
-                .button("\u00A7e\u00A7l< Back to Homes",
+                .button("\u00A71\u00A7l< Back to Homes",
                         FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (!player.isOnline()) {
@@ -225,11 +225,11 @@ public final class BedrockHomesCommand implements CommandExecutor, Listener {
     private void openConfirmDeleteForm(Player player, String homeName) {
         SimpleForm.Builder form = SimpleForm.builder()
                 .title("\u00A7c\u00A7lDelete Home?")
-                .content("\u00A77Are you sure you want to delete home \u00A7f'"
-                        + BedrockTextUtil.cleanText(homeName) + "'\u00A77?\n\u00A77This cannot be undone.")
-                .button("\u00A7c\u00A7lYes, Delete '" + BedrockTextUtil.cleanText(homeName) + "'",
+                .content("\u00A7fAre you sure you want to delete home \u00A7f'"
+                        + BedrockTextUtil.cleanText(homeName) + "'\u00A7f?\n\u00A7fThis cannot be undone.")
+                .button("\u00A74\u00A7lYes, Delete '" + BedrockTextUtil.cleanText(homeName) + "'",
                         FormImage.Type.PATH, "textures/blocks/barrier")
-                .button("\u00A7e< Cancel", FormImage.Type.PATH, "textures/items/arrow")
+                .button("\u00A76\u00A7l< Cancel", FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (!player.isOnline()) {
                         return;

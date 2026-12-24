@@ -129,19 +129,19 @@ public final class BedrockSellBoxCommand implements CommandExecutor, Listener {
         final double fTotalWorth = totalWorth;
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A76Sell Box")
-                .content("\u00A77Balance: \u00A7a$" + BedrockTextUtil.formatMoney(economy.getBalance(player))
-                        + "\n\u00A77Sellable in Inv: \u00A7f" + totalItems + " items "
-                        + "(\u00A7a$" + BedrockTextUtil.formatMoney(totalWorth) + "\u00A77)");
+                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A76\u00A7lSell Box")
+                .content("\u00A7fBalance: \u00A7a$" + BedrockTextUtil.formatMoney(economy.getBalance(player))
+                        + "\n\u00A7eSellable in Inv: \u00A7f" + totalItems + " items "
+                        + "(\u00A7a$" + BedrockTextUtil.formatMoney(totalWorth) + "\u00A7f)");
 
         List<Runnable> actions = new ArrayList<>();
 
         if (heldShop != null) {
-            form.button("\u00A7a\u00A7lSell Held Item\n\u00A7f" + held.getAmount() + "x " + heldName
+            form.button("\u00A72\u00A7lSell Held Item\n\u00A7r\u00A78" + held.getAmount() + "x " + heldName
                     + " ($" + BedrockTextUtil.formatMoney(heldWorth) + ")",
                     FormImage.Type.PATH, "textures/items/gold_ingot");
         } else {
-            form.button("\u00A77Sell Held Item\n\u00A78Hold a sellable item",
+            form.button("\u00A78\u00A7lSell Held Item\n\u00A7r\u00A78Hold a sellable item",
                     FormImage.Type.PATH, "textures/items/gold_ingot");
         }
         actions.add(() -> {
@@ -156,7 +156,7 @@ public final class BedrockSellBoxCommand implements CommandExecutor, Listener {
         if (heldShop != null && matchingCount > held.getAmount()) {
             final ShopItem targetItem = heldShop;
             final String targetName = heldName;
-            form.button("\u00A7a\u00A7lSell All " + heldName + "\n\u00A7f" + matchingCount
+            form.button("\u00A72\u00A7lSell All " + heldName + "\n\u00A7r\u00A78" + matchingCount
                     + "x ($" + BedrockTextUtil.formatMoney(matchingWorth) + ")",
                     FormImage.Type.PATH, "textures/items/emerald");
             actions.add(() -> {
@@ -170,11 +170,11 @@ public final class BedrockSellBoxCommand implements CommandExecutor, Listener {
         }
 
         if (totalItems > 0) {
-            form.button("\u00A76\u00A7lSell All Sellable\n\u00A7f" + totalItems
+            form.button("\u00A76\u00A7lSell All Sellable\n\u00A7r\u00A78" + totalItems
                     + " items ($" + BedrockTextUtil.formatMoney(totalWorth) + ")",
                     FormImage.Type.PATH, "textures/blocks/chest_front");
         } else {
-            form.button("\u00A77Sell All Sellable\n\u00A78No sellable items",
+            form.button("\u00A78\u00A7lSell All Sellable\n\u00A7r\u00A78No sellable items",
                     FormImage.Type.PATH, "textures/blocks/chest_front");
         }
         actions.add(() -> {
@@ -191,7 +191,7 @@ public final class BedrockSellBoxCommand implements CommandExecutor, Listener {
             }
         });
 
-        form.button("\u00A7fOpen Chest Sell Box\n\u00A77Manually drop items",
+        form.button("\u00A70\u00A7lOpen Chest Sell Box\n\u00A7r\u00A78Manually drop items",
                 FormImage.Type.PATH, "textures/items/hopper");
         actions.add(() -> Bukkit.getScheduler().runTaskLater(plugin, () -> {
             if (player.isOnline()) {
@@ -199,7 +199,7 @@ public final class BedrockSellBoxCommand implements CommandExecutor, Listener {
             }
         }, 2L));
 
-        form.button("\u00A7e\u00A7l< Back to Market", FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Market", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> player.chat("/market"));
 
         form.validResultHandler(resp -> {
@@ -240,26 +240,26 @@ public final class BedrockSellBoxCommand implements CommandExecutor, Listener {
         totalWorth = roundMoney(totalWorth > 0 ? totalWorth : fallbackTotal);
 
         List<String> lines = new ArrayList<>();
-        lines.add("\u00A77Sell \u00A7f" + totalItems + " items \u00A77for \u00A7a$"
-                + BedrockTextUtil.formatMoney(totalWorth) + "\u00A77?");
+        lines.add("\u00A7fSell \u00A7f" + totalItems + " items \u00A7ffor \u00A7a$"
+                + BedrockTextUtil.formatMoney(totalWorth) + "\u00A7f?");
         lines.add("");
         int shown = 0;
         for (Map.Entry<String, ItemSummary> e : grouped.entrySet()) {
             if (shown >= 10) {
-                lines.add("\u00A78...and " + (grouped.size() - shown) + " more item type(s)");
+                lines.add("\u00A7f...and " + (grouped.size() - shown) + " more item type(s)");
                 break;
             }
-            lines.add(" \u00A77- \u00A7f" + e.getValue().count() + "x " + e.getKey()
-                    + " \u00A78(\u00A7a$" + BedrockTextUtil.formatMoney(roundMoney(e.getValue().worth())) + "\u00A78)");
+            lines.add(" \u00A7f- \u00A7f" + e.getValue().count() + "x " + e.getKey()
+                    + " \u00A7f(\u00A7a$" + BedrockTextUtil.formatMoney(roundMoney(e.getValue().worth())) + "\u00A7f)");
             shown++;
         }
 
         SimpleForm.Builder form = SimpleForm.builder()
                 .title("\u00A76\u00A7lConfirm Sell All")
                 .content(String.join("\n", lines))
-                .button("\u00A7a\u00A7lConfirm Sell All ($" + BedrockTextUtil.formatMoney(totalWorth) + ")",
+                .button("\u00A72\u00A7lConfirm Sell All ($" + BedrockTextUtil.formatMoney(totalWorth) + ")",
                         FormImage.Type.PATH, "textures/items/emerald")
-                .button("\u00A7e< Cancel", FormImage.Type.PATH, "textures/items/arrow")
+                .button("\u00A76\u00A7l< Cancel", FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (!player.isOnline()) {
                         return;

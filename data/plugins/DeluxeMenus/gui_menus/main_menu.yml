@@ -71,11 +71,11 @@ items:
     material: head-%player_name%
     slot: 13
     priority: 1
-    display_name: '&b&l%player_name%'
+    display_name: '&1&l%player_name%'
     lore:
-      - '&a$%vault_eco_balance_formatted% &8| &dLv. %auraskills_power%'
-      - '&7Rank: %vault_prefix%'
-      - '&7Claims: &6%griefprevention_remainingclaims% &7blocks'
+      - '&2$%vault_eco_balance_formatted% &8| &5Lv. %auraskills_power%'
+      - '&8Rank: %vault_prefix%'
+      - '&8Claims: &6%griefprevention_remainingclaims% &8blocks'
     view_requirement:
       requirements:
         is_bedrock:
@@ -105,9 +105,9 @@ items:
     material: EMERALD
     slot: 29
     priority: 1
-    display_name: '&a&lMarket'
+    display_name: '&2&lMarket'
     lore:
-      - '&7Shop, sell & trade'
+      - '&8Shop, sell & trade'
     view_requirement:
       requirements:
         is_bedrock:
@@ -134,9 +134,9 @@ items:
     material: NETHER_STAR
     slot: 30
     priority: 1
-    display_name: '&d&lProgress'
+    display_name: '&5&lProgress'
     lore:
-      - '&7Skills, quests & fish'
+      - '&8Skills, quests & fish'
     view_requirement:
       requirements:
         is_bedrock:
@@ -163,9 +163,9 @@ items:
     material: COMPASS
     slot: 31
     priority: 1
-    display_name: '&b&lTravel'
+    display_name: '&9&lTravel'
     lore:
-      - '&7Homes, GPS & claims'
+      - '&8Homes, GPS & claims'
     view_requirement:
       requirements:
         is_bedrock:
@@ -194,7 +194,7 @@ items:
     priority: 1
     display_name: '&6&lTools'
     lore:
-      - '&7Backpack, graves & item'
+      - '&8Backpack, graves & item'
     view_requirement:
       requirements:
         is_bedrock:
@@ -211,117 +211,52 @@ items:
     priority: 2
     display_name: '&6&lTools'
     lore:
-      - '&7Backpack, death graves & quick menu item.'
+      - '&7Backpack & death graves.'
       - ''
       - '&8/tools &8• &e▸ Click to open'
     click_commands:
       - '[openguimenu] tools_menu'
 
-  vip_unlocked_bedrock:
-    material: DIAMOND
+  ranks_bedrock:
+    material: NETHER_STAR
     slot: 33
     priority: 1
-    display_name: '&a&l[VIP] Active'
+    display_name: '&6&lRanks'
     lore:
-      - '&7Open crafting table'
+      - '&8VIP, VIP+ & VIP++ perks'
     view_requirement:
       requirements:
         is_bedrock:
           type: string equals
           input: '%crossplay_is_bedrock%'
           output: 'yes'
-        is_vip:
-          type: has permission
-          permission: 'group.vip'
     click_commands:
       - '[close]'
-      - '[player] workbench<delay=2>'
+      - '[player] branks<delay=2>'
 
-  vip_buy_bedrock:
-    material: EMERALD_BLOCK
+  ranks:
+    material: NETHER_STAR
     slot: 33
     priority: 2
-    display_name: '&a&l[VIP] Rank'
+    display_name: '&6&lRanks'
     lore:
-      - '&a$25,000 &7- Unlock perks'
-      - '&736-slot Backpack, 15 Homes,'
-      - '&7Free /homes, /tpa & /wtp,'
-      - '&76-row Ender Chest, /workbench'
-    view_requirement:
-      requirements:
-        is_bedrock:
-          type: string equals
-          input: '%crossplay_is_bedrock%'
-          output: 'yes'
-    click_requirement:
-      requirements:
-        enough_money:
-          type: has money
-          amount: 25000
-      deny_commands:
-        - '[close]'
-        - '[message] &cYou need &e$25,000 &cto unlock &a[VIP]&c! (Balance: &e$%vault_eco_balance_formatted%&c)'
-    click_commands:
-      - '[takemoney] 25000'
-      - '[console] lp user %player_uuid% parent add vip'
-      - '[close]'
-      - '[message] &a&lCongrats! &fYou unlocked the &a[VIP] &frank!'
-      - '[broadcast] &a&lVIP &8> &f%player_name% &7just unlocked &a[VIP] &7with in-game cash!'
-
-  vip_unlocked:
-    material: DIAMOND
-    slot: 33
-    priority: 3
-    display_name: '&a&l[VIP] Active'
-    lore:
-      - '&a✓ &f36-slot Backpack & 15 Homes'
-      - '&a✓ &fFree /home, /tpa & /wtp'
-      - '&a✓ &f6-row Ender Chest, /workbench & /hat'
+      - '&7Unlock permanent ranks with in-game cash:'
+      - '&a+ &f[VIP] &7($25,000) &8- &7Homes, bag & perks'
+      - '&d+ &f[VIP+] &7($50,000) &8- &7Free TP, nick & chat'
+      - '&6+ &f[VIP++] &7($100,000) &8- &7All portable stations'
       - ''
-      - '&8/workbench &8• &e▸ Click to open'
-    view_requirement:
-      requirements:
-        is_vip:
-          type: has permission
-          permission: 'group.vip'
+      - '&8/ranks &8• &e▸ Click to open'
     click_commands:
-      - '[player] workbench'
-
-  vip_buy:
-    material: EMERALD_BLOCK
-    slot: 33
-    priority: 4
-    display_name: '&a&l[VIP] Rank'
-    lore:
-      - '&7Permanent upgrade with in-game cash:'
-      - '&a+ &f36-slot Backpack & 15 Homes'
-      - '&a+ &fFree /home, /tpa & /wtp'
-      - '&a+ &f6-row Ender Chest, /workbench & /hat'
-      - ''
-      - '&a▸ Click to unlock ($25,000)'
-    click_requirement:
-      requirements:
-        enough_money:
-          type: has money
-          amount: 25000
-      deny_commands:
-        - '[close]'
-        - '[message] &cYou need &e$25,000 &cto unlock &a[VIP]&c! (Balance: &e$%vault_eco_balance_formatted%&c)'
-    click_commands:
-      - '[takemoney] 25000'
-      - '[console] lp user %player_uuid% parent add vip'
-      - '[close]'
-      - '[message] &a&lCongrats! &fYou unlocked the &a[VIP] &frank!'
-      - '[broadcast] &a&lVIP &8» &f%player_name% &7just unlocked &a[VIP] &7with in-game cash!'
+      - '[openguimenu] ranks_menu'
 
   # Row 6: Guide, Close & Rules
   guides_bedrock:
     material: ENCHANTED_BOOK
     slot: 48
     priority: 1
-    display_name: '&b&lGuide'
+    display_name: '&3&lGuide'
     lore:
-      - '&7Handbook & tutorials'
+      - '&8Handbook & tutorials'
     view_requirement:
       requirements:
         is_bedrock:
@@ -363,9 +298,9 @@ items:
     material: PAPER
     slot: 50
     priority: 1
-    display_name: '&c&lRules'
+    display_name: '&4&lRules'
     lore:
-      - '&7Read server rules'
+      - '&8Read server rules'
     view_requirement:
       requirements:
         is_bedrock:

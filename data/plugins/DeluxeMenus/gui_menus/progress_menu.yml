@@ -71,9 +71,9 @@ items:
     material: NETHER_STAR
     slot: 21
     priority: 1
-    display_name: '&d&lSkills'
+    display_name: '&5&lSkills'
     lore:
-      - '&7Level stats & perks'
+      - '&8Level stats & perks'
     view_requirement:
       requirements:
         is_bedrock:
@@ -102,7 +102,7 @@ items:
     priority: 1
     display_name: '&5&lEnchants'
     lore:
-      - '&780+ custom enchants'
+      - '&8100+ custom enchants'
     view_requirement:
       requirements:
         is_bedrock:
@@ -111,7 +111,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] crazyenchantments<delay=2>'
+      - '[player] bce<delay=2>'
 
   enchants:
     material: ENCHANTING_TABLE
@@ -119,7 +119,7 @@ items:
     priority: 2
     display_name: '&5&lEnchants'
     lore:
-      - '&7Unlock 80+ custom gear enchantments.'
+      - '&7Unlock 100+ custom gear enchantments.'
       - ''
       - '&8/ce &8• &e▸ Click to open'
     click_commands:
@@ -129,9 +129,9 @@ items:
     material: WRITABLE_BOOK
     slot: 30
     priority: 1
-    display_name: '&b&lQuests'
+    display_name: '&6&lQuests'
     lore:
-      - '&7Daily tasks & rewards'
+      - '&8Daily tasks & rewards'
     view_requirement:
       requirements:
         is_bedrock:
@@ -158,9 +158,9 @@ items:
     material: TROPICAL_FISH
     slot: 32
     priority: 1
-    display_name: '&b&lFishing'
+    display_name: '&3&lFishing'
     lore:
-      - '&7Rare fish & contests'
+      - '&8Rare fish & contests'
     view_requirement:
       requirements:
         is_bedrock:
@@ -189,9 +189,9 @@ items:
     material: ARROW
     slot: 50
     priority: 1
-    display_name: '&e&l< Back'
+    display_name: '&1&l< Back'
     lore:
-      - '&7Return to Hub'
+      - '&8Return to Hub'
     view_requirement:
       requirements:
         is_bedrock:
@@ -231,9 +231,9 @@ items:
     material: BOOK
     slot: 48
     priority: 1
-    display_name: '&b&lProgress Guide'
+    display_name: '&3&lProgress Guide'
     lore:
-      - '&7Skills, quests & fish'
+      - '&8Skills, quests & fish'
     view_requirement:
       requirements:
         is_bedrock:
@@ -252,8 +252,8 @@ items:
     lore:
       - '&7Level RPG skills for permanent buffs,'
       - '&7finish daily quests for cash, unlock'
-      - '&780+ custom enchants & join fish contests.'
-      - '&8• Mobs scale with your Skill Total (+XP)'
+      - '&7100+ custom enchants & join fish contests.'
+      - '&8• Mobs Lv. 1-10 by area & rarity (+loot)'
       - '&8• Custom worlds: Overworld ruins,'
       - '&8  Nether castles & tougher End dimension'
       - ''

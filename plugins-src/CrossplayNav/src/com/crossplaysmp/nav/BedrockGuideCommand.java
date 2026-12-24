@@ -21,108 +21,115 @@ public final class BedrockGuideCommand implements CommandExecutor {
 
     private static final Map<String, GuideEntry> GUIDES = Map.of(
             "economy", new GuideEntry(
-                    "§b§lCrossplay SMP §8| §eMarket Guide",
+                    "§3§lCrossplay SMP §r§8| §2§lMarket Guide",
                     String.join("\n",
-                            "§7Buy & sell items in the server shop,",
-                            "§7drop items in the sell box, or trade",
-                            "§7with players via chest shops & trading.",
-                            "§8- Server shop pays 25% of buy price",
-                            "§8- Chest shop: Crouch + hit a chest",
-                            "§8- Player trade: Crouch + tap player",
+                            "§fBuy & sell items in the server shop,",
+                            "§fdrop items in the sell box, or trade",
+                            "§fwith players via chest shops & trading.",
+                            "§f- Server shop pays 25% of buy price",
+                            "§f- Chest shop: Crouch + hit a chest",
+                            "§f- Player trade: Crouch + tap player",
                             "",
                             "§eCommands:",
-                            "§f/shop | /sellbox | /sellall",
-                            "§f/quickshop | /trade | /balance | /pay"
+                            "§b/shop | /sellbox | /sellall",
+                            "§b/quickshop | /trade | /balance | /pay"
                     )
             ),
             "nav", new GuideEntry(
-                    "§b§lCrossplay SMP §8| §aTravel Guide",
+                    "§3§lCrossplay SMP §r§8| §9§lTravel Guide",
                     String.join("\n",
-                            "§7Save homes, mark up to 20 waypoints",
-                            "§7with a 3D GPS arrow, or teleport to",
-                            "§7spawn, waypoints, and friends.",
-                            "§8- 8 homes ($100 per TP)",
-                            "§8- Waypoint TP: $200 | TPA: $150 | Back: $300",
-                            "§8- All teleports have a 5s warmup",
+                            "§fSave homes, mark up to 20 waypoints",
+                            "§fwith a 3D GPS arrow, or teleport to",
+                            "§fspawn, waypoints, and friends.",
+                            "§f- 8 homes ($100 per TP)",
+                            "§f- Waypoint TP: $200 | TPA: $150 | Back: $300",
+                            "§f- All teleports have a 5s warmup",
                             "",
                             "§eCommands:",
-                            "§f/homes (/sethome, /delhome)",
-                            "§f/waypoints | /waypointtp | /navigate <x> <z>",
-                            "§f/spawn | /tpa | /back | /sidebar"
+                            "§b/homes (/sethome, /delhome)",
+                            "§b/waypoints | /waypointtp | /navigate <x> <z>",
+                            "§b/spawn | /tpa | /back | /sidebar"
                     )
             ),
             "claims", new GuideEntry(
-                    "§b§lCrossplay SMP §8| §6Claims Guide",
+                    "§3§lCrossplay SMP §r§8| §6§lClaims Guide",
                     String.join("\n",
-                            "§7Protect your base from griefing and",
-                            "§7lock individual chests, doors & furnaces.",
-                            "§8- Tap 2 opposite corners with a Golden Shovel",
-                            "§8- Start with 150 blocks (+120/hr played)",
-                            "§8- Buy extra blocks ($5) or sell ($2.50)",
+                            "§fProtect your base from griefing and",
+                            "§flock individual chests, doors & furnaces.",
+                            "§f- Tap 2 opposite corners with a Golden Shovel",
+                            "§f- Start with 150 blocks (+120/hr played)",
+                            "§f- Buy extra blocks ($5) or sell ($2.50)",
                             "",
                             "§eCommands:",
-                            "§f/claims (GUI, borders & free shovel)",
-                            "§f/trust | /untrust | /claimslist | /abandonclaim",
-                            "§f/buyclaimblocks | /lock | /unlock"
+                            "§b/claims (GUI, borders & free shovel)",
+                            "§b/trust | /untrust | /claimslist | /abandonclaim",
+                            "§b/buyclaimblocks | /lock | /unlock"
                     )
             ),
             "rpg", new GuideEntry(
-                    "§b§lCrossplay SMP §8| §dProgress Guide",
+                    "§3§lCrossplay SMP §r§8| §5§lProgress Guide",
                     String.join("\n",
-                            "§7Level RPG skills for permanent buffs,",
-                            "§7finish 9 daily quests for cash, unlock",
-                            "§780+ custom enchants & join fish contests.",
-                            "§8- Enemies scale with your Skill Total (+XP)",
-                            "§8- Overworld dungeons, Nether castles,",
-                            "§8  and a tougher End dimension",
+                            "§fLevel RPG skills for permanent buffs,",
+                            "§ffinish 9 daily quests for cash, unlock",
+                            "§f55+ curated enchants & join fish contests.",
+                            "§f- Mobs Lv. 1-10 by area & rarity (+loot)",
+                            "§f- Overworld dungeons, Nether castles,",
+                            "§f  and a tougher End dimension",
                             "",
                             "§eCommands:",
-                            "§f/skills | /dailyquests (/dq)",
-                            "§f/enchantments (/ce) | /tinkerer | /blacksmith",
-                            "§f/fish (/emf shop, /emf toggle fishing)"
+                            "§b/skills | /dailyquests (/dq)",
+                            "§b/enchantments (/ce) | /tinkerer | /blacksmith",
+                            "§b/fish (/emf shop, /emf toggle fishing)"
                     )
             ),
             "qol", new GuideEntry(
-                    "§b§lCrossplay SMP §8| §fTools Guide",
+                    "§3§lCrossplay SMP §r§8| §3§lTools Guide",
                     String.join("\n",
-                            "§7Quality-of-life tools and survival extras.",
-                            "§8- 18-slot Backpack kept on death",
-                            "§8- 30-min graves (items + 75% XP)",
-                            "§8- Crouch-mine ores & chop base log",
-                            "§8- Auto-sort chests & 2-Iron elevators",
-                            "§8- Grindstone + Book salvages enchants",
-                            "§8- Pet Totem saves a pet from death",
+                            "§fQuality-of-life tools and survival extras.",
+                            "§f- 18-slot Backpack kept on death",
+                            "§f- 30-min graves (items + 75% XP)",
+                            "§f- Crouch-mine ores & chop base log",
+                            "§f- Auto-sort chests & 2-Iron elevators",
+                            "§f- Grindstone + Book salvages enchants",
+                            "§f- Pet Totem saves a pet from death",
                             "",
                             "§eCommands:",
-                            "§f/backpack | /graves list | /sort",
-                            "§f/veinminer toggle | /sit | /lay | /crawl"
+                            "§b/backpack | /graves list | /sort",
+                            "§b/veinminer toggle | /sit | /lay | /crawl"
                     )
             ),
             "vip", new GuideEntry(
-                    "§b§lCrossplay SMP §8| §aVIP Guide",
+                    "§3§lCrossplay SMP §r§8| §6§lRanks Guide",
                     String.join("\n",
-                            "§7Permanent rank bought with in-game cash",
-                            "§7from the main hub ($25,000).",
-                            "§a+ §f36-slot Backpack & 6-row Ender Chest",
-                            "§a+ §f15 Homes & Free /homes, /tpa & /wtp",
-                            "§a+ §fGreen [VIP] tag in chat & tab list",
+                            "§fUnlock 3 permanent ranks in order",
+                            "§fwith in-game cash via §e/ranks§f:",
+                            "§a+ [VIP] §f($25,000) §a- 15 homes, 27-slot",
+                            "  bag, 4-row EC, free /home & /tpa, /hat,",
+                            "  /disposal, poses, +250 claims, 4 CE",
+                            "§d+ [VIP+] §f($50,000) §d- 22 homes, 36-slot",
+                            "  bag, 5-row EC, free /wtp & /back, /nick,",
+                            "  /condense, color chat/signs, +500 claims",
+                            "§6+ [VIP++] §f($100,000) §6- 30 homes, 54-slot",
+                            "  bag, 6-row EC, ALL portable stations,",
+                            "  no TP cooldown, /ptime & /pweather,",
+                            "  +1,000 claims, 6 CE limit",
                             "",
                             "§eCommands:",
-                            "§f/menu (unlock) | /workbench | /hat"
+                            "§b/ranks §f| §b/menu"
                     )
             ),
             "mobile", new GuideEntry(
-                    "§b§lCrossplay SMP §8| §bMobile Guide",
+                    "§3§lCrossplay SMP §r§8| §9§lMobile Guide",
                     String.join("\n",
-                            "§7Tips for the best experience on phones",
-                            "§7and consoles (Bedrock Edition).",
-                            "§8- Core menus open as native touch Forms",
-                            "§8- /tpa & /trade show Accept/Deny popups",
+                            "§fTips for the best experience on phones",
+                            "§fand consoles (Bedrock Edition).",
+                            "§b- §fCore menus open as native touch Forms",
+                            "§b- §f/tpa & /trade show Accept/Deny popups",
                             "§eBest Setting: §fSettings > Video >",
                             "§fUI Profile > Classic (fixes chest GUIs)",
                             "",
                             "§eQuick Commands:",
-                            "§f/menu | /menuitem | /sell hand | /sellbox"
+                            "§b/menu §f| §b/ranks §f| §b/sell hand §f| §b/sellbox"
                     )
             )
     );
@@ -160,7 +167,7 @@ public final class BedrockGuideCommand implements CommandExecutor {
                 SimpleForm.Builder form = SimpleForm.builder()
                         .title(entry.title())
                         .content(entry.body())
-                        .button("§e§l< Back")
+                        .button("§1§l< Back")
                         .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                             if (player.isOnline()) {
                                 player.chat("/" + returnCmd);

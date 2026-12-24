@@ -68,8 +68,8 @@ public final class BedrockShopCommand implements CommandExecutor, Listener {
             Map.entry("<dark_red>", "\u00A74"),
             Map.entry("<dark_purple>", "\u00A75"),
             Map.entry("<gold>", "\u00A76"),
-            Map.entry("<gray>", "\u00A77"),
-            Map.entry("<dark_gray>", "\u00A78"),
+            Map.entry("<gray>", "\u00A7f"),
+            Map.entry("<dark_gray>", "\u00A7f"),
             Map.entry("<blue>", "\u00A79"),
             Map.entry("<green>", "\u00A7a"),
             Map.entry("<aqua>", "\u00A7b"),
@@ -338,8 +338,8 @@ public final class BedrockShopCommand implements CommandExecutor, Listener {
         List<Runnable> actions = new ArrayList<>();
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A7aShop")
-                .content("\u00A77Balance: \u00A7a$" + formatMoney(economy.getBalance(player)));
+                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A72\u00A7lShop")
+                .content("\u00A7fBalance: \u00A7a$" + formatMoney(economy.getBalance(player)));
 
         List<Map.Entry<Integer, String>> slots = new ArrayList<>(esg.getMainMenuItemSlots().entrySet());
         slots.sort(Comparator.comparingInt(Map.Entry::getKey));
@@ -363,7 +363,7 @@ public final class BedrockShopCommand implements CommandExecutor, Listener {
             actions.add(() -> openSectionPage(player, secName, 1, null));
         }
 
-        addButton(form, "\u00A7e\u00A7l< Back to Market", "textures/items/arrow");
+        addButton(form, "\u00A71\u00A7l< Back to Market", "textures/items/arrow");
         actions.add(() -> player.chat("/market"));
 
         form.validResultHandler(resp -> {
@@ -402,12 +402,12 @@ public final class BedrockShopCommand implements CommandExecutor, Listener {
         int page = Math.max(1, Math.min(requestedPage, totalPages));
 
         String titleBase = cleanSectionTitle(esg, resolved);
-        String title = "\u00A7b\u00A7l" + stripColors(titleBase)
-                + (totalPages > 1 ? " \u00A77(" + page + "/" + totalPages + ")" : "");
+        String title = "\u00A70\u00A7l" + stripColors(titleBase)
+                + (totalPages > 1 ? " \u00A78(" + page + "/" + totalPages + ")" : "");
 
         SimpleForm.Builder form = SimpleForm.builder()
                 .title(title)
-                .content("\u00A77Balance: \u00A7a$" + formatMoney(economy.getBalance(player)));
+                .content("\u00A7fBalance: \u00A7a$" + formatMoney(economy.getBalance(player)));
 
         List<Runnable> actions = new ArrayList<>();
         List<ShopItem> pageShopItems = collectPageItems(section, page);
@@ -430,7 +430,7 @@ public final class BedrockShopCommand implements CommandExecutor, Listener {
                 if (resolvedSub == null) {
                     continue;
                 }
-                addButton(form, itemName + "\n\u00A77Open category", texture);
+                addButton(form, "\u00A70\u00A7l" + stripColors(itemName) + "\n\u00A7r\u00A78Open category", texture);
                 actions.add(() -> openSectionPage(player, resolvedSub, 1, resolved));
                 continue;
             }
@@ -456,23 +456,23 @@ public final class BedrockShopCommand implements CommandExecutor, Listener {
                 priceLine = "\u00A7eSell $" + formatMoney(sellPrice);
             }
 
-            addButton(form, itemName + "\n" + priceLine, texture);
+            addButton(form, itemName + "\n" + "\u00A7r" + priceLine, texture);
             actions.add(() -> openItemForm(player, resolved, page, parentSection, item));
         }
 
         if (page > 1) {
             int prevPage = page - 1;
-            addButton(form, "\u00A7b< Previous Page", "textures/items/arrow");
+            addButton(form, "\u00A7b\u00A7l< Previous Page", "textures/items/arrow");
             actions.add(() -> openSectionPage(player, resolved, prevPage, parentSection));
         }
 
         if (page < totalPages) {
             int nextPage = page + 1;
-            addButton(form, "\u00A7bNext Page >", "textures/items/arrow");
+            addButton(form, "\u00A7b\u00A7lNext Page >", "textures/items/arrow");
             actions.add(() -> openSectionPage(player, resolved, nextPage, parentSection));
         }
 
-        addButton(form, "\u00A7e\u00A7l< Back", "textures/items/arrow");
+        addButton(form, "\u00A71\u00A7l< Back", "textures/items/arrow");
         actions.add(() -> {
             if (parentSection != null) {
                 openSectionPage(player, parentSection, 1, null);
@@ -523,9 +523,9 @@ public final class BedrockShopCommand implements CommandExecutor, Listener {
         if (canSell) {
             summaryLines.add("\u00A7eSell Price: \u00A7f$" + formatMoney(unitSell) + " each");
         }
-        summaryLines.add("\u00A77Balance: \u00A7a$" + formatMoney(balance) + " \u00A78| \u00A77In Inv: \u00A7f" + owned);
+        summaryLines.add("\u00A7fBalance: \u00A7a$" + formatMoney(balance) + " \u00A7f| \u00A7fIn Inv: \u00A7f" + owned);
         if (canBuy) {
-            summaryLines.add("\u00A77Free Space: \u00A7f" + freeSpace + " items");
+            summaryLines.add("\u00A7fFree Space: \u00A7f" + freeSpace + " items");
         }
 
         List<String> actionOptions = new ArrayList<>();
@@ -541,7 +541,7 @@ public final class BedrockShopCommand implements CommandExecutor, Listener {
         actionOptions.add("Cancel / Back");
 
         CustomForm.Builder form = CustomForm.builder()
-                .title("\u00A7b\u00A7l" + stripColors(displayName))
+                .title("\u00A71\u00A7l" + stripColors(displayName))
                 .label(String.join("\n", summaryLines))
                 .dropdown("Action", actionOptions, 0)
                 .input("Amount (Buy fills space, Sell caps to inv)", "Enter a whole number (e.g. 1, 16, 64)", "1");

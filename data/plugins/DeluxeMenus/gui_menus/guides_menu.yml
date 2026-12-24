@@ -69,9 +69,9 @@ items:
     material: ENCHANTED_BOOK
     slot: 13
     priority: 1
-    display_name: '&b&lHandbook'
+    display_name: '&3&lHandbook'
     lore:
-      - '&7Claim guide book'
+      - '&8Claim guide book'
     view_requirement:
       requirements:
         is_bedrock:
@@ -100,9 +100,9 @@ items:
     material: CHEST
     slot: 28
     priority: 1
-    display_name: '&e&lMarket'
+    display_name: '&2&lMarket'
     lore:
-      - '&7Shop, sell & trade'
+      - '&8Shop, sell & trade'
     view_requirement:
       requirements:
         is_bedrock:
@@ -139,9 +139,9 @@ items:
     material: MAP
     slot: 29
     priority: 1
-    display_name: '&a&lTravel'
+    display_name: '&9&lTravel'
     lore:
-      - '&7Homes, GPS & teleports'
+      - '&8Homes, GPS & teleports'
     view_requirement:
       requirements:
         is_bedrock:
@@ -181,7 +181,7 @@ items:
     priority: 1
     display_name: '&6&lClaims'
     lore:
-      - '&7Land & chest locks'
+      - '&8Land & chest locks'
     view_requirement:
       requirements:
         is_bedrock:
@@ -218,9 +218,9 @@ items:
     material: DIAMOND_SWORD
     slot: 31
     priority: 1
-    display_name: '&d&lProgress'
+    display_name: '&5&lProgress'
     lore:
-      - '&7Skills, quests & fish'
+      - '&8Skills, quests & fish'
     view_requirement:
       requirements:
         is_bedrock:
@@ -239,8 +239,8 @@ items:
     lore:
       - '&7Level RPG skills for permanent buffs,'
       - '&7finish daily quests for cash, unlock'
-      - '&780+ custom enchants & join fish contests.'
-      - '&8• Mobs scale with your Skill Total (+XP)'
+      - '&7100+ custom enchants & join fish contests.'
+      - '&8• Mobs Lv. 1-10 by area & rarity (+loot)'
       - '&8• Custom worlds: Overworld ruins,'
       - '&8  Nether castles & tougher End dimension'
       - ''
@@ -258,9 +258,9 @@ items:
     material: IRON_PICKAXE
     slot: 32
     priority: 1
-    display_name: '&f&lTools & Extras'
+    display_name: '&3&lTools & Extras'
     lore:
-      - '&7Backpack & survival'
+      - '&8Backpack & survival'
     view_requirement:
       requirements:
         is_bedrock:
@@ -298,9 +298,9 @@ items:
     material: EXPERIENCE_BOTTLE
     slot: 33
     priority: 1
-    display_name: '&a&lVIP'
+    display_name: '&6&lRanks'
     lore:
-      - '&a$25,000 &7rank perks'
+      - '&8VIP, VIP+ & VIP++ perks'
     view_requirement:
       requirements:
         is_bedrock:
@@ -315,16 +315,13 @@ items:
     material: EXPERIENCE_BOTTLE
     slot: 33
     priority: 2
-    display_name: '&a&lVIP'
+    display_name: '&6&lRanks'
     lore:
-      - '&7Permanent rank bought with &a$25,000'
-      - '&7in-game cash from the main hub.'
-      - '&a+ &f36-slot Backpack & 6-row Ender Chest'
-      - '&a+ &f15 Homes & Free /homes, /tpa & /waypointtp'
-      - '&a+ &fGreen &a[VIP] &ftag in chat & tab list'
-      - ''
-      - '&eCommands:'
-      - '&f/menu &8(unlock) &8• &f/workbench &8• &f/hat'
+      - '&7Unlock 3 permanent ranks in order'
+      - '&7with in-game cash via &f/ranks&7:'
+      - '&a+ [VIP] &f$25,000 &8- &7Homes, bag & perks'
+      - '&d+ [VIP+] &f$50,000 &8- &7Free TP, nick & chat'
+      - '&6+ [VIP++] &f$100,000 &8- &7All stations & more'
       - ''
       - '&8/guide vip &8• &7Click to print in chat'
     click_commands:
@@ -335,9 +332,9 @@ items:
     material: SPYGLASS
     slot: 34
     priority: 1
-    display_name: '&b&lMobile'
+    display_name: '&9&lMobile'
     lore:
-      - '&7Phone & console tips'
+      - '&8Phone & console tips'
     view_requirement:
       requirements:
         is_bedrock:
@@ -374,9 +371,9 @@ items:
     material: ARROW
     slot: 50
     priority: 1
-    display_name: '&e&l< Back'
+    display_name: '&1&l< Back'
     lore:
-      - '&7Return to Hub'
+      - '&8Return to Hub'
     view_requirement:
       requirements:
         is_bedrock:
@@ -416,9 +413,9 @@ items:
     material: PAPER
     slot: 48
     priority: 1
-    display_name: '&c&lRules'
+    display_name: '&4&lRules'
     lore:
-      - '&7Read server rules'
+      - '&8Read server rules'
     view_requirement:
       requirements:
         is_bedrock:

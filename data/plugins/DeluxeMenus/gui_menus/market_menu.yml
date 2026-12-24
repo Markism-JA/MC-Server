@@ -72,9 +72,9 @@ items:
     material: EMERALD
     slot: 20
     priority: 1
-    display_name: '&a&lShop'
+    display_name: '&2&lShop'
     lore:
-      - '&7Buy & sell items'
+      - '&8Buy & sell items'
     view_requirement:
       requirements:
         is_bedrock:
@@ -103,7 +103,7 @@ items:
     priority: 1
     display_name: '&6&lSell Box'
     lore:
-      - '&7Drop items to sell'
+      - '&8Drop items to sell'
     view_requirement:
       requirements:
         is_bedrock:
@@ -132,7 +132,7 @@ items:
     priority: 1
     display_name: '&6&lRichest'
     lore:
-      - '&7Top player balances'
+      - '&8Top player balances'
     view_requirement:
       requirements:
         is_bedrock:
@@ -161,9 +161,9 @@ items:
     material: ARROW
     slot: 50
     priority: 1
-    display_name: '&e&l< Back'
+    display_name: '&1&l< Back'
     lore:
-      - '&7Return to Hub'
+      - '&8Return to Hub'
     view_requirement:
       requirements:
         is_bedrock:
@@ -203,9 +203,9 @@ items:
     material: BOOK
     slot: 48
     priority: 1
-    display_name: '&b&lMarket Guide'
+    display_name: '&3&lMarket Guide'
     lore:
-      - '&7Shop, sell & trade'
+      - '&8Shop, sell & trade'
     view_requirement:
       requirements:
         is_bedrock:

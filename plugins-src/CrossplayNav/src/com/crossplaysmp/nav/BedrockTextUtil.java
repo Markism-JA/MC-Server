@@ -19,6 +19,10 @@ public final class BedrockTextUtil {
     private static final Pattern SEC_HEX_PATTERN = Pattern.compile("\u00A7x(?:\u00A7[0-9a-fA-F]){6}");
     private static final Pattern MINI_TAG_PATTERN = Pattern.compile("<[!/]?[a-zA-Z_#][^>]*>");
 
+    private static final Pattern ANY_COLOR_PATTERN = Pattern.compile(
+            "(?i)(?:[\u00A7&]x(?:[\u00A7&][0-9a-f]){6}|&#[0-9a-f]{6}|[\u00A7&][0-9a-fk-or])"
+    );
+
     private static final Map<String, String> MINI_TO_LEGACY = Map.ofEntries(
             Map.entry("<black>", "\u00A70"),
             Map.entry("<dark_blue>", "\u00A71"),
@@ -119,7 +123,51 @@ public final class BedrockTextUtil {
     }
 
     public static String stripColors(String s) {
-        return s == null ? "" : s.replaceAll("\u00A7[0-9a-fA-Fk-oK-OrR]", "").trim();
+        if (s == null || s.isEmpty()) {
+            return "";
+        }
+        String out = ANY_COLOR_PATTERN.matcher(s).replaceAll("");
+        out = MINI_TAG_PATTERN.matcher(out).replaceAll("");
+        return out.trim();
+    }
+
+    // Shared high-contrast Bedrock form helpers.
+    // Titles and buttons sit on Bedrock's light-gray (#C6C6C6) chrome -> use dark text (§0/§1/§2/§4/§8).
+    // Body content sits on Bedrock's dark (#1E1E1E) panel -> use bright text (§f/§e/§a/§b/§c/§d/§6).
+
+    public static String title(String section) {
+        return "\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A71\u00A7l" + section;
+    }
+
+    public static String title(String section, String accentCode) {
+        return "\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| " + accentCode + "\u00A7l" + section;
+    }
+
+    public static String subTitle(String text) {
+        return "\u00A71\u00A7l" + text;
+    }
+
+    public static String subTitle(String accentCode, String text) {
+        return accentCode + "\u00A7l" + text;
+    }
+
+    public static String btn(String label) {
+        return "\u00A70\u00A7l" + label;
+    }
+
+    public static String btn(String label, String sub) {
+        return "\u00A70\u00A7l" + label + "\n\u00A7r\u00A78" + sub;
+    }
+
+    public static String btnColor(String darkCode, String label, String sub) {
+        return darkCode + "\u00A7l" + label + "\n\u00A7r\u00A78" + sub;
+    }
+
+    public static String backBtn(String target) {
+        if (target == null || target.isBlank()) {
+            return "\u00A71\u00A7l< Back";
+        }
+        return "\u00A71\u00A7l< Back to " + target;
     }
 
     public static String formatMoney(double amount) {

@@ -93,19 +93,19 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         boolean hasActive = jwp.getNavigationManager().hasActiveWaypoint(player);
 
         StringBuilder content = new StringBuilder();
-        content.append("\u00A77Saved: \u00A7f").append(count).append("/").append(limit);
+        content.append("\u00A7fSaved: \u00A7f").append(count).append("/").append(limit);
         if (hasActive) {
-            content.append("\n\u00A7aGPS Active: \u00A77Following arrow");
+            content.append("\n\u00A7aGPS Active: \u00A7fFollowing arrow");
         }
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A7bWaypoints")
+                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A73\u00A7lWaypoints")
                 .content(content.toString());
 
         List<Runnable> actions = new ArrayList<>();
 
         if (hasActive) {
-            form.button("\u00A7c\u00A7lStop Active GPS\n\u00A77Clear current arrow",
+            form.button("\u00A74\u00A7lStop Active GPS\n\u00A7r\u00A78Clear current arrow",
                     FormImage.Type.PATH, "textures/blocks/barrier");
             actions.add(() -> {
                 jwp.getNavigationManager().removeActiveWaypoint(player);
@@ -118,11 +118,11 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
             });
         }
 
-        form.button("\u00A7a\u00A7l+ Save Current Spot\n\u00A77Create a new waypoint",
+        form.button("\u00A72\u00A7l+ Save Current Spot\n\u00A7r\u00A78Create a new waypoint",
                 FormImage.Type.PATH, "textures/items/compass_item");
         actions.add(() -> openCreateWaypointForm(player));
 
-        form.button("\u00A7b\u00A7lNavigate to Coords\n\u00A77Point 3D GPS to X, Z",
+        form.button("\u00A71\u00A7lNavigate to Coords\n\u00A7r\u00A78Point 3D GPS to X, Z",
                 FormImage.Type.PATH, "textures/items/map_filled");
         actions.add(() -> openNavCoordsForm(player));
 
@@ -139,13 +139,13 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                 String coords = worldLabel + " (" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ() + ")";
                 final String wpName = name;
                 final Location wpLoc = loc.clone();
-                form.button("\u00A7f" + cleanName + "\n\u00A77" + coords,
+                form.button("\u00A70\u00A7l" + cleanName + "\n\u00A7r\u00A78" + coords,
                         FormImage.Type.PATH, "textures/items/ender_pearl");
                 actions.add(() -> openWaypointDetail(player, wpName, wpLoc));
             }
         }
 
-        form.button("\u00A7e\u00A7l< Back to Travel", FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Travel", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> player.chat("/travel"));
 
         form.validResultHandler(resp -> {
@@ -175,7 +175,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         }
 
         CustomForm.Builder form = CustomForm.builder()
-                .title("\u00A7a\u00A7lSave Current Spot")
+                .title("\u00A72\u00A7lSave Current Spot")
                 .input("Waypoint Name", "e.g. Base, Mine, Village")
                 .validResultHandler(resp -> {
                     String rawName = resp.asInput(0);
@@ -207,7 +207,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
 
     private void openNavCoordsForm(Player player) {
         CustomForm.Builder form = CustomForm.builder()
-                .title("\u00A7b\u00A7lNavigate to Coords")
+                .title("\u00A71\u00A7lNavigate to Coords")
                 .input("X Coordinate", "e.g. 250")
                 .input("Z Coordinate", "e.g. -120")
                 .validResultHandler(resp -> {
@@ -237,20 +237,20 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         String subCost = free ? "Free | 5s warmup" : "$" + (int) WaypointTpManager.COST + " | 5s warmup";
         String cleanName = BedrockTextUtil.cleanText(name);
 
-        String content = "\u00A77World: \u00A7f" + formatWorld(loc.getWorld())
-                + "\n\u00A77Coords: \u00A7f" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ()
-                + "\n\u00A77Teleport Cost: " + costLabel;
+        String content = "\u00A7fWorld: \u00A7f" + formatWorld(loc.getWorld())
+                + "\n\u00A7eCoords: \u00A7f" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ()
+                + "\n\u00A7eTeleport Cost: " + costLabel;
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7l" + cleanName)
+                .title("\u00A71\u00A7l" + cleanName)
                 .content(content)
-                .button("\u00A7a\u00A7lStart 3D GPS Arrow\n\u00A77Guide me to this spot",
+                .button("\u00A72\u00A7lStart 3D GPS Arrow\n\u00A7r\u00A78Guide me to this spot",
                         FormImage.Type.PATH, "textures/items/compass_item")
-                .button("\u00A7e\u00A7lTeleport Here\n\u00A77" + subCost,
+                .button("\u00A76\u00A7lTeleport Here\n\u00A7r\u00A78" + subCost,
                         FormImage.Type.PATH, "textures/items/ender_pearl")
-                .button("\u00A7cDelete Waypoint\n\u00A77Remove this spot",
+                .button("\u00A74\u00A7lDelete Waypoint\n\u00A7r\u00A78Remove this spot",
                         FormImage.Type.PATH, "textures/blocks/barrier")
-                .button("\u00A7e\u00A7l< Back to Waypoints",
+                .button("\u00A71\u00A7l< Back to Waypoints",
                         FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> {
                     int idx = resp.clickedButtonId();
@@ -278,9 +278,9 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         String cleanName = BedrockTextUtil.cleanText(name);
         SimpleForm.Builder form = SimpleForm.builder()
                 .title("\u00A7c\u00A7lDelete Waypoint")
-                .content("\u00A77Delete waypoint '\u00A7f" + cleanName + "\u00A77'?\n\u00A78This cannot be undone.")
-                .button("\u00A7c\u00A7lYes, Delete", FormImage.Type.PATH, "textures/blocks/barrier")
-                .button("\u00A7e< Cancel", FormImage.Type.PATH, "textures/items/arrow")
+                .content("\u00A7fDelete waypoint '\u00A7f" + cleanName + "\u00A7f'?\n\u00A7fThis cannot be undone.")
+                .button("\u00A74\u00A7lYes, Delete", FormImage.Type.PATH, "textures/blocks/barrier")
+                .button("\u00A76\u00A7l< Cancel", FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (!player.isOnline()) {
                         return;

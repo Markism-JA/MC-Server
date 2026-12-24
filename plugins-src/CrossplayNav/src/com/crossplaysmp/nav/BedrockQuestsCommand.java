@@ -191,9 +191,9 @@ public final class BedrockQuestsCommand implements CommandExecutor, Listener {
 
         if (pq == null || pq.getQuests() == null || pq.getQuests().isEmpty()) {
             SimpleForm.Builder emptyForm = SimpleForm.builder()
-                    .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A7eDaily Quests")
-                    .content("\u00A77Your daily quests are still loading.\n\u00A77Please try again in a moment!")
-                    .button("\u00A7e\u00A7l< Back to Progress", FormImage.Type.PATH, "textures/items/arrow")
+                    .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A76\u00A7lDaily Quests")
+                    .content("\u00A7fYour daily quests are still loading.\n\u00A7fPlease try again in a moment!")
+                    .button("\u00A71\u00A7l< Back to Progress", FormImage.Type.PATH, "textures/items/arrow")
                     .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                         if (player.isOnline()) {
                             player.chat("/progress");
@@ -206,15 +206,15 @@ public final class BedrockQuestsCommand implements CommandExecutor, Listener {
         final PlayerQuests activePq = pq;
         String countdown = resolveCountdown(player);
         StringBuilder header = new StringBuilder();
-        header.append("\u00A77Completed: \u00A7a")
+        header.append("\u00A7fCompleted: \u00A7a")
                 .append(activePq.getAchievedQuests()).append("/").append(activePq.getQuests().size())
-                .append(" \u00A78| \u00A77All-Time: \u00A7f").append(activePq.getTotalAchievedQuests());
+                .append(" \u00A7f| \u00A7eAll-Time: \u00A7f").append(activePq.getTotalAchievedQuests());
         if (!countdown.isEmpty()) {
-            header.append("\n\u00A77Resets in: \u00A7e").append(countdown);
+            header.append("\n\u00A7fResets in: \u00A7e").append(countdown);
         }
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A7eDaily Quests")
+                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A76\u00A7lDaily Quests")
                 .content(header.toString());
 
         List<Runnable> actions = new ArrayList<>();
@@ -236,22 +236,22 @@ public final class BedrockQuestsCommand implements CommandExecutor, Listener {
 
             String statusLine;
             if (done) {
-                statusLine = "\u00A7aDONE";
+                statusLine = "\u00A72DONE";
             } else if (clickable) {
-                statusLine = "\u00A7e" + prog.getAdvancement() + "/" + prog.getRequiredAmount()
+                statusLine = "\u00A76" + prog.getAdvancement() + "/" + prog.getRequiredAmount()
                         + " \u00A78| \u00A7bTap to Check/Turn In";
             } else {
-                statusLine = "\u00A7e" + prog.getAdvancement() + "/" + prog.getRequiredAmount();
+                statusLine = "\u00A76" + prog.getAdvancement() + "/" + prog.getRequiredAmount();
             }
 
             String texture = done ? "textures/items/emerald" : iconForQuestItem(quest.getMenuItem());
-            form.button(catTag + " \u00A7f" + BedrockTextUtil.stripColors(name) + "\n" + statusLine,
+            form.button(catTag + " \u00A70" + BedrockTextUtil.stripColors(name) + "\n" + "\u00A7r" + statusLine,
                     FormImage.Type.PATH, texture);
             actions.add(() -> openQuestDetail(player, activePq, quest, prog, idxCopy));
             slotIdx++;
         }
 
-        form.button("\u00A7e\u00A7l< Back to Progress", FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Progress", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> player.chat("/progress"));
 
         form.validResultHandler(resp -> {
@@ -307,13 +307,13 @@ public final class BedrockQuestsCommand implements CommandExecutor, Listener {
         }
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7l" + BedrockTextUtil.stripColors(name))
+                .title("\u00A71\u00A7l" + BedrockTextUtil.stripColors(name))
                 .content(String.join("\n", lines));
 
         List<Runnable> actions = new ArrayList<>();
 
         if (!done && isTurnInQuest(quest)) {
-            form.button("\u00A7a\u00A7lTurn In / Check Quest", FormImage.Type.PATH, "textures/items/emerald");
+            form.button("\u00A72\u00A7lTurn In / Check Quest", FormImage.Type.PATH, "textures/items/emerald");
             actions.add(() -> {
                 boolean wasDone = prog.isAchieved();
                 try {
@@ -346,7 +346,7 @@ public final class BedrockQuestsCommand implements CommandExecutor, Listener {
         }
 
         if (!done && player.hasPermission("odailyquests.reroll")) {
-            form.button("\u00A76Reroll Quest", FormImage.Type.PATH, "textures/items/ender_pearl");
+            form.button("\u00A76\u00A7lReroll Quest", FormImage.Type.PATH, "textures/items/ender_pearl");
             actions.add(() -> {
                 boolean ok = pq.rerollQuest(slotIdx, player, false);
                 player.playSound(player.getLocation(),
@@ -359,7 +359,7 @@ public final class BedrockQuestsCommand implements CommandExecutor, Listener {
             });
         }
 
-        form.button("\u00A7e\u00A7l< Back to Quests", FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Quests", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> openQuestsMenu(player));
 
         form.validResultHandler(resp -> {
@@ -436,13 +436,13 @@ public final class BedrockQuestsCommand implements CommandExecutor, Listener {
 
     private String formatCategoryTag(String category) {
         if (category == null || category.isBlank()) {
-            return "\u00A77[Quest]";
+            return "\u00A7f[Quest]";
         }
         return switch (category.toLowerCase(Locale.ROOT)) {
             case "easy" -> "\u00A7a[Easy]";
             case "medium" -> "\u00A76[Med]";
             case "hard" -> "\u00A7c[Hard]";
-            default -> "\u00A77[" + BedrockTextUtil.titleCase(category) + "]";
+            default -> "\u00A7f[" + BedrockTextUtil.titleCase(category) + "]";
         };
     }
 

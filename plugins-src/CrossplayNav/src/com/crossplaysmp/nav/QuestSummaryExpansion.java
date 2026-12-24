@@ -2,6 +2,8 @@ package com.crossplaysmp.nav;
 
 import me.clip.placeholderapi.PlaceholderAPI;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
+import org.bukkit.Bukkit;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.geysermc.floodgate.api.FloodgateApi;
 
@@ -16,14 +18,7 @@ public final class QuestSummaryExpansion extends PlaceholderExpansion {
     private static final Pattern LEADING_MARKERS = Pattern.compile("^[|\\-\\s]+");
     private static final Pattern NON_ASCII = Pattern.compile("[^\\x20-\\x7E]");
 
-    private final MenuItemManager menuItemManager;
-
     public QuestSummaryExpansion() {
-        this(null);
-    }
-
-    public QuestSummaryExpansion(MenuItemManager menuItemManager) {
-        this.menuItemManager = menuItemManager;
     }
 
     @Override
@@ -59,11 +54,10 @@ public final class QuestSummaryExpansion extends PlaceholderExpansion {
         if (key.equals("is_bedrock")) {
             return isBedrockPlayer(player) ? "yes" : "no";
         }
-        if (key.equals("menuitem")) {
-            return (menuItemManager != null && menuItemManager.isEnabled(player)) ? "&aON" : "&cOFF";
-        }
-        if (key.equals("menuitem_plain")) {
-            return (menuItemManager != null && menuItemManager.isEnabled(player)) ? "ON" : "OFF";
+        if (key.equals("day")) {
+            World mainWorld = Bukkit.getWorlds().isEmpty() ? player.getWorld() : Bukkit.getWorlds().get(0);
+            long day = (mainWorld.getFullTime() / 24000L) + 1L;
+            return String.valueOf(day);
         }
         int slotIndex = switch (key) {
             case "quest_header" -> -1;

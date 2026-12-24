@@ -70,9 +70,9 @@ items:
     material: RED_BED
     slot: 20
     priority: 1
-    display_name: '&e&lHomes'
+    display_name: '&2&lHomes'
     lore:
-      - '&78 slots | $100 / TP'
+      - '&88 slots | $100 / TP'
     view_requirement:
       requirements:
         is_bedrock:
@@ -100,9 +100,9 @@ items:
     material: RECOVERY_COMPASS
     slot: 22
     priority: 1
-    display_name: '&b&lWaypoints'
+    display_name: '&3&lWaypoints'
     lore:
-      - '&7Saved spots & 3D GPS'
+      - '&8Saved spots & 3D GPS'
     view_requirement:
       requirements:
         is_bedrock:
@@ -130,9 +130,9 @@ items:
     material: ENDER_PEARL
     slot: 24
     priority: 1
-    display_name: '&b&lWaypoint TP'
+    display_name: '&9&lWaypoint TP'
     lore:
-      - '&7Cost: &e$200 &7/ TP'
+      - '&8Cost: &6$200 &8/ TP'
     view_requirement:
       requirements:
         is_bedrock:
@@ -160,9 +160,9 @@ items:
     material: OAK_DOOR
     slot: 30
     priority: 1
-    display_name: '&a&lSpawn'
+    display_name: '&2&lSpawn'
     lore:
-      - '&7Go to spawn (Free)'
+      - '&8Go to spawn (Free)'
     view_requirement:
       requirements:
         is_bedrock:
@@ -192,7 +192,7 @@ items:
     priority: 1
     display_name: '&6&lClaims'
     lore:
-      - '&7Land & chest locks'
+      - '&8Land & chest locks'
     view_requirement:
       requirements:
         is_bedrock:
@@ -221,9 +221,9 @@ items:
     material: ARROW
     slot: 50
     priority: 1
-    display_name: '&e&l< Back'
+    display_name: '&1&l< Back'
     lore:
-      - '&7Return to Hub'
+      - '&8Return to Hub'
     view_requirement:
       requirements:
         is_bedrock:
@@ -263,9 +263,9 @@ items:
     material: BOOK
     slot: 48
     priority: 1
-    display_name: '&b&lTravel Guide'
+    display_name: '&3&lTravel Guide'
     lore:
-      - '&7Homes, GPS & teleports'
+      - '&8Homes, GPS & teleports'
     view_requirement:
       requirements:
         is_bedrock:

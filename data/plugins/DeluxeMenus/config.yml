@@ -21,3 +21,5 @@ gui_menus:
     file: tools_menu.yml
   guides_menu:
     file: guides_menu.yml
+  ranks_menu:
+    file: ranks_menu.yml

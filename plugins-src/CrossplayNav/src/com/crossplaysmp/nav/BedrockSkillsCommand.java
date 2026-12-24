@@ -130,9 +130,9 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
         SkillsUser user = api.getUser(player.getUniqueId());
         if (user == null || !user.isLoaded()) {
             SimpleForm.Builder loading = SimpleForm.builder()
-                    .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A7dRPG Skills")
-                    .content("\u00A77Your RPG skill data is still loading.\n\u00A77Please try again in a moment!")
-                    .button("\u00A7e\u00A7l< Back to Progress", FormImage.Type.PATH, "textures/items/arrow")
+                    .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A75\u00A7lRPG Skills")
+                    .content("\u00A7fYour RPG skill data is still loading.\n\u00A7fPlease try again in a moment!")
+                    .button("\u00A71\u00A7l< Back to Progress", FormImage.Type.PATH, "textures/items/arrow")
                     .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                         if (player.isOnline()) {
                             player.chat("/progress");
@@ -143,18 +143,16 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
         }
 
         Locale locale = user.getLocale() != null ? user.getLocale() : Locale.ENGLISH;
-        String header = "\u00A77Skill Total: \u00A7d" + user.getPowerLevel()
-                + " \u00A78| \u00A77Avg: \u00A7f" + BedrockTextUtil.formatNumber(user.getSkillAverage())
-                + "\n\u00A77Mana: \u00A7b" + BedrockTextUtil.formatNumber(user.getMana())
-                + "/" + BedrockTextUtil.formatNumber(user.getMaxMana());
+        String header = "\u00A7fSkill Total: \u00A7d" + user.getPowerLevel()
+                + " \u00A7f| \u00A7eAvg: \u00A7f" + BedrockTextUtil.formatNumber(user.getSkillAverage());
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A7dRPG Skills")
+                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A75\u00A7lRPG Skills")
                 .content(header);
 
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("\u00A7e\u00A7lView All Stats\n\u00A77View all RPG stats",
+        form.button("\u00A76\u00A7lView All Stats\n\u00A7r\u00A78View all RPG stats",
                 FormImage.Type.PATH, "textures/items/nether_star");
         actions.add(() -> openStatsMenu(player, true));
 
@@ -165,23 +163,23 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
             int req = (lvl < maxLvl) ? api.getXpRequirements().getXpRequired(skill, lvl + 1) : 0;
             String subtitle;
             if (lvl >= maxLvl) {
-                subtitle = "\u00A7aMAX LEVEL";
+                subtitle = "\u00A72MAX LEVEL";
             } else {
                 int pct = req > 0 ? (int) Math.round(Math.min(100.0, (xp / req) * 100.0)) : 0;
-                subtitle = "\u00A77XP: " + BedrockTextUtil.formatNumber(xp)
+                subtitle = "\u00A78XP: " + BedrockTextUtil.formatNumber(xp)
                         + "/" + BedrockTextUtil.formatNumber(req) + " (" + pct + "%)";
             }
             String name = BedrockTextUtil.stripColors(BedrockTextUtil.cleanText(skill.getDisplayName(locale)));
-            form.button("\u00A7f" + name + " \u00A78| \u00A7dLv. " + lvl + "\n" + subtitle,
+            form.button("\u00A70\u00A7l" + name + " \u00A78| \u00A75Lv. " + lvl + "\n" + "\u00A7r" + subtitle,
                     FormImage.Type.PATH, iconForSkill(skill));
             actions.add(() -> openSkillDetail(player, api, user, skill));
         }
 
-        form.button("\u00A7bSkill Leaderboard\n\u00A77View top players",
+        form.button("\u00A71\u00A7lSkill Leaderboard\n\u00A7r\u00A78View top players",
                 FormImage.Type.PATH, "textures/items/gold_ingot");
         actions.add(() -> player.chat("/skilltop"));
 
-        form.button("\u00A7e\u00A7l< Back to Progress", FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Progress", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> player.chat("/progress"));
 
         form.validResultHandler(resp -> {
@@ -209,14 +207,14 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
         List<String> lines = new ArrayList<>();
         String desc = BedrockTextUtil.cleanText(skill.getDescription(locale));
         if (!desc.isEmpty()) {
-            lines.add("\u00A77" + BedrockTextUtil.stripColors(desc));
+            lines.add("\u00A7f" + BedrockTextUtil.stripColors(desc));
             lines.add("");
         }
 
         if (lvl >= maxLvl) {
             lines.add("\u00A7aMAX LEVEL (" + lvl + "/" + maxLvl + ")");
         } else {
-            lines.add("\u00A77Level: \u00A7f" + lvl + "/" + maxLvl);
+            lines.add("\u00A7fLevel: \u00A7f" + lvl + "/" + maxLvl);
             lines.add(BedrockTextUtil.progressBar(xp, req, 14) + " \u00A7f"
                     + BedrockTextUtil.formatNumber(xp) + "/" + BedrockTextUtil.formatNumber(req) + " XP");
         }
@@ -233,7 +231,7 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
                 String abName = BedrockTextUtil.stripColors(BedrockTextUtil.cleanText(ab.getDisplayName(locale)));
                 String status = aLvl > 0
                         ? "\u00A7a" + abName + " (Lv. " + aLvl + ")"
-                        : "\u00A78" + abName + " (Unlocks Lv. " + ab.getUnlock() + ")";
+                        : "\u00A7f" + abName + " (Unlocks Lv. " + ab.getUnlock() + ")";
                 lines.add(status);
 
                 int evalLvl = Math.max(1, aLvl);
@@ -246,7 +244,7 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
                     formatted = BRACE_PLACEHOLDER.matcher(formatted).replaceAll("");
                     String cleaned = BedrockTextUtil.stripColors(BedrockTextUtil.cleanText(formatted));
                     if (!cleaned.isEmpty()) {
-                        lines.add(" \u00A77- " + cleaned);
+                        lines.add(" \u00A7f- " + cleaned);
                     }
                 }
             }
@@ -261,7 +259,7 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
             String mName = BedrockTextUtil.stripColors(BedrockTextUtil.cleanText(ma.getDisplayName(locale)));
             lines.add(mLvl > 0
                     ? "\u00A7b" + mName + " (Lv. " + mLvl + ")"
-                    : "\u00A78" + mName + " (Unlocks Lv. " + ma.getUnlock() + ")");
+                    : "\u00A7f" + mName + " (Unlocks Lv. " + ma.getUnlock() + ")");
             String mDesc = ma.getDescription(locale);
             if (mDesc != null && !mDesc.isBlank()) {
                 String valStr = BedrockTextUtil.formatNumber(ma.getDisplayValue(evalLvl));
@@ -271,17 +269,17 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
                 formatted = BRACE_PLACEHOLDER.matcher(formatted).replaceAll("");
                 String cleaned = BedrockTextUtil.stripColors(BedrockTextUtil.cleanText(formatted));
                 if (!cleaned.isEmpty()) {
-                    lines.add(" \u00A77- " + cleaned);
+                    lines.add(" \u00A7f- " + cleaned);
                 }
             }
-            lines.add(" \u00A77Mana: \u00A7b" + BedrockTextUtil.formatNumber(ma.getManaCost(evalLvl))
-                    + " \u00A78| \u00A77Cooldown: \u00A7f" + BedrockTextUtil.formatNumber(ma.getCooldown(evalLvl)) + "s");
+            lines.add(" \u00A7fMana: \u00A7b" + BedrockTextUtil.formatNumber(ma.getManaCost(evalLvl))
+                    + " \u00A7f| \u00A7eCooldown: \u00A7f" + BedrockTextUtil.formatNumber(ma.getCooldown(evalLvl)) + "s");
         }
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7d\u00A7l" + skillName + " \u00A78| \u00A7fLv. " + lvl)
+                .title("\u00A75\u00A7l" + skillName + " \u00A78| \u00A70Lv. " + lvl)
                 .content(String.join("\n", lines))
-                .button("\u00A7e\u00A7l< Back to Skills", FormImage.Type.PATH, "textures/items/arrow")
+                .button("\u00A71\u00A7l< Back to Skills", FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (player.isOnline()) {
                         openSkillsMenu(player);
@@ -299,9 +297,9 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
         SkillsUser user = api.getUser(player.getUniqueId());
         if (user == null || !user.isLoaded()) {
             SimpleForm.Builder loading = SimpleForm.builder()
-                    .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A7eRPG Stats")
-                    .content("\u00A77Your RPG stat data is still loading.\n\u00A77Please try again in a moment!")
-                    .button("\u00A7e\u00A7l< Back", FormImage.Type.PATH, "textures/items/arrow")
+                    .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A76\u00A7lRPG Stats")
+                    .content("\u00A7fYour RPG stat data is still loading.\n\u00A7fPlease try again in a moment!")
+                    .button("\u00A71\u00A7l< Back", FormImage.Type.PATH, "textures/items/arrow")
                     .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                         if (player.isOnline()) {
                             if (fromSkills) openSkillsMenu(player); else player.chat("/progress");
@@ -313,22 +311,22 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
 
         Locale locale = user.getLocale() != null ? user.getLocale() : Locale.ENGLISH;
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A7eRPG Stats")
-                .content("\u00A77Tap any stat to view its active bonuses.");
+                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A76\u00A7lRPG Stats")
+                .content("\u00A7fTap any stat to view its active bonuses.");
 
         List<Runnable> actions = new ArrayList<>();
         for (Stat stat : collectEnabledStats(api)) {
             String sName = BedrockTextUtil.stripColors(BedrockTextUtil.cleanText(stat.getDisplayName(locale)));
             double val = user.getStatLevel(stat);
-            form.button("\u00A7f" + sName + "\n\u00A7eLevel: " + BedrockTextUtil.formatNumber(val),
+            form.button("\u00A70\u00A7l" + sName + "\n\u00A7r\u00A76Level: " + BedrockTextUtil.formatNumber(val),
                     FormImage.Type.PATH, iconForStat(stat));
             actions.add(() -> openStatDetail(player, user, stat, fromSkills));
         }
 
-        form.button("\u00A7e\u00A7l< Back to Skills", FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Skills", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> openSkillsMenu(player));
         if (!fromSkills) {
-            form.button("\u00A7e< Back to Progress", FormImage.Type.PATH, "textures/items/arrow");
+            form.button("\u00A71\u00A7l< Back to Progress", FormImage.Type.PATH, "textures/items/arrow");
             actions.add(() -> player.chat("/progress"));
         }
 
@@ -353,7 +351,7 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
         lines.add("\u00A7eLevel: \u00A7f" + BedrockTextUtil.formatNumber(user.getStatLevel(stat)));
         String desc = BedrockTextUtil.stripColors(BedrockTextUtil.cleanText(stat.getDescription(locale)));
         if (!desc.isEmpty()) {
-            lines.add("\u00A77" + desc);
+            lines.add("\u00A7f" + desc);
         }
 
         if (stat.getTraits() != null && !stat.getTraits().isEmpty()) {
@@ -366,14 +364,14 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
                 double eff = user.getEffectiveTraitLevel(trait);
                 String tName = BedrockTextUtil.stripColors(BedrockTextUtil.cleanText(trait.getDisplayName(locale)));
                 String display = BedrockTextUtil.stripColors(BedrockTextUtil.cleanText(trait.getMenuDisplay(eff, locale)));
-                lines.add(" \u00A77- \u00A7f" + tName + ": \u00A7a" + (display.isEmpty() ? BedrockTextUtil.formatNumber(eff) : display));
+                lines.add(" \u00A7f- \u00A7f" + tName + ": \u00A7a" + (display.isEmpty() ? BedrockTextUtil.formatNumber(eff) : display));
             }
         }
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7e\u00A7l" + sName)
+                .title("\u00A76\u00A7l" + sName)
                 .content(String.join("\n", lines))
-                .button("\u00A7e\u00A7l< Back to Stats", FormImage.Type.PATH, "textures/items/arrow")
+                .button("\u00A71\u00A7l< Back to Stats", FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (player.isOnline()) {
                         openStatsMenu(player, fromSkills);

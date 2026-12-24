@@ -111,24 +111,24 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
             standingText = owner + "'s Claim (" + standing.getWidth() + "x" + standing.getHeight() + ")";
         }
 
-        String content = "\u00A77Available Blocks: \u00A76" + remaining
-                + "\n\u00A77Your Claims: \u00A7f" + myClaims.size()
-                + "\n\u00A77Standing In: \u00A7f" + standingText;
+        String content = "\u00A7fAvailable Blocks: \u00A76" + remaining
+                + "\n\u00A7fYour Claims: \u00A7f" + myClaims.size()
+                + "\n\u00A7eStanding In: \u00A7f" + standingText;
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A76Claims")
+                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A76\u00A7lClaims")
                 .content(content)
-                .button("\u00A7a\u00A7lAuto Claim Here\n\u00A77Claim around your spot",
+                .button("\u00A72\u00A7lAuto Claim Here\n\u00A7r\u00A78Claim around your spot",
                         FormImage.Type.PATH, "textures/items/gold_shovel")
-                .button("\u00A76\u00A7lGet Golden Shovel\n\u00A77Free claim tool",
+                .button("\u00A76\u00A7lGet Golden Shovel\n\u00A7r\u00A78Free claim tool",
                         FormImage.Type.PATH, "textures/items/gold_shovel")
-                .button("\u00A7e\u00A7lMy Claims (" + myClaims.size() + ")\n\u00A77Manage & trust friends",
+                .button("\u00A76\u00A7lMy Claims (" + myClaims.size() + ")\n\u00A7r\u00A78Manage & trust friends",
                         FormImage.Type.PATH, "textures/blocks/chest_front")
-                .button("\u00A7b\u00A7lBuy Claim Blocks\n\u00A77$5 per extra block",
+                .button("\u00A71\u00A7lBuy Claim Blocks\n\u00A7r\u00A78$5 per extra block",
                         FormImage.Type.PATH, "textures/items/emerald")
-                .button("\u00A7fClaim Guide\n\u00A77How claiming works",
+                .button("\u00A70\u00A7lClaim Guide\n\u00A7r\u00A78How claiming works",
                         FormImage.Type.PATH, "textures/items/book_normal")
-                .button("\u00A7e\u00A7l< Back to Travel",
+                .button("\u00A71\u00A7l< Back to Travel",
                         FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> {
                     int idx = resp.clickedButtonId();
@@ -181,18 +181,18 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
         int remaining = ds.getPlayerData(player.getUniqueId()).getRemainingClaimBlocks();
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7a\u00A7lAuto Claim Here")
-                .content("\u00A77Available Blocks: \u00A76" + remaining
-                        + "\n\u00A77Pick a size centered on you:")
-                .button("\u00A7aSmall Claim (10x10)\n\u00A77100 blocks",
+                .title("\u00A72\u00A7lAuto Claim Here")
+                .content("\u00A7fAvailable Blocks: \u00A76" + remaining
+                        + "\n\u00A7fPick a size centered on you:")
+                .button("\u00A72\u00A7lSmall Claim (10x10)\n\u00A7r\u00A78100 blocks",
                         FormImage.Type.PATH, "textures/items/gold_shovel")
-                .button("\u00A7eMedium Claim (20x20)\n\u00A77400 blocks",
+                .button("\u00A76\u00A7lMedium Claim (20x20)\n\u00A7r\u00A78400 blocks",
                         FormImage.Type.PATH, "textures/items/gold_shovel")
-                .button("\u00A76Large Claim (30x30)\n\u00A77900 blocks",
+                .button("\u00A76\u00A7lLarge Claim (30x30)\n\u00A7r\u00A78900 blocks",
                         FormImage.Type.PATH, "textures/items/gold_shovel")
-                .button("\u00A7bCustom Size\n\u00A77Enter side length",
+                .button("\u00A71\u00A7lCustom Size\n\u00A7r\u00A78Enter side length",
                         FormImage.Type.PATH, "textures/items/paper")
-                .button("\u00A7e\u00A7l< Back to Claims",
+                .button("\u00A71\u00A7l< Back to Claims",
                         FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> {
                     int idx = resp.clickedButtonId();
@@ -216,7 +216,7 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
 
     private void openCustomAutoClaimForm(Player player) {
         CustomForm.Builder form = CustomForm.builder()
-                .title("\u00A7b\u00A7lCustom Claim Size")
+                .title("\u00A71\u00A7lCustom Claim Size")
                 .input("Side Length (min 10)", "e.g. 15")
                 .validResultHandler(resp -> {
                     String raw = resp.asInput(0);
@@ -295,10 +295,10 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
         List<Claim> myClaims = new ArrayList<>(ds.getPlayerData(player.getUniqueId()).getClaims());
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7e\u00A7lMy Claims (" + myClaims.size() + ")")
+                .title("\u00A76\u00A7lMy Claims (" + myClaims.size() + ")")
                 .content(myClaims.isEmpty()
-                        ? "\u00A77You have no claims yet.\n\u00A77Go back and tap Auto Claim Here!"
-                        : "\u00A77Tap a claim to manage it.");
+                        ? "\u00A78You have no claims yet.\n\u00A78Go back and tap Auto Claim Here!"
+                        : "\u00A7fTap a claim to manage it.");
 
         List<Runnable> actions = new ArrayList<>();
         for (int i = 0; i < myClaims.size(); i++) {
@@ -310,12 +310,12 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
             int cz = (less.getBlockZ() + great.getBlockZ()) / 2;
             String worldName = formatWorld(less.getWorld());
             String label = "\u00A7fClaim #" + index + " (" + claim.getWidth() + "x" + claim.getHeight() + ")"
-                    + "\n\u00A77" + worldName + " (" + cx + ", " + cz + ")";
+                    + "\n\u00A78" + worldName + " (" + cx + ", " + cz + ")";
             form.button(label, FormImage.Type.PATH, "textures/blocks/chest_front");
             actions.add(() -> openClaimDetail(player, claim, index));
         }
 
-        form.button("\u00A7e\u00A7l< Back to Claims", FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Claims", FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> openClaimsHub(player));
 
         form.validResultHandler(resp -> {
@@ -354,24 +354,24 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
         for (String id : managers) trustedNames.add(resolveTrustName(id) + " (Manager)");
 
         String trustedLine = trustedNames.isEmpty() ? "None" : String.join(", ", trustedNames);
-        String content = "\u00A77World: \u00A7f" + formatWorld(world)
-                + "\n\u00A77Center: \u00A7f" + cx + ", " + cz
-                + "\n\u00A77Size: \u00A7f" + claim.getWidth() + "x" + claim.getHeight()
+        String content = "\u00A7fWorld: \u00A7f" + formatWorld(world)
+                + "\n\u00A7eCenter: \u00A7f" + cx + ", " + cz
+                + "\n\u00A7eSize: \u00A7f" + claim.getWidth() + "x" + claim.getHeight()
                 + " (" + claim.getArea() + " blocks)"
-                + "\n\u00A77Trusted: \u00A7f" + trustedLine;
+                + "\n\u00A7eTrusted: \u00A7f" + trustedLine;
 
         SimpleForm.Builder form = SimpleForm.builder()
                 .title("\u00A76\u00A7lClaim #" + index)
                 .content(content)
-                .button("\u00A7a\u00A7lStart 3D GPS Arrow\n\u00A77Guide me to this claim",
+                .button("\u00A72\u00A7lStart 3D GPS Arrow\n\u00A7r\u00A78Guide me to this claim",
                         FormImage.Type.PATH, "textures/items/compass_item")
-                .button("\u00A7b\u00A7lTrust a Player\n\u00A77Give friend access",
+                .button("\u00A71\u00A7lTrust a Player\n\u00A7r\u00A78Give friend access",
                         FormImage.Type.PATH, "textures/items/emerald")
-                .button("\u00A76\u00A7lUntrust a Player\n\u00A77Remove friend access",
+                .button("\u00A76\u00A7lUntrust a Player\n\u00A7r\u00A78Remove friend access",
                         FormImage.Type.PATH, "textures/items/paper")
-                .button("\u00A7c\u00A7lAbandon Claim\n\u00A77Delete & refund blocks",
+                .button("\u00A74\u00A7lAbandon Claim\n\u00A7r\u00A78Delete & refund blocks",
                         FormImage.Type.PATH, "textures/blocks/barrier")
-                .button("\u00A7e\u00A7l< Back to My Claims",
+                .button("\u00A71\u00A7l< Back to My Claims",
                         FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> {
                     int idx = resp.clickedButtonId();
@@ -402,7 +402,7 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
 
     private void openTrustForm(Player player, Claim claim, int index) {
         CustomForm.Builder form = CustomForm.builder()
-                .title("\u00A7b\u00A7lTrust a Player")
+                .title("\u00A71\u00A7lTrust a Player")
                 .input("Player Name", "Exact username")
                 .dropdown("Access Level", List.of("Build Trust", "Container Trust", "Access Trust"), 0)
                 .validResultHandler(resp -> {
@@ -469,14 +469,14 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
         SimpleForm.Builder form = SimpleForm.builder()
                 .title("\u00A76\u00A7lUntrust a Player")
                 .content(entries.isEmpty()
-                        ? "\u00A77No players are trusted on Claim #" + index + "."
-                        : "\u00A77Tap a player to remove access:");
+                        ? "\u00A7fNo players are trusted on Claim #" + index + "."
+                        : "\u00A7fTap a player to remove access:");
 
         List<Runnable> actions = new ArrayList<>();
         for (Map.Entry<String, String> entry : entries.entrySet()) {
             String rawId = entry.getKey();
             String label = entry.getValue();
-            form.button("\u00A7c" + label + "\n\u00A77Tap to remove",
+            form.button("\u00A74\u00A7l" + label + "\n\u00A7r\u00A78Tap to remove",
                     FormImage.Type.PATH, "textures/blocks/barrier");
             actions.add(() -> {
                 claim.dropPermission(rawId);
@@ -490,7 +490,7 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
             });
         }
 
-        form.button("\u00A7e\u00A7l< Back to Claim #" + index, FormImage.Type.PATH, "textures/items/arrow");
+        form.button("\u00A71\u00A7l< Back to Claim #" + index, FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> openClaimDetail(player, claim, index));
 
         form.validResultHandler(resp -> {
@@ -510,10 +510,10 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
     private void openConfirmAbandon(Player player, Claim claim, int index) {
         SimpleForm.Builder form = SimpleForm.builder()
                 .title("\u00A7c\u00A7lAbandon Claim #" + index)
-                .content("\u00A77Delete Claim #" + index + " (" + claim.getWidth() + "x" + claim.getHeight()
+                .content("\u00A7fDelete Claim #" + index + " (" + claim.getWidth() + "x" + claim.getHeight()
                         + ")?\n\u00A7aYour " + claim.getArea() + " claim blocks will be refunded.")
-                .button("\u00A7c\u00A7lYes, Abandon Claim", FormImage.Type.PATH, "textures/blocks/barrier")
-                .button("\u00A7e< Cancel", FormImage.Type.PATH, "textures/items/arrow")
+                .button("\u00A74\u00A7lYes, Abandon Claim", FormImage.Type.PATH, "textures/blocks/barrier")
+                .button("\u00A76\u00A7l< Cancel", FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (!player.isOnline() || !isGpReady()) {
                         return;
@@ -536,7 +536,7 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
 
     private void openBuyBlocksForm(Player player) {
         CustomForm.Builder form = CustomForm.builder()
-                .title("\u00A7b\u00A7lBuy Claim Blocks")
+                .title("\u00A71\u00A7lBuy Claim Blocks")
                 .input("Amount of Blocks ($5 each)", "e.g. 100")
                 .validResultHandler(resp -> {
                     String raw = resp.asInput(0);

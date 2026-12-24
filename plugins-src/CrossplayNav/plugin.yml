@@ -5,7 +5,7 @@ api-version: '1.21'
 author: CrossplaySMP
 description: Unified /wtp waypoint teleport, /nav coordinate GPS, and cohesive 5s teleport countdown UX.
 depend: [JWaypoints, Vault]
-softdepend: [Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, PlaceholderAPI, EconomyShopGUI, ODailyQuests, AuraSkills, EvenMoreFish]
+softdepend: [Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, PlaceholderAPI, EconomyShopGUI, ODailyQuests, AuraSkills, EvenMoreFish, CrazyEnchantments, LevelledMobs, AuthMe]
 
 commands:
   wtp:
@@ -68,11 +68,14 @@ commands:
     description: Open the Bedrock-native Land Claims form
     usage: /bclaims
     permission: crossplaynav.bclaims
-  menuitem:
-    description: Toggle the hotbar Server Menu quick-access item
-    aliases: [hubitem]
-    usage: /menuitem [on|off]
-    permission: crossplaynav.menuitem
+  bce:
+    description: Open the Bedrock-native Custom Enchantments form
+    usage: /bce
+    permission: crossplaynav.bce
+  branks:
+    description: Open the Bedrock-native Ranks form
+    usage: /branks
+    permission: crossplaynav.branks
 
 permissions:
   crossplaynav.wtp:
@@ -117,8 +120,11 @@ permissions:
   crossplaynav.bclaims:
     description: Allow using the Bedrock-native Land Claims form
     default: true
-  crossplaynav.menuitem:
-    description: Allow toggling the hotbar Server Menu item
+  crossplaynav.bce:
+    description: Allow using the Bedrock-native Custom Enchantments form
+    default: true
+  crossplaynav.branks:
+    description: Allow using the Bedrock-native Ranks form
     default: true
   crossplaynav.wtp.bypasscooldown:
     description: Bypass /wtp 30s cooldown

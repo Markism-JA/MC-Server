@@ -822,7 +822,9 @@ world-home-permissions: false
 sethome-multiple:
   default: 8
   vip: 15
-  staff: 20
+  vip_plus: 22
+  vip_plusplus: 30
+  staff: 30
 
 # Controls whether players need the permission 'essentials.home.compass' in order to point
 # the player's compass toward their first home.
