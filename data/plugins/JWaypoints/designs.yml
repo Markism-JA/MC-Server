@@ -1,0 +1,197 @@
+# ========================================
+# JWaypoints - Arrow Designs
+# ========================================
+# Players pick one with /waypoint designs or in the menu. They appear in the order listed here.
+# The default design for new players is set in config.yml (designs.default).
+# Edit this file and run /waypoint reload to apply changes.
+#
+# shape:           the model to build
+#   classic   flat arrow: shaft, stepped arrowhead, fletching
+#   chevron   three stacked chevrons  >>>
+#   gem       shaft with a faceted diamond-shaped head
+#   needle    compass needle: long rhombus with a coloured tip
+#   comet     tumbling block with a trail of shrinking blocks   (moves by itself)
+#   drill     shaft, spinning stepped tip, blocks orbiting the shaft   (moves by itself)
+#   wave      rippling snake-like body with an arrowhead   (moves by itself)
+#
+# Materials (any item; full blocks look best). Which parts use which material depends on the shape:
+#   main_material    shaft / body / middle chevron / near part of a comet trail
+#   head_material    arrowhead / front chevron / needle tip / comet head
+#   tail_material    fletching / rear chevron / needle body / far part of a comet trail / drill orbit
+#   accent_material  gem facet, needle pin (defaults to head_material)
+#
+# animation:       none, bob (float up and down), spin (roll around its length), pulse (a wave of
+#                  growth running towards the tip). Combine with commas, e.g. "bob,pulse".
+# glowing:         outline glow; glow_color sets its colour (#RRGGBB)
+# particle_effect: a particle name (e.g. END_ROD, FLAME) or "none"
+# scale:           size multiplier, 0.3 - 3.0 (arrow.scale in config.yml applies on top)
+# description:     shown in the designs menu
+
+designs:
+  standard:
+    description: "Sleek pulsing holographic chevrons"
+    shape: chevron
+    main_material: LIGHT_BLUE_CONCRETE
+    head_material: SEA_LANTERN
+    tail_material: CYAN_CONCRETE
+    animation: pulse
+    glowing: true
+    glow_color: "#38BDF8"
+    particle_effect: none
+    scale: 0.78
+
+  chevron:
+    description: "Deep indigo signal chevrons"
+    shape: chevron
+    main_material: BLUE_CONCRETE
+    head_material: WHITE_CONCRETE
+    tail_material: LIGHT_BLUE_CONCRETE
+    animation: pulse
+    glowing: true
+    glow_color: "#7FD3FF"
+    particle_effect: none
+
+  compass:
+    description: "A floating compass needle"
+    shape: needle
+    main_material: WHITE_CONCRETE
+    head_material: RED_CONCRETE
+    tail_material: WHITE_CONCRETE
+    accent_material: GOLD_BLOCK
+    animation: bob
+    glowing: false
+    particle_effect: none
+
+  diamond:
+    description: "A cut diamond tip that slowly turns"
+    shape: gem
+    main_material: LIGHT_BLUE_CONCRETE
+    head_material: DIAMOND_BLOCK
+    tail_material: CYAN_CONCRETE
+    accent_material: WHITE_CONCRETE
+    animation: spin
+    glowing: true
+    glow_color: "#7FE9FF"
+    particle_effect: WITCH
+
+  emerald:
+    description: "An emerald arrowhead, floating gently"
+    shape: gem
+    main_material: LIME_CONCRETE
+    head_material: EMERALD_BLOCK
+    tail_material: GREEN_CONCRETE
+    accent_material: LIME_STAINED_GLASS
+    animation: bob
+    glowing: true
+    glow_color: "#4CFF8A"
+    particle_effect: HAPPY_VILLAGER
+
+  gold:
+    description: "A golden drill with orbiting nuggets"
+    shape: drill
+    main_material: GOLD_BLOCK
+    head_material: YELLOW_CONCRETE
+    tail_material: ORANGE_CONCRETE
+    animation: none
+    glowing: true
+    glow_color: "#FFD24A"
+    particle_effect: FLAME
+
+  redstone:
+    description: "A pulsing redstone signal"
+    shape: chevron
+    main_material: RED_CONCRETE
+    head_material: REDSTONE_BLOCK
+    tail_material: RED_TERRACOTTA
+    animation: pulse
+    glowing: true
+    glow_color: "#FF3B3B"
+    particle_effect: DUST
+
+  comet:
+    description: "A glowing comet with a crystal trail"
+    shape: comet
+    main_material: LIGHT_BLUE_STAINED_GLASS
+    head_material: SEA_LANTERN
+    tail_material: WHITE_STAINED_GLASS
+    animation: none
+    glowing: true
+    glow_color: "#BFEFFF"
+    particle_effect: END_ROD
+
+  frost:
+    description: "Carved from ice"
+    shape: classic
+    main_material: PACKED_ICE
+    head_material: BLUE_ICE
+    tail_material: SNOW_BLOCK
+    animation: bob
+    glowing: true
+    glow_color: "#A8E6FF"
+    particle_effect: SNOWFLAKE
+
+  inferno:
+    description: "A fiery serpent from the Nether"
+    shape: wave
+    main_material: MAGMA_BLOCK
+    head_material: SHROOMLIGHT
+    tail_material: NETHER_WART_BLOCK
+    animation: none
+    glowing: true
+    glow_color: "#FF7A1A"
+    particle_effect: SMALL_FLAME
+
+  amethyst:
+    description: "A spinning amethyst crystal"
+    shape: gem
+    main_material: PURPLE_CONCRETE
+    head_material: AMETHYST_BLOCK
+    tail_material: MAGENTA_CONCRETE
+    accent_material: PURPLE_STAINED_GLASS
+    animation: spin,bob
+    glowing: true
+    glow_color: "#C17BFF"
+    particle_effect: ELECTRIC_SPARK
+
+  ender:
+    description: "End-stone chevrons with portal dust"
+    shape: chevron
+    main_material: PURPUR_BLOCK
+    head_material: MAGENTA_CONCRETE
+    tail_material: END_STONE_BRICKS
+    animation: pulse,bob
+    glowing: true
+    glow_color: "#D27BFF"
+    particle_effect: PORTAL
+
+  cherry:
+    description: "Cherry wood and blossoms"
+    shape: classic
+    main_material: STRIPPED_CHERRY_WOOD
+    head_material: PINK_CONCRETE
+    tail_material: CHERRY_LEAVES
+    animation: bob
+    glowing: false
+    particle_effect: CHERRY_LEAVES
+
+  sculk:
+    description: "A rippling sculk tendril"
+    shape: wave
+    main_material: SCULK
+    head_material: CYAN_CONCRETE
+    tail_material: BLACK_CONCRETE
+    animation: none
+    glowing: true
+    glow_color: "#19C3C3"
+    particle_effect: SCULK_SOUL
+
+  classic:
+    description: "A clean flat arrow in cyan and white"
+    shape: classic
+    main_material: CYAN_CONCRETE
+    head_material: WHITE_CONCRETE
+    tail_material: LIGHT_BLUE_CONCRETE
+    animation: bob
+    glowing: true
+    glow_color: "#38BDF8"
+    particle_effect: none

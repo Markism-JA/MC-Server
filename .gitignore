@@ -212,6 +212,7 @@ data/plugins/squaremap/locale/*
 !data/plugins/JWaypoints/
 data/plugins/JWaypoints/*
 !data/plugins/JWaypoints/config.yml
+!data/plugins/JWaypoints/designs.yml
 
 .idea/
 .vscode/
