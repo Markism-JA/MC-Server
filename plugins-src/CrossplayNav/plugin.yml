@@ -5,7 +5,7 @@ api-version: '1.21'
 author: CrossplaySMP
 description: Unified /wtp waypoint teleport, /nav coordinate GPS, and cohesive 5s teleport countdown UX.
 depend: [JWaypoints, Vault]
-softdepend: [Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, PlaceholderAPI, EconomyShopGUI, ODailyQuests, AuraSkills, EvenMoreFish, CrazyEnchantments, LevelledMobs, AuthMe, packetevents]
+softdepend: [Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, PlaceholderAPI, EconomyShopGUI, ODailyQuests, AuraSkills, EvenMoreFish, CrazyEnchantments, LevelledMobs, AuthMe]
 
 commands:
   wtp:

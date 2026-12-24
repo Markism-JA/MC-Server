@@ -173,14 +173,14 @@ def build_pack() -> None:
             "name": "Crossplay SMP Flat GUI Panes",
             "description": "Java-style flat 2D glass pane icons for Bedrock chest GUIs",
             "uuid": HEADER_UUID,
-            "version": [1, 0, 0],
+            "version": [1, 0, 1],
             "min_engine_version": [1, 21, 0],
         },
         "modules": [
             {
                 "type": "resources",
                 "uuid": MODULE_UUID,
-                "version": [1, 0, 0],
+                "version": [1, 0, 1],
             }
         ],
     }
@@ -221,11 +221,11 @@ def build_mappings() -> None:
             {
                 "type": "definition",
                 "bedrock_identifier": f"geyser_custom:flat_{pane}",
-                "model": f"crossplay:flat_{pane}",
+                "model": f"minecraft:{pane}",
                 "display_name": title_case_pane(pane),
                 "bedrock_options": {
                     "icon": f"crossplay_flat_{pane}",
-                    "allow_offhand": False,
+                    "allow_offhand": True,
                     "display_handheld": False,
                 },
             }

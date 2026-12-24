@@ -24,7 +24,6 @@ public final class CrossplayNavPlugin extends JavaPlugin {
     private SquaremapIntegration squaremapIntegration;
     private BedrockNavRenderer bedrockNavRenderer;
     private AuthMeLoginVisibilityListener authMeLoginVisibilityListener;
-    private BedrockFlatPaneListener bedrockFlatPaneListener;
 
     @Override
     public void onEnable() {
@@ -279,19 +278,6 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             }
         }
 
-        boolean flatPanesHooked = false;
-        if (getServer().getPluginManager().isPluginEnabled("packetevents")
-                && getServer().getPluginManager().isPluginEnabled("floodgate")) {
-            try {
-                this.bedrockFlatPaneListener = new BedrockFlatPaneListener();
-                getServer().getPluginManager().registerEvents(this.bedrockFlatPaneListener, this);
-                this.bedrockFlatPaneListener.register();
-                flatPanesHooked = true;
-            } catch (Throwable ex) {
-                getLogger().warning("Could not initialize Bedrock flat GUI panes: " + ex.getMessage());
-            }
-        }
-
         getLogger().info("CrossplayNav 1.0.0 enabled (JWaypoints + Vault"
                 + (essHooked ? " + Essentials countdown sync" : "")
                 + (papiHooked ? " + PAPI quest summary" : "")
@@ -311,7 +297,6 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 + (mobAbilitiesHooked ? " + Mob Abilities" : "")
                 + (authMeVanishHooked ? " + AuthMe login vanish" : "")
                 + (ranksHooked ? " + Bedrock /ranks forms" : "")
-                + (flatPanesHooked ? " + Bedrock flat GUI panes" : "")
                 + ")");
     }
 
@@ -336,10 +321,6 @@ public final class CrossplayNavPlugin extends JavaPlugin {
         if (authMeLoginVisibilityListener != null) {
             authMeLoginVisibilityListener.shutdown();
             authMeLoginVisibilityListener = null;
-        }
-        if (bedrockFlatPaneListener != null) {
-            bedrockFlatPaneListener.shutdown();
-            bedrockFlatPaneListener = null;
         }
     }
 

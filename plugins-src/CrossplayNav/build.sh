@@ -48,8 +48,7 @@ for pattern in \
   "${REPO_ROOT}/data/plugins/AuraSkills-"*.jar \
   "${REPO_ROOT}/data/plugins/EvenMoreFish-"*.jar \
   "${REPO_ROOT}/data/plugins/CrazyEnchantments-"*.jar \
-  "${REPO_ROOT}/data/plugins/AuthMe-"*.jar \
-  "${REPO_ROOT}/data/plugins/packetevents-spigot-"*.jar; do
+  "${REPO_ROOT}/data/plugins/AuthMe-"*.jar; do
   for jar in ${pattern}; do
     if [ -f "${jar}" ]; then
       CP_JARS+=("${jar}")
