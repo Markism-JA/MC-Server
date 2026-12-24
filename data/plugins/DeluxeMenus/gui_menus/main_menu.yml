@@ -131,7 +131,7 @@ items:
       - '[openguimenu] market_menu'
 
   progress_bedrock:
-    material: NETHER_STAR
+    material: EXPERIENCE_BOTTLE
     slot: 30
     priority: 1
     display_name: '&5&lProgress'
@@ -148,7 +148,7 @@ items:
       - '[openguimenu] progress_menu<delay=2>'
 
   progress:
-    material: NETHER_STAR
+    material: EXPERIENCE_BOTTLE
     slot: 30
     priority: 2
     display_name: '&d&lProgress'
@@ -240,10 +240,10 @@ items:
     priority: 2
     display_name: '&6&lRanks'
     lore:
-      - '&7Unlock permanent ranks with in-game cash:'
-      - '&a+ &f[VIP] &7($25,000) &8- &7Homes, bag & perks'
-      - '&d+ &f[VIP+] &7($50,000) &8- &7Free TP, nick & chat'
-      - '&6+ &f[VIP++] &7($100,000) &8- &7All portable stations'
+      - '&7Permanent upgrades bought with in-game cash:'
+      - '&8▪ &a&l[VIP] &8(&f$25,000&8) &7- Homes, Claim Flight & /wtp'
+      - '&8▪ &d&l[VIP+] &8(&f$50,000&8) &7- 7 Portable Stations, /nick & /back'
+      - '&8▪ &6&l[VIP++] &8(&f$100,000&8) &7- Free /wtp, Instant TPs & Claim Buffs'
       - ''
       - '&8/ranks &8• &e▸ Click to open'
     click_commands:

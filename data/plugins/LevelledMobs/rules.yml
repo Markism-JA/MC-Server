@@ -156,8 +156,8 @@ default-rule:
 
     nametag-placeholder-levelled: ''
     nametag-placeholder-unlevelled: ''
-    nametag-visible-time: 6s
-    nametag-visibility-method: [ 'TARGETED', 'ATTACKED', 'TRACKING' ]
+    nametag-visible-time: 5s
+    nametag-visibility-method: [ 'TARGETED', 'ATTACKED' ]
 
     # 10-step color progression (Lv.1 Gray -> Lv.9 Bold Red -> Lv.10 Bold Gold)
     tiered-coloring:
