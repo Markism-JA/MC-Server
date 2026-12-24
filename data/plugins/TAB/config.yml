@@ -87,13 +87,13 @@ scoreboard:
         - " &7Balance||&a$%vault_eco_balance_formatted%"
         - " &7Claims||&6%griefprevention_remainingclaims% &7blocks"
         - " &7Skill Total||&dLv. %auraskills_power%"
+        - " &7Mana||&b%auraskills_mana_int%&7/%auraskills_mana_max_int%"
         - " &7Quests||&e%odailyquests_achieved%&7/9"
         - " &8Press TAB or /dq for quests"
         - ""
         - "<#38bdf8>&lLocation</#34d399>"
         - " &7XYZ||&f%player_x% %player_y% %player_z%"
         - " &7Biome||&a%player_biome_capitalized% &8(&e%player_direction%&8)"
-        - ""
         - "&8Use /menu for other features"
     scoreboard:
       title: "<#38bdf8>&lCrossplay SMP</#34d399>"
@@ -102,6 +102,7 @@ scoreboard:
         - "<#38bdf8>&lCharacter</#34d399>"
         - " %vault_group% &8| &a$%vault_eco_balance_formatted%"
         - " &7Claims: &6%griefprevention_remainingclaims% &7blks &8| &dSkill Lv. %auraskills_power%"
+        - " &7Mana: &b%auraskills_mana_int%&7/%auraskills_mana_max_int%"
         - ""
         - "<#38bdf8>&lLocation</#34d399>"
         - " &7XYZ: &f%player_x% %player_y% %player_z%"
@@ -111,7 +112,6 @@ scoreboard:
         - "%crossplay_quest_1%"
         - "%crossplay_quest_2%"
         - "%crossplay_quest_3%"
-        - ""
         - "&8Use /menu for other features"
 
 # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Layout
@@ -211,6 +211,8 @@ placeholder-refresh-intervals:
   "%vault_group%": 2000
   "%vault_eco_balance_formatted%": 1000
   "%auraskills_power%": 2000
+  "%auraskills_mana_int%": 500
+  "%auraskills_mana_max_int%": 2000
   "%griefprevention_remainingclaims%": 2000
   "%odailyquests_achieved%": 2000
   "%crossplay_quest_header%": 2000

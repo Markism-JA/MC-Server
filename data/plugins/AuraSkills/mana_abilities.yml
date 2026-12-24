@@ -1,6 +1,6 @@
 mana_abilities:
   auraskills/replenish:
-    enabled: false
+    enabled: true
     base_value: 5.0
     value_per_level: 5.0
     base_cooldown: 200
@@ -17,7 +17,7 @@ mana_abilities:
     show_particles: true
     prevent_unripe_break: true
   auraskills/treecapitator:
-    enabled: false
+    enabled: true
     base_value: 5.0
     value_per_level: 5.0
     base_cooldown: 200
@@ -37,7 +37,7 @@ mana_abilities:
     call_block_break_event: false
     call_block_drop_item_event: false
   auraskills/speed_mine:
-    enabled: false
+    enabled: true
     base_value: 10.0
     value_per_level: 5.0
     base_cooldown: 200
@@ -52,7 +52,7 @@ mana_abilities:
     sneak_offhand_bypass: true
     haste_level: 10
   auraskills/sharp_hook:
-    enabled: false
+    enabled: true
     base_value: 0.5
     value_per_level: 0.5
     base_cooldown: 2
@@ -66,7 +66,7 @@ mana_abilities:
     enable_sound: true
     disable_health_check: false
   auraskills/terraform:
-    enabled: false
+    enabled: true
     base_value: 5.0
     value_per_level: 4.0
     base_cooldown: 200
@@ -84,7 +84,7 @@ mana_abilities:
     max_limit_durability: false
     call_block_drop_item_event: false
   auraskills/charged_shot:
-    enabled: false
+    enabled: true
     base_value: 0.5
     value_per_level: 0.1
     base_cooldown: 0
@@ -98,7 +98,7 @@ mana_abilities:
     enable_sound: true
     always_enabled: false
   auraskills/absorption:
-    enabled: false
+    enabled: true
     base_value: 2.0
     value_per_level: 3.0
     base_cooldown: 200
@@ -110,7 +110,7 @@ mana_abilities:
     max_level: 0
     enable_particles: true
   auraskills/lightning_blade:
-    enabled: false
+    enabled: true
     base_value: 5.0
     value_per_level: 5.0
     base_cooldown: 200
