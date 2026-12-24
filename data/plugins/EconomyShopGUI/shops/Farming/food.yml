@@ -1,0 +1,156 @@
+pages:
+  page1:
+    items:
+      cookie:
+        material: COOKIE
+        bedrock-texture: 'textures/items/cookie'
+        buy: 33.6
+        sell: 8.48
+        stack-size: 16
+      bread:
+        material: BREAD
+        bedrock-texture: 'textures/items/bread'
+        buy: 252
+        sell: 63.04
+        stack-size: 16
+      baked_potato:
+        material: BAKED_POTATO
+        bedrock-texture: 'textures/items/potato_baked'
+        buy: 84
+        sell: 21.12
+        stack-size: 16
+      cooked_beef:
+        material: COOKED_BEEF
+        bedrock-texture: 'textures/items/beef_cooked'
+        buy: 50.4
+        sell: 12.64
+        stack-size: 8
+      cooked_mutton:
+        material: COOKED_MUTTON
+        bedrock-texture: 'textures/items/mutton_cooked'
+        buy: 50.4
+        sell: 12.64
+        stack-size: 8
+      cooked_porkchop:
+        material: COOKED_PORKCHOP
+        bedrock-texture: 'textures/items/porkchop_cooked'
+        buy: 50.4
+        sell: 12.64
+        stack-size: 8
+      cooked_chicken:
+        material: COOKED_CHICKEN
+        bedrock-texture: 'textures/items/chicken_cooked'
+        buy: 50.4
+        sell: 12.64
+        stack-size: 8
+      cooked_cod:
+        material: COOKED_COD
+        bedrock-texture: 'textures/items/fish_cooked'
+        buy: 50.4
+        sell: 12.64
+        stack-size: 8
+      cooked_salmon:
+        material: COOKED_SALMON
+        bedrock-texture: 'textures/items/fish_salmon_cooked'
+        buy: 50.4
+        sell: 12.64
+        stack-size: 8
+      cooked_rabbit:
+        material: COOKED_RABBIT
+        bedrock-texture: 'textures/items/rabbit_cooked'
+        buy: 25.2
+        sell: 6.32
+        stack-size: 4
+      apple:
+        material: APPLE
+        bedrock-texture: 'textures/items/apple'
+        buy: 40
+        sell: 10
+        stack-size: 4
+      pumpkin_pie:
+        material: PUMPKIN_PIE
+        bedrock-texture: 'textures/items/pumpkin_pie'
+        buy: 16
+        sell: 4
+        stack-size: 4
+      golden_carrot:
+        material: GOLDEN_CARROT
+        bedrock-texture: 'textures/items/carrot_golden'
+        buy: 48.8
+        sell: 12.2
+        stack-size: 4
+      golden_apple:
+        material: GOLDEN_APPLE
+        bedrock-texture: 'textures/items/apple_golden'
+        buy: 79.96
+        sell: 19.99
+      glistering_melon_slice:
+        material: GLISTERING_MELON_SLICE
+        bedrock-texture: 'textures/items/melon_speckled'
+        buy: 8
+        sell: 2
+      honey_bottle:
+        material: HONEY_BOTTLE
+        bedrock-texture: 'textures/items/honey_bottle'
+        buy: 7.94
+        sell: 1.99
+      beef:
+        material: BEEF
+        bedrock-texture: 'textures/items/beef_raw'
+        buy: 6
+        sell: 1.5
+      mutton:
+        material: MUTTON
+        bedrock-texture: 'textures/items/mutton_raw'
+        buy: 6
+        sell: 1.5
+      chicken:
+        material: CHICKEN
+        bedrock-texture: 'textures/items/chicken_raw'
+        buy: 6
+        sell: 1.5
+      porkchop:
+        material: PORKCHOP
+        bedrock-texture: 'textures/items/porkchop_raw'
+        buy: 6
+        sell: 1.5
+      rabbit:
+        material: RABBIT
+        bedrock-texture: 'textures/items/rabbit_raw'
+        buy: 6
+        sell: 1.5
+      cod:
+        material: COD
+        bedrock-texture: 'textures/items/fish_raw'
+        buy: 6
+        sell: 1.5
+      salmon:
+        material: SALMON
+        bedrock-texture: 'textures/items/fish_salmon_raw'
+        buy: 6
+        sell: 1.5
+      melon_slice:
+        material: MELON_SLICE
+        bedrock-texture: 'textures/items/melon'
+        buy: 1
+        sell: 0.25
+      beetroot_soup:
+        material: BEETROOT_SOUP
+        bedrock-texture: 'textures/items/beetroot_soup'
+        buy: 38.72
+        sell: 9.68
+      mushroom_stew:
+        material: MUSHROOM_STEW
+        bedrock-texture: 'textures/items/mushroom_stew'
+        buy: 5.12
+        sell: 1.28
+      rabbit_stew:
+        material: RABBIT_STEW
+        bedrock-texture: 'textures/items/rabbit_stew'
+        buy: 20.39
+        sell: 5.1
+      cake:
+        material: CAKE
+        bedrock-texture: 'textures/items/cake'
+        buy: 79.32
+        sell: 19.83

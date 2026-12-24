@@ -1,0 +1,160 @@
+pages:
+  page1:
+    items:
+      rotten_flesh:
+        material: ROTTEN_FLESH
+        bedrock-texture: 'textures/items/rotten_flesh'
+        buy: 80
+        sell: 20
+        stack-size: 16
+      gunpowder:
+        material: GUNPOWDER
+        bedrock-texture: 'textures/items/gunpowder'
+        buy: 248
+        sell: 62.08
+        stack-size: 16
+      string:
+        material: STRING
+        bedrock-texture: 'textures/items/string'
+        buy: 112
+        sell: 28
+        stack-size: 16
+      feather:
+        material: FEATHER
+        bedrock-texture: 'textures/items/feather'
+        buy: 96
+        sell: 24
+        stack-size: 16
+      bone:
+        material: BONE
+        bedrock-texture: 'textures/items/bone'
+        buy: 96
+        sell: 24
+        stack-size: 16
+      wind_charge:
+        material: WIND_CHARGE
+        bedrock-texture: 'textures/items/wind_charge'
+        buy: 42
+        sell: 10.56
+        stack-size: 8
+      spider_eye:
+        material: SPIDER_EYE
+        bedrock-texture: 'textures/items/spider_eye'
+        buy: 56
+        sell: 14
+        stack-size: 8
+      ink_sac:
+        material: INK_SAC
+        bedrock-texture: 'textures/items/dye_powder_black'
+        buy: 20
+        sell: 5
+        stack-size: 4
+      leather:
+        material: LEATHER
+        bedrock-texture: 'textures/items/leather'
+        buy: 48
+        sell: 12
+        stack-size: 4
+      phantom_membrane:
+        material: PHANTOM_MEMBRANE
+        bedrock-texture: 'textures/items/phantom_membrane'
+        buy: 500.6
+        sell: 125.16
+        stack-size: 4
+      shulker_shell:
+        material: SHULKER_SHELL
+        bedrock-texture: 'textures/items/shulker_shell'
+        buy: 800
+        sell: 200
+        stack-size: 4
+      blaze_rod:
+        material: BLAZE_ROD
+        bedrock-texture: 'textures/items/blaze_rod'
+        buy: 120
+        sell: 30
+        stack-size: 4
+      breeze_rod:
+        material: BREEZE_ROD
+        bedrock-texture: 'textures/items/breeze_rod'
+        buy: 80
+        sell: 20
+        stack-size: 4
+      fermented_spider_eye:
+        material: FERMENTED_SPIDER_EYE
+        bedrock-texture: 'textures/items/spider_eye_fermented'
+        buy: 38.28
+        sell: 9.6
+        stack-size: 4
+      magma_cream:
+        material: MAGMA_CREAM
+        bedrock-texture: 'textures/items/magma_cream'
+        buy: 32.04
+        sell: 8.04
+        stack-size: 4
+      slime_ball:
+        material: SLIME_BALL
+        bedrock-texture: 'textures/items/slimeball'
+        buy: 20
+        sell: 5
+        stack-size: 4
+      ender_pearl:
+        material: ENDER_PEARL
+        bedrock-texture: 'textures/items/ender_pearl'
+        buy: 100
+        sell: 25
+        stack-size: 4
+      scute:
+        material: SCUTE
+        bedrock-texture: 'textures/items/turtle_shell_piece'
+        buy: 530
+        sell: 132.5
+      armadillo_scute:
+        material: ARMADILLO_SCUTE
+        bedrock-texture: 'textures/items/armadillo_scute'
+        buy: 530
+        sell: 132.5
+      rabbit_hide:
+        material: RABBIT_HIDE
+        bedrock-texture: 'textures/items/rabbit_hide'
+        buy: 8
+        sell: 2
+      rabbit_foot:
+        material: RABBIT_FOOT
+        bedrock-texture: 'textures/items/rabbit_foot'
+        buy: 180
+        sell: 45
+      glow_ink_sac:
+        material: GLOW_INK_SAC
+        bedrock-texture: 'textures/items/dye_powder_glow'
+        buy: 5.5
+        sell: 1.38
+      ghast_tear:
+        material: GHAST_TEAR
+        bedrock-texture: 'textures/items/ghast_tear'
+        buy: 40
+        sell: 10
+      wither_skeleton_skull:
+        material: WITHER_SKELETON_SKULL
+        bedrock-texture: 'textures/items/coal'
+        buy: -1
+        sell: 250
+      skeleton_skull:
+        material: SKELETON_SKULL
+        bedrock-texture: 'textures/items/bone'
+        buy: -1
+        sell: 150
+      creeper_head:
+        material: CREEPER_HEAD
+        bedrock-texture: 'textures/items/gunpowder'
+        buy: -1
+        sell: 150
+      zombie_head:
+        material: ZOMBIE_HEAD
+        bedrock-texture: 'textures/items/rotten_flesh'
+        buy: -1
+        sell: 150
+      totem_of_undying:
+        material: TOTEM_OF_UNDYING
+        bedrock-texture: 'textures/items/totem'
+        buy: 2500
+        sell: 300

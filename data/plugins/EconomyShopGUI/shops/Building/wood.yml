@@ -1,0 +1,475 @@
+pages:
+  page1:
+    items:
+      oak_wood:
+        material: OAK_WOOD
+        bedrock-texture: 'textures/blocks/log_oak'
+        buy: 4.2
+        sell: 1.05
+      oak_log:
+        material: OAK_LOG
+        bedrock-texture: 'textures/blocks/log_oak'
+        buy: 3
+        sell: 0.75
+      oak_planks:
+        material: OAK_PLANKS
+        bedrock-texture: 'textures/blocks/planks_oak'
+        buy: 3.16
+        sell: 0.8
+        stack-size: 4
+      oak_stairs:
+        material: OAK_STAIRS
+        bedrock-texture: 'textures/blocks/planks_oak'
+        buy: 6.96
+        sell: 1.76
+        stack-size: 4
+      oak_slab:
+        material: OAK_SLAB
+        bedrock-texture: 'textures/blocks/planks_oak'
+        buy: 3.48
+        sell: 0.9
+        stack-size: 6
+      oak_fence:
+        material: OAK_FENCE
+        bedrock-texture: 'textures/blocks/planks_oak'
+        buy: 5.85
+        sell: 1.47
+        stack-size: 3
+      oak_fence_gate:
+        material: OAK_FENCE_GATE
+        bedrock-texture: 'textures/blocks/planks_oak'
+        buy: 4.75
+        sell: 1.19
+      spruce_wood:
+        material: SPRUCE_WOOD
+        bedrock-texture: 'textures/blocks/log_spruce'
+        buy: 4.2
+        sell: 1.05
+      spruce_log:
+        material: SPRUCE_LOG
+        bedrock-texture: 'textures/blocks/log_spruce'
+        buy: 3
+        sell: 0.75
+      spruce_planks:
+        material: SPRUCE_PLANKS
+        bedrock-texture: 'textures/blocks/planks_spruce'
+        buy: 3.16
+        sell: 0.8
+        stack-size: 4
+      spruce_stairs:
+        material: SPRUCE_STAIRS
+        bedrock-texture: 'textures/blocks/planks_spruce'
+        buy: 6.96
+        sell: 1.76
+        stack-size: 4
+      spruce_slab:
+        material: SPRUCE_SLAB
+        bedrock-texture: 'textures/blocks/planks_spruce'
+        buy: 3.48
+        sell: 0.9
+        stack-size: 6
+      spruce_fence:
+        material: SPRUCE_FENCE
+        bedrock-texture: 'textures/blocks/planks_spruce'
+        buy: 5.85
+        sell: 1.47
+        stack-size: 3
+      spruce_fence_gate:
+        material: SPRUCE_FENCE_GATE
+        bedrock-texture: 'textures/blocks/planks_spruce'
+        buy: 4.75
+        sell: 1.19
+      birch_wood:
+        material: BIRCH_WOOD
+        bedrock-texture: 'textures/blocks/log_birch'
+        buy: 4.2
+        sell: 1.05
+      birch_log:
+        material: BIRCH_LOG
+        bedrock-texture: 'textures/blocks/log_birch'
+        buy: 3
+        sell: 0.75
+      birch_planks:
+        material: BIRCH_PLANKS
+        bedrock-texture: 'textures/blocks/planks_birch'
+        buy: 3.16
+        sell: 0.8
+        stack-size: 4
+      birch_stairs:
+        material: BIRCH_STAIRS
+        bedrock-texture: 'textures/blocks/planks_birch'
+        buy: 6.96
+        sell: 1.76
+        stack-size: 4
+      birch_slab:
+        material: BIRCH_SLAB
+        bedrock-texture: 'textures/blocks/planks_birch'
+        buy: 3.48
+        sell: 0.9
+        stack-size: 6
+      birch_fence:
+        material: BIRCH_FENCE
+        bedrock-texture: 'textures/blocks/planks_birch'
+        buy: 5.85
+        sell: 1.47
+        stack-size: 3
+      birch_fence_gate:
+        material: BIRCH_FENCE_GATE
+        bedrock-texture: 'textures/blocks/planks_birch'
+        buy: 4.75
+        sell: 1.19
+      jungle_wood:
+        material: JUNGLE_WOOD
+        bedrock-texture: 'textures/blocks/log_jungle'
+        buy: 4.2
+        sell: 1.05
+      jungle_log:
+        material: JUNGLE_LOG
+        bedrock-texture: 'textures/blocks/log_jungle'
+        buy: 3
+        sell: 0.75
+      jungle_planks:
+        material: JUNGLE_PLANKS
+        bedrock-texture: 'textures/blocks/planks_jungle'
+        buy: 3.16
+        sell: 0.8
+        stack-size: 4
+      jungle_stairs:
+        material: JUNGLE_STAIRS
+        bedrock-texture: 'textures/blocks/planks_jungle'
+        buy: 6.96
+        sell: 1.76
+        stack-size: 4
+      jungle_slab:
+        material: JUNGLE_SLAB
+        bedrock-texture: 'textures/blocks/planks_jungle'
+        buy: 3.48
+        sell: 0.9
+        stack-size: 6
+      jungle_fence:
+        material: JUNGLE_FENCE
+        bedrock-texture: 'textures/blocks/planks_jungle'
+        buy: 5.85
+        sell: 1.47
+        stack-size: 3
+      jungle_fence_gate:
+        material: JUNGLE_FENCE_GATE
+        bedrock-texture: 'textures/blocks/planks_jungle'
+        buy: 4.75
+        sell: 1.19
+  page2:
+    items:
+      acacia_wood:
+        material: ACACIA_WOOD
+        bedrock-texture: 'textures/blocks/log_acacia'
+        buy: 4.2
+        sell: 1.05
+      acacia_log:
+        material: ACACIA_LOG
+        bedrock-texture: 'textures/blocks/log_acacia'
+        buy: 3
+        sell: 0.75
+      acacia_planks:
+        material: ACACIA_PLANKS
+        bedrock-texture: 'textures/blocks/planks_acacia'
+        buy: 3.16
+        sell: 0.8
+        stack-size: 4
+      acacia_stairs:
+        material: ACACIA_STAIRS
+        bedrock-texture: 'textures/blocks/planks_acacia'
+        buy: 6.96
+        sell: 1.76
+        stack-size: 4
+      acacia_slab:
+        material: ACACIA_SLAB
+        bedrock-texture: 'textures/blocks/planks_acacia'
+        buy: 3.48
+        sell: 0.9
+        stack-size: 6
+      acacia_fence:
+        material: ACACIA_FENCE
+        bedrock-texture: 'textures/blocks/planks_acacia'
+        buy: 5.85
+        sell: 1.47
+        stack-size: 3
+      acacia_fence_gate:
+        material: ACACIA_FENCE_GATE
+        bedrock-texture: 'textures/blocks/planks_acacia'
+        buy: 4.75
+        sell: 1.19
+      dark_oak_wood:
+        material: DARK_OAK_WOOD
+        bedrock-texture: 'textures/blocks/log_big_oak'
+        buy: 4.2
+        sell: 1.05
+      dark_oak_log:
+        material: DARK_OAK_LOG
+        bedrock-texture: 'textures/blocks/log_big_oak'
+        buy: 3
+        sell: 0.75
+      dark_oak_planks:
+        material: DARK_OAK_PLANKS
+        bedrock-texture: 'textures/blocks/planks_big_oak'
+        buy: 3.16
+        sell: 0.8
+        stack-size: 4
+      dark_oak_stairs:
+        material: DARK_OAK_STAIRS
+        bedrock-texture: 'textures/blocks/planks_big_oak'
+        buy: 6.96
+        sell: 1.76
+        stack-size: 4
+      dark_oak_slab:
+        material: DARK_OAK_SLAB
+        bedrock-texture: 'textures/blocks/planks_big_oak'
+        buy: 3.48
+        sell: 0.9
+        stack-size: 6
+      dark_oak_fence:
+        material: DARK_OAK_FENCE
+        bedrock-texture: 'textures/blocks/planks_big_oak'
+        buy: 5.85
+        sell: 1.47
+        stack-size: 3
+      dark_oak_fence_gate:
+        material: DARK_OAK_FENCE_GATE
+        bedrock-texture: 'textures/blocks/planks_big_oak'
+        buy: 4.75
+        sell: 1.19
+      mangrove_wood:
+        material: MANGROVE_WOOD
+        bedrock-texture: 'textures/blocks/mangrove_log_side'
+        buy: 4.2
+        sell: 1.05
+      mangrove_log:
+        material: MANGROVE_LOG
+        bedrock-texture: 'textures/blocks/mangrove_log_side'
+        buy: 3
+        sell: 0.75
+      mangrove_planks:
+        material: MANGROVE_PLANKS
+        bedrock-texture: 'textures/blocks/mangrove_planks'
+        buy: 3.16
+        sell: 0.8
+        stack-size: 4
+      mangrove_stairs:
+        material: MANGROVE_STAIRS
+        bedrock-texture: 'textures/blocks/mangrove_planks'
+        buy: 5
+        sell: 1.28
+        stack-size: 4
+      mangrove_slab:
+        material: MANGROVE_SLAB
+        bedrock-texture: 'textures/blocks/mangrove_planks'
+        buy: 2.52
+        sell: 0.66
+        stack-size: 6
+      mangrove_fence:
+        material: MANGROVE_FENCE
+        bedrock-texture: 'textures/blocks/mangrove_planks'
+        buy: 5.85
+        sell: 1.47
+        stack-size: 3
+      mangrove_fence_gate:
+        material: MANGROVE_FENCE_GATE
+        bedrock-texture: 'textures/blocks/mangrove_planks'
+        buy: 4.75
+        sell: 1.19
+      cherry_wood:
+        material: CHERRY_WOOD
+        bedrock-texture: 'textures/blocks/cherry_log_side'
+        buy: 4.2
+        sell: 1.05
+      cherry_log:
+        material: CHERRY_LOG
+        bedrock-texture: 'textures/blocks/cherry_log_side'
+        buy: 3
+        sell: 0.75
+      cherry_planks:
+        material: CHERRY_PLANKS
+        bedrock-texture: 'textures/blocks/cherry_planks'
+        buy: 3.16
+        sell: 0.8
+        stack-size: 4
+      cherry_stairs:
+        material: CHERRY_STAIRS
+        bedrock-texture: 'textures/blocks/cherry_planks'
+        buy: 5
+        sell: 1.28
+        stack-size: 4
+      cherry_slab:
+        material: CHERRY_SLAB
+        bedrock-texture: 'textures/blocks/cherry_planks'
+        buy: 2.52
+        sell: 0.66
+        stack-size: 6
+      cherry_fence:
+        material: CHERRY_FENCE
+        bedrock-texture: 'textures/blocks/cherry_planks'
+        buy: 5.85
+        sell: 1.47
+        stack-size: 3
+      cherry_fence_gate:
+        material: CHERRY_FENCE_GATE
+        bedrock-texture: 'textures/blocks/cherry_planks'
+        buy: 4.75
+        sell: 1.19
+  page3:
+    items:
+      pale_oak_wood:
+        material: PALE_OAK_WOOD
+        bedrock-texture: 'textures/blocks/pale_oak_log_side'
+        buy: 4.2
+        sell: 1.05
+      pale_oak_log:
+        material: PALE_OAK_LOG
+        bedrock-texture: 'textures/blocks/pale_oak_log_side'
+        buy: 3
+        sell: 0.75
+      pale_oak_planks:
+        material: PALE_OAK_PLANKS
+        bedrock-texture: 'textures/blocks/pale_oak_planks'
+        buy: 3.16
+        sell: 0.8
+        stack-size: 4
+      pale_oak_stairs:
+        material: PALE_OAK_STAIRS
+        bedrock-texture: 'textures/blocks/pale_oak_planks'
+        buy: 6.96
+        sell: 1.76
+        stack-size: 4
+      pale_oak_slab:
+        material: PALE_OAK_SLAB
+        bedrock-texture: 'textures/blocks/pale_oak_planks'
+        buy: 3.48
+        sell: 0.9
+        stack-size: 6
+      pale_oak_fence:
+        material: PALE_OAK_FENCE
+        bedrock-texture: 'textures/blocks/pale_oak_planks'
+        buy: 5.85
+        sell: 1.47
+        stack-size: 3
+      pale_oak_fence_gate:
+        material: PALE_OAK_FENCE_GATE
+        bedrock-texture: 'textures/blocks/pale_oak_planks'
+        buy: 4.75
+        sell: 1.19
+      bamboo_mosaic:
+        material: BAMBOO_MOSAIC
+        bedrock-texture: 'textures/blocks/bamboo_mosaic'
+        buy: 0.55
+        sell: 0.14
+      bamboo_block:
+        material: BAMBOO_BLOCK
+        bedrock-texture: 'textures/blocks/bamboo_block'
+        buy: 3.8
+        sell: 0.95
+      bamboo_planks:
+        material: BAMBOO_PLANKS
+        bedrock-texture: 'textures/blocks/bamboo_planks'
+        buy: 8
+        sell: 2
+        stack-size: 4
+      bamboo_stairs:
+        material: BAMBOO_STAIRS
+        bedrock-texture: 'textures/blocks/bamboo_planks'
+        buy: 3.16
+        sell: 0.8
+        stack-size: 4
+      bamboo_slab:
+        material: BAMBOO_SLAB
+        bedrock-texture: 'textures/blocks/bamboo_planks'
+        buy: 6
+        sell: 1.5
+        stack-size: 6
+      bamboo_fence:
+        material: BAMBOO_FENCE
+        bedrock-texture: 'textures/blocks/bamboo_fence'
+        buy: 3.3
+        sell: 0.84
+        stack-size: 3
+      bamboo_fence_gate:
+        material: BAMBOO_FENCE_GATE
+        bedrock-texture: 'textures/blocks/bamboo_fence_gate'
+        buy: 3.48
+        sell: 0.87
+      crimson_hyphae:
+        material: CRIMSON_HYPHAE
+        bedrock-texture: 'textures/blocks/huge_fungus/crimson_log_side'
+        buy: 4.2
+        sell: 1.05
+      crimson_stem:
+        material: CRIMSON_STEM
+        bedrock-texture: 'textures/blocks/huge_fungus/crimson_log_side'
+        buy: 3
+        sell: 0.75
+      crimson_planks:
+        material: CRIMSON_PLANKS
+        bedrock-texture: 'textures/blocks/huge_fungus/crimson_planks'
+        buy: 3.16
+        sell: 0.8
+        stack-size: 4
+      crimson_stairs:
+        material: CRIMSON_STAIRS
+        bedrock-texture: 'textures/blocks/huge_fungus/crimson_planks'
+        buy: 5
+        sell: 1.28
+        stack-size: 4
+      crimson_slab:
+        material: CRIMSON_SLAB
+        bedrock-texture: 'textures/blocks/huge_fungus/crimson_planks'
+        buy: 2.52
+        sell: 0.66
+        stack-size: 6
+      crimson_fence:
+        material: CRIMSON_FENCE
+        bedrock-texture: 'textures/blocks/huge_fungus/crimson_planks'
+        buy: 5.85
+        sell: 1.47
+        stack-size: 3
+      crimson_fence_gate:
+        material: CRIMSON_FENCE_GATE
+        bedrock-texture: 'textures/blocks/huge_fungus/crimson_planks'
+        buy: 4.75
+        sell: 1.19
+      warped_hyphae:
+        material: WARPED_HYPHAE
+        bedrock-texture: 'textures/blocks/huge_fungus/warped_stem_side'
+        buy: 4.2
+        sell: 1.05
+      warped_stem:
+        material: WARPED_STEM
+        bedrock-texture: 'textures/blocks/huge_fungus/warped_stem_side'
+        buy: 3
+        sell: 0.75
+      warped_planks:
+        material: WARPED_PLANKS
+        bedrock-texture: 'textures/blocks/huge_fungus/warped_planks'
+        buy: 3.16
+        sell: 0.8
+        stack-size: 4
+      warped_stairs:
+        material: WARPED_STAIRS
+        bedrock-texture: 'textures/blocks/huge_fungus/warped_planks'
+        buy: 5
+        sell: 1.28
+        stack-size: 4
+      warped_slab:
+        material: WARPED_SLAB
+        bedrock-texture: 'textures/blocks/huge_fungus/warped_planks'
+        buy: 2.52
+        sell: 0.66
+        stack-size: 6
+      warped_fence:
+        material: WARPED_FENCE
+        bedrock-texture: 'textures/blocks/huge_fungus/warped_planks'
+        buy: 5.85
+        sell: 1.47
+        stack-size: 3
+      warped_fence_gate:
+        material: WARPED_FENCE_GATE
+        bedrock-texture: 'textures/blocks/huge_fungus/warped_planks'
+        buy: 4.75
+        sell: 1.19

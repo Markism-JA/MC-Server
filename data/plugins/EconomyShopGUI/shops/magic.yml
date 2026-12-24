@@ -1,0 +1,20 @@
+pages:
+  page1:
+    gui-rows: 3
+    items:
+      enchanted_book:
+        material: ENCHANTED_BOOK
+        bedrock-texture: 'textures/items/book_enchanted'
+        displayname: <#AA00FF><bold>Enchantments
+        section: enchanting
+        slot: 12
+      potion:
+        material: POTION
+        bedrock-texture: 'textures/items/potion_bottle_drinkable'
+        displayname: '&d&lPotions'
+        potiontypes:
+        - long_swiftness
+        item-flags:
+        - '*'
+        section: potions
+        slot: 16

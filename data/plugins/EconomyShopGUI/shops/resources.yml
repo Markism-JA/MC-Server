@@ -1,0 +1,214 @@
+pages:
+  page1:
+    gui-rows: 5
+    items:
+      copper_block:
+        material: COPPER_BLOCK
+        bedrock-texture: 'textures/blocks/copper_block'
+        buy: 8.6
+        sell: 2.15
+      redstone_block:
+        material: REDSTONE_BLOCK
+        bedrock-texture: 'textures/blocks/redstone_block'
+        buy: 33.08
+        sell: 8.27
+      iron_block:
+        material: IRON_BLOCK
+        bedrock-texture: 'textures/blocks/iron_block'
+        buy: 52.1
+        sell: 13.03
+      gold_block:
+        material: GOLD_BLOCK
+        bedrock-texture: 'textures/blocks/gold_block'
+        buy: 78.14
+        sell: 19.54
+      diamond_block:
+        material: DIAMOND_BLOCK
+        bedrock-texture: 'textures/blocks/diamond_block'
+        buy: 496.13
+        sell: 124.04
+      emerald_block:
+        material: EMERALD_BLOCK
+        bedrock-texture: 'textures/blocks/emerald_block'
+        buy: 168
+        sell: 28
+      netherite_block:
+        material: NETHERITE_BLOCK
+        bedrock-texture: 'textures/blocks/netherite_block'
+        buy: 22374
+        sell: 5593.5
+      copper_ingot:
+        material: COPPER_INGOT
+        bedrock-texture: 'textures/items/copper_ingot'
+        buy: 8.28
+        sell: 2.07
+        stack-size: 9
+      redstone:
+        material: REDSTONE
+        bedrock-texture: 'textures/items/redstone_dust'
+        buy: 31.5
+        sell: 7.92
+        stack-size: 9
+      iron_ingot:
+        material: IRON_INGOT
+        bedrock-texture: 'textures/items/iron_ingot'
+        buy: 49.68
+        sell: 12.42
+        stack-size: 9
+      gold_ingot:
+        material: GOLD_INGOT
+        bedrock-texture: 'textures/items/gold_ingot'
+        buy: 74.43
+        sell: 18.63
+        stack-size: 9
+      diamond:
+        material: DIAMOND
+        bedrock-texture: 'textures/items/diamond'
+        buy: 472.5
+        sell: 118.17
+        stack-size: 9
+      emerald:
+        material: EMERALD
+        bedrock-texture: 'textures/items/emerald'
+        buy: 162
+        sell: 27
+        stack-size: 9
+      netherite_ingot:
+        material: NETHERITE_INGOT
+        bedrock-texture: 'textures/items/netherite_ingot'
+        buy: 21308.58
+        sell: 5327.19
+        stack-size: 9
+      copper_ore:
+        material: COPPER_ORE
+        bedrock-texture: 'textures/blocks/copper_ore'
+        buy: 15
+        sell: -1
+      redstone_ore:
+        material: REDSTONE_ORE
+        bedrock-texture: 'textures/blocks/redstone_ore'
+        buy: 20
+        sell: -1
+      iron_ore:
+        material: IRON_ORE
+        bedrock-texture: 'textures/blocks/iron_ore'
+        buy: 20
+        sell: -1
+      gold_ore:
+        material: GOLD_ORE
+        bedrock-texture: 'textures/blocks/gold_ore'
+        buy: 30
+        sell: -1
+      diamond_ore:
+        material: DIAMOND_ORE
+        bedrock-texture: 'textures/blocks/diamond_ore'
+        buy: 1000
+        sell: -1
+      emerald_ore:
+        material: EMERALD_ORE
+        bedrock-texture: 'textures/blocks/emerald_ore'
+        buy: 150
+        sell: -1
+      ancient_debris:
+        material: ANCIENT_DEBRIS
+        bedrock-texture: 'textures/blocks/ancient_debris_side'
+        buy: 529
+        sell: 132.25
+  page2:
+    gui-rows: 5
+    items:
+      quartz_block:
+        material: QUARTZ_BLOCK
+        bedrock-texture: 'textures/blocks/quartz_block_side'
+        buy: 14
+        sell: 3.5
+        slot: 11
+      coal_block:
+        material: COAL_BLOCK
+        bedrock-texture: 'textures/blocks/coal_block'
+        buy: 49.62
+        sell: 12.41
+        slot: 12
+      lapis_block:
+        material: LAPIS_BLOCK
+        bedrock-texture: 'textures/blocks/lapis_block'
+        buy: 68.22
+        sell: 17.06
+        slot: 13
+      amethyst_cluster:
+        material: AMETHYST_CLUSTER
+        bedrock-texture: 'textures/blocks/amethyst_cluster'
+        buy: 5
+        sell: 1.25
+        slot: 14
+      resin_block:
+        material: RESIN_BLOCK
+        bedrock-texture: 'textures/blocks/resin_block'
+        buy: 36
+        sell: 3.6
+        slot: 15
+      quartz:
+        material: QUARTZ
+        bedrock-texture: 'textures/items/quartz'
+        buy: 30.6
+        sell: 7.65
+        stack-size: 9
+        slot: 20
+      coal:
+        material: COAL
+        bedrock-texture: 'textures/items/coal'
+        buy: 47.25
+        sell: 11.88
+        stack-size: 9
+        slot: 21
+      lapis_lazuli:
+        material: LAPIS_LAZULI
+        bedrock-texture: 'textures/items/dye_powder_blue'
+        buy: 64.98
+        sell: 16.29
+        stack-size: 9
+        slot: 22
+      amethyst_shard:
+        material: AMETHYST_SHARD
+        bedrock-texture: 'textures/items/amethyst_shard'
+        buy: 11.88
+        sell: 2.97
+        stack-size: 9
+        slot: 23
+      resin_brick:
+        material: RESIN_BRICK
+        bedrock-texture: 'textures/items/resin_brick'
+        buy: 36.36
+        sell: 3.6
+        stack-size: 9
+        slot: 24
+      nether_quartz_ore:
+        material: NETHER_QUARTZ_ORE
+        bedrock-texture: 'textures/blocks/quartz_ore'
+        buy: 31.5
+        sell: -1
+        slot: 29
+      coal_ore:
+        material: COAL_ORE
+        bedrock-texture: 'textures/blocks/coal_ore'
+        buy: 7.53
+        sell: -1
+        slot: 30
+      lapis_ore:
+        material: LAPIS_ORE
+        bedrock-texture: 'textures/blocks/lapis_ore'
+        buy: 55
+        sell: -1
+        slot: 31
+      amethyst_block:
+        material: AMETHYST_BLOCK
+        bedrock-texture: 'textures/blocks/amethyst_block'
+        buy: 5.52
+        sell: 1.38
+        slot: 32
+      resin_clump:
+        material: RESIN_CLUMP
+        bedrock-texture: 'textures/blocks/resin_clump'
+        buy: 4
+        sell: 0.4
+        slot: 33

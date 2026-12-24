@@ -5,7 +5,7 @@ api-version: '1.21'
 author: CrossplaySMP
 description: Unified /wtp waypoint teleport, /nav coordinate GPS, and cohesive 5s teleport countdown UX.
 depend: [JWaypoints, Vault]
-softdepend: [Essentials, floodgate, PlaceholderAPI, EconomyShopGUI, ODailyQuests, AuraSkills, EvenMoreFish, ModernAuction]
+softdepend: [Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, PlaceholderAPI, EconomyShopGUI, ODailyQuests, AuraSkills, EvenMoreFish, ModernAuction]
 
 commands:
   wtp:
@@ -18,6 +18,16 @@ commands:
     aliases: [navigate, gps]
     usage: /nav <x> [y] <z> | /nav off
     permission: crossplaynav.nav
+  pin:
+    description: Create a public landmark pin on the 2D Squaremap (or list pins)
+    aliases: [mappin, landmark]
+    usage: /pin <name> | /pin list
+    permission: crossplaynav.pin
+  unpin:
+    description: Remove one of your public Squaremap pins
+    aliases: [delpin, removepin]
+    usage: /unpin <name>
+    permission: crossplaynav.pin
   bguide:
     description: Open a Bedrock-native tutorial guide form with a single Back button
     usage: /bguide <topic> [returnMenu]
@@ -62,6 +72,12 @@ permissions:
   crossplaynav.nav:
     description: Allow using /nav
     default: true
+  crossplaynav.pin:
+    description: Allow creating and removing your own public map pins
+    default: true
+  crossplaynav.pin.admin:
+    description: Allow removing any player's public map pins and bypassing pin limit
+    default: op
   crossplaynav.bguide:
     description: Allow viewing Bedrock tutorial guide forms
     default: true

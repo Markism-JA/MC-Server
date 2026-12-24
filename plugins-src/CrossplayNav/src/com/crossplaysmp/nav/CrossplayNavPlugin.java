@@ -11,12 +11,18 @@ import org.bukkit.entity.Player;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+
 public final class CrossplayNavPlugin extends JavaPlugin {
     public static final MiniMessage MM = MiniMessage.miniMessage();
+    private static final ConcurrentHashMap<UUID, Long> PRIORITY_ACTIONBAR_UNTIL = new ConcurrentHashMap<>();
 
     private WaypointTpManager waypointTpManager;
     private TeleportFeedbackListener teleportFeedbackListener;
     private QuestSummaryExpansion questSummaryExpansion;
+    private SquaremapIntegration squaremapIntegration;
+    private BedrockNavRenderer bedrockNavRenderer;
 
     @Override
     public void onEnable() {
@@ -161,9 +167,58 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             papiHooked = this.questSummaryExpansion.register();
         }
 
+        boolean bpSortHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("SimpleBackpack")
+                && getServer().getPluginManager().isPluginEnabled("NeatSort")) {
+            org.bukkit.plugin.Plugin neatSort = getServer().getPluginManager().getPlugin("NeatSort");
+            if (neatSort != null) {
+                BackpackSortListener bpSortListener = new BackpackSortListener(this, neatSort);
+                if (bpSortListener.isHooked()) {
+                    getServer().getPluginManager().registerEvents(bpSortListener, this);
+                    bpSortHooked = true;
+                }
+            }
+        }
+
+        PublicPinStore pinStore = new PublicPinStore(this);
+        PluginCommand pinCmd = getCommand("pin");
+        if (pinCmd != null) {
+            pinCmd.setExecutor(pinStore);
+            pinCmd.setTabCompleter(pinStore);
+        }
+        PluginCommand unpinCmd = getCommand("unpin");
+        if (unpinCmd != null) {
+            unpinCmd.setExecutor(pinStore);
+            unpinCmd.setTabCompleter(pinStore);
+        }
+
+        boolean mapHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("squaremap")) {
+            try {
+                this.squaremapIntegration = new SquaremapIntegration(this, pinStore);
+                pinStore.setOnChange(squaremapIntegration::refreshPins);
+                mapHooked = true;
+            } catch (Throwable ex) {
+                getLogger().warning("Could not initialize Squaremap integration: " + ex.getMessage());
+            }
+        }
+
+        boolean bedrockArrowHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            try {
+                this.bedrockNavRenderer = new BedrockNavRenderer(this, jwp);
+                bedrockArrowHooked = true;
+            } catch (Throwable ex) {
+                getLogger().warning("Could not initialize Bedrock nav arrow renderer: " + ex.getMessage());
+            }
+        }
+
         getLogger().info("CrossplayNav 1.0.0 enabled (JWaypoints + Vault"
                 + (essHooked ? " + Essentials countdown sync" : "")
                 + (papiHooked ? " + PAPI quest summary" : "")
+                + (bpSortHooked ? " + Backpack sort" : "")
+                + (mapHooked ? " + Squaremap layers" : "")
+                + (bedrockArrowHooked ? " + Bedrock nav arrow" : "")
                 + (shopHooked ? " + Bedrock /shop forms" : "")
                 + (questsHooked ? " + Bedrock /dq forms" : "")
                 + (skillsHooked ? " + Bedrock /skills forms" : "")
@@ -185,9 +240,32 @@ public final class CrossplayNavPlugin extends JavaPlugin {
         if (teleportFeedbackListener != null) {
             teleportFeedbackListener.shutdown();
         }
+        if (squaremapIntegration != null) {
+            squaremapIntegration.shutdown();
+        }
+        if (bedrockNavRenderer != null) {
+            bedrockNavRenderer.shutdown();
+        }
+    }
+
+    public static void markPriorityActionBar(Player player, long durationMs) {
+        PRIORITY_ACTIONBAR_UNTIL.put(player.getUniqueId(), System.currentTimeMillis() + durationMs);
+    }
+
+    public static boolean hasPriorityActionBar(UUID uuid) {
+        Long until = PRIORITY_ACTIONBAR_UNTIL.get(uuid);
+        if (until == null) {
+            return false;
+        }
+        if (System.currentTimeMillis() >= until) {
+            PRIORITY_ACTIONBAR_UNTIL.remove(uuid, until);
+            return false;
+        }
+        return true;
     }
 
     public static void sendCountdownTick(Player player, String label, int seconds) {
+        markPriorityActionBar(player, 1500L);
         Component msg;
         if (label != null && !label.isEmpty()) {
             msg = MM.deserialize("<white>Teleporting to <aqua>" + escapeMiniMessage(label)
@@ -205,11 +283,13 @@ public final class CrossplayNavPlugin extends JavaPlugin {
     }
 
     public static void sendComplete(Player player) {
+        markPriorityActionBar(player, 1500L);
         player.sendActionBar(MM.deserialize("<white>Teleport complete.</white>"));
         player.playSound(player.getLocation(), Sound.ENTITY_ENDERMAN_TELEPORT, 0.8f, 1.0f);
     }
 
     public static void sendCancelled(Player player, String reason) {
+        markPriorityActionBar(player, 1500L);
         String text = (reason != null && !reason.isEmpty()) ? reason : "Teleport cancelled.";
         player.sendActionBar(MM.deserialize("<#FF6B6B>" + escapeMiniMessage(text) + "</#FF6B6B>"));
         player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);

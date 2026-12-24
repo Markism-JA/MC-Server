@@ -1,0 +1,16 @@
+pages:
+  page1:
+    gui-rows: 3
+    items:
+      gunpowder:
+        material: GUNPOWDER
+        bedrock-texture: 'textures/items/gunpowder'
+        displayname: '&2&lMob drops'
+        section: mob_drops
+        slot: 12
+      spawner:
+        material: SPAWNER
+        bedrock-texture: 'textures/blocks/mob_spawner'
+        displayname: '&4&lSpawners'
+        section: spawners
+        slot: 16

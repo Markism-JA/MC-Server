@@ -164,12 +164,6 @@ data/plugins/EconomyShopGUI/LanguageFiles/*
 !data/plugins/EconomyShopGUI/sections/**
 !data/plugins/EconomyShopGUI/shops/
 !data/plugins/EconomyShopGUI/shops/**
-data/plugins/EconomyShopGUI/shops/*
-!data/plugins/EconomyShopGUI/shops/Magic/
-data/plugins/EconomyShopGUI/shops/Magic/*
-!data/plugins/EconomyShopGUI/shops/Magic/enchanting.yml
-!data/plugins/EconomyShopGUI/shops/Magic/potions.yml
-!data/plugins/EconomyShopGUI/shops/music.yml
 
 !data/plugins/ConditionalEvents/
 data/plugins/ConditionalEvents/*
@@ -192,6 +186,13 @@ data/plugins/HomeGUI/*
 !data/plugins/HomeGUI/languages/
 data/plugins/HomeGUI/languages/*
 !data/plugins/HomeGUI/languages/en_US.yml
+
+!data/plugins/squaremap/
+data/plugins/squaremap/*
+!data/plugins/squaremap/config.yml
+!data/plugins/squaremap/locale/
+data/plugins/squaremap/locale/*
+!data/plugins/squaremap/locale/lang-en.yml
 
 !data/plugins/JWaypoints/
 data/plugins/JWaypoints/*

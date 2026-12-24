@@ -1,0 +1,118 @@
+pages:
+  page1:
+    items:
+      redstone_torch:
+        material: REDSTONE_TORCH
+        bedrock-texture: 'textures/blocks/redstone_torch_on'
+        buy: 4.29
+        sell: 1.08
+      redstone_lamp:
+        material: REDSTONE_LAMP
+        bedrock-texture: 'textures/blocks/redstone_lamp_off'
+        buy: 45.57
+        sell: 11.4
+      repeater:
+        material: REPEATER
+        bedrock-texture: 'textures/items/repeater'
+        buy: 14.92
+        sell: 3.73
+      comparator:
+        material: COMPARATOR
+        bedrock-texture: 'textures/items/comparator'
+        buy: 24.43
+        sell: 6.11
+      observer:
+        material: OBSERVER
+        bedrock-texture: 'textures/blocks/observer_back'
+        buy: 20.32
+        sell: 5.08
+      dispenser:
+        material: DISPENSER
+        bedrock-texture: 'textures/blocks/dispenser_front_horizontal'
+        buy: 33.74
+        sell: 8.44
+      dropper:
+        material: DROPPER
+        bedrock-texture: 'textures/blocks/dropper_front_horizontal'
+        buy: 8.68
+        sell: 2.17
+      hopper:
+        material: HOPPER
+        bedrock-texture: 'textures/items/hopper'
+        buy: 38.67
+        sell: 9.67
+      piston:
+        material: PISTON
+        bedrock-texture: 'textures/blocks/piston_side'
+        buy: 15.8
+        sell: 3.95
+      sticky_piston:
+        material: STICKY_PISTON
+        bedrock-texture: 'textures/blocks/piston_side'
+        buy: 21.84
+        sell: 5.46
+      lever:
+        material: LEVER
+        bedrock-texture: 'textures/items/lever'
+        buy: 1.33
+        sell: 0.34
+      tripwire_hook:
+        material: TRIPWIRE_HOOK
+        bedrock-texture: 'textures/blocks/trip_wire'
+        buy: 3.78
+        sell: 0.95
+      rail:
+        material: RAIL
+        bedrock-texture: 'textures/blocks/rail_normal'
+        buy: 2.21
+        sell: 0.56
+      powered_rail:
+        material: POWERED_RAIL
+        bedrock-texture: 'textures/blocks/rail_golden'
+        buy: 6.75
+        sell: 1.69
+      activator_rail:
+        material: ACTIVATOR_RAIL
+        bedrock-texture: 'textures/blocks/rail_activator'
+        buy: 6.75
+        sell: 1.69
+      detector_rail:
+        material: DETECTOR_RAIL
+        bedrock-texture: 'textures/blocks/rail_detector'
+        buy: 6.67
+        sell: 1.67
+      tnt:
+        material: TNT
+        bedrock-texture: 'textures/blocks/tnt_side'
+        buy: 106.58
+        sell: 26.65
+      daylight_detector:
+        material: DAYLIGHT_DETECTOR
+        bedrock-texture: 'textures/blocks/daylight_detector_side'
+        buy: 47.72
+        sell: 11.93
+      note_block:
+        material: NOTE_BLOCK
+        bedrock-texture: 'textures/blocks/noteblock'
+        buy: 12.94
+        sell: 3.24
+      crafter:
+        material: CRAFTER
+        bedrock-texture: 'textures/blocks/crafter_south'
+        buy: 50.26
+        sell: 12.57
+      target:
+        material: TARGET
+        bedrock-texture: 'textures/blocks/target_side'
+        buy: 64.32
+        sell: 16.08
+      calibrated_sculk_sensor:
+        material: CALIBRATED_SCULK_SENSOR
+        bedrock-texture: 'textures/blocks/calibrated_sculk_sensor_input_side'
+        buy: 16.74
+        sell: 4.19
+      sculk_sensor:
+        material: SCULK_SENSOR
+        bedrock-texture: 'textures/blocks/sculk_sensor_side'
+        buy: 32
+        sell: 8

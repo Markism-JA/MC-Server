@@ -22,6 +22,7 @@
 &e> Waypoints & 3D GPS: &7Save up to 20 landmarks in &f/waypoints &7and follow a glowing 3D arrow right to them.
 &e> Direct Teleport: &7Jump straight to a waypoint with &f/waypointtp &8($200)&7, or track coords with &f/navigate <x> <z>&7.
 &e> Quick Travel: &f/spawn &8(Free) &7returns to spawn, &f/tpa <player> &8($150) &7teleports to friends, &f/back &8($300) &7returns to your last spot.
+&e> Web Map & Pins: &7View Overworld, Nether & End on the 2D map with claims, shops & public pins &8(/pin <name>, /unpin, /map link)&7.
 &e> HUD & Compass: &7Toggle the sidebar with &f/sidebar&7, or hold a Compass for a top-screen direction bar.
 &8All teleports have a 5s stand-still warmup and 30s cooldown. Open /travel for quick access.
 #claims
@@ -48,7 +49,7 @@
 &e> Personal Backpack: &7Open &f/backpack &8(/bp) &7for extra portable storage that stays safe even when you die &8(18 slots)&7.
 &e> Death Graves: &7When you die, a grave holds your items and 75% of your XP for 30 minutes &8(check coords with /graves list)&7.
 &e> Fast Gathering: &7Crouch while mining an ore to break the whole vein &8(/veinminer toggle)&7; chop the bottom log with an axe to fell whole trees.
-&e> Smart Storage: &7Chests and barrels auto-sort when closed &8(/sort toggle)&7; right-click a Shulker Box in your hand to open it anywhere.
+&e> Smart Storage: &7Chests, barrels & &f/bp &7backpacks auto-sort when closed &8(/sort toggle)&7; right-click a Shulker Box in your hand to open it anywhere.
 &e> Elevators & Utility: &7Stack 2 Iron Blocks to build an elevator &8(Jump = Up, Crouch = Down)&7; put gear + Book in a Grindstone to extract enchants.
 &e> Fun Extras: &7Give a pet a Totem of Undying to save it from death, craft invisible item frames, or relax with &f/sit&7, &f/lay &7& &f/crawl&7.
 #vip
@@ -63,9 +64,9 @@
 #mobile
 &r
 &b&lTutorial &8> &bMobile & Console Tips
-&e> Native Touch Menus: &7Core menus &8(/menu, /homes, /waypoints, /waypointtp, /claims) &7automatically open as clean touch buttons.
+&e> Native Touch Menus: &7Core menus &8(/menu, /shop, /dq, /skills, /emf, /sellbox, /ah, /homes, /waypoints, /claims) &7open as clean touch Forms.
 &e> Easy Popups: &7Incoming &f/tpa &7teleport requests and &f/trade &7offers appear as quick Accept / Deny popups on screen.
-&e> Best Video Setting: &7Go to Minecraft &fSettings > Video > UI Profile > Classic &7for the cleanest chest menus.
-&8  Classic UI fixes squashed screens and hidden item descriptions in /shop, /auctions, /skills & /dailyquests.
-&e> Fast Selling on Touch: &7Hold an item and run &f/sell hand&7, or drop items into &f/sellbox &7so you never sell valuables by mistake.
+&e> 3D GPS on Mobile: &f/wp &7and &f/nav &7show a glowing particle arrow + live ActionBar pointer right on screen!
+&e> Best Video Setting: &7Go to Minecraft &fSettings > Video > UI Profile > Classic &7for any remaining chest menus.
+&e> Fast Selling on Touch: &7Hold an item and run &f/sell hand&7, or open &f/sellbox &7for 1-tap quick selling.
 &8Need help anytime? Tap /menu or claim a handbook with /kit guide.

@@ -1,0 +1,16 @@
+pages:
+  page1:
+    gui-rows: 3
+    items:
+      blue_candle:
+        material: BLUE_CANDLE
+        bedrock-texture: 'textures/blocks/candles/blue_candle'
+        displayname: '&9&lDecoration'
+        section: decorative
+        slot: 12
+      rose_bush:
+        material: ROSE_BUSH
+        bedrock-texture: 'textures/blocks/double_plant_sunflower_front'
+        displayname: <#FF4FCB><bold>Dyes
+        section: dyes
+        slot: 16

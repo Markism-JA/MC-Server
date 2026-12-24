@@ -1,0 +1,216 @@
+pages:
+  page1:
+    items:
+      white_dye:
+        material: WHITE_DYE
+        bedrock-texture: 'textures/items/dye_powder_white_new'
+        buy: 6.52
+        sell: 1.64
+        stack-size: 4
+      light_gray_dye:
+        material: LIGHT_GRAY_DYE
+        bedrock-texture: 'textures/items/dye_powder_silver'
+        buy: 4.2
+        sell: 1.08
+        stack-size: 4
+      gray_dye:
+        material: GRAY_DYE
+        bedrock-texture: 'textures/items/dye_powder_gray'
+        buy: 14.48
+        sell: 3.64
+        stack-size: 4
+      black_dye:
+        material: BLACK_DYE
+        bedrock-texture: 'textures/items/dye_powder_black_new'
+        buy: 21
+        sell: 5.28
+        stack-size: 4
+      brown_dye:
+        material: BROWN_DYE
+        bedrock-texture: 'textures/items/dye_powder_brown_new'
+        buy: 25.2
+        sell: 6.32
+        stack-size: 4
+      red_dye:
+        material: RED_DYE
+        bedrock-texture: 'textures/items/dye_powder_red'
+        buy: 4.2
+        sell: 1.08
+        stack-size: 4
+      orange_dye:
+        material: ORANGE_DYE
+        bedrock-texture: 'textures/items/dye_powder_orange'
+        buy: 4.2
+        sell: 1.08
+        stack-size: 4
+      yellow_dye:
+        material: YELLOW_DYE
+        bedrock-texture: 'textures/items/dye_powder_yellow'
+        buy: 2.8
+        sell: 0.72
+        stack-size: 4
+      lime_dye:
+        material: LIME_DYE
+        bedrock-texture: 'textures/items/dye_powder_lime'
+        buy: 25.2
+        sell: 4.32
+        stack-size: 4
+      green_dye:
+        material: GREEN_DYE
+        bedrock-texture: 'textures/items/dye_powder_green'
+        buy: 0.44
+        sell: 0.12
+        stack-size: 4
+      cyan_dye:
+        material: CYAN_DYE
+        bedrock-texture: 'textures/items/dye_powder_cyan'
+        buy: 2.44
+        sell: 0.64
+        stack-size: 4
+      light_blue_dye:
+        material: LIGHT_BLUE_DYE
+        bedrock-texture: 'textures/items/dye_powder_light_blue'
+        buy: 4.2
+        sell: 1.08
+        stack-size: 4
+      blue_dye:
+        material: BLUE_DYE
+        bedrock-texture: 'textures/items/dye_powder_blue_new'
+        buy: 4.2
+        sell: 1.08
+        stack-size: 4
+      purple_dye:
+        material: PURPLE_DYE
+        bedrock-texture: 'textures/items/dye_powder_purple'
+        buy: 4.44
+        sell: 1.12
+        stack-size: 4
+      magenta_dye:
+        material: MAGENTA_DYE
+        bedrock-texture: 'textures/items/dye_powder_magenta'
+        buy: 4.2
+        sell: 1.08
+        stack-size: 4
+      pink_dye:
+        material: PINK_DYE
+        bedrock-texture: 'textures/items/dye_powder_pink'
+        buy: 4.2
+        sell: 1.08
+        stack-size: 4
+      ink_sac:
+        material: INK_SAC
+        bedrock-texture: 'textures/items/dye_powder_black'
+        buy: 5
+        sell: 1.25
+      glow_ink_sac:
+        material: GLOW_INK_SAC
+        bedrock-texture: 'textures/items/dye_powder_glow'
+        buy: 5.5
+        sell: 1.38
+      poppy:
+        material: POPPY
+        bedrock-texture: 'textures/blocks/flower_rose'
+        buy: 1
+        sell: 0.25
+      dandelion:
+        material: DANDELION
+        bedrock-texture: 'textures/blocks/flower_dandelion'
+        buy: 1
+        sell: 0.25
+      allium:
+        material: ALLIUM
+        bedrock-texture: 'textures/blocks/flower_allium'
+        buy: 1
+        sell: 0.25
+      azure_bluet:
+        material: AZURE_BLUET
+        bedrock-texture: 'textures/blocks/flower_houstonia'
+        buy: 1
+        sell: 0.25
+      cornflower:
+        material: CORNFLOWER
+        bedrock-texture: 'textures/blocks/flower_cornflower'
+        buy: 1
+        sell: 0.25
+      blue_orchid:
+        material: BLUE_ORCHID
+        bedrock-texture: 'textures/blocks/flower_blue_orchid'
+        buy: 1
+        sell: 0.25
+      lily_of_the_valley:
+        material: LILY_OF_THE_VALLEY
+        bedrock-texture: 'textures/blocks/flower_lily_of_the_valley'
+        buy: 1
+        sell: 0.25
+      oxeye_daisy:
+        material: OXEYE_DAISY
+        bedrock-texture: 'textures/blocks/flower_oxeye_daisy'
+        buy: 1
+        sell: 0.25
+      orange_tulip:
+        material: ORANGE_TULIP
+        bedrock-texture: 'textures/blocks/flower_tulip_orange'
+        buy: 1
+        sell: 0.25
+      pink_tulip:
+        material: PINK_TULIP
+        bedrock-texture: 'textures/blocks/flower_tulip_pink'
+        buy: 1
+        sell: 0.25
+  page2:
+    items:
+      red_tulip:
+        material: RED_TULIP
+        bedrock-texture: 'textures/blocks/flower_tulip_red'
+        buy: 1
+        sell: 0.25
+      white_tulip:
+        material: WHITE_TULIP
+        bedrock-texture: 'textures/blocks/flower_tulip_white'
+        buy: 1
+        sell: 0.25
+      sunflower:
+        material: SUNFLOWER
+        bedrock-texture: 'textures/blocks/double_plant_sunflower_front'
+        buy: 1
+        sell: 0.25
+      lilac:
+        material: LILAC
+        bedrock-texture: 'textures/blocks/double_plant_sunflower_back'
+        buy: 1
+        sell: 0.25
+      rose_bush:
+        material: ROSE_BUSH
+        bedrock-texture: 'textures/blocks/double_plant_sunflower_front'
+        buy: 1
+        sell: 0.25
+      peony:
+        material: PEONY
+        bedrock-texture: 'textures/blocks/double_plant_sunflower_front'
+        buy: 1
+        sell: 0.25
+      wither_rose:
+        material: WITHER_ROSE
+        bedrock-texture: 'textures/blocks/flower_wither_rose'
+        buy: 2
+        sell: 0.5
+      torchflower:
+        material: TORCHFLOWER
+        bedrock-texture: 'textures/blocks/torchflower'
+        buy: 20.75
+        sell: 5.19
+      pitcher_plant:
+        material: PITCHER_PLANT
+        bedrock-texture: 'textures/blocks/pitcher_crop_bottom_stage_4'
+        buy: 20.75
+        sell: 5.19
+      lily_pad:
+        material: LILY_PAD
+        bedrock-texture: 'textures/blocks/waterlily'
+        buy: 1
+        sell: 0.25
+      pink_petals:
+        material: PINK_PETALS
+        bedrock-texture: 'textures/blocks/pink_petals'
+        buy: 1
+        sell: 0.25

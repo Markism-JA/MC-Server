@@ -1,0 +1,1757 @@
+pages:
+  page1:
+    items:
+      bamboo_mosaic_slab:
+        material: BAMBOO_MOSAIC_SLAB
+        bedrock-texture: 'textures/blocks/bamboo_mosaic'
+        buy: 0.29
+        sell: 0.08
+      bamboo_mosaic_stairs:
+        material: BAMBOO_MOSAIC_STAIRS
+        bedrock-texture: 'textures/blocks/bamboo_mosaic'
+        buy: 0.79
+        sell: 0.2
+      chiseled_copper:
+        material: CHISELED_COPPER
+        bedrock-texture: 'textures/blocks/chiseled_copper'
+        buy: 2.2
+        sell: 0.55
+      exposed_chiseled_copper:
+        material: EXPOSED_CHISELED_COPPER
+        bedrock-texture: 'textures/blocks/exposed_chiseled_copper'
+        buy: 2.32
+        sell: 0.58
+      oxidized_chiseled_copper:
+        material: OXIDIZED_CHISELED_COPPER
+        bedrock-texture: 'textures/blocks/oxidized_chiseled_copper'
+        buy: 2.52
+        sell: 0.63
+      oxidized_copper:
+        material: OXIDIZED_COPPER
+        bedrock-texture: 'textures/blocks/oxidized_copper'
+        buy: 9.8
+        sell: 2.45
+      waxed_cut_copper_slab:
+        material: WAXED_CUT_COPPER_SLAB
+        bedrock-texture: 'textures/blocks/cut_copper'
+        buy: 1.52
+        sell: 0.38
+      waxed_cut_copper_stairs:
+        material: WAXED_CUT_COPPER_STAIRS
+        bedrock-texture: 'textures/blocks/cut_copper'
+        buy: 3
+        sell: 0.75
+      waxed_exposed_copper:
+        material: WAXED_EXPOSED_COPPER
+        bedrock-texture: 'textures/blocks/exposed_copper'
+        buy: 12.2
+        sell: 3.05
+      waxed_exposed_cut_copper:
+        material: WAXED_EXPOSED_CUT_COPPER
+        bedrock-texture: 'textures/blocks/exposed_cut_copper'
+        buy: 3.12
+        sell: 0.78
+      waxed_exposed_cut_copper_slab:
+        material: WAXED_EXPOSED_CUT_COPPER_SLAB
+        bedrock-texture: 'textures/blocks/exposed_cut_copper'
+        buy: 1.56
+        sell: 0.39
+      waxed_exposed_cut_copper_stairs:
+        material: WAXED_EXPOSED_CUT_COPPER_STAIRS
+        bedrock-texture: 'textures/blocks/exposed_cut_copper'
+        buy: 3.12
+        sell: 0.78
+      waxed_oxidized_copper:
+        material: WAXED_OXIDIZED_COPPER
+        bedrock-texture: 'textures/blocks/oxidized_copper'
+        buy: 13
+        sell: 3.25
+      waxed_oxidized_cut_copper:
+        material: WAXED_OXIDIZED_CUT_COPPER
+        bedrock-texture: 'textures/blocks/oxidized_cut_copper'
+        buy: 3.32
+        sell: 0.83
+      waxed_oxidized_cut_copper_slab:
+        material: WAXED_OXIDIZED_CUT_COPPER_SLAB
+        bedrock-texture: 'textures/blocks/oxidized_cut_copper'
+        buy: 1.68
+        sell: 0.42
+      waxed_oxidized_cut_copper_stairs:
+        material: WAXED_OXIDIZED_CUT_COPPER_STAIRS
+        bedrock-texture: 'textures/blocks/oxidized_cut_copper'
+        buy: 3.32
+        sell: 0.83
+      waxed_weathered_copper:
+        material: WAXED_WEATHERED_COPPER
+        bedrock-texture: 'textures/blocks/weathered_copper'
+        buy: 12.6
+        sell: 3.15
+      waxed_weathered_cut_copper:
+        material: WAXED_WEATHERED_CUT_COPPER
+        bedrock-texture: 'textures/blocks/weathered_cut_copper'
+        buy: 3.2
+        sell: 0.8
+      waxed_weathered_cut_copper_slab:
+        material: WAXED_WEATHERED_CUT_COPPER_SLAB
+        bedrock-texture: 'textures/blocks/weathered_cut_copper'
+        buy: 1.6
+        sell: 0.4
+      waxed_weathered_cut_copper_stairs:
+        material: WAXED_WEATHERED_CUT_COPPER_STAIRS
+        bedrock-texture: 'textures/blocks/weathered_cut_copper'
+        buy: 3.2
+        sell: 0.8
+      weathered_chiseled_copper:
+        material: WEATHERED_CHISELED_COPPER
+        bedrock-texture: 'textures/blocks/weathered_chiseled_copper'
+        buy: 2.4
+        sell: 0.6
+      mud_brick_wall:
+        material: MUD_BRICK_WALL
+        bedrock-texture: 'textures/blocks/mud_bricks'
+        buy: 1.92
+        sell: 0.48
+      terracotta:
+        material: TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay'
+        buy: 2.6
+        sell: 0.65
+      copper_bulb:
+        material: COPPER_BULB
+        bedrock-texture: 'textures/blocks/copper_bulb'
+        buy: 5.6
+        sell: 1.4
+      exposed_copper_bulb:
+        material: EXPOSED_COPPER_BULB
+        bedrock-texture: 'textures/blocks/exposed_copper_bulb'
+        buy: 5.84
+        sell: 1.46
+      oxidized_copper_bulb:
+        material: OXIDIZED_COPPER_BULB
+        bedrock-texture: 'textures/blocks/oxidized_copper_bulb'
+        buy: 6.4
+        sell: 1.6
+      weathered_copper_bulb:
+        material: WEATHERED_COPPER_BULB
+        bedrock-texture: 'textures/blocks/weathered_copper_bulb'
+        buy: 6.08
+        sell: 1.52
+      acacia_hanging_sign:
+        material: ACACIA_HANGING_SIGN
+        bedrock-texture: 'textures/items/acacia_hanging_sign'
+        buy: 3.62
+        sell: 0.91
+      acacia_sign:
+        material: ACACIA_SIGN
+        bedrock-texture: 'textures/items/sign_acacia'
+        buy: 2.52
+        sell: 0.63
+      bamboo_hanging_sign:
+        material: BAMBOO_HANGING_SIGN
+        bedrock-texture: 'textures/items/bamboo_hanging_sign'
+        buy: 2.98
+        sell: 0.75
+      bamboo_sign:
+        material: BAMBOO_SIGN
+        bedrock-texture: 'textures/items/bamboo_sign'
+        buy: 1.25
+        sell: 0.32
+      birch_hanging_sign:
+        material: BIRCH_HANGING_SIGN
+        bedrock-texture: 'textures/items/birch_hanging_sign'
+        buy: 3.62
+        sell: 0.91
+      birch_sign:
+        material: BIRCH_SIGN
+        bedrock-texture: 'textures/items/sign_birch'
+        buy: 2.52
+        sell: 0.63
+      cherry_hanging_sign:
+        material: CHERRY_HANGING_SIGN
+        bedrock-texture: 'textures/items/cherry_hanging_sign'
+        buy: 3.29
+        sell: 0.83
+      cherry_sign:
+        material: CHERRY_SIGN
+        bedrock-texture: 'textures/items/cherry_sign'
+        buy: 1.86
+        sell: 0.47
+      crimson_hanging_sign:
+        material: CRIMSON_HANGING_SIGN
+        bedrock-texture: 'textures/items/crimson_hanging_sign'
+        buy: 3.29
+        sell: 0.83
+      crimson_sign:
+        material: CRIMSON_SIGN
+        bedrock-texture: 'textures/items/sign_crimson'
+        buy: 1.86
+        sell: 0.47
+      dark_oak_hanging_sign:
+        material: DARK_OAK_HANGING_SIGN
+        bedrock-texture: 'textures/items/dark_oak_hanging_sign'
+        buy: 3.62
+        sell: 0.91
+      dark_oak_sign:
+        material: DARK_OAK_SIGN
+        bedrock-texture: 'textures/items/sign_darkoak'
+        buy: 2.52
+        sell: 0.63
+      jungle_hanging_sign:
+        material: JUNGLE_HANGING_SIGN
+        bedrock-texture: 'textures/items/jungle_hanging_sign'
+        buy: 3.62
+        sell: 0.91
+      jungle_sign:
+        material: JUNGLE_SIGN
+        bedrock-texture: 'textures/items/sign_jungle'
+        buy: 2.52
+        sell: 0.63
+      mangrove_hanging_sign:
+        material: MANGROVE_HANGING_SIGN
+        bedrock-texture: 'textures/items/mangrove_hanging_sign'
+        buy: 3.29
+        sell: 0.83
+      mangrove_sign:
+        material: MANGROVE_SIGN
+        bedrock-texture: 'textures/items/mangrove_sign'
+        buy: 1.86
+        sell: 0.47
+      oak_hanging_sign:
+        material: OAK_HANGING_SIGN
+        bedrock-texture: 'textures/items/oak_hanging_sign'
+        buy: 3.62
+        sell: 0.91
+      oak_sign:
+        material: OAK_SIGN
+        bedrock-texture: 'textures/items/sign'
+        buy: 2.52
+        sell: 0.63
+  page2:
+    items:
+      spruce_hanging_sign:
+        material: SPRUCE_HANGING_SIGN
+        bedrock-texture: 'textures/items/spruce_hanging_sign'
+        buy: 3.62
+        sell: 0.91
+      spruce_sign:
+        material: SPRUCE_SIGN
+        bedrock-texture: 'textures/items/sign_spruce'
+        buy: 2.52
+        sell: 0.63
+      warped_hanging_sign:
+        material: WARPED_HANGING_SIGN
+        bedrock-texture: 'textures/items/warped_hanging_sign'
+        buy: 3.29
+        sell: 0.83
+      warped_sign:
+        material: WARPED_SIGN
+        bedrock-texture: 'textures/items/sign_warped'
+        buy: 1.86
+        sell: 0.47
+      pufferfish_bucket:
+        material: PUFFERFISH_BUCKET
+        bedrock-texture: 'textures/items/bucket_pufferfish'
+        buy: 25.77
+        sell: 6.45
+      red_bed:
+        material: RED_BED
+        bedrock-texture: 'textures/items/bed_red'
+        buy: 28
+        sell: 7
+      snowball:
+        material: SNOWBALL
+        bedrock-texture: 'textures/items/snowball'
+        buy: 0.2
+        sell: 0.05
+      iron_door:
+        material: IRON_DOOR
+        bedrock-texture: 'textures/items/door_iron'
+        buy: 5.79
+        sell: 1.45
+      lightning_rod:
+        material: LIGHTNING_ROD
+        bedrock-texture: 'textures/blocks/lightning_rod'
+        buy: 2.9
+        sell: 0.73
+      cherry_button:
+        material: CHERRY_BUTTON
+        bedrock-texture: 'textures/blocks/cherry_planks'
+        buy: 0.83
+        sell: 0.21
+      oak_button:
+        material: OAK_BUTTON
+        bedrock-texture: 'textures/blocks/planks_oak'
+        buy: 1.16
+        sell: 0.29
+      stone_button:
+        material: STONE_BUTTON
+        bedrock-texture: 'textures/blocks/stone'
+        buy: 0.75
+        sell: 0.19
+      cherry_pressure_plate:
+        material: CHERRY_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/cherry_planks'
+        buy: 1.66
+        sell: 0.42
+      oak_pressure_plate:
+        material: OAK_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/planks_oak'
+        buy: 2.32
+        sell: 0.58
+      stone_pressure_plate:
+        material: STONE_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/stone'
+        buy: 1.5
+        sell: 0.38
+      light_weighted_pressure_plate:
+        material: LIGHT_WEIGHTED_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/gold_block'
+        buy: 17.37
+        sell: 4.35
+      heavy_weighted_pressure_plate:
+        material: HEAVY_WEIGHTED_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/iron_block'
+        buy: 11.58
+        sell: 2.9
+      cherry_trapdoor:
+        material: CHERRY_TRAPDOOR
+        bedrock-texture: 'textures/blocks/cherry_trapdoor'
+        buy: 2.49
+        sell: 0.63
+      oak_trapdoor:
+        material: OAK_TRAPDOOR
+        bedrock-texture: 'textures/blocks/trapdoor'
+        buy: 3.48
+        sell: 0.87
+      iron_trapdoor:
+        material: IRON_TRAPDOOR
+        bedrock-texture: 'textures/blocks/iron_trapdoor'
+        buy: 23.16
+        sell: 5.79
+      blast_furnace:
+        material: BLAST_FURNACE
+        bedrock-texture: 'textures/blocks/blast_furnace_front_off'
+        buy: 37.3
+        sell: 9.33
+      cartography_table:
+        material: CARTOGRAPHY_TABLE
+        bedrock-texture: 'textures/blocks/cartography_table_side1'
+        buy: 4.86
+        sell: 1.22
+      composter:
+        material: COMPOSTER
+        bedrock-texture: 'textures/blocks/composter_side'
+        buy: 4.26
+        sell: 1.07
+      fletching_table:
+        material: FLETCHING_TABLE
+        bedrock-texture: 'textures/blocks/fletcher_table_side1'
+        buy: 8.84
+        sell: 2.21
+      grindstone:
+        material: GRINDSTONE
+        bedrock-texture: 'textures/blocks/grindstone_side'
+        buy: 3.93
+        sell: 0.99
+      lectern:
+        material: LECTERN
+        bedrock-texture: 'textures/blocks/lectern_sides'
+        buy: 127.51
+        sell: 31.88
+      loom:
+        material: LOOM
+        bedrock-texture: 'textures/blocks/loom_side'
+        buy: 17.02
+        sell: 4.26
+      smithing_table:
+        material: SMITHING_TABLE
+        bedrock-texture: 'textures/blocks/smithing_table_front'
+        buy: 16.21
+        sell: 4.06
+      smoker:
+        material: SMOKER
+        bedrock-texture: 'textures/blocks/smoker_front_off'
+        buy: 18.6
+        sell: 4.65
+      stonecutter:
+        material: STONECUTTER
+        bedrock-texture: 'textures/blocks/stonecutter2_side'
+        buy: 8.04
+        sell: 2.01
+      acacia_button:
+        material: ACACIA_BUTTON
+        bedrock-texture: 'textures/blocks/planks_acacia'
+        buy: 1.16
+        sell: 0.29
+      acacia_door:
+        material: ACACIA_DOOR
+        bedrock-texture: 'textures/items/door_acacia'
+        buy: 2.32
+        sell: 0.58
+      acacia_pressure_plate:
+        material: ACACIA_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/planks_acacia'
+        buy: 2.32
+        sell: 0.58
+      acacia_trapdoor:
+        material: ACACIA_TRAPDOOR
+        bedrock-texture: 'textures/blocks/acacia_trapdoor'
+        buy: 3.48
+        sell: 0.87
+      andesite_wall:
+        material: ANDESITE_WALL
+        bedrock-texture: 'textures/blocks/stone_andesite'
+        buy: 0.75
+        sell: 0.19
+      armor_stand:
+        material: ARMOR_STAND
+        bedrock-texture: 'textures/items/armor_stand'
+        buy: 4.05
+        sell: 1.02
+      bamboo_button:
+        material: BAMBOO_BUTTON
+        bedrock-texture: 'textures/blocks/bamboo_planks'
+        buy: 0.53
+        sell: 0.14
+      bamboo_door:
+        material: BAMBOO_DOOR
+        bedrock-texture: 'textures/items/bamboo_door'
+        buy: 1.05
+        sell: 0.27
+      bamboo_pressure_plate:
+        material: BAMBOO_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/bamboo_planks'
+        buy: 1.05
+        sell: 0.27
+      bamboo_trapdoor:
+        material: BAMBOO_TRAPDOOR
+        bedrock-texture: 'textures/blocks/bamboo_trapdoor'
+        buy: 1.57
+        sell: 0.4
+      birch_button:
+        material: BIRCH_BUTTON
+        bedrock-texture: 'textures/blocks/planks_birch'
+        buy: 1.16
+        sell: 0.29
+      birch_door:
+        material: BIRCH_DOOR
+        bedrock-texture: 'textures/items/door_birch'
+        buy: 2.32
+        sell: 0.58
+      birch_pressure_plate:
+        material: BIRCH_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/planks_birch'
+        buy: 2.32
+        sell: 0.58
+      birch_trapdoor:
+        material: BIRCH_TRAPDOOR
+        bedrock-texture: 'textures/blocks/birch_trapdoor'
+        buy: 3.48
+        sell: 0.87
+      black_banner:
+        material: BLACK_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_black'
+        buy: 50
+        sell: 12.5
+  page3:
+    items:
+      black_bed:
+        material: BLACK_BED
+        bedrock-texture: 'textures/items/bed_black'
+        buy: 28
+        sell: 7
+      black_carpet:
+        material: BLACK_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_black'
+        buy: 5.6
+        sell: 1.4
+      blackstone_wall:
+        material: BLACKSTONE_WALL
+        bedrock-texture: 'textures/blocks/blackstone'
+        buy: 0.79
+        sell: 0.2
+      blue_banner:
+        material: BLUE_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_blue'
+        buy: 50
+        sell: 12.5
+      blue_bed:
+        material: BLUE_BED
+        bedrock-texture: 'textures/items/bed_blue'
+        buy: 28
+        sell: 7
+      blue_carpet:
+        material: BLUE_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_blue'
+        buy: 5.6
+        sell: 1.4
+      bone_block:
+        material: BONE_BLOCK
+        bedrock-texture: 'textures/blocks/bone_block_side'
+        buy: 19.85
+        sell: 4.97
+      book:
+        material: BOOK
+        bedrock-texture: 'textures/items/book_normal'
+        buy: 13
+        sell: 3.25
+      bowl:
+        material: BOWL
+        bedrock-texture: 'textures/items/bowl'
+        buy: 0.87
+        sell: 0.22
+      brick:
+        material: BRICK
+        bedrock-texture: 'textures/items/brick'
+        buy: 1.6
+        sell: 0.4
+      brick_wall:
+        material: BRICK_WALL
+        bedrock-texture: 'textures/blocks/brick'
+        buy: 7
+        sell: 1.75
+      brown_banner:
+        material: BROWN_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_brown'
+        buy: 50
+        sell: 12.5
+      brown_bed:
+        material: BROWN_BED
+        bedrock-texture: 'textures/items/bed_brown'
+        buy: 28
+        sell: 7
+      brown_carpet:
+        material: BROWN_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_brown'
+        buy: 5.6
+        sell: 1.4
+      brown_mushroom_block:
+        material: BROWN_MUSHROOM_BLOCK
+        bedrock-texture: 'textures/blocks/mushroom_block_inside'
+        buy: 0.06
+        sell: 0.02
+      carved_pumpkin:
+        material: CARVED_PUMPKIN
+        bedrock-texture: 'textures/blocks/pumpkin_face_off'
+        buy: 3
+        sell: 0.75
+      charcoal:
+        material: CHARCOAL
+        bedrock-texture: 'textures/items/charcoal'
+        buy: 3.4
+        sell: 0.85
+      chest_minecart:
+        material: CHEST_MINECART
+        bedrock-texture: 'textures/items/minecart_chest'
+        buy: 40.12
+        sell: 10.03
+      clay_ball:
+        material: CLAY_BALL
+        bedrock-texture: 'textures/items/clay_ball'
+        buy: 1.4
+        sell: 0.35
+      cobbled_deepslate_wall:
+        material: COBBLED_DEEPSLATE_WALL
+        bedrock-texture: 'textures/blocks/deepslate/cobbled_deepslate'
+        buy: 0.72
+        sell: 0.18
+      cobblestone_wall:
+        material: COBBLESTONE_WALL
+        bedrock-texture: 'textures/blocks/cobblestone'
+        buy: 0.72
+        sell: 0.18
+      conduit:
+        material: CONDUIT
+        bedrock-texture: 'textures/blocks/conduit_base'
+        buy: 2090.82
+        sell: 522.71
+      copper_door:
+        material: COPPER_DOOR
+        bedrock-texture: 'textures/items/copper_door'
+        buy: 2
+        sell: 0.5
+      copper_grate:
+        material: COPPER_GRATE
+        bedrock-texture: 'textures/blocks/copper_grate'
+        buy: 2.2
+        sell: 0.55
+      copper_trapdoor:
+        material: COPPER_TRAPDOOR
+        bedrock-texture: 'textures/blocks/copper_trapdoor'
+        buy: 3
+        sell: 0.75
+      crafting_table:
+        material: CRAFTING_TABLE
+        bedrock-texture: 'textures/blocks/crafting_table_front'
+        buy: 4.64
+        sell: 1.16
+      crimson_button:
+        material: CRIMSON_BUTTON
+        bedrock-texture: 'textures/blocks/huge_fungus/crimson_planks'
+        buy: 0.83
+        sell: 0.21
+      crimson_door:
+        material: CRIMSON_DOOR
+        bedrock-texture: 'textures/items/crimson_door'
+        buy: 1.66
+        sell: 0.42
+      crimson_pressure_plate:
+        material: CRIMSON_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/huge_fungus/crimson_planks'
+        buy: 1.66
+        sell: 0.42
+      crimson_roots:
+        material: CRIMSON_ROOTS
+        bedrock-texture: 'textures/blocks/crimson_roots_pot'
+        buy: 5
+        sell: 1.25
+      crimson_trapdoor:
+        material: CRIMSON_TRAPDOOR
+        bedrock-texture: 'textures/blocks/huge_fungus/crimson_trapdoor'
+        buy: 2.49
+        sell: 0.63
+      cut_copper_slab:
+        material: CUT_COPPER_SLAB
+        bedrock-texture: 'textures/blocks/cut_copper'
+        buy: 1.12
+        sell: 0.28
+      cut_copper_stairs:
+        material: CUT_COPPER_STAIRS
+        bedrock-texture: 'textures/blocks/cut_copper'
+        buy: 2.2
+        sell: 0.55
+      cut_red_sandstone:
+        material: CUT_RED_SANDSTONE
+        bedrock-texture: 'textures/blocks/red_sandstone_smooth'
+        buy: 3
+        sell: 0.75
+      cut_red_sandstone_slab:
+        material: CUT_RED_SANDSTONE_SLAB
+        bedrock-texture: 'textures/blocks/red_sandstone_smooth'
+        buy: 1.4
+        sell: 0.35
+      cut_sandstone:
+        material: CUT_SANDSTONE
+        bedrock-texture: 'textures/blocks/sandstone_smooth'
+        buy: 1.8
+        sell: 0.45
+      cut_sandstone_slab:
+        material: CUT_SANDSTONE_SLAB
+        bedrock-texture: 'textures/blocks/sandstone_smooth'
+        buy: 0.84
+        sell: 0.21
+      cyan_banner:
+        material: CYAN_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_cyan'
+        buy: 50
+        sell: 12.5
+      cyan_bed:
+        material: CYAN_BED
+        bedrock-texture: 'textures/items/bed_cyan'
+        buy: 28
+        sell: 7
+      cyan_carpet:
+        material: CYAN_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_cyan'
+        buy: 5.6
+        sell: 1.4
+      dark_oak_button:
+        material: DARK_OAK_BUTTON
+        bedrock-texture: 'textures/blocks/planks_big_oak'
+        buy: 1.16
+        sell: 0.29
+      dark_oak_door:
+        material: DARK_OAK_DOOR
+        bedrock-texture: 'textures/items/door_dark_oak'
+        buy: 2.32
+        sell: 0.58
+      dark_oak_pressure_plate:
+        material: DARK_OAK_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/planks_big_oak'
+        buy: 2.32
+        sell: 0.58
+      dark_oak_trapdoor:
+        material: DARK_OAK_TRAPDOOR
+        bedrock-texture: 'textures/blocks/dark_oak_trapdoor'
+        buy: 3.48
+        sell: 0.87
+      dead_bush:
+        material: DEAD_BUSH
+        bedrock-texture: 'textures/blocks/deadbush'
+        buy: 0.6
+        sell: 0.15
+  page4:
+    items:
+      deepslate_brick_wall:
+        material: DEEPSLATE_BRICK_WALL
+        bedrock-texture: 'textures/blocks/deepslate/deepslate_bricks'
+        buy: 0.79
+        sell: 0.2
+      deepslate_coal_ore:
+        material: DEEPSLATE_COAL_ORE
+        bedrock-texture: 'textures/blocks/deepslate/deepslate_coal_ore'
+        buy: 20
+        sell: -1
+      deepslate_copper_ore:
+        material: DEEPSLATE_COPPER_ORE
+        bedrock-texture: 'textures/blocks/deepslate/deepslate_copper_ore'
+        buy: 15
+        sell: -1
+      deepslate_diamond_ore:
+        material: DEEPSLATE_DIAMOND_ORE
+        bedrock-texture: 'textures/blocks/deepslate/deepslate_diamond_ore'
+        buy: 200
+        sell: -1
+      deepslate_emerald_ore:
+        material: DEEPSLATE_EMERALD_ORE
+        bedrock-texture: 'textures/blocks/deepslate/deepslate_emerald_ore'
+        buy: 150
+        sell: -1
+      deepslate_gold_ore:
+        material: DEEPSLATE_GOLD_ORE
+        bedrock-texture: 'textures/blocks/deepslate/deepslate_gold_ore'
+        buy: 30
+        sell: -1
+      deepslate_iron_ore:
+        material: DEEPSLATE_IRON_ORE
+        bedrock-texture: 'textures/blocks/deepslate/deepslate_iron_ore'
+        buy: 20
+        sell: -1
+      deepslate_lapis_ore:
+        material: DEEPSLATE_LAPIS_ORE
+        bedrock-texture: 'textures/blocks/deepslate/deepslate_lapis_ore'
+        buy: 55
+        sell: -1
+      deepslate_redstone_ore:
+        material: DEEPSLATE_REDSTONE_ORE
+        bedrock-texture: 'textures/blocks/deepslate/deepslate_redstone_ore'
+        buy: 20
+        sell: -1
+      deepslate_tile_wall:
+        material: DEEPSLATE_TILE_WALL
+        bedrock-texture: 'textures/blocks/deepslate/deepslate_tiles'
+        buy: 0.83
+        sell: 0.21
+      diorite_wall:
+        material: DIORITE_WALL
+        bedrock-texture: 'textures/blocks/stone_diorite'
+        buy: 0.75
+        sell: 0.19
+      dragon_head:
+        material: DRAGON_HEAD
+        bedrock-texture: 'textures/items/dragons_breath'
+        buy: -1
+        sell: 1250
+      enchanted_golden_apple:
+        material: ENCHANTED_GOLDEN_APPLE
+        bedrock-texture: 'textures/items/apple_golden'
+        buy: -1
+        sell: 2500
+      enchanting_table:
+        material: ENCHANTING_TABLE
+        bedrock-texture: 'textures/blocks/enchanting_table_side'
+        buy: 278.9
+        sell: 69.73
+      end_stone_brick_wall:
+        material: END_STONE_BRICK_WALL
+        bedrock-texture: 'textures/blocks/end_bricks'
+        buy: 1.2
+        sell: 0.3
+      exposed_copper:
+        material: EXPOSED_COPPER
+        bedrock-texture: 'textures/blocks/exposed_copper'
+        buy: 9
+        sell: 2.25
+      exposed_copper_door:
+        material: EXPOSED_COPPER_DOOR
+        bedrock-texture: 'textures/items/exposed_copper_door'
+        buy: 2.08
+        sell: 0.52
+      exposed_copper_grate:
+        material: EXPOSED_COPPER_GRATE
+        bedrock-texture: 'textures/blocks/exposed_copper_grate'
+        buy: 2.32
+        sell: 0.58
+      exposed_copper_trapdoor:
+        material: EXPOSED_COPPER_TRAPDOOR
+        bedrock-texture: 'textures/blocks/exposed_copper_trapdoor'
+        buy: 3.12
+        sell: 0.78
+      exposed_cut_copper:
+        material: EXPOSED_CUT_COPPER
+        bedrock-texture: 'textures/blocks/exposed_cut_copper'
+        buy: 2.32
+        sell: 0.58
+      exposed_cut_copper_slab:
+        material: EXPOSED_CUT_COPPER_SLAB
+        bedrock-texture: 'textures/blocks/exposed_cut_copper'
+        buy: 1.16
+        sell: 0.29
+      exposed_cut_copper_stairs:
+        material: EXPOSED_CUT_COPPER_STAIRS
+        bedrock-texture: 'textures/blocks/exposed_cut_copper'
+        buy: 2.32
+        sell: 0.58
+      fern:
+        material: FERN
+        bedrock-texture: 'textures/blocks/fern'
+        buy: 6
+        sell: 1.5
+      fire_charge:
+        material: FIRE_CHARGE
+        bedrock-texture: 'textures/items/fireball'
+        buy: 8.19
+        sell: 2.05
+      firework_rocket:
+        material: FIREWORK_ROCKET
+        bedrock-texture: 'textures/items/fireworks'
+        buy: 5.47
+        sell: 1.37
+      firework_star:
+        material: FIREWORK_STAR
+        bedrock-texture: 'textures/items/fireworks_charge'
+        buy: 17.38
+        sell: 4.35
+      flint:
+        material: FLINT
+        bedrock-texture: 'textures/items/flint'
+        buy: 1.4
+        sell: 0.35
+      furnace:
+        material: FURNACE
+        bedrock-texture: 'textures/blocks/furnace_front_off'
+        buy: 5.72
+        sell: 1.43
+      furnace_minecart:
+        material: FURNACE_MINECART
+        bedrock-texture: 'textures/items/minecart_furnace'
+        buy: 36.39
+        sell: 9.1
+      glow_item_frame:
+        material: GLOW_ITEM_FRAME
+        bedrock-texture: 'textures/items/glow_item_frame'
+        buy: 22
+        sell: 5.5
+      gold_nugget:
+        material: GOLD_NUGGET
+        bedrock-texture: 'textures/items/gold_nugget'
+        buy: 0.83
+        sell: 0.21
+      granite_wall:
+        material: GRANITE_WALL
+        bedrock-texture: 'textures/blocks/stone_granite'
+        buy: 0.75
+        sell: 0.19
+      tall_grass:
+        material: TALL_GRASS
+        bedrock-texture: 'textures/blocks/double_plant_sunflower_front'
+        buy: 0.4
+        sell: 0.1
+      gray_banner:
+        material: GRAY_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_gray'
+        buy: 50
+        sell: 12.5
+      gray_bed:
+        material: GRAY_BED
+        bedrock-texture: 'textures/items/bed_gray'
+        buy: 28
+        sell: 7
+      gray_carpet:
+        material: GRAY_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_gray'
+        buy: 5.6
+        sell: 1.4
+      green_banner:
+        material: GREEN_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_green'
+        buy: 50
+        sell: 12.5
+      green_bed:
+        material: GREEN_BED
+        bedrock-texture: 'textures/items/bed_green'
+        buy: 28
+        sell: 7
+      green_carpet:
+        material: GREEN_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_green'
+        buy: 5.6
+        sell: 1.4
+      hanging_roots:
+        material: HANGING_ROOTS
+        bedrock-texture: 'textures/items/hanging_roots'
+        buy: 1
+        sell: 0.25
+      hopper_minecart:
+        material: HOPPER_MINECART
+        bedrock-texture: 'textures/items/minecart_hopper'
+        buy: 70.99
+        sell: 17.75
+      iron_nugget:
+        material: IRON_NUGGET
+        bedrock-texture: 'textures/items/iron_nugget'
+        buy: 0.59
+        sell: 0.15
+      item_frame:
+        material: ITEM_FRAME
+        bedrock-texture: 'textures/items/item_frame'
+        buy: 17
+        sell: 4.25
+      jungle_button:
+        material: JUNGLE_BUTTON
+        bedrock-texture: 'textures/blocks/planks_jungle'
+        buy: 1.16
+        sell: 0.29
+      jungle_door:
+        material: JUNGLE_DOOR
+        bedrock-texture: 'textures/items/door_jungle'
+        buy: 2.32
+        sell: 0.58
+  page5:
+    items:
+      jungle_pressure_plate:
+        material: JUNGLE_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/planks_jungle'
+        buy: 2.32
+        sell: 0.58
+      jungle_trapdoor:
+        material: JUNGLE_TRAPDOOR
+        bedrock-texture: 'textures/blocks/jungle_trapdoor'
+        buy: 3.48
+        sell: 0.87
+      ladder:
+        material: LADDER
+        bedrock-texture: 'textures/blocks/ladder'
+        buy: 1.42
+        sell: 0.36
+      large_amethyst_bud:
+        material: LARGE_AMETHYST_BUD
+        bedrock-texture: 'textures/blocks/large_amethyst_bud'
+        buy: 4
+        sell: 1
+      large_fern:
+        material: LARGE_FERN
+        bedrock-texture: 'textures/blocks/double_plant_sunflower_front'
+        buy: 7
+        sell: 1.75
+      light_blue_banner:
+        material: LIGHT_BLUE_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_light_blue'
+        buy: 50
+        sell: 12.5
+      light_blue_bed:
+        material: LIGHT_BLUE_BED
+        bedrock-texture: 'textures/items/bed_light_blue'
+        buy: 28
+        sell: 7
+      light_blue_carpet:
+        material: LIGHT_BLUE_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_light_blue'
+        buy: 5.6
+        sell: 1.4
+      light_gray_banner:
+        material: LIGHT_GRAY_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_silver'
+        buy: 50
+        sell: 12.5
+      light_gray_bed:
+        material: LIGHT_GRAY_BED
+        bedrock-texture: 'textures/items/bed_white'
+        buy: 28
+        sell: 7
+      light_gray_carpet:
+        material: LIGHT_GRAY_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_silver'
+        buy: 5.6
+        sell: 1.4
+      lime_banner:
+        material: LIME_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_lime'
+        buy: 50
+        sell: 12.5
+      lime_bed:
+        material: LIME_BED
+        bedrock-texture: 'textures/items/bed_lime'
+        buy: 28
+        sell: 7
+      lime_carpet:
+        material: LIME_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_lime'
+        buy: 5.6
+        sell: 1.4
+      magenta_banner:
+        material: MAGENTA_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_magenta'
+        buy: 50
+        sell: 12.5
+      magenta_bed:
+        material: MAGENTA_BED
+        bedrock-texture: 'textures/items/bed_magenta'
+        buy: 28
+        sell: 7
+      magenta_carpet:
+        material: MAGENTA_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_magenta'
+        buy: 5.6
+        sell: 1.4
+      medium_amethyst_bud:
+        material: MEDIUM_AMETHYST_BUD
+        bedrock-texture: 'textures/blocks/medium_amethyst_bud'
+        buy: 3
+        sell: 0.75
+      moss_carpet:
+        material: MOSS_CARPET
+        bedrock-texture: 'textures/blocks/moss_block'
+        buy: 0.7
+        sell: 0.18
+      mossy_cobblestone_wall:
+        material: MOSSY_COBBLESTONE_WALL
+        bedrock-texture: 'textures/blocks/cobblestone_mossy'
+        buy: 7.72
+        sell: 1.52
+      mossy_stone_brick_wall:
+        material: MOSSY_STONE_BRICK_WALL
+        bedrock-texture: 'textures/blocks/stonebrick_mossy'
+        buy: 7.75
+        sell: 1.54
+      mushroom_stem:
+        material: MUSHROOM_STEM
+        bedrock-texture: 'textures/blocks/mushroom_block_skin_stem'
+        buy: 0.4
+        sell: 0.1
+      nether_brick:
+        material: NETHER_BRICK
+        bedrock-texture: 'textures/items/netherbrick'
+        buy: 0.21
+        sell: 0.06
+      nether_brick_fence:
+        material: NETHER_BRICK_FENCE
+        bedrock-texture: 'textures/blocks/nether_brick'
+        buy: 0.7
+        sell: 0.18
+      nether_brick_wall:
+        material: NETHER_BRICK_WALL
+        bedrock-texture: 'textures/blocks/nether_brick'
+        buy: 0.93
+        sell: 0.24
+      nether_gold_ore:
+        material: NETHER_GOLD_ORE
+        bedrock-texture: 'textures/blocks/nether_gold_ore'
+        buy: 25
+        sell: -1
+      nether_sprouts:
+        material: NETHER_SPROUTS
+        bedrock-texture: 'textures/items/nether_sprouts'
+        buy: 5
+        sell: 1.25
+      nether_wart_block:
+        material: NETHER_WART_BLOCK
+        bedrock-texture: 'textures/blocks/nether_wart_block'
+        buy: 28.35
+        sell: 7.09
+      netherite_scrap:
+        material: NETHERITE_SCRAP
+        bedrock-texture: 'textures/items/netherite_scrap'
+        buy: 555.45
+        sell: 138.87
+      oak_door:
+        material: OAK_DOOR
+        bedrock-texture: 'textures/items/door_wood'
+        buy: 2.32
+        sell: 0.58
+      ominous_trial_key:
+        material: OMINOUS_TRIAL_KEY
+        bedrock-texture: 'textures/items/ominous_trial_key'
+        buy: 15000
+        sell: 3750
+      orange_banner:
+        material: ORANGE_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_orange'
+        buy: 50
+        sell: 12.5
+      orange_bed:
+        material: ORANGE_BED
+        bedrock-texture: 'textures/items/bed_orange'
+        buy: 28
+        sell: 7
+      orange_carpet:
+        material: ORANGE_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_orange'
+        buy: 5.6
+        sell: 1.4
+      oxidized_copper_door:
+        material: OXIDIZED_COPPER_DOOR
+        bedrock-texture: 'textures/items/oxidized_copper_door'
+        buy: 2.32
+        sell: 0.58
+      oxidized_copper_grate:
+        material: OXIDIZED_COPPER_GRATE
+        bedrock-texture: 'textures/blocks/oxidized_copper_grate'
+        buy: 2.52
+        sell: 0.63
+      oxidized_copper_trapdoor:
+        material: OXIDIZED_COPPER_TRAPDOOR
+        bedrock-texture: 'textures/blocks/oxidized_copper_trapdoor'
+        buy: 3.44
+        sell: 0.86
+      oxidized_cut_copper:
+        material: OXIDIZED_CUT_COPPER
+        bedrock-texture: 'textures/blocks/oxidized_cut_copper'
+        buy: 2.52
+        sell: 0.63
+      oxidized_cut_copper_slab:
+        material: OXIDIZED_CUT_COPPER_SLAB
+        bedrock-texture: 'textures/blocks/oxidized_cut_copper'
+        buy: 1.28
+        sell: 0.32
+      oxidized_cut_copper_stairs:
+        material: OXIDIZED_CUT_COPPER_STAIRS
+        bedrock-texture: 'textures/blocks/oxidized_cut_copper'
+        buy: 2.52
+        sell: 0.63
+      painting:
+        material: PAINTING
+        bedrock-texture: 'textures/items/painting'
+        buy: 13
+        sell: 3.25
+      paper:
+        material: PAPER
+        bedrock-texture: 'textures/items/paper'
+        buy: 0.88
+        sell: 0.22
+      piglin_head:
+        material: PIGLIN_HEAD
+        bedrock-texture: 'textures/items/gold_ingot'
+        buy: 600
+        sell: 150
+      pink_banner:
+        material: PINK_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_pink'
+        buy: 50
+        sell: 12.5
+      pink_bed:
+        material: PINK_BED
+        bedrock-texture: 'textures/items/bed_pink'
+        buy: 28
+        sell: 7
+  page6:
+    items:
+      pink_carpet:
+        material: PINK_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_pink'
+        buy: 5.6
+        sell: 1.4
+      poisonous_potato:
+        material: POISONOUS_POTATO
+        bedrock-texture: 'textures/items/potato_poisonous'
+        buy: -1
+        sell: 15
+      polished_blackstone_brick_wall:
+        material: POLISHED_BLACKSTONE_BRICK_WALL
+        bedrock-texture: 'textures/blocks/polished_blackstone_bricks'
+        buy: 0.79
+        sell: 0.2
+      polished_blackstone_button:
+        material: POLISHED_BLACKSTONE_BUTTON
+        bedrock-texture: 'textures/blocks/polished_blackstone'
+        buy: 0.83
+        sell: 0.21
+      polished_blackstone_pressure_plate:
+        material: POLISHED_BLACKSTONE_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/polished_blackstone'
+        buy: 1.66
+        sell: 0.42
+      polished_blackstone_wall:
+        material: POLISHED_BLACKSTONE_WALL
+        bedrock-texture: 'textures/blocks/polished_blackstone'
+        buy: 0.79
+        sell: 0.2
+      polished_deepslate:
+        material: POLISHED_DEEPSLATE
+        bedrock-texture: 'textures/blocks/deepslate/polished_deepslate'
+        buy: 0.72
+        sell: 0.18
+      polished_deepslate_slab:
+        material: POLISHED_DEEPSLATE_SLAB
+        bedrock-texture: 'textures/blocks/deepslate/polished_deepslate'
+        buy: 0.38
+        sell: 0.1
+      polished_deepslate_stairs:
+        material: POLISHED_DEEPSLATE_STAIRS
+        bedrock-texture: 'textures/blocks/deepslate/polished_deepslate'
+        buy: 0.75
+        sell: 0.19
+      polished_deepslate_wall:
+        material: POLISHED_DEEPSLATE_WALL
+        bedrock-texture: 'textures/blocks/deepslate/polished_deepslate'
+        buy: 0.75
+        sell: 0.19
+      polished_tuff_wall:
+        material: POLISHED_TUFF_WALL
+        bedrock-texture: 'textures/blocks/polished_tuff'
+        buy: 2.1
+        sell: 0.53
+      popped_chorus_fruit:
+        material: POPPED_CHORUS_FRUIT
+        bedrock-texture: 'textures/items/chorus_fruit_popped'
+        buy: 3.15
+        sell: 0.79
+      prismarine_crystals:
+        material: PRISMARINE_CRYSTALS
+        bedrock-texture: 'textures/items/prismarine_crystals'
+        buy: 2.4
+        sell: 0.6
+      prismarine_shard:
+        material: PRISMARINE_SHARD
+        bedrock-texture: 'textures/items/prismarine_shard'
+        buy: 2.4
+        sell: 0.6
+      prismarine_wall:
+        material: PRISMARINE_WALL
+        bedrock-texture: 'textures/blocks/prismarine_rough'
+        buy: 10.6
+        sell: 2.65
+      pufferfish:
+        material: PUFFERFISH
+        bedrock-texture: 'textures/items/fish_pufferfish_raw'
+        buy: 6
+        sell: 1.5
+      purple_banner:
+        material: PURPLE_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_purple'
+        buy: 50
+        sell: 12.5
+      purple_bed:
+        material: PURPLE_BED
+        bedrock-texture: 'textures/items/bed_purple'
+        buy: 28
+        sell: 7
+      purple_carpet:
+        material: PURPLE_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_purple'
+        buy: 5.6
+        sell: 1.4
+      raw_copper:
+        material: RAW_COPPER
+        bedrock-texture: 'textures/items/raw_copper'
+        buy: 0.88
+        sell: 0.22
+      raw_copper_block:
+        material: RAW_COPPER_BLOCK
+        bedrock-texture: 'textures/blocks/raw_copper_block'
+        buy: 8.27
+        sell: 2.07
+      raw_gold:
+        material: RAW_GOLD
+        bedrock-texture: 'textures/items/raw_gold'
+        buy: 7.88
+        sell: 1.97
+      raw_gold_block:
+        material: RAW_GOLD_BLOCK
+        bedrock-texture: 'textures/blocks/raw_gold_block'
+        buy: 74.42
+        sell: 18.61
+      raw_iron:
+        material: RAW_IRON
+        bedrock-texture: 'textures/items/raw_iron'
+        buy: 5.25
+        sell: 1.32
+      raw_iron_block:
+        material: RAW_IRON_BLOCK
+        bedrock-texture: 'textures/blocks/raw_iron_block'
+        buy: 49.62
+        sell: 12.41
+      red_banner:
+        material: RED_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_red'
+        buy: 50
+        sell: 12.5
+      red_carpet:
+        material: RED_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_red'
+        buy: 5.6
+        sell: 1.4
+      red_mushroom_block:
+        material: RED_MUSHROOM_BLOCK
+        bedrock-texture: 'textures/blocks/mushroom_block_inside'
+        buy: 0.06
+        sell: 0.02
+      red_nether_brick_wall:
+        material: RED_NETHER_BRICK_WALL
+        bedrock-texture: 'textures/blocks/red_nether_brick'
+        buy: 8.56
+        sell: 2.14
+      red_sandstone_wall:
+        material: RED_SANDSTONE_WALL
+        bedrock-texture: 'textures/blocks/red_sandstone_normal'
+        buy: 3
+        sell: 0.75
+      sandstone_wall:
+        material: SANDSTONE_WALL
+        bedrock-texture: 'textures/blocks/sandstone_normal'
+        buy: 1.8
+        sell: 0.45
+      sculk_vein:
+        material: SCULK_VEIN
+        bedrock-texture: 'textures/blocks/sculk_vein'
+        buy: 0.4
+        sell: 0.1
+      sea_pickle:
+        material: SEA_PICKLE
+        bedrock-texture: 'textures/blocks/sea_pickle'
+        buy: 6
+        sell: 1.5
+      seagrass:
+        material: SEAGRASS
+        bedrock-texture: 'textures/blocks/seagrass_doubletall_bottom_b'
+        buy: 0.4
+        sell: 0.1
+      shulker_box:
+        material: SHULKER_BOX
+        bedrock-texture: 'textures/blocks/shulker_top_undyed'
+        buy: 450
+        sell: 112.5
+      small_amethyst_bud:
+        material: SMALL_AMETHYST_BUD
+        bedrock-texture: 'textures/blocks/small_amethyst_bud'
+        buy: 2
+        sell: 0.5
+      spruce_button:
+        material: SPRUCE_BUTTON
+        bedrock-texture: 'textures/blocks/planks_spruce'
+        buy: 1.16
+        sell: 0.29
+      spruce_door:
+        material: SPRUCE_DOOR
+        bedrock-texture: 'textures/items/door_spruce'
+        buy: 2.32
+        sell: 0.58
+      spruce_pressure_plate:
+        material: SPRUCE_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/planks_spruce'
+        buy: 2.32
+        sell: 0.58
+      spruce_trapdoor:
+        material: SPRUCE_TRAPDOOR
+        bedrock-texture: 'textures/blocks/spruce_trapdoor'
+        buy: 3.48
+        sell: 0.87
+      stick:
+        material: STICK
+        bedrock-texture: 'textures/items/stick'
+        buy: 0.58
+        sell: 0.15
+      stone_brick_wall:
+        material: STONE_BRICK_WALL
+        bedrock-texture: 'textures/blocks/stonebrick'
+        buy: 0.79
+        sell: 0.2
+      stripped_acacia_log:
+        material: STRIPPED_ACACIA_LOG
+        bedrock-texture: 'textures/blocks/stripped_acacia_log'
+        buy: 3.15
+        sell: 0.79
+      stripped_acacia_wood:
+        material: STRIPPED_ACACIA_WOOD
+        bedrock-texture: 'textures/blocks/stripped_acacia_log'
+        buy: 4.41
+        sell: 1.11
+      stripped_birch_log:
+        material: STRIPPED_BIRCH_LOG
+        bedrock-texture: 'textures/blocks/stripped_birch_log'
+        buy: 3.15
+        sell: 0.79
+  page7:
+    items:
+      stripped_birch_wood:
+        material: STRIPPED_BIRCH_WOOD
+        bedrock-texture: 'textures/blocks/stripped_birch_log'
+        buy: 4.41
+        sell: 1.11
+      stripped_crimson_hyphae:
+        material: STRIPPED_CRIMSON_HYPHAE
+        bedrock-texture: 'textures/blocks/huge_fungus/stripped_crimson_stem_side'
+        buy: 4.41
+        sell: 1.11
+      stripped_crimson_stem:
+        material: STRIPPED_CRIMSON_STEM
+        bedrock-texture: 'textures/blocks/huge_fungus/stripped_crimson_stem_side'
+        buy: 3.15
+        sell: 0.79
+      stripped_dark_oak_log:
+        material: STRIPPED_DARK_OAK_LOG
+        bedrock-texture: 'textures/blocks/stripped_dark_oak_log'
+        buy: 3.15
+        sell: 0.79
+      stripped_dark_oak_wood:
+        material: STRIPPED_DARK_OAK_WOOD
+        bedrock-texture: 'textures/blocks/stripped_dark_oak_log'
+        buy: 4.41
+        sell: 1.11
+      stripped_jungle_log:
+        material: STRIPPED_JUNGLE_LOG
+        bedrock-texture: 'textures/blocks/stripped_jungle_log'
+        buy: 3.15
+        sell: 0.79
+      stripped_jungle_wood:
+        material: STRIPPED_JUNGLE_WOOD
+        bedrock-texture: 'textures/blocks/stripped_jungle_log'
+        buy: 4.41
+        sell: 1.11
+      stripped_oak_log:
+        material: STRIPPED_OAK_LOG
+        bedrock-texture: 'textures/blocks/stripped_oak_log'
+        buy: 3.15
+        sell: 0.79
+      stripped_oak_wood:
+        material: STRIPPED_OAK_WOOD
+        bedrock-texture: 'textures/blocks/stripped_oak_log'
+        buy: 4.41
+        sell: 1.11
+      stripped_spruce_log:
+        material: STRIPPED_SPRUCE_LOG
+        bedrock-texture: 'textures/blocks/stripped_spruce_log'
+        buy: 3.15
+        sell: 0.79
+      stripped_spruce_wood:
+        material: STRIPPED_SPRUCE_WOOD
+        bedrock-texture: 'textures/blocks/stripped_spruce_log'
+        buy: 4.41
+        sell: 1.11
+      stripped_warped_hyphae:
+        material: STRIPPED_WARPED_HYPHAE
+        bedrock-texture: 'textures/blocks/huge_fungus/stripped_warped_stem_side'
+        buy: 4.41
+        sell: 1.11
+      stripped_warped_stem:
+        material: STRIPPED_WARPED_STEM
+        bedrock-texture: 'textures/blocks/huge_fungus/stripped_warped_stem_side'
+        buy: 3.15
+        sell: 0.79
+      tnt_minecart:
+        material: TNT_MINECART
+        bedrock-texture: 'textures/items/minecart_tnt'
+        buy: 142.3
+        sell: 35.58
+      trapped_chest:
+        material: TRAPPED_CHEST
+        bedrock-texture: 'textures/blocks/trapped_chest_front'
+        buy: 13.69
+        sell: 3.43
+      trial_key:
+        material: TRIAL_KEY
+        bedrock-texture: 'textures/items/trial_key'
+        buy: 10000
+        sell: 2500
+      tropical_fish:
+        material: TROPICAL_FISH
+        bedrock-texture: 'textures/items/fish_clownfish_raw'
+        buy: 6
+        sell: 1.5
+      tuff_brick_wall:
+        material: TUFF_BRICK_WALL
+        bedrock-texture: 'textures/blocks/tuff_bricks'
+        buy: 2.1
+        sell: 0.53
+      tuff_wall:
+        material: TUFF_WALL
+        bedrock-texture: 'textures/blocks/tuff'
+        buy: 2.1
+        sell: 0.53
+      vault:
+        material: VAULT
+        bedrock-texture: 'textures/blocks/vault_side_off'
+        buy: -1
+        sell: -1
+      warped_button:
+        material: WARPED_BUTTON
+        bedrock-texture: 'textures/blocks/huge_fungus/warped_planks'
+        buy: 0.83
+        sell: 0.21
+      warped_door:
+        material: WARPED_DOOR
+        bedrock-texture: 'textures/items/warped_door'
+        buy: 1.66
+        sell: 0.42
+      warped_pressure_plate:
+        material: WARPED_PRESSURE_PLATE
+        bedrock-texture: 'textures/blocks/huge_fungus/warped_planks'
+        buy: 0.83
+        sell: 0.21
+      warped_roots:
+        material: WARPED_ROOTS
+        bedrock-texture: 'textures/blocks/warped_roots_pot'
+        buy: 5
+        sell: 1.25
+      warped_trapdoor:
+        material: WARPED_TRAPDOOR
+        bedrock-texture: 'textures/blocks/huge_fungus/warped_trapdoor'
+        buy: 2.49
+        sell: 0.63
+      warped_wart_block:
+        material: WARPED_WART_BLOCK
+        bedrock-texture: 'textures/blocks/warped_wart_block'
+        buy: 27
+        sell: 6.75
+      waxed_chiseled_copper:
+        material: WAXED_CHISELED_COPPER
+        bedrock-texture: 'textures/blocks/chiseled_copper'
+        buy: 3
+        sell: 0.75
+      waxed_copper_bulb:
+        material: WAXED_COPPER_BULB
+        bedrock-texture: 'textures/blocks/copper_bulb'
+        buy: 8.8
+        sell: 2.2
+      waxed_copper_door:
+        material: WAXED_COPPER_DOOR
+        bedrock-texture: 'textures/blocks/copper_door_top'
+        buy: 5.2
+        sell: 1.3
+      waxed_copper_grate:
+        material: WAXED_COPPER_GRATE
+        bedrock-texture: 'textures/blocks/copper_grate'
+        buy: 3
+        sell: 0.75
+      waxed_copper_trapdoor:
+        material: WAXED_COPPER_TRAPDOOR
+        bedrock-texture: 'textures/blocks/copper_trapdoor'
+        buy: 6.2
+        sell: 1.55
+      waxed_exposed_chiseled_copper:
+        material: WAXED_EXPOSED_CHISELED_COPPER
+        bedrock-texture: 'textures/blocks/exposed_chiseled_copper'
+        buy: 3.12
+        sell: 0.78
+      waxed_exposed_copper_bulb:
+        material: WAXED_EXPOSED_COPPER_BULB
+        bedrock-texture: 'textures/blocks/exposed_copper_bulb'
+        buy: 9.04
+        sell: 2.26
+      waxed_exposed_copper_door:
+        material: WAXED_EXPOSED_COPPER_DOOR
+        bedrock-texture: 'textures/blocks/exposed_copper_door_top'
+        buy: 5.28
+        sell: 1.32
+      waxed_exposed_copper_grate:
+        material: WAXED_EXPOSED_COPPER_GRATE
+        bedrock-texture: 'textures/blocks/exposed_copper_grate'
+        buy: 3.12
+        sell: 0.78
+      waxed_exposed_copper_trapdoor:
+        material: WAXED_EXPOSED_COPPER_TRAPDOOR
+        bedrock-texture: 'textures/blocks/exposed_copper_trapdoor'
+        buy: 6.32
+        sell: 1.58
+      waxed_oxidized_chiseled_copper:
+        material: WAXED_OXIDIZED_CHISELED_COPPER
+        bedrock-texture: 'textures/blocks/oxidized_chiseled_copper'
+        buy: 3.32
+        sell: 0.83
+      waxed_oxidized_copper_bulb:
+        material: WAXED_OXIDIZED_COPPER_BULB
+        bedrock-texture: 'textures/blocks/oxidized_copper_bulb'
+        buy: 9.6
+        sell: 2.4
+      waxed_oxidized_copper_door:
+        material: WAXED_OXIDIZED_COPPER_DOOR
+        bedrock-texture: 'textures/blocks/oxidized_copper_door_top'
+        buy: 5.52
+        sell: 1.38
+      waxed_oxidized_copper_grate:
+        material: WAXED_OXIDIZED_COPPER_GRATE
+        bedrock-texture: 'textures/blocks/oxidized_copper_grate'
+        buy: 3.32
+        sell: 0.83
+      waxed_oxidized_copper_trapdoor:
+        material: WAXED_OXIDIZED_COPPER_TRAPDOOR
+        bedrock-texture: 'textures/blocks/oxidized_copper_trapdoor'
+        buy: 6.64
+        sell: 1.66
+      waxed_weathered_chiseled_copper:
+        material: WAXED_WEATHERED_CHISELED_COPPER
+        bedrock-texture: 'textures/blocks/weathered_chiseled_copper'
+        buy: 3.2
+        sell: 0.8
+      waxed_weathered_copper_bulb:
+        material: WAXED_WEATHERED_COPPER_BULB
+        bedrock-texture: 'textures/blocks/weathered_copper_bulb'
+        buy: 9.28
+        sell: 2.32
+      waxed_weathered_copper_door:
+        material: WAXED_WEATHERED_COPPER_DOOR
+        bedrock-texture: 'textures/blocks/weathered_copper_door_top'
+        buy: 5.4
+        sell: 1.35
+  page8:
+    items:
+      waxed_weathered_copper_grate:
+        material: WAXED_WEATHERED_COPPER_GRATE
+        bedrock-texture: 'textures/blocks/weathered_copper_grate'
+        buy: 3.2
+        sell: 0.8
+      waxed_weathered_copper_trapdoor:
+        material: WAXED_WEATHERED_COPPER_TRAPDOOR
+        bedrock-texture: 'textures/blocks/weathered_copper_trapdoor'
+        buy: 6.48
+        sell: 1.62
+      weathered_copper:
+        material: WEATHERED_COPPER
+        bedrock-texture: 'textures/blocks/weathered_copper'
+        buy: 9.4
+        sell: 2.35
+      weathered_copper_door:
+        material: WEATHERED_COPPER_DOOR
+        bedrock-texture: 'textures/items/weathered_copper_door'
+        buy: 2.2
+        sell: 0.55
+      weathered_copper_grate:
+        material: WEATHERED_COPPER_GRATE
+        bedrock-texture: 'textures/blocks/weathered_copper_grate'
+        buy: 2.4
+        sell: 0.6
+      weathered_copper_trapdoor:
+        material: WEATHERED_COPPER_TRAPDOOR
+        bedrock-texture: 'textures/blocks/weathered_copper_trapdoor'
+        buy: 3.28
+        sell: 0.82
+      weathered_cut_copper:
+        material: WEATHERED_CUT_COPPER
+        bedrock-texture: 'textures/blocks/weathered_cut_copper'
+        buy: 2.4
+        sell: 0.6
+      weathered_cut_copper_slab:
+        material: WEATHERED_CUT_COPPER_SLAB
+        bedrock-texture: 'textures/blocks/weathered_cut_copper'
+        buy: 1.2
+        sell: 0.3
+      weathered_cut_copper_stairs:
+        material: WEATHERED_CUT_COPPER_STAIRS
+        bedrock-texture: 'textures/blocks/weathered_cut_copper'
+        buy: 2.4
+        sell: 0.6
+      wet_sponge:
+        material: WET_SPONGE
+        bedrock-texture: 'textures/blocks/sponge_wet'
+        buy: -1
+        sell: 125
+      white_banner:
+        material: WHITE_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_white'
+        buy: 50
+        sell: 12.5
+      white_bed:
+        material: WHITE_BED
+        bedrock-texture: 'textures/items/bed_white'
+        buy: 28
+        sell: 7
+      white_carpet:
+        material: WHITE_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_white'
+        buy: 5.6
+        sell: 1.4
+      yellow_banner:
+        material: YELLOW_BANNER
+        bedrock-texture: 'textures/blocks/wool_colored_yellow'
+        buy: 50
+        sell: 12.5
+      yellow_bed:
+        material: YELLOW_BED
+        bedrock-texture: 'textures/items/bed_yellow'
+        buy: 28
+        sell: 7
+      yellow_carpet:
+        material: YELLOW_CARPET
+        bedrock-texture: 'textures/blocks/wool_colored_yellow'
+        buy: 5.6
+        sell: 1.4
+      acacia_boat:
+        material: ACACIA_BOAT
+        bedrock-texture: 'textures/items/boat_acacia'
+        buy: 5.79
+        sell: 1.45
+      acacia_chest_boat:
+        material: ACACIA_CHEST_BOAT
+        bedrock-texture: 'textures/items/acacia_chest_boat'
+        buy: 15.81
+        sell: 3.96
+      bamboo_chest_raft:
+        material: BAMBOO_CHEST_RAFT
+        bedrock-texture: 'textures/items/bamboo_chest_raft'
+        buy: 12.33
+        sell: 3.09
+      bamboo_raft:
+        material: BAMBOO_RAFT
+        bedrock-texture: 'textures/items/bamboo_raft'
+        buy: 2.61
+        sell: 0.66
+      birch_boat:
+        material: BIRCH_BOAT
+        bedrock-texture: 'textures/items/boat_birch'
+        buy: 5.79
+        sell: 1.45
+      birch_chest_boat:
+        material: BIRCH_CHEST_BOAT
+        bedrock-texture: 'textures/items/birch_chest_boat'
+        buy: 15.81
+        sell: 3.96
+      cherry_boat:
+        material: CHERRY_BOAT
+        bedrock-texture: 'textures/items/cherry_boat'
+        buy: 4.14
+        sell: 1.04
+      cherry_chest_boat:
+        material: CHERRY_CHEST_BOAT
+        bedrock-texture: 'textures/items/cherry_chest_boat'
+        buy: 14.07
+        sell: 3.52
+      dark_oak_boat:
+        material: DARK_OAK_BOAT
+        bedrock-texture: 'textures/items/boat_darkoak'
+        buy: 5.79
+        sell: 1.45
+      dark_oak_chest_boat:
+        material: DARK_OAK_CHEST_BOAT
+        bedrock-texture: 'textures/items/dark_oak_chest_boat'
+        buy: 15.81
+        sell: 3.96
+      jungle_boat:
+        material: JUNGLE_BOAT
+        bedrock-texture: 'textures/items/boat_jungle'
+        buy: 5.79
+        sell: 1.45
+      jungle_chest_boat:
+        material: JUNGLE_CHEST_BOAT
+        bedrock-texture: 'textures/items/jungle_chest_boat'
+        buy: 15.81
+        sell: 3.96
+      mangrove_boat:
+        material: MANGROVE_BOAT
+        bedrock-texture: 'textures/items/mangrove_boat'
+        buy: 4.14
+        sell: 1.04
+      mangrove_chest_boat:
+        material: MANGROVE_CHEST_BOAT
+        bedrock-texture: 'textures/items/mangrove_chest_boat'
+        buy: 14.07
+        sell: 3.52
+      oak_boat:
+        material: OAK_BOAT
+        bedrock-texture: 'textures/items/boat_oak'
+        buy: 5.79
+        sell: 1.45
+      oak_chest_boat:
+        material: OAK_CHEST_BOAT
+        bedrock-texture: 'textures/items/oak_chest_boat'
+        buy: 15.81
+        sell: 3.96
+      spruce_boat:
+        material: SPRUCE_BOAT
+        bedrock-texture: 'textures/items/boat_spruce'
+        buy: 5.79
+        sell: 1.45
+      spruce_chest_boat:
+        material: SPRUCE_CHEST_BOAT
+        bedrock-texture: 'textures/items/spruce_chest_boat'
+        buy: 15.81
+        sell: 3.96

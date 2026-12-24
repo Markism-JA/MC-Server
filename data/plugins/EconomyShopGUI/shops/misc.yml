@@ -1,0 +1,328 @@
+pages:
+  page1:
+    items:
+      name_tag:
+        material: NAME_TAG
+        bedrock-texture: 'textures/items/name_tag'
+        buy: 3
+        sell: 0.65
+      lead:
+        material: LEAD
+        bedrock-texture: 'textures/items/lead'
+        buy: 17.33
+        sell: 4.34
+      compass:
+        material: COMPASS
+        bedrock-texture: 'textures/items/compass_item'
+        buy: 26.83
+        sell: 6.71
+      recovery_compass:
+        material: RECOVERY_COMPASS
+        bedrock-texture: 'textures/items/recovery_compass_item'
+        buy: 868.17
+        sell: 217.05
+      scute:
+        material: SCUTE
+        bedrock-texture: 'textures/items/turtle_shell_piece'
+        buy: 530
+        sell: 132.5
+      water_bucket:
+        material: WATER_BUCKET
+        bedrock-texture: 'textures/items/bucket_water'
+        buy: 18.34
+        sell: 4.59
+      lava_bucket:
+        material: LAVA_BUCKET
+        bedrock-texture: 'textures/items/bucket_lava'
+        buy: 18.4
+        sell: 4.6
+      milk_bucket:
+        material: MILK_BUCKET
+        bedrock-texture: 'textures/items/bucket_milk'
+        buy: 18.45
+        sell: 4.62
+      powder_snow_bucket:
+        material: POWDER_SNOW_BUCKET
+        bedrock-texture: 'textures/items/bucket_powder_snow'
+        buy: 33.99
+        sell: 8.5
+      axolotl_bucket:
+        material: AXOLOTL_BUCKET
+        bedrock-texture: 'textures/items/bucket_axolotl'
+        buy: 19.47
+        sell: 4.87
+      cod_bucket:
+        material: COD_BUCKET
+        bedrock-texture: 'textures/items/bucket_cod'
+        buy: 25.77
+        sell: 6.45
+      salmon_bucket:
+        material: SALMON_BUCKET
+        bedrock-texture: 'textures/items/bucket_salmon'
+        buy: 25.77
+        sell: 6.45
+      tropical_fish_bucket:
+        material: TROPICAL_FISH_BUCKET
+        bedrock-texture: 'textures/items/bucket_tropical'
+        buy: 25.77
+        sell: 6.45
+      tadpole_bucket:
+        material: TADPOLE_BUCKET
+        bedrock-texture: 'textures/items/bucket_tadpole'
+        buy: 19.47
+        sell: 4.87
+      bucket:
+        material: BUCKET
+        bedrock-texture: 'textures/items/bucket_empty'
+        buy: 17.37
+        sell: 4.35
+      ender_eye:
+        material: ENDER_EYE
+        bedrock-texture: 'textures/items/ender_eye'
+        buy: 42
+        sell: 10.5
+      armadillo_scute:
+        material: ARMADILLO_SCUTE
+        bedrock-texture: 'textures/items/armadillo_scute'
+        buy: 530
+        sell: 132.5
+      experience_bottle:
+        material: EXPERIENCE_BOTTLE
+        bedrock-texture: 'textures/items/experience_bottle'
+        buy: 107.94
+        sell: -1
+      firework:
+        material: FIREWORK
+        bedrock-texture: 'textures/items/fireworks'
+        buy: 303
+        sell: 75
+        duration: 2
+        colors:
+        - cyan
+        - purple
+        fade-colors:
+        - black
+        - gray
+        flicker: true
+        trail: true
+        shape: BURST
+      minecart:
+        material: MINECART
+        bedrock-texture: 'textures/items/minecart_normal'
+        buy: 28.95
+        sell: 7.24
+      dragon_egg:
+        material: DRAGON_EGG
+        bedrock-texture: 'textures/blocks/dragon_egg'
+        buy: -1
+        sell: 1250
+      elytra:
+        material: ELYTRA
+        bedrock-texture: 'textures/items/elytra'
+        buy: 2415.2
+        sell: -1
+      end_rod:
+        material: END_ROD
+        bedrock-texture: 'textures/blocks/end_rod'
+        buy: 2.14
+        sell: 0.54
+      saddle:
+        material: SADDLE
+        bedrock-texture: 'textures/items/saddle'
+        buy: 60
+        sell: 15
+      nether_star:
+        material: NETHER_STAR
+        bedrock-texture: 'textures/items/nether_star'
+        buy: 1400
+        sell: 350
+      beacon:
+        material: BEACON
+        bedrock-texture: 'textures/blocks/beacon'
+        buy: 1601.52
+        sell: 400.38
+      dragon_breath:
+        material: DRAGON_BREATH
+        bedrock-texture: 'textures/items/dragons_breath'
+        buy: 109.93
+        sell: 27.49
+      ominous_bottle:
+        material: OMINOUS_BOTTLE
+        bedrock-texture: 'textures/items/ominous_bottle'
+        buy: 17500
+        sell: 3875
+        ominous-strength: 5
+  page2:
+    items:
+      map:
+        material: MAP
+        bedrock-texture: 'textures/items/map_empty'
+        buy: 29.06
+        sell: 7.27
+      snow:
+        material: SNOW
+        bedrock-texture: 'textures/blocks/snow'
+        buy: 0.48
+        sell: 0.12
+      torch:
+        material: TORCH
+        bedrock-texture: 'textures/blocks/torch_on'
+        buy: 1.54
+        sell: 0.39
+      soul_torch:
+        material: SOUL_TORCH
+        bedrock-texture: 'textures/blocks/soul_torch'
+        buy: 4.16
+        sell: 1.04
+      lantern:
+        material: LANTERN
+        bedrock-texture: 'textures/blocks/lantern'
+        buy: 6.5
+        sell: 1.63
+      soul_lantern:
+        material: SOUL_LANTERN
+        bedrock-texture: 'textures/blocks/soul_lantern'
+        buy: 9.26
+        sell: 2.32
+      campfire:
+        material: CAMPFIRE
+        bedrock-texture: 'textures/items/campfire'
+        buy: 16.79
+        sell: 4.2
+      soul_campfire:
+        material: SOUL_CAMPFIRE
+        bedrock-texture: 'textures/items/soul_campfire'
+        buy: 21.78
+        sell: 5.45
+      scaffolding:
+        material: SCAFFOLDING
+        bedrock-texture: 'textures/blocks/scaffolding_side'
+        buy: 1.33
+        sell: 0.34
+      shears:
+        material: SHEARS
+        bedrock-texture: 'textures/items/shears'
+        buy: 11.58
+        sell: 2.9
+      fishing_rod:
+        material: FISHING_ROD
+        bedrock-texture: 'textures/items/fishing_rod_uncast'
+        buy: 16.53
+        sell: 4.14
+      carrot_on_a_stick:
+        material: CARROT_ON_A_STICK
+        bedrock-texture: 'textures/items/carrot_on_a_stick'
+        buy: 7.08
+        sell: 1.77
+      warped_fungus_on_a_stick:
+        material: WARPED_FUNGUS_ON_A_STICK
+        bedrock-texture: 'textures/items/warped_fungus_on_a_stick'
+        buy: 23.65
+        sell: 5.92
+      flint_and_steel:
+        material: FLINT_AND_STEEL
+        bedrock-texture: 'textures/items/flint_and_steel'
+        buy: 7.89
+        sell: 1.98
+      iron_bars:
+        material: IRON_BARS
+        bedrock-texture: 'textures/blocks/iron_bars'
+        buy: 2.18
+        sell: 0.55
+      chain:
+        material: CHAIN
+        bedrock-texture: 'textures/blocks/chain1'
+        buy: 7.02
+        sell: 1.76
+      pointed_dripstone:
+        material: POINTED_DRIPSTONE
+        bedrock-texture: 'textures/blocks/pointed_dripstone_down_middle'
+        buy: 1
+        sell: 0.25
+      heart_of_the_sea:
+        material: HEART_OF_THE_SEA
+        bedrock-texture: 'textures/items/heartofthesea_closed'
+        buy: 551.25
+        sell: 137.82
+      nautilus_shell:
+        material: NAUTILUS_SHELL
+        bedrock-texture: 'textures/items/nautilus'
+        buy: 180
+        sell: 45
+      echo_shard:
+        material: ECHO_SHARD
+        bedrock-texture: 'textures/items/echo_shard'
+        buy: 100
+        sell: 25
+      bell:
+        material: BELL
+        bedrock-texture: 'textures/blocks/bell_side'
+        buy: 1000
+        sell: 250
+      brush:
+        material: BRUSH
+        bedrock-texture: 'textures/items/brush'
+        buy: 7.88
+        sell: 1.97
+      anvil:
+        material: ANVIL
+        bedrock-texture: 'textures/blocks/anvil_base'
+        buy: 187.25
+        sell: 46.82
+      lodestone:
+        material: LODESTONE
+        bedrock-texture: 'textures/blocks/lodestone_side'
+        buy: 650
+        sell: -1
+      respawn_anchor:
+        material: RESPAWN_ANCHOR
+        bedrock-texture: 'textures/blocks/respawn_anchor_side0'
+        buy: 486.36
+        sell: 121.59
+      sculk:
+        material: SCULK
+        bedrock-texture: 'textures/blocks/sculk'
+        buy: 1.4
+        sell: 0.35
+      sculk_catalyst:
+        material: SCULK_CATALYST
+        bedrock-texture: 'textures/blocks/sculk_catalyst_side'
+        buy: 200
+        sell: 50
+      sculk_shrieker:
+        material: SCULK_SHRIEKER
+        bedrock-texture: 'textures/blocks/sculk_shrieker_side'
+        buy: -1
+        sell: 150
+  page3:
+    items:
+      spyglass:
+        material: SPYGLASS
+        bedrock-texture: 'textures/items/spyglass'
+        buy: 3.31
+        sell: 0.83
+      cobweb:
+        material: COBWEB
+        bedrock-texture: 'textures/blocks/web'
+        buy: 40
+        sell: 10
+      writable_book:
+        material: WRITABLE_BOOK
+        bedrock-texture: 'textures/items/book_writable'
+        buy: 18
+        sell: 4.5
+      turtle_egg:
+        material: TURTLE_EGG
+        bedrock-texture: 'textures/blocks/turtle_egg_not_cracked'
+        buy: 15
+        sell: 3.75
+      sniffer_egg:
+        material: SNIFFER_EGG
+        bedrock-texture: 'textures/blocks/sniffer_egg_not_cracked_south'
+        buy: 23
+        sell: 5.75
+      end_crystal:
+        material: END_CRYSTAL
+        bedrock-texture: 'textures/items/end_crystal'
+        buy: 240000
+        sell: 24.73

@@ -38,6 +38,9 @@ for pattern in \
   "${REPO_ROOT}/data/plugins/JWaypoints-"*.jar \
   "${REPO_ROOT}/data/plugins/VaultUnlocked-"*.jar \
   "${REPO_ROOT}/data/plugins/EssentialsX-"[0-9]*.jar \
+  "${REPO_ROOT}/data/plugins/squaremap-"*.jar \
+  "${REPO_ROOT}/data/plugins/GriefPrevention"*.jar \
+  "${REPO_ROOT}/data/plugins/QuickShop-Hikari"*.jar \
   "${REPO_ROOT}/data/plugins/floodgate-"*.jar \
   "${REPO_ROOT}/data/plugins/PlaceholderAPI-"*.jar \
   "${REPO_ROOT}/data/plugins/EconomyShopGUI-"*.jar \

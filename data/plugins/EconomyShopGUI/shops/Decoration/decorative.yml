@@ -1,0 +1,439 @@
+pages:
+  page1:
+    items:
+      glow_lichen:
+        material: GLOW_LICHEN
+        bedrock-texture: 'textures/blocks/glow_lichen'
+        buy: 1
+        sell: 0.25
+      twisting_vines:
+        material: TWISTING_VINES
+        bedrock-texture: 'textures/blocks/twisting_vines_base'
+        buy: 6
+        sell: 1.5
+      vine:
+        material: VINE
+        bedrock-texture: 'textures/blocks/vine'
+        buy: 0.6
+        sell: 0.15
+      weeping_vines:
+        material: WEEPING_VINES
+        bedrock-texture: 'textures/blocks/weeping_vines_base'
+        buy: 6
+        sell: 1.5
+      big_dripleaf:
+        material: BIG_DRIPLEAF
+        bedrock-texture: 'textures/blocks/big_dripleaf_top'
+        buy: 10
+        sell: 2.5
+      small_dripleaf:
+        material: SMALL_DRIPLEAF
+        bedrock-texture: 'textures/blocks/small_dripleaf_stem_bottom'
+        buy: 10
+        sell: 2.5
+      spore_blossom:
+        material: SPORE_BLOSSOM
+        bedrock-texture: 'textures/blocks/spore_blossom_base'
+        buy: 3.5
+        sell: 0.88
+      flower_pot:
+        material: FLOWER_POT
+        bedrock-texture: 'textures/items/flower_pot'
+        buy: 5
+        sell: 1.25
+      azalea:
+        material: AZALEA
+        bedrock-texture: 'textures/blocks/azalea_side'
+        buy: 3
+        sell: 0.75
+      flowering_azalea:
+        material: FLOWERING_AZALEA
+        bedrock-texture: 'textures/blocks/flowering_azalea_side'
+        buy: 3
+        sell: 0.75
+      acacia_sapling:
+        material: ACACIA_SAPLING
+        bedrock-texture: 'textures/blocks/sapling_acacia'
+        buy: 3
+        sell: 0.75
+      birch_sapling:
+        material: BIRCH_SAPLING
+        bedrock-texture: 'textures/blocks/sapling_birch'
+        buy: 3
+        sell: 0.75
+      cherry_sapling:
+        material: CHERRY_SAPLING
+        bedrock-texture: 'textures/blocks/cherry_sapling'
+        buy: 3
+        sell: 0.75
+      dark_oak_sapling:
+        material: DARK_OAK_SAPLING
+        bedrock-texture: 'textures/blocks/sapling_roofed_oak'
+        buy: 3
+        sell: 0.75
+      jungle_sapling:
+        material: JUNGLE_SAPLING
+        bedrock-texture: 'textures/blocks/sapling_jungle'
+        buy: 3
+        sell: 0.75
+      mangrove_propagule:
+        material: MANGROVE_PROPAGULE
+        bedrock-texture: 'textures/blocks/mangrove_propagule'
+        buy: 3
+        sell: 0.75
+      oak_sapling:
+        material: OAK_SAPLING
+        bedrock-texture: 'textures/blocks/sapling_oak'
+        buy: 3
+        sell: 0.75
+      spruce_sapling:
+        material: SPRUCE_SAPLING
+        bedrock-texture: 'textures/blocks/sapling_spruce'
+        buy: 3
+        sell: 0.75
+      brain_coral:
+        material: BRAIN_CORAL
+        bedrock-texture: 'textures/blocks/coral_plant_pink'
+        buy: 1
+        sell: 0.25
+      brain_coral_fan:
+        material: BRAIN_CORAL_FAN
+        bedrock-texture: 'textures/blocks/coral_fan_pink'
+        buy: 1
+        sell: 0.25
+      bubble_coral:
+        material: BUBBLE_CORAL
+        bedrock-texture: 'textures/blocks/coral_plant_purple'
+        buy: 1
+        sell: 0.25
+      bubble_coral_fan:
+        material: BUBBLE_CORAL_FAN
+        bedrock-texture: 'textures/blocks/coral_fan_purple'
+        buy: 1
+        sell: 0.25
+      dead_brain_coral:
+        material: DEAD_BRAIN_CORAL
+        bedrock-texture: 'textures/blocks/coral_plant_pink_dead'
+        buy: 1
+        sell: 0.25
+      dead_brain_coral_fan:
+        material: DEAD_BRAIN_CORAL_FAN
+        bedrock-texture: 'textures/blocks/coral_fan_pink_dead'
+        buy: 1
+        sell: 0.25
+      dead_bubble_coral:
+        material: DEAD_BUBBLE_CORAL
+        bedrock-texture: 'textures/blocks/coral_plant_purple_dead'
+        buy: 1
+        sell: 0.25
+      dead_bubble_coral_fan:
+        material: DEAD_BUBBLE_CORAL_FAN
+        bedrock-texture: 'textures/blocks/coral_fan_purple_dead'
+        buy: 1
+        sell: 0.25
+      dead_fire_coral:
+        material: DEAD_FIRE_CORAL
+        bedrock-texture: 'textures/blocks/coral_plant_red_dead'
+        buy: 1
+        sell: 0.25
+      dead_fire_coral_fan:
+        material: DEAD_FIRE_CORAL_FAN
+        bedrock-texture: 'textures/blocks/coral_fan_red_dead'
+        buy: 1
+        sell: 0.25
+  page2:
+    items:
+      dead_horn_coral:
+        material: DEAD_HORN_CORAL
+        bedrock-texture: 'textures/blocks/coral_plant_yellow_dead'
+        buy: 1
+        sell: 0.25
+      dead_horn_coral_fan:
+        material: DEAD_HORN_CORAL_FAN
+        bedrock-texture: 'textures/blocks/coral_fan_yellow_dead'
+        buy: 1
+        sell: 0.25
+      dead_tube_coral:
+        material: DEAD_TUBE_CORAL
+        bedrock-texture: 'textures/blocks/coral_plant_blue_dead'
+        buy: 1
+        sell: 0.25
+      dead_tube_coral_fan:
+        material: DEAD_TUBE_CORAL_FAN
+        bedrock-texture: 'textures/blocks/coral_fan_blue_dead'
+        buy: 1
+        sell: 0.25
+      fire_coral:
+        material: FIRE_CORAL
+        bedrock-texture: 'textures/blocks/coral_plant_red'
+        buy: 1
+        sell: 0.25
+      fire_coral_fan:
+        material: FIRE_CORAL_FAN
+        bedrock-texture: 'textures/blocks/coral_fan_red'
+        buy: 1
+        sell: 0.25
+      horn_coral:
+        material: HORN_CORAL
+        bedrock-texture: 'textures/blocks/coral_plant_yellow'
+        buy: 1
+        sell: 0.25
+      horn_coral_fan:
+        material: HORN_CORAL_FAN
+        bedrock-texture: 'textures/blocks/coral_fan_yellow'
+        buy: 1
+        sell: 0.25
+      tube_coral:
+        material: TUBE_CORAL
+        bedrock-texture: 'textures/blocks/coral_plant_blue'
+        buy: 1
+        sell: 0.25
+      tube_coral_fan:
+        material: TUBE_CORAL_FAN
+        bedrock-texture: 'textures/blocks/coral_fan_blue'
+        buy: 1
+        sell: 0.25
+      black_candle:
+        material: BLACK_CANDLE
+        bedrock-texture: 'textures/blocks/candles/black_candle'
+        buy: 16.71
+        sell: 4.18
+      blue_candle:
+        material: BLUE_CANDLE
+        bedrock-texture: 'textures/blocks/candles/blue_candle'
+        buy: 12.3
+        sell: 3.08
+      brown_candle:
+        material: BROWN_CANDLE
+        bedrock-texture: 'textures/blocks/candles/brown_candle'
+        buy: 17.81
+        sell: 4.46
+      candle:
+        material: CANDLE
+        bedrock-texture: 'textures/blocks/candles/candle'
+        buy: 10.66
+        sell: 2.67
+      cyan_candle:
+        material: CYAN_CANDLE
+        bedrock-texture: 'textures/blocks/candles/cyan_candle'
+        buy: 11.83
+        sell: 2.96
+      gray_candle:
+        material: GRAY_CANDLE
+        bedrock-texture: 'textures/blocks/candles/gray_candle'
+        buy: 14.99
+        sell: 3.75
+      green_candle:
+        material: GREEN_CANDLE
+        bedrock-texture: 'textures/blocks/candles/green_candle'
+        buy: 11.31
+        sell: 2.83
+      light_blue_candle:
+        material: LIGHT_BLUE_CANDLE
+        bedrock-texture: 'textures/blocks/candles/light_blue_candle'
+        buy: 12.3
+        sell: 3.08
+      light_gray_candle:
+        material: LIGHT_GRAY_CANDLE
+        bedrock-texture: 'textures/blocks/candles/light_gray_candle'
+        buy: 12.3
+        sell: 3.08
+      lime_candle:
+        material: LIME_CANDLE
+        bedrock-texture: 'textures/blocks/candles/lime_candle'
+        buy: 17.81
+        sell: 4.46
+      magenta_candle:
+        material: MAGENTA_CANDLE
+        bedrock-texture: 'textures/blocks/candles/magenta_candle'
+        buy: 12.3
+        sell: 3.08
+      orange_candle:
+        material: ORANGE_CANDLE
+        bedrock-texture: 'textures/blocks/candles/orange_candle'
+        buy: 12.3
+        sell: 3.08
+      pink_candle:
+        material: PINK_CANDLE
+        bedrock-texture: 'textures/blocks/candles/pink_candle'
+        buy: 12.3
+        sell: 3.08
+      purple_candle:
+        material: PURPLE_CANDLE
+        bedrock-texture: 'textures/blocks/candles/purple_candle'
+        buy: 12.35
+        sell: 3.09
+      red_candle:
+        material: RED_CANDLE
+        bedrock-texture: 'textures/blocks/candles/red_candle'
+        buy: 12.3
+        sell: 3.08
+      white_candle:
+        material: WHITE_CANDLE
+        bedrock-texture: 'textures/blocks/candles/white_candle'
+        buy: 12.9
+        sell: 3.23
+      yellow_candle:
+        material: YELLOW_CANDLE
+        bedrock-texture: 'textures/blocks/candles/yellow_candle'
+        buy: 11.93
+        sell: 2.99
+      creeper_banner_pattern:
+        material: CREEPER_BANNER_PATTERN
+        bedrock-texture: 'textures/items/creeper_banner_pattern'
+        buy: 630.12
+        sell: 157.53
+  page3:
+    items:
+      flow_banner_pattern:
+        material: FLOW_BANNER_PATTERN
+        bedrock-texture: 'textures/items/flow_banner_pattern'
+        buy: 1200
+        sell: 300
+      flower_banner_pattern:
+        material: FLOWER_BANNER_PATTERN
+        bedrock-texture: 'textures/items/flower_banner_pattern'
+        buy: 1.17
+        sell: 0.3
+      globe_banner_pattern:
+        material: GLOBE_BANNER_PATTERN
+        bedrock-texture: 'textures/items/globe_banner_pattern'
+        buy: 330.75
+        sell: 82.69
+      guster_banner_pattern:
+        material: GUSTER_BANNER_PATTERN
+        bedrock-texture: 'textures/items/guster_banner_pattern'
+        buy: 800
+        sell: 200
+      mojang_banner_pattern:
+        material: MOJANG_BANNER_PATTERN
+        bedrock-texture: 'textures/items/mojang_banner_pattern'
+        buy: 10500.12
+        sell: 2625.03
+      piglin_banner_pattern:
+        material: PIGLIN_BANNER_PATTERN
+        bedrock-texture: 'textures/items/piglin_banner_pattern'
+        buy: 10000
+        sell: 2500
+      skull_banner_pattern:
+        material: SKULL_BANNER_PATTERN
+        bedrock-texture: 'textures/items/skull_banner_pattern'
+        buy: 1050.12
+        sell: 262.53
+      angler_pottery_sherd:
+        material: ANGLER_POTTERY_SHERD
+        bedrock-texture: 'textures/items/angler_pottery_sherd'
+        buy: 29.91
+        sell: 7.48
+      archer_pottery_sherd:
+        material: ARCHER_POTTERY_SHERD
+        bedrock-texture: 'textures/items/archer_pottery_sherd'
+        buy: 28.05
+        sell: 7.02
+      arms_up_pottery_sherd:
+        material: ARMS_UP_POTTERY_SHERD
+        bedrock-texture: 'textures/items/arms_up_pottery_sherd'
+        buy: 24.04
+        sell: 6.01
+      blade_pottery_sherd:
+        material: BLADE_POTTERY_SHERD
+        bedrock-texture: 'textures/items/blade_pottery_sherd'
+        buy: 29.91
+        sell: 7.48
+      brewer_pottery_sherd:
+        material: BREWER_POTTERY_SHERD
+        bedrock-texture: 'textures/items/brewer_pottery_sherd'
+        buy: 24.04
+        sell: 6.01
+      burn_pottery_sherd:
+        material: BURN_POTTERY_SHERD
+        bedrock-texture: 'textures/items/burn_pottery_sherd'
+        buy: 29.39
+        sell: 7.35
+      danger_pottery_sherd:
+        material: DANGER_POTTERY_SHERD
+        bedrock-texture: 'textures/items/danger_pottery_sherd'
+        buy: 29.39
+        sell: 7.35
+      explorer_pottery_sherd:
+        material: EXPLORER_POTTERY_SHERD
+        bedrock-texture: 'textures/items/explorer_pottery_sherd'
+        buy: 29.91
+        sell: 7.48
+      flow_pottery_sherd:
+        material: FLOW_POTTERY_SHERD
+        bedrock-texture: 'textures/items/flow_pottery_sherd'
+        buy: 32.05
+        sell: 8.02
+      friend_pottery_sherd:
+        material: FRIEND_POTTERY_SHERD
+        bedrock-texture: 'textures/items/friend_pottery_sherd'
+        buy: 29.39
+        sell: 7.35
+      guster_pottery_sherd:
+        material: GUSTER_POTTERY_SHERD
+        bedrock-texture: 'textures/items/guster_pottery_sherd'
+        buy: 32.05
+        sell: 8.02
+      heart_pottery_sherd:
+        material: HEART_POTTERY_SHERD
+        bedrock-texture: 'textures/items/heart_pottery_sherd'
+        buy: 29.39
+        sell: 7.35
+      heartbreak_pottery_sherd:
+        material: HEARTBREAK_POTTERY_SHERD
+        bedrock-texture: 'textures/items/heartbreak_pottery_sherd'
+        buy: 29.39
+        sell: 7.35
+      howl_pottery_sherd:
+        material: HOWL_POTTERY_SHERD
+        bedrock-texture: 'textures/items/howl_pottery_sherd'
+        buy: 29.39
+        sell: 7.35
+      miner_pottery_sherd:
+        material: MINER_POTTERY_SHERD
+        bedrock-texture: 'textures/items/miner_pottery_sherd'
+        buy: 28.05
+        sell: 7.02
+      mourner_pottery_sherd:
+        material: MOURNER_POTTERY_SHERD
+        bedrock-texture: 'textures/items/mourner_pottery_sherd'
+        buy: 29.91
+        sell: 7.48
+      plenty_pottery_sherd:
+        material: PLENTY_POTTERY_SHERD
+        bedrock-texture: 'textures/items/plenty_pottery_sherd'
+        buy: 29.91
+        sell: 7.48
+      prize_pottery_sherd:
+        material: PRIZE_POTTERY_SHERD
+        bedrock-texture: 'textures/items/prize_pottery_sherd'
+        buy: 28.05
+        sell: 7.02
+      scrape_pottery_sherd:
+        material: SCRAPE_POTTERY_SHERD
+        bedrock-texture: 'textures/items/scrape_pottery_sherd'
+        buy: 32.05
+        sell: 8.02
+      sheaf_pottery_sherd:
+        material: SHEAF_POTTERY_SHERD
+        bedrock-texture: 'textures/items/sheaf_pottery_sherd'
+        buy: 29.39
+        sell: 7.35
+      shelter_pottery_sherd:
+        material: SHELTER_POTTERY_SHERD
+        bedrock-texture: 'textures/items/shelter_pottery_sherd'
+        buy: 29.91
+        sell: 7.48
+  page4:
+    items:
+      skull_pottery_sherd:
+        material: SKULL_POTTERY_SHERD
+        bedrock-texture: 'textures/items/skull_pottery_sherd'
+        buy: 28.05
+        sell: 7.02
+      snort_pottery_sherd:
+        material: SNORT_POTTERY_SHERD
+        bedrock-texture: 'textures/items/snort_pottery_sherd'
+        buy: 29.91
+        sell: 7.48

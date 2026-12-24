@@ -1,0 +1,382 @@
+pages:
+  page1:
+    items:
+      dirt:
+        material: DIRT
+        bedrock-texture: 'textures/blocks/dirt'
+        buy: 0.6
+        sell: 0.15
+      coarse_dirt:
+        material: COARSE_DIRT
+        bedrock-texture: 'textures/blocks/coarse_dirt'
+        buy: 0.88
+        sell: 0.22
+      rooted_dirt:
+        material: ROOTED_DIRT
+        bedrock-texture: 'textures/blocks/dirt_with_roots'
+        buy: 0.8
+        sell: 0.2
+      grass_block:
+        material: GRASS_BLOCK
+        bedrock-texture: 'textures/blocks/grass_side_carried'
+        buy: 1.4
+        sell: 0.35
+      moss_block:
+        material: MOSS_BLOCK
+        bedrock-texture: 'textures/blocks/moss_block'
+        buy: 1
+        sell: 0.25
+      podzol:
+        material: PODZOL
+        bedrock-texture: 'textures/blocks/dirt_podzol_side'
+        buy: 2
+        sell: 0.5
+      mycelium:
+        material: MYCELIUM
+        bedrock-texture: 'textures/blocks/mycelium_side'
+        buy: 2.4
+        sell: 0.6
+      sand:
+        material: SAND
+        bedrock-texture: 'textures/blocks/sand'
+        buy: 1
+        sell: 0.25
+      red_sand:
+        material: RED_SAND
+        bedrock-texture: 'textures/blocks/red_sand'
+        buy: 1.4
+        sell: 0.35
+      gravel:
+        material: GRAVEL
+        bedrock-texture: 'textures/blocks/gravel'
+        buy: 1
+        sell: 0.25
+      clay:
+        material: CLAY
+        bedrock-texture: 'textures/blocks/clay'
+        buy: 5.8
+        sell: 1.45
+      mud:
+        material: MUD
+        bedrock-texture: 'textures/blocks/mud'
+        buy: 0.72
+        sell: 0.18
+      packed_mud:
+        material: PACKED_MUD
+        bedrock-texture: 'textures/blocks/packed_mud'
+        buy: 1.6
+        sell: 0.4
+      mud_bricks:
+        material: MUD_BRICKS
+        bedrock-texture: 'textures/blocks/mud_bricks'
+        buy: 1.8
+        sell: 0.45
+      mud_brick_stairs:
+        material: MUD_BRICK_STAIRS
+        bedrock-texture: 'textures/blocks/mud_bricks'
+        buy: 1.92
+        sell: 0.48
+      mud_brick_slab:
+        material: MUD_BRICK_SLAB
+        bedrock-texture: 'textures/blocks/mud_bricks'
+        buy: 0.92
+        sell: 0.23
+      crying_obsidian:
+        material: CRYING_OBSIDIAN
+        bedrock-texture: 'textures/blocks/crying_obsidian'
+        buy: 62.5
+        sell: 15.63
+      obsidian:
+        material: OBSIDIAN
+        bedrock-texture: 'textures/blocks/obsidian'
+        buy: 31.25
+        sell: 7.82
+      netherrack:
+        material: NETHERRACK
+        bedrock-texture: 'textures/blocks/netherrack'
+        buy: 0.2
+        sell: 0.05
+      crimson_nylium:
+        material: CRIMSON_NYLIUM
+        bedrock-texture: 'textures/blocks/crimson_nylium_side'
+        buy: 6
+        sell: 1.5
+      warped_nylium:
+        material: WARPED_NYLIUM
+        bedrock-texture: 'textures/blocks/warped_nylium_side'
+        buy: 6
+        sell: 1.5
+      soul_sand:
+        material: SOUL_SAND
+        bedrock-texture: 'textures/blocks/soul_sand'
+        buy: 1.4
+        sell: 0.35
+      soul_soil:
+        material: SOUL_SOIL
+        bedrock-texture: 'textures/blocks/soul_soil'
+        buy: 1.4
+        sell: 0.35
+      ice:
+        material: ICE
+        bedrock-texture: 'textures/blocks/ice'
+        buy: 1
+        sell: 0.25
+      packed_ice:
+        material: PACKED_ICE
+        bedrock-texture: 'textures/blocks/ice_packed'
+        buy: 6
+        sell: 1.5
+      blue_ice:
+        material: BLUE_ICE
+        bedrock-texture: 'textures/blocks/blue_ice'
+        buy: 24
+        sell: 6
+      sea_lantern:
+        material: SEA_LANTERN
+        bedrock-texture: 'textures/blocks/sea_lantern'
+        buy: 66.15
+        sell: 16.54
+      snow_block:
+        material: SNOW_BLOCK
+        bedrock-texture: 'textures/blocks/snow'
+        buy: 0.88
+        sell: 0.22
+  page2:
+    items:
+      ochre_froglight:
+        material: OCHRE_FROGLIGHT
+        bedrock-texture: 'textures/blocks/ochre_froglight_side'
+        buy: 6
+        sell: 1.5
+      pearlescent_froglight:
+        material: PEARLESCENT_FROGLIGHT
+        bedrock-texture: 'textures/blocks/pearlescent_froglight_side'
+        buy: 6
+        sell: 1.5
+      verdant_froglight:
+        material: VERDANT_FROGLIGHT
+        bedrock-texture: 'textures/blocks/verdant_froglight_side'
+        buy: 6
+        sell: 1.5
+      mangrove_roots:
+        material: MANGROVE_ROOTS
+        bedrock-texture: 'textures/blocks/mangrove_roots_side'
+        buy: 3
+        sell: 0.75
+      muddy_mangrove_roots:
+        material: MUDDY_MANGROVE_ROOTS
+        bedrock-texture: 'textures/blocks/muddy_mangrove_roots_side'
+        buy: 3
+        sell: 0.75
+      acacia_leaves:
+        material: ACACIA_LEAVES
+        bedrock-texture: 'textures/blocks/leaves_acacia_carried'
+        buy: 0.4
+        sell: 0.1
+      azalea_leaves:
+        material: AZALEA_LEAVES
+        bedrock-texture: 'textures/blocks/azalea_leaves'
+        buy: 0.4
+        sell: 0.1
+      birch_leaves:
+        material: BIRCH_LEAVES
+        bedrock-texture: 'textures/blocks/leaves_birch_carried'
+        buy: 0.4
+        sell: 0.1
+      cherry_leaves:
+        material: CHERRY_LEAVES
+        bedrock-texture: 'textures/blocks/cherry_leaves'
+        buy: 0.4
+        sell: 0.1
+      dark_oak_leaves:
+        material: DARK_OAK_LEAVES
+        bedrock-texture: 'textures/blocks/leaves_big_oak_carried'
+        buy: 0.4
+        sell: 0.1
+      flowering_azalea_leaves:
+        material: FLOWERING_AZALEA_LEAVES
+        bedrock-texture: 'textures/blocks/azalea_leaves_flowers'
+        buy: 0.4
+        sell: 0.1
+      jungle_leaves:
+        material: JUNGLE_LEAVES
+        bedrock-texture: 'textures/blocks/leaves_jungle_carried'
+        buy: 0.4
+        sell: 0.1
+      oak_leaves:
+        material: OAK_LEAVES
+        bedrock-texture: 'textures/blocks/leaves_oak_carried'
+        buy: 0.4
+        sell: 0.1
+      spruce_leaves:
+        material: SPRUCE_LEAVES
+        bedrock-texture: 'textures/blocks/leaves_spruce_carried'
+        buy: 0.4
+        sell: 0.1
+      mangrove_leaves:
+        material: MANGROVE_LEAVES
+        bedrock-texture: 'textures/blocks/mangrove_leaves'
+        buy: 0.4
+        sell: 0.1
+      dripstone_block:
+        material: DRIPSTONE_BLOCK
+        bedrock-texture: 'textures/blocks/dripstone_block'
+        buy: 1
+        sell: 0.25
+      sponge:
+        material: SPONGE
+        bedrock-texture: 'textures/blocks/sponge'
+        buy: 525
+        sell: 131.25
+      slime_block:
+        material: SLIME_BLOCK
+        bedrock-texture: 'textures/blocks/slime'
+        buy: 47.25
+        sell: 11.82
+      honey_block:
+        material: HONEY_BLOCK
+        bedrock-texture: 'textures/blocks/honey_side'
+        buy: 33.34
+        sell: 8.34
+      honeycomb_block:
+        material: HONEYCOMB_BLOCK
+        bedrock-texture: 'textures/blocks/honeycomb'
+        buy: 13.23
+        sell: 3.31
+      magma_block:
+        material: MAGMA_BLOCK
+        bedrock-texture: 'textures/blocks/magma'
+        buy: 3.4
+        sell: 0.85
+      resin_bricks:
+        material: RESIN_BRICKS
+        bedrock-texture: 'textures/blocks/resin_bricks'
+        buy: 16.16
+        sell: 1.62
+      resin_brick_stairs:
+        material: RESIN_BRICK_STAIRS
+        bedrock-texture: 'textures/blocks/resin_bricks'
+        buy: 16.16
+        sell: 1.62
+      resin_brick_slab:
+        material: RESIN_BRICK_SLAB
+        bedrock-texture: 'textures/blocks/resin_bricks'
+        buy: 16.16
+        sell: 1.62
+      chiseled_sandstone:
+        material: CHISELED_SANDSTONE
+        bedrock-texture: 'textures/blocks/sandstone_carved'
+        buy: 1.8
+        sell: 0.45
+      sandstone:
+        material: SANDSTONE
+        bedrock-texture: 'textures/blocks/sandstone_normal'
+        buy: 1.6
+        sell: 0.4
+      sandstone_stairs:
+        material: SANDSTONE_STAIRS
+        bedrock-texture: 'textures/blocks/sandstone_normal'
+        buy: 1.8
+        sell: 0.45
+      sandstone_slab:
+        material: SANDSTONE_SLAB
+        bedrock-texture: 'textures/blocks/sandstone_normal'
+        buy: 0.84
+        sell: 0.21
+  page3:
+    items:
+      smooth_sandstone:
+        material: SMOOTH_SANDSTONE
+        bedrock-texture: 'textures/blocks/sandstone_top'
+        buy: 1.8
+        sell: 0.45
+      smooth_sandstone_stairs:
+        material: SMOOTH_SANDSTONE_STAIRS
+        bedrock-texture: 'textures/blocks/sandstone_top'
+        buy: 1.8
+        sell: 0.45
+      smooth_sandstone_slab:
+        material: SMOOTH_SANDSTONE_SLAB
+        bedrock-texture: 'textures/blocks/sandstone_top'
+        buy: 0.84
+        sell: 0.21
+      chiseled_red_sandstone:
+        material: CHISELED_RED_SANDSTONE
+        bedrock-texture: 'textures/blocks/red_sandstone_carved'
+        buy: 3
+        sell: 0.75
+      red_sandstone:
+        material: RED_SANDSTONE
+        bedrock-texture: 'textures/blocks/red_sandstone_normal'
+        buy: 2.6
+        sell: 0.65
+      red_sandstone_stairs:
+        material: RED_SANDSTONE_STAIRS
+        bedrock-texture: 'textures/blocks/red_sandstone_normal'
+        buy: 3
+        sell: 0.75
+      red_sandstone_slab:
+        material: RED_SANDSTONE_SLAB
+        bedrock-texture: 'textures/blocks/red_sandstone_normal'
+        buy: 1.4
+        sell: 0.35
+      smooth_red_sandstone:
+        material: SMOOTH_RED_SANDSTONE
+        bedrock-texture: 'textures/blocks/red_sandstone_top'
+        buy: 3
+        sell: 0.75
+      smooth_red_sandstone_stairs:
+        material: SMOOTH_RED_SANDSTONE_STAIRS
+        bedrock-texture: 'textures/blocks/red_sandstone_top'
+        buy: 3
+        sell: 0.75
+      smooth_red_sandstone_slab:
+        material: SMOOTH_RED_SANDSTONE_SLAB
+        bedrock-texture: 'textures/blocks/red_sandstone_top'
+        buy: 1.4
+        sell: 0.35
+      prismarine:
+        material: PRISMARINE
+        bedrock-texture: 'textures/blocks/prismarine_rough'
+        buy: 10
+        sell: 2.5
+      prismarine_stairs:
+        material: PRISMARINE_STAIRS
+        bedrock-texture: 'textures/blocks/prismarine_rough'
+        buy: 10.6
+        sell: 2.65
+      prismarine_slab:
+        material: PRISMARINE_SLAB
+        bedrock-texture: 'textures/blocks/prismarine_rough'
+        buy: 5.2
+        sell: 1.3
+      prismarine_bricks:
+        material: PRISMARINE_BRICKS
+        bedrock-texture: 'textures/blocks/prismarine_bricks'
+        buy: 22.4
+        sell: 5.6
+      prismarine_brick_stairs:
+        material: PRISMARINE_BRICK_STAIRS
+        bedrock-texture: 'textures/blocks/prismarine_bricks'
+        buy: 23.6
+        sell: 5.9
+      prismarine_brick_slab:
+        material: PRISMARINE_BRICK_SLAB
+        bedrock-texture: 'textures/blocks/prismarine_bricks'
+        buy: 11.6
+        sell: 2.9
+      dark_prismarine:
+        material: DARK_PRISMARINE
+        bedrock-texture: 'textures/blocks/prismarine_dark'
+        buy: 20.8
+        sell: 5.2
+      dark_prismarine_stairs:
+        material: DARK_PRISMARINE_STAIRS
+        bedrock-texture: 'textures/blocks/prismarine_dark'
+        buy: 22
+        sell: 5.5
+      dark_prismarine_slab:
+        material: DARK_PRISMARINE_SLAB
+        bedrock-texture: 'textures/blocks/prismarine_dark'
+        buy: 10.8
+        sell: 2.7

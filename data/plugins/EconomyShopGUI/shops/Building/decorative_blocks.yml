@@ -1,0 +1,823 @@
+pages:
+  page1:
+    items:
+      glass:
+        material: GLASS
+        bedrock-texture: 'textures/blocks/glass'
+        buy: 1.4
+        sell: 0.35
+      glass_pane:
+        material: GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass'
+        buy: 0.56
+        sell: 0.14
+      black_stained_glass:
+        material: BLACK_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_black'
+        buy: 1.8
+        sell: 0.45
+      black_stained_glass_pane:
+        material: BLACK_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_black'
+        buy: 0.68
+        sell: 0.17
+      blue_stained_glass:
+        material: BLUE_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_blue'
+        buy: 1.8
+        sell: 0.45
+      blue_stained_glass_pane:
+        material: BLUE_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_blue'
+        buy: 0.68
+        sell: 0.17
+      brown_stained_glass:
+        material: BROWN_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_brown'
+        buy: 1.8
+        sell: 0.45
+      brown_stained_glass_pane:
+        material: BROWN_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_brown'
+        buy: 0.68
+        sell: 0.17
+      cyan_stained_glass:
+        material: CYAN_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_cyan'
+        buy: 1.8
+        sell: 0.45
+      cyan_stained_glass_pane:
+        material: CYAN_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_cyan'
+        buy: 0.68
+        sell: 0.17
+      gray_stained_glass:
+        material: GRAY_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_gray'
+        buy: 1.8
+        sell: 0.45
+      gray_stained_glass_pane:
+        material: GRAY_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_gray'
+        buy: 0.68
+        sell: 0.17
+      green_stained_glass:
+        material: GREEN_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_green'
+        buy: 1.8
+        sell: 0.45
+      green_stained_glass_pane:
+        material: GREEN_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_green'
+        buy: 0.68
+        sell: 0.17
+      light_blue_stained_glass:
+        material: LIGHT_BLUE_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_light_blue'
+        buy: 1.8
+        sell: 0.45
+      light_blue_stained_glass_pane:
+        material: LIGHT_BLUE_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_light_blue'
+        buy: 0.68
+        sell: 0.17
+      light_gray_stained_glass:
+        material: LIGHT_GRAY_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_silver'
+        buy: 1.8
+        sell: 0.45
+      light_gray_stained_glass_pane:
+        material: LIGHT_GRAY_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_silver'
+        buy: 0.68
+        sell: 0.17
+      lime_stained_glass:
+        material: LIME_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_lime'
+        buy: 1.8
+        sell: 0.45
+      lime_stained_glass_pane:
+        material: LIME_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_lime'
+        buy: 0.68
+        sell: 0.17
+      magenta_stained_glass:
+        material: MAGENTA_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_magenta'
+        buy: 1.8
+        sell: 0.45
+      magenta_stained_glass_pane:
+        material: MAGENTA_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_magenta'
+        buy: 0.68
+        sell: 0.17
+      orange_stained_glass:
+        material: ORANGE_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_orange'
+        buy: 1.8
+        sell: 0.45
+      orange_stained_glass_pane:
+        material: ORANGE_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_orange'
+        buy: 0.68
+        sell: 0.17
+      pink_stained_glass:
+        material: PINK_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_pink'
+        buy: 1.8
+        sell: 0.45
+      pink_stained_glass_pane:
+        material: PINK_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_pink'
+        buy: 0.68
+        sell: 0.17
+      purple_stained_glass:
+        material: PURPLE_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_purple'
+        buy: 1.8
+        sell: 0.45
+      purple_stained_glass_pane:
+        material: PURPLE_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_purple'
+        buy: 0.68
+        sell: 0.17
+  page2:
+    items:
+      red_stained_glass:
+        material: RED_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_red'
+        buy: 1.8
+        sell: 0.45
+      red_stained_glass_pane:
+        material: RED_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_red'
+        buy: 0.68
+        sell: 0.17
+      white_stained_glass:
+        material: WHITE_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_white'
+        buy: 1.8
+        sell: 0.45
+      white_stained_glass_pane:
+        material: WHITE_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_white'
+        buy: 0.68
+        sell: 0.17
+      yellow_stained_glass:
+        material: YELLOW_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_yellow'
+        buy: 1.8
+        sell: 0.45
+      yellow_stained_glass_pane:
+        material: YELLOW_STAINED_GLASS_PANE
+        bedrock-texture: 'textures/blocks/glass_yellow'
+        buy: 0.68
+        sell: 0.17
+      tinted_glass:
+        material: TINTED_GLASS
+        bedrock-texture: 'textures/blocks/tinted_glass'
+        buy: 6.07
+        sell: 1.52
+      white_wool:
+        material: WHITE_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_white'
+        buy: 8
+        sell: 2
+      gray_wool:
+        material: GRAY_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_gray'
+        buy: 8
+        sell: 2
+      black_wool:
+        material: BLACK_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_black'
+        buy: 8
+        sell: 2
+      brown_wool:
+        material: BROWN_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_brown'
+        buy: 8
+        sell: 2
+      red_wool:
+        material: RED_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_red'
+        buy: 8
+        sell: 2
+      orange_wool:
+        material: ORANGE_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_orange'
+        buy: 8
+        sell: 2
+      yellow_wool:
+        material: YELLOW_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_yellow'
+        buy: 8
+        sell: 2
+      lime_wool:
+        material: LIME_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_lime'
+        buy: 8
+        sell: 2
+      green_wool:
+        material: GREEN_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_green'
+        buy: 8
+        sell: 2
+      cyan_wool:
+        material: CYAN_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_cyan'
+        buy: 8
+        sell: 2
+      light_blue_wool:
+        material: LIGHT_BLUE_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_light_blue'
+        buy: 8
+        sell: 2
+      blue_wool:
+        material: BLUE_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_blue'
+        buy: 8
+        sell: 2
+      purple_wool:
+        material: PURPLE_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_purple'
+        buy: 8
+        sell: 2
+      magenta_wool:
+        material: MAGENTA_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_magenta'
+        buy: 8
+        sell: 2
+      light_gray_wool:
+        material: LIGHT_GRAY_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_silver'
+        buy: 8
+        sell: 2
+      pink_wool:
+        material: PINK_WOOL
+        bedrock-texture: 'textures/blocks/wool_colored_pink'
+        buy: 8
+        sell: 2
+      white_terracotta:
+        material: WHITE_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_white'
+        buy: 3
+        sell: 0.75
+      light_gray_terracotta:
+        material: LIGHT_GRAY_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_silver'
+        buy: 3
+        sell: 0.75
+      gray_terracotta:
+        material: GRAY_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_gray'
+        buy: 3
+        sell: 0.75
+      brown_terracotta:
+        material: BROWN_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_brown'
+        buy: 3
+        sell: 0.75
+      red_terracotta:
+        material: RED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_red'
+        buy: 3
+        sell: 0.75
+  page3:
+    items:
+      orange_terracotta:
+        material: ORANGE_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_orange'
+        buy: 3
+        sell: 0.75
+      yellow_terracotta:
+        material: YELLOW_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_yellow'
+        buy: 3
+        sell: 0.75
+      lime_terracotta:
+        material: LIME_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_lime'
+        buy: 3
+        sell: 0.75
+      green_terracotta:
+        material: GREEN_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_green'
+        buy: 3
+        sell: 0.75
+      cyan_terracotta:
+        material: CYAN_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_cyan'
+        buy: 3
+        sell: 0.75
+      light_blue_terracotta:
+        material: LIGHT_BLUE_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_light_blue'
+        buy: 3
+        sell: 0.75
+      blue_terracotta:
+        material: BLUE_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_blue'
+        buy: 3
+        sell: 0.75
+      purple_terracotta:
+        material: PURPLE_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_purple'
+        buy: 3
+        sell: 0.75
+      magenta_terracotta:
+        material: MAGENTA_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_magenta'
+        buy: 3
+        sell: 0.75
+      pink_terracotta:
+        material: PINK_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_pink'
+        buy: 3
+        sell: 0.75
+      black_terracotta:
+        material: BLACK_TERRACOTTA
+        bedrock-texture: 'textures/blocks/hardened_clay_stained_black'
+        buy: 3
+        sell: 0.75
+      white_concrete:
+        material: WHITE_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_white'
+        buy: 1.8
+        sell: 0.45
+      light_gray_concrete:
+        material: LIGHT_GRAY_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_silver'
+        buy: 1.8
+        sell: 0.45
+      gray_concrete:
+        material: GRAY_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_gray'
+        buy: 1.8
+        sell: 0.45
+      black_concrete:
+        material: BLACK_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_black'
+        buy: 1.8
+        sell: 0.45
+      brown_concrete:
+        material: BROWN_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_brown'
+        buy: 1.8
+        sell: 0.45
+      red_concrete:
+        material: RED_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_red'
+        buy: 1.8
+        sell: 0.45
+      orange_concrete:
+        material: ORANGE_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_orange'
+        buy: 1.8
+        sell: 0.45
+      yellow_concrete:
+        material: YELLOW_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_yellow'
+        buy: 1.8
+        sell: 0.45
+      lime_concrete:
+        material: LIME_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_lime'
+        buy: 1.8
+        sell: 0.45
+      green_concrete:
+        material: GREEN_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_green'
+        buy: 1.8
+        sell: 0.45
+      cyan_concrete:
+        material: CYAN_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_cyan'
+        buy: 1.8
+        sell: 0.45
+      light_blue_concrete:
+        material: LIGHT_BLUE_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_light_blue'
+        buy: 1.8
+        sell: 0.45
+      blue_concrete:
+        material: BLUE_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_blue'
+        buy: 1.8
+        sell: 0.45
+      purple_concrete:
+        material: PURPLE_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_purple'
+        buy: 1.8
+        sell: 0.45
+      magenta_concrete:
+        material: MAGENTA_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_magenta'
+        buy: 1.8
+        sell: 0.45
+      pink_concrete:
+        material: PINK_CONCRETE
+        bedrock-texture: 'textures/blocks/concrete_pink'
+        buy: 1.8
+        sell: 0.45
+      white_concrete_powder:
+        material: WHITE_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_white'
+        buy: 1.4
+        sell: 0.35
+  page4:
+    items:
+      light_gray_concrete_powder:
+        material: LIGHT_GRAY_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_silver'
+        buy: 1.4
+        sell: 0.35
+      gray_concrete_powder:
+        material: GRAY_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_gray'
+        buy: 1.4
+        sell: 0.35
+      black_concrete_powder:
+        material: BLACK_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_black'
+        buy: 1.4
+        sell: 0.35
+      brown_concrete_powder:
+        material: BROWN_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_brown'
+        buy: 1.4
+        sell: 0.35
+      red_concrete_powder:
+        material: RED_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_red'
+        buy: 1.4
+        sell: 0.35
+      orange_concrete_powder:
+        material: ORANGE_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_orange'
+        buy: 1.4
+        sell: 0.35
+      yellow_concrete_powder:
+        material: YELLOW_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_yellow'
+        buy: 1.4
+        sell: 0.35
+      lime_concrete_powder:
+        material: LIME_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_lime'
+        buy: 1.4
+        sell: 0.35
+      green_concrete_powder:
+        material: GREEN_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_green'
+        buy: 1.4
+        sell: 0.35
+      cyan_concrete_powder:
+        material: CYAN_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_cyan'
+        buy: 1.4
+        sell: 0.35
+      light_blue_concrete_powder:
+        material: LIGHT_BLUE_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_light_blue'
+        buy: 1.4
+        sell: 0.35
+      blue_concrete_powder:
+        material: BLUE_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_blue'
+        buy: 1.4
+        sell: 0.35
+      purple_concrete_powder:
+        material: PURPLE_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_purple'
+        buy: 1.4
+        sell: 0.35
+      magenta_concrete_powder:
+        material: MAGENTA_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_magenta'
+        buy: 1.4
+        sell: 0.35
+      pink_concrete_powder:
+        material: PINK_CONCRETE_POWDER
+        bedrock-texture: 'textures/blocks/concrete_powder_pink'
+        buy: 1.4
+        sell: 0.35
+      white_stained_glass:
+        material: WHITE_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_white'
+        buy: 1.8
+        sell: 0.45
+      light_gray_stained_glass:
+        material: LIGHT_GRAY_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_silver'
+        buy: 1.8
+        sell: 0.45
+      gray_stained_glass:
+        material: GRAY_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_gray'
+        buy: 1.8
+        sell: 0.45
+      black_stained_glass:
+        material: BLACK_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_black'
+        buy: 1.8
+        sell: 0.45
+      brown_stained_glass:
+        material: BROWN_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_brown'
+        buy: 1.8
+        sell: 0.45
+      red_stained_glass:
+        material: RED_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_red'
+        buy: 1.8
+        sell: 0.45
+      orange_stained_glass:
+        material: ORANGE_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_orange'
+        buy: 1.8
+        sell: 0.45
+      yellow_stained_glass:
+        material: YELLOW_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_yellow'
+        buy: 1.8
+        sell: 0.45
+      lime_stained_glass:
+        material: LIME_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_lime'
+        buy: 1.8
+        sell: 0.45
+      green_stained_glass:
+        material: GREEN_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_green'
+        buy: 1.8
+        sell: 0.45
+      cyan_stained_glass:
+        material: CYAN_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_cyan'
+        buy: 1.8
+        sell: 0.45
+      light_blue_stained_glass:
+        material: LIGHT_BLUE_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_light_blue'
+        buy: 1.8
+        sell: 0.45
+      blue_stained_glass:
+        material: BLUE_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_blue'
+        buy: 1.8
+        sell: 0.45
+  page5:
+    items:
+      purple_stained_glass:
+        material: PURPLE_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_purple'
+        buy: 1.8
+        sell: 0.45
+      magenta_stained_glass:
+        material: MAGENTA_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_magenta'
+        buy: 1.8
+        sell: 0.45
+      pink_stained_glass:
+        material: PINK_STAINED_GLASS
+        bedrock-texture: 'textures/blocks/glass_pink'
+        buy: 1.8
+        sell: 0.45
+      white_glazed_terracotta:
+        material: WHITE_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_white'
+        buy: 3.4
+        sell: 0.85
+      light_gray_glazed_terracotta:
+        material: LIGHT_GRAY_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_silver'
+        buy: 3.4
+        sell: 0.85
+      gray_glazed_terracotta:
+        material: GRAY_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_gray'
+        buy: 3.4
+        sell: 0.85
+      black_glazed_terracotta:
+        material: BLACK_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_black'
+        buy: 3.4
+        sell: 0.85
+      brown_glazed_terracotta:
+        material: BROWN_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_brown'
+        buy: 3.4
+        sell: 0.85
+      red_glazed_terracotta:
+        material: RED_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_red'
+        buy: 3.4
+        sell: 0.85
+      orange_glazed_terracotta:
+        material: ORANGE_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_orange'
+        buy: 3.4
+        sell: 0.85
+      yellow_glazed_terracotta:
+        material: YELLOW_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_yellow'
+        buy: 3.4
+        sell: 0.85
+      lime_glazed_terracotta:
+        material: LIME_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_lime'
+        buy: 3.4
+        sell: 0.85
+      green_glazed_terracotta:
+        material: GREEN_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_green'
+        buy: 3.4
+        sell: 0.85
+      cyan_glazed_terracotta:
+        material: CYAN_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_cyan'
+        buy: 3.4
+        sell: 0.85
+      light_blue_glazed_terracotta:
+        material: LIGHT_BLUE_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_light_blue'
+        buy: 3.4
+        sell: 0.85
+      blue_glazed_terracotta:
+        material: BLUE_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_blue'
+        buy: 3.4
+        sell: 0.85
+      purple_glazed_terracotta:
+        material: PURPLE_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_purple'
+        buy: 3.4
+        sell: 0.85
+      magenta_glazed_terracotta:
+        material: MAGENTA_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_magenta'
+        buy: 3.4
+        sell: 0.85
+      pink_glazed_terracotta:
+        material: PINK_GLAZED_TERRACOTTA
+        bedrock-texture: 'textures/blocks/glazed_terracotta_pink'
+        buy: 3.4
+        sell: 0.85
+      glowstone:
+        material: GLOWSTONE
+        bedrock-texture: 'textures/blocks/glowstone'
+        buy: 29.4
+        sell: 7.35
+      shroomlight:
+        material: SHROOMLIGHT
+        bedrock-texture: 'textures/blocks/shroomlight'
+        buy: 8
+        sell: 2
+      brain_coral_block:
+        material: BRAIN_CORAL_BLOCK
+        bedrock-texture: 'textures/blocks/coral_pink'
+        buy: 2.4
+        sell: 0.6
+      bubble_coral_block:
+        material: BUBBLE_CORAL_BLOCK
+        bedrock-texture: 'textures/blocks/coral_purple'
+        buy: 2.4
+        sell: 0.6
+      dead_brain_coral_block:
+        material: DEAD_BRAIN_CORAL_BLOCK
+        bedrock-texture: 'textures/blocks/coral_pink_dead'
+        buy: 2.4
+        sell: 0.6
+      dead_bubble_coral_block:
+        material: DEAD_BUBBLE_CORAL_BLOCK
+        bedrock-texture: 'textures/blocks/coral_purple_dead'
+        buy: 2.4
+        sell: 0.6
+      dead_fire_coral_block:
+        material: DEAD_FIRE_CORAL_BLOCK
+        bedrock-texture: 'textures/blocks/coral_red_dead'
+        buy: 2.4
+        sell: 0.6
+      dead_horn_coral_block:
+        material: DEAD_HORN_CORAL_BLOCK
+        bedrock-texture: 'textures/blocks/coral_yellow_dead'
+        buy: 2.4
+        sell: 0.6
+      dead_tube_coral_block:
+        material: DEAD_TUBE_CORAL_BLOCK
+        bedrock-texture: 'textures/blocks/coral_blue_dead'
+        buy: 2.4
+        sell: 0.6
+  page6:
+    items:
+      fire_coral_block:
+        material: FIRE_CORAL_BLOCK
+        bedrock-texture: 'textures/blocks/coral_red'
+        buy: 2.4
+        sell: 0.6
+      horn_coral_block:
+        material: HORN_CORAL_BLOCK
+        bedrock-texture: 'textures/blocks/coral_yellow'
+        buy: 2.4
+        sell: 0.6
+      tube_coral_block:
+        material: TUBE_CORAL_BLOCK
+        bedrock-texture: 'textures/blocks/coral_blue'
+        buy: 2.4
+        sell: 0.6
+      quartz_block:
+        material: QUARTZ_BLOCK
+        bedrock-texture: 'textures/blocks/quartz_block_side'
+        buy: 14
+        sell: 3.5
+      quartz_stairs:
+        material: QUARTZ_STAIRS
+        bedrock-texture: 'textures/blocks/quartz_block_side'
+        buy: 14.8
+        sell: 3.7
+      quartz_slab:
+        material: QUARTZ_SLAB
+        bedrock-texture: 'textures/blocks/quartz_block_side'
+        buy: 7.4
+        sell: 1.85
+      quartz_bricks:
+        material: QUARTZ_BRICKS
+        bedrock-texture: 'textures/blocks/quartz_bricks'
+        buy: 14.8
+        sell: 3.7
+      chiseled_quartz_block:
+        material: CHISELED_QUARTZ_BLOCK
+        bedrock-texture: 'textures/blocks/quartz_block_chiseled'
+        buy: 14.8
+        sell: 3.7
+      quartz_pillar:
+        material: QUARTZ_PILLAR
+        bedrock-texture: 'textures/blocks/quartz_block_lines'
+        buy: 14.8
+        sell: 3.7
+      smooth_quartz:
+        material: SMOOTH_QUARTZ
+        bedrock-texture: 'textures/blocks/quartz_block_bottom'
+        buy: 14.8
+        sell: 3.7
+      smooth_quartz_stairs:
+        material: SMOOTH_QUARTZ_STAIRS
+        bedrock-texture: 'textures/blocks/quartz_block_bottom'
+        buy: 14.8
+        sell: 3.7
+      smooth_quartz_slab:
+        material: SMOOTH_QUARTZ_SLAB
+        bedrock-texture: 'textures/blocks/quartz_block_bottom'
+        buy: 7.4
+        sell: 1.85
+      purpur_pillar:
+        material: PURPUR_PILLAR
+        bedrock-texture: 'textures/blocks/purpur_pillar'
+        buy: 3.48
+        sell: 0.87
+      purpur_block:
+        material: PURPUR_BLOCK
+        bedrock-texture: 'textures/blocks/purpur_block'
+        buy: 3.31
+        sell: 0.83
+      purpur_stairs:
+        material: PURPUR_STAIRS
+        bedrock-texture: 'textures/blocks/purpur_block'
+        buy: 3.48
+        sell: 0.87
+      purpur_slab:
+        material: PURPUR_SLAB
+        bedrock-texture: 'textures/blocks/purpur_block'
+        buy: 1.74
+        sell: 0.44
+      copper_block:
+        material: COPPER_BLOCK
+        bedrock-texture: 'textures/blocks/copper_block'
+        buy: 8.6
+        sell: 2.15
+      cut_copper:
+        material: CUT_COPPER
+        bedrock-texture: 'textures/blocks/cut_copper'
+        buy: 2.2
+        sell: 0.55
+      waxed_copper_block:
+        material: WAXED_COPPER_BLOCK
+        bedrock-texture: 'textures/blocks/copper_block'
+        buy: 11.8
+        sell: 2.95
+      waxed_cut_copper:
+        material: WAXED_CUT_COPPER
+        bedrock-texture: 'textures/blocks/cut_copper'
+        buy: 3
+        sell: 0.75
+      bookshelf:
+        material: BOOKSHELF
+        bedrock-texture: 'textures/blocks/bookshelf'
+        buy: 44
+        sell: 11
+      jack_o_lantern:
+        material: JACK_O_LANTERN
+        bedrock-texture: 'textures/blocks/pumpkin_face_off'
+        buy: 4
+        sell: 1

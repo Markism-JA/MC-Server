@@ -1,0 +1,28 @@
+pages:
+  page1:
+    gui-rows: 3
+    items:
+      oak_log:
+        material: OAK_LOG
+        bedrock-texture: 'textures/blocks/log_oak'
+        section: wood
+        displayname: <#8B5E3C><bold>Woods
+        slot: 11
+      stone_bricks:
+        material: STONE_BRICKS
+        bedrock-texture: 'textures/blocks/stonebrick'
+        section: stone
+        displayname: <#A0A0A0><bold>Stones
+        slot: 13
+      moss_block:
+        material: MOSS_BLOCK
+        bedrock-texture: 'textures/blocks/moss_block'
+        section: natural
+        displayname: '&a&lNatural Blocks'
+        slot: 15
+      glass:
+        material: GLASS
+        bedrock-texture: 'textures/blocks/glass'
+        section: decorative_blocks
+        displayname: <#00CFFF><bold>Decorative Blocks
+        slot: 17
