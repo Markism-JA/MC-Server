@@ -1,0 +1,363 @@
+# Crossplay SMP - LevelledMobs 4.5.3.2 Rules
+# Location-based & rarity-based mob levels (NO player-level scaling!)
+# Max Level: 10 (Bold Gold Apex)
+
+presets:
+  # Balanced combat stats from Lv.1 (1.0x) to Lv.10:
+  # HP: 3.2x | Damage: 2.2x | Speed: 1.15x | Drops: 2.5x | XP: 4.0x
+  challenge-crossplay:
+    name: 'Crossplay SMP Balanced Challenge'
+    settings:
+      attribute-modifier:
+        merge: false
+        max-health: 2.2
+        attack-damage: 1.2
+        ranged-attack-damage: 1.0
+        creeper-blast-damage: 0.5
+        movement-speed: 0.15
+        follow-range: 0.25
+        item-drop: 1.5
+        xp-drop: 3.0
+        armor-bonus: 0.25
+        armor-toughness: 0.15
+        knockback-resistance: 0.35
+
+  challenge-vanilla:
+    name: 'Vanilla Stats'
+    settings:
+      attribute-modifier:
+        merge: false
+        max-health: 0.0
+        attack-damage: 0.0
+        ranged-attack-damage: 0.0
+        item-drop: 0.0
+        xp-drop: 0.0
+
+  nametag-clean:
+    name: 'Clean Crossplay Nametag'
+    settings:
+      nametag: '%tiered%Lv.%mob-lvl% &8| &f%displayname% &8| %health-indicator-color%%entity-health-rounded%&c HP'
+      creature-death-nametag: '%tiered%Lv.%mob-lvl% %displayname%'
+
+  nametag-apex:
+    name: 'Apex Gold Nametag'
+    settings:
+      nametag: '&6&l* Lv.%mob-lvl% &8| &e%displayname% &8| %health-indicator-color%%entity-health-rounded%&c HP &6&l*'
+      creature-death-nametag: '&6&l* Lv.%mob-lvl% %displayname%'
+
+  nametag-disabled:
+    name: 'Nametag Disabled'
+    settings:
+      nametag: disabled
+      nametag-visibility-method: [ 'DISABLED' ]
+      creature-death-nametag: '&f%displayname%'
+
+  custom-death-messages:
+    name: 'Crossplay Death Messages'
+    settings:
+      death-messages:
+        3: ['%player% was slain by a %death_nametag%!']
+        2: ['A %death_nametag% overpowered %player%!']
+        1: ['%player% fell to a %death_nametag%.']
+
+mob-groups:
+  excluded_vanilla_mobs:
+    - VILLAGER
+    - WANDERING_TRADER
+    - ZOMBIE_VILLAGER
+    - IRON_GOLEM
+    - SNOW_GOLEM
+    - BAT
+    - ENDER_DRAGON
+    - WITHER
+    - WARDEN
+    - ELDER_GUARDIAN
+
+biome-groups:
+  safe_surface:
+    - PLAINS
+    - SUNFLOWER_PLAINS
+    - MEADOW
+    - FOREST
+    - BIRCH_FOREST
+    - OLD_GROWTH_BIRCH_FOREST
+    - FLOWER_FOREST
+    - CHERRY_GROVE
+    - BEACH
+    - RIVER
+    - FROZEN_RIVER
+    - STONY_SHORE
+  standard_surface:
+    - TAIGA
+    - OLD_GROWTH_PINE_TAIGA
+    - OLD_GROWTH_SPRUCE_TAIGA
+    - SNOWY_TAIGA
+    - SAVANNA
+    - SAVANNA_PLATEAU
+    - JUNGLE
+    - SPARSE_JUNGLE
+    - BAMBOO_JUNGLE
+    - SWAMP
+    - MANGROVE_SWAMP
+    - DESERT
+    - SNOWY_PLAINS
+    - ICE_SPIKES
+    - SNOWY_BEACH
+    - SNOWY_SLOPES
+    - DARK_FOREST
+    - OCEAN
+    - DEEP_OCEAN
+    - LUKEWARM_OCEAN
+    - DEEP_LUKEWARM_OCEAN
+    - WARM_OCEAN
+    - COLD_OCEAN
+    - DEEP_COLD_OCEAN
+    - FROZEN_OCEAN
+    - DEEP_FROZEN_OCEAN
+  harsh_surface:
+    - BADLANDS
+    - ERODED_BADLANDS
+    - WOODED_BADLANDS
+    - WINDSWEPT_HILLS
+    - WINDSWEPT_GRAVELLY_HILLS
+    - WINDSWEPT_FOREST
+    - WINDSWEPT_SAVANNA
+    - JAGGED_PEAKS
+    - FROZEN_PEAKS
+    - STONY_PEAKS
+    - GROVE
+    - PALE_GARDEN
+  deep_dark_zone:
+    - DEEP_DARK
+
+# Default rule: Safe starter surface (Lv. 1-3, mostly Lv. 1-2)
+default-rule:
+  use-preset:
+    - challenge-crossplay
+    - nametag-clean
+
+  conditions:
+    worlds: ['*']
+    entities: ['*']
+    mob-customname-status: EITHER
+    mob-tamed-status: EITHER
+
+  strategies:
+    weighted-random:
+      1-1: 58
+      2-2: 32
+      3-3: 10
+
+  settings:
+    minLevel: 1
+    maxLevel: 10
+    construct-level: '%weighted-random%'
+    use-custom-item-drops-for-mobs: true
+
+    nametag-placeholder-levelled: ''
+    nametag-placeholder-unlevelled: ''
+    nametag-visible-time: 6s
+    nametag-visibility-method: [ 'TARGETED', 'ATTACKED', 'TRACKING' ]
+
+    # 10-step color progression (Lv.1 Gray -> Lv.9 Bold Red -> Lv.10 Bold Gold)
+    tiered-coloring:
+      1-1: '&7'
+      2-2: '&f'
+      3-3: '&a'
+      4-4: '&2'
+      5-5: '&b'
+      6-6: '&3'
+      7-7: '&d'
+      8-8: '&5'
+      9-9: '&c&l'
+      10-10: '&6&l'
+      default: '&f'
+
+    health-indicator:
+      colored-tiers:
+        tier-1: '&a'
+        tier-2: '&e'
+        tier-3: '&6'
+        tier-4: '&c'
+        tier-5: '&4'
+        tier-6: '&4'
+        default: '&a'
+      scale: 5
+      max: 5
+
+    spawner-particles: 'SOUL'
+    spawner-particles-count: 8
+    baby-mobs-inherit-adult-setting: true
+
+    multipliers:
+      vanilla-bonus:
+        excluded-list: ['LEADER_ZOMBIE_BONUS', 'RANDOM_SPAWN_BONUS']
+
+    sunlight-intensity: 5
+    creeper-max-damage-radius: 3
+
+# Rules execute top-to-bottom; later matching rules override level strategies.
+custom-rules:
+  - custom-rule: 'Standard Surface Biomes (Lv. 2-5)'
+    is-enabled: true
+    conditions:
+      worlds: ['world']
+      biomes:
+        included-groups: ['standard_surface']
+    strategies:
+      weighted-random:
+        2-2: 45
+        3-3: 32
+        4-4: 17
+        5-5: 6
+    settings:
+      construct-level: '%weighted-random%'
+
+  - custom-rule: 'Harsh Surface Biomes (Lv. 3-6)'
+    is-enabled: true
+    conditions:
+      worlds: ['world']
+      biomes:
+        included-groups: ['harsh_surface']
+    strategies:
+      weighted-random:
+        3-3: 44
+        4-4: 32
+        5-5: 18
+        6-6: 6
+    settings:
+      construct-level: '%weighted-random%'
+
+  - custom-rule: 'Upper Caves (Y 0 to 50, Lv. 2-6)'
+    is-enabled: true
+    conditions:
+      worlds: ['world']
+      apply-above-y: -1
+      apply-below-y: 50
+    strategies:
+      weighted-random:
+        2-2: 30
+        3-3: 34
+        4-4: 22
+        5-5: 10
+        6-6: 4
+    settings:
+      construct-level: '%weighted-random%'
+
+  - custom-rule: 'Deepslate Caves (Y -64 to -1, Lv. 4-8)'
+    is-enabled: true
+    conditions:
+      worlds: ['world']
+      apply-below-y: 0
+    strategies:
+      weighted-random:
+        4-4: 36
+        5-5: 32
+        6-6: 20
+        7-7: 9
+        8-8: 3
+    settings:
+      construct-level: '%weighted-random%'
+
+  - custom-rule: 'Deep Dark Biome (Lv. 6-10)'
+    is-enabled: true
+    conditions:
+      worlds: ['world']
+      biomes:
+        included-groups: ['deep_dark_zone']
+    strategies:
+      weighted-random:
+        6-6: 36
+        7-7: 30
+        8-8: 20
+        9-9: 10
+        10-10: 4
+    settings:
+      construct-level: '%weighted-random%'
+
+  - custom-rule: 'The Nether (Lv. 4-10)'
+    is-enabled: true
+    conditions:
+      worlds: ['world_nether']
+    strategies:
+      weighted-random:
+        4-4: 34
+        5-5: 28
+        6-6: 18
+        7-7: 10
+        8-8: 5
+        9-9: 3
+        10-10: 2
+    settings:
+      construct-level: '%weighted-random%'
+
+  - custom-rule: 'The End (Lv. 6-10)'
+    is-enabled: true
+    conditions:
+      worlds: ['world_the_end']
+    strategies:
+      weighted-random:
+        6-6: 34
+        7-7: 30
+        8-8: 22
+        9-9: 10
+        10-10: 4
+    settings:
+      construct-level: '%weighted-random%'
+
+  # Spawner farm cap so grinders stay balanced
+  - custom-rule: 'Spawner Mobs (Capped Lv. 1-4)'
+    is-enabled: true
+    conditions:
+      spawn-reasons: ['SPAWNER']
+    strategies:
+      weighted-random:
+        1-1: 35
+        2-2: 30
+        3-3: 20
+        4-4: 15
+    settings:
+      construct-level: '%weighted-random%'
+      entity-name-override:
+        all_entities: 'Spawner %displayname%'
+
+  # Equip high-level humanoid mobs with subtle armor/weapons for visual variety
+  - custom-rule: 'Equipped Elite Mobs'
+    is-enabled: true
+    conditions:
+      entities: ['ZOMBIE', 'HUSK', 'DROWNED', 'SKELETON', 'STRAY', 'WITHER_SKELETON', 'PIGLIN', 'ZOMBIFIED_PIGLIN']
+    settings:
+      use-droptable-id: elite_gear
+
+  # Keep passive mobs, villagers, pets, iron golems, and bosses vanilla with no level tag clutter
+  - custom-rule: 'Exclude Passive, Villagers, Pets and Bosses'
+    is-enabled: true
+    use-preset: challenge-vanilla, nametag-disabled
+    conditions:
+      entities:
+        included-groups: ['all_passive_mobs', 'excluded_vanilla_mobs']
+
+  - custom-rule: 'Keep Named and Tamed Mobs Vanilla'
+    is-enabled: true
+    use-preset: challenge-vanilla, nametag-disabled
+    conditions:
+      mob-tamed-status: TAMED
+
+  - custom-rule: 'External Plugins Vanilla'
+    is-enabled: true
+    use-preset: challenge-vanilla, nametag-disabled
+    conditions:
+      external-plugins:
+        included-list: ['eco-bosses', 'mythic-mobs', 'elite-mobs', 'infernal-mobs', 'citizens', 'shop-keepers', 'simple-pets', 'elite-bosses', 'blood-night', 'combat-pets', 'deadly-disasters', 'gadgets-menu', 'my-pet']
+
+  - custom-rule: 'Chunk Farm Limiter'
+    is-enabled: true
+    settings:
+      maximum-death-in-chunk-threshold: 18
+      max-adjacent-chunks: 5
+      chunk-max-cooldown-seconds: 10m
+      disable-vanilla-drops-on-chunk-max: false
+      disable-item-boost-on-chunk-max: true
+      disable-xp-boost-on-chunk-max: true
+
+file-version: 5

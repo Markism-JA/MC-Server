@@ -1,0 +1,363 @@
+menu_title: '&b&lCrossplay SMP &8| &6Ranks'
+open_command:
+  - ranks
+  - rank
+register_command: true
+size: 54
+items:
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 45
+      - 46
+      - 52
+      - 53
+    display_name: ' '
+
+  border_accent:
+    material: YELLOW_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
+
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 14
+      - 15
+      - 16
+      - 19
+      - 21
+      - 23
+      - 25
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 37
+      - 43
+    display_name: ' '
+
+  # Row 2: Player Rank Summary
+  player_info:
+    material: PLAYER_HEAD
+    head_owner: '%player_name%'
+    slot: 13
+    display_name: '&e&l%player_name%'
+    lore:
+      - '&7Current Rank: %vault_prefix%'
+      - '&7Balance: &a$%vault_eco_balance_formatted%'
+      - ''
+      - '&7Unlock permanent ranks in order:'
+      - '&a[VIP] &8-> &d[VIP+] &8-> &6[VIP++]'
+      - '&8Pure QoL, storage & convenience!'
+
+  # Row 3: Rank Progression Cards (20, 22, 24)
+  vip_unlocked:
+    material: EMERALD
+    slot: 20
+    priority: 1
+    display_name: '&a&l[VIP] &7(Unlocked)'
+    lore:
+      - '&a✓ &f15 Homes & 27-slot Backpack'
+      - '&a✓ &f4-row Ender Chest (36 slots)'
+      - '&a✓ &fFree /home & /tpa'
+      - '&a✓ &f/hat & /disposal trash bin'
+      - '&a✓ &fExtra poses (/spin, /bellyflop, sit)'
+      - '&a✓ &f+250 Claim Blocks & 4 CE limit'
+      - '&a✓ &fGreen &a[VIP] &ftag'
+    view_requirement:
+      requirements:
+        is_vip:
+          type: has permission
+          permission: 'group.vip'
+
+  vip_buy:
+    material: EMERALD_BLOCK
+    slot: 20
+    priority: 2
+    display_name: '&a&l[VIP] Rank'
+    lore:
+      - '&7Permanent upgrade (&a$25,000&7):'
+      - '&a+ &f15 Homes & 27-slot Backpack'
+      - '&a+ &f4-row Ender Chest (36 slots)'
+      - '&a+ &fFree /home & /tpa'
+      - '&a+ &f/hat & /disposal trash bin'
+      - '&a+ &fExtra poses (/spin, /bellyflop, sit)'
+      - '&a+ &f+250 Claim Blocks & 4 CE limit'
+      - '&a+ &fGreen &a[VIP] &ftag'
+      - ''
+      - '&a▸ Click to unlock ($25,000)'
+    click_requirement:
+      requirements:
+        enough_money:
+          type: has money
+          amount: 25000
+      deny_commands:
+        - '[close]'
+        - '[message] &cYou need &e$25,000 &cto unlock &a[VIP]&c! (Balance: &e$%vault_eco_balance_formatted%&c)'
+    click_commands:
+      - '[takemoney] 25000'
+      - '[console] lp user %player_uuid% parent add vip'
+      - '[console] adjustbonusclaimblocks %player_name% 250'
+      - '[message] &a&lCongrats! &fYou unlocked &a[VIP] &f(+250 Claim Blocks)!'
+      - '[broadcast] &a&lRANKS &8» &f%player_name% &7unlocked &a[VIP]&7!'
+      - '[refresh]'
+
+  vip_plus_unlocked:
+    material: AMETHYST_SHARD
+    slot: 22
+    priority: 1
+    display_name: '&d&l[VIP+] &7(Unlocked)'
+    lore:
+      - '&d✓ &fEverything in [VIP], plus:'
+      - '&d✓ &f22 Homes & 36-slot Backpack'
+      - '&d✓ &f5-row Ender Chest (45 slots)'
+      - '&d✓ &fFree /wtp & /back (all TP free!)'
+      - '&d✓ &f/condense ingots & gems to blocks'
+      - '&d✓ &f/nick, colored chat & signs'
+      - '&d✓ &f+500 Claim Blocks & 5 CE limit'
+      - '&d✓ &fPurple &d[VIP+] &ftag'
+    view_requirement:
+      requirements:
+        is_vip_plus:
+          type: has permission
+          permission: 'group.vip_plus'
+
+  vip_plus_buy:
+    material: AMETHYST_BLOCK
+    slot: 22
+    priority: 2
+    display_name: '&d&l[VIP+] Rank'
+    lore:
+      - '&7Permanent upgrade (&d$50,000&7):'
+      - '&d+ &fEverything in [VIP], plus:'
+      - '&d+ &f22 Homes & 36-slot Backpack'
+      - '&d+ &f5-row Ender Chest (45 slots)'
+      - '&d+ &fFree /wtp & /back (all TP free!)'
+      - '&d+ &f/condense ingots & gems to blocks'
+      - '&d+ &f/nick, colored chat & signs'
+      - '&d+ &f+500 Claim Blocks & 5 CE limit'
+      - '&d+ &fPurple &d[VIP+] &ftag'
+      - ''
+      - '&d▸ Click to unlock ($50,000)'
+    view_requirement:
+      requirements:
+        has_vip:
+          type: has permission
+          permission: 'group.vip'
+    click_requirement:
+      requirements:
+        enough_money:
+          type: has money
+          amount: 50000
+      deny_commands:
+        - '[close]'
+        - '[message] &cYou need &e$50,000 &cto unlock &d[VIP+]&c! (Balance: &e$%vault_eco_balance_formatted%&c)'
+    click_commands:
+      - '[takemoney] 50000'
+      - '[console] lp user %player_uuid% parent add vip_plus'
+      - '[console] adjustbonusclaimblocks %player_name% 500'
+      - '[message] &d&lCongrats! &fYou unlocked &d[VIP+] &f(+500 Claim Blocks)!'
+      - '[broadcast] &d&lRANKS &8» &f%player_name% &7unlocked &d[VIP+]&7!'
+      - '[refresh]'
+
+  vip_plus_locked:
+    material: GRAY_DYE
+    slot: 22
+    priority: 3
+    display_name: '&d&l[VIP+] Rank &8(Locked)'
+    lore:
+      - '&cUnlock &a[VIP] &cfirst!'
+      - ''
+      - '&7Price: &d$50,000'
+      - '&7Includes 22 Homes, 36-slot Bag,'
+      - '&7Free /wtp & /back, /condense, /nick,'
+      - '&7colored chat & signs, +500 Claim Blocks.'
+    click_commands:
+      - '[message] &cYou must unlock &a[VIP] &cfirst before buying &d[VIP+]&c!'
+
+  vip_pp_unlocked:
+    material: GOLD_INGOT
+    slot: 24
+    priority: 1
+    display_name: '&6&l[VIP++] &7(Unlocked)'
+    lore:
+      - '&6✓ &fEverything in [VIP+], plus:'
+      - '&6✓ &f30 Homes & 54-slot Backpack'
+      - '&6✓ &f6-row Ender Chest (54 slots)'
+      - '&6✓ &fALL portable stations anywhere!'
+      - '&6✓ &fNo TP cooldowns (5s warmup stays)'
+      - '&6✓ &fPersonal /ptime & /pweather'
+      - '&6✓ &f+1,000 Claim Blocks & 6 CE limit'
+      - '&6✓ &fGold &6[VIP++] &ftag'
+    view_requirement:
+      requirements:
+        is_vip_pp:
+          type: has permission
+          permission: 'group.vip_plusplus'
+
+  vip_pp_buy:
+    material: GOLD_BLOCK
+    slot: 24
+    priority: 2
+    display_name: '&6&l[VIP++] Rank'
+    lore:
+      - '&7Permanent upgrade (&6$100,000&7):'
+      - '&6+ &fEverything in [VIP+], plus:'
+      - '&6+ &f30 Homes & 54-slot Backpack'
+      - '&6+ &f6-row Ender Chest (54 slots)'
+      - '&6+ &fALL portable stations anywhere!'
+      - '&8  (/workbench, /ec, /anvil, /grindstone,'
+      - '&8   /stonecutter, /loom, /smithingtable,'
+      - '&8   /cartographytable)'
+      - '&6+ &fNo TP cooldowns & /ptime /pweather'
+      - '&6+ &f+1,000 Claim Blocks & 6 CE limit'
+      - '&6+ &fGold &6[VIP++] &ftag'
+      - ''
+      - '&6▸ Click to unlock ($100,000)'
+    view_requirement:
+      requirements:
+        has_vip_plus:
+          type: has permission
+          permission: 'group.vip_plus'
+    click_requirement:
+      requirements:
+        enough_money:
+          type: has money
+          amount: 100000
+      deny_commands:
+        - '[close]'
+        - '[message] &cYou need &e$100,000 &cto unlock &6[VIP++]&c! (Balance: &e$%vault_eco_balance_formatted%&c)'
+    click_commands:
+      - '[takemoney] 100000'
+      - '[console] lp user %player_uuid% parent add vip_plusplus'
+      - '[console] adjustbonusclaimblocks %player_name% 1000'
+      - '[message] &6&lCongrats! &fYou unlocked &6[VIP++] &f(+1,000 Claim Blocks)!'
+      - '[broadcast] &6&lRANKS &8» &f%player_name% &7just unlocked the top &6[VIP++] &7rank!'
+      - '[refresh]'
+
+  vip_pp_locked:
+    material: GRAY_DYE
+    slot: 24
+    priority: 3
+    display_name: '&6&l[VIP++] Rank &8(Locked)'
+    lore:
+      - '&cUnlock &d[VIP+] &cfirst!'
+      - ''
+      - '&7Price: &6$100,000'
+      - '&7Includes 30 Homes, 54-slot Bag,'
+      - '&7ALL portable stations, zero TP cooldown,'
+      - '&7/ptime & /pweather, +1,000 Claim Blocks.'
+    click_commands:
+      - '[message] &cYou must unlock &d[VIP+] &cfirst before buying &6[VIP++]&c!'
+
+  # Row 5: Quick Rank Perk Shortcuts (slots 38-42)
+  shortcut_disposal:
+    material: LAVA_BUCKET
+    slot: 38
+    display_name: '&aDisposal Bin'
+    lore:
+      - '&7Requires &a[VIP]'
+      - '&8/disposal &8• &eClick to open'
+    click_commands:
+      - '[close]'
+      - '[player] disposal'
+
+  shortcut_condense:
+    material: IRON_BLOCK
+    slot: 39
+    display_name: '&dCondense Items'
+    lore:
+      - '&7Requires &d[VIP+]'
+      - '&8/condense &8• &eClick to run'
+    click_commands:
+      - '[close]'
+      - '[player] condense'
+
+  shortcut_workbench:
+    material: CRAFTING_TABLE
+    slot: 40
+    display_name: '&6Workbench'
+    lore:
+      - '&7Requires &6[VIP++]'
+      - '&8/workbench &8• &eClick to open'
+    click_commands:
+      - '[close]'
+      - '[player] workbench'
+
+  shortcut_enderchest:
+    material: ENDER_CHEST
+    slot: 41
+    display_name: '&6Ender Chest'
+    lore:
+      - '&7Requires &6[VIP++]'
+      - '&8/enderchest &8• &eClick to open'
+    click_commands:
+      - '[close]'
+      - '[player] enderchest'
+
+  shortcut_anvil:
+    material: ANVIL
+    slot: 42
+    display_name: '&6Portable Anvil'
+    lore:
+      - '&7Requires &6[VIP++]'
+      - '&8/anvil &8• &eClick to open'
+    click_commands:
+      - '[close]'
+      - '[player] anvil'
+
+  # Row 6: Navigation
+  back_to_menu:
+    material: ARROW
+    slot: 48
+    display_name: '&e&l← Back'
+    lore:
+      - '&7Return to the main hub.'
+    click_commands:
+      - '[openguimenu] main_menu'
+
+  close_menu:
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lClose'
+    lore:
+      - '&7Close this menu.'
+    click_commands:
+      - '[close]'
+
+  ranks_guide:
+    material: BOOK
+    slot: 50
+    display_name: '&b&lRanks Guide'
+    lore:
+      - '&7Print rank details in chat.'
+      - '&8/guide vip &8• &eClick to print'
+    click_commands:
+      - '[close]'
+      - '[player] guide vip'

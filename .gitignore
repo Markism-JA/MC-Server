@@ -58,6 +58,12 @@ data/plugins/*
 !data/plugins/Geyser-Spigot/
 data/plugins/Geyser-Spigot/*
 !data/plugins/Geyser-Spigot/config.yml
+!data/plugins/Geyser-Spigot/custom_mappings/
+data/plugins/Geyser-Spigot/custom_mappings/*
+!data/plugins/Geyser-Spigot/custom_mappings/flat_glass_panes.json
+!data/plugins/Geyser-Spigot/packs/
+data/plugins/Geyser-Spigot/packs/*
+!data/plugins/Geyser-Spigot/packs/CrossplayFlatPanes.mcpack
 
 !data/plugins/floodgate/
 data/plugins/floodgate/*
@@ -104,6 +110,7 @@ data/plugins/DeluxeMenus/gui_menus/*
 !data/plugins/DeluxeMenus/gui_menus/progress_menu.yml
 !data/plugins/DeluxeMenus/gui_menus/travel_menu.yml
 !data/plugins/DeluxeMenus/gui_menus/tools_menu.yml
+!data/plugins/DeluxeMenus/gui_menus/ranks_menu.yml
 
 !data/plugins/FloodPass/
 data/plugins/FloodPass/*
@@ -113,9 +120,21 @@ data/plugins/FloodPass/*
 data/plugins/TAB/*
 !data/plugins/TAB/config.yml
 
-!data/plugins/AuraMobs/
-data/plugins/AuraMobs/*
-!data/plugins/AuraMobs/config.yml
+!data/plugins/LevelledMobs/
+data/plugins/LevelledMobs/*
+!data/plugins/LevelledMobs/settings.yml
+!data/plugins/LevelledMobs/rules.yml
+!data/plugins/LevelledMobs/customdrops.yml
+
+!data/plugins/AuraSkills/
+data/plugins/AuraSkills/*
+!data/plugins/AuraSkills/config.yml
+!data/plugins/AuraSkills/mana_abilities.yml
+!data/plugins/AuraSkills/stats.yml
+
+!data/plugins/CrazyEnchantments/
+data/plugins/CrazyEnchantments/*
+!data/plugins/CrazyEnchantments/Enchantments.yml
 
 !data/plugins/SimpleBackpack/
 data/plugins/SimpleBackpack/*
@@ -138,6 +157,7 @@ data/plugins/NeatSort/*
 data/plugins/ODailyQuests/*
 !data/plugins/ODailyQuests/config.yml
 !data/plugins/ODailyQuests/messages.yml
+!data/plugins/ODailyQuests/playerInterface.yml
 !data/plugins/ODailyQuests/quests/
 data/plugins/ODailyQuests/quests/*
 !data/plugins/ODailyQuests/quests/easy.yml

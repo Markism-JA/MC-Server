@@ -1,6 +1,6 @@
 # Crossplay SMP — Enhanced Vanilla+ Minecraft Server
 
-A production-ready **Purpur `26.3`** Minecraft server running in Docker Compose with **Java + Bedrock crossplay** (Geyser + Floodgate + playit.gg NetherNet), **offline-mode authentication** with automatic Bedrock login (AuthMeReloaded + FloodPass), **automated world backups**, a cohesive **economy & RPG skills loop**, **navigation suite**, **new dungeons & ruins**, **QoL**, and **protection/rollback**.
+A production-ready **Purpur `26.3`** Minecraft server running in Docker Compose with **Java + Bedrock crossplay** (Geyser + Floodgate + playit.gg NetherNet), **offline-mode authentication** with automatic Bedrock login (AuthMeReloaded + FloodPass), **automated world backups**, a cohesive **economy & RPG skills loop**, **navigation suite**, **native Bedrock Forms**, **new dungeons & ruins**, **QoL**, and **protection/rollback**.
 
 ---
 
@@ -9,14 +9,14 @@ A production-ready **Purpur `26.3`** Minecraft server running in Docker Compose 
 | Category | Plugins / Datapacks | Purpose |
 | :--- | :--- | :--- |
 | **Core & Ops** | Purpur `26.3`, `itzg/mc-backup`, `playit-agent` | High-performance server with Aikar's GC flags, scheduled backups, and NAT traversal |
-| **Crossplay** | Geyser-Spigot (`nethernet`), Floodgate, ViaVersion | Java + Bedrock crossplay (`26.40`–`26.71` Bedrock, `26.1`–`26.4.1` Java) |
-| **Authentication** | AuthMeReloaded, FloodPass | Secure `/register` & `/login` for offline Java; automatic Xbox Live login for Bedrock |
-| **Core & Polish** | LuckPerms, VaultUnlocked, PlaceholderAPI, PacketEvents, EssentialsX (Core/Chat/Spawn), DeluxeMenus, ConditionalEvents, BedrockMenus, TAB, MiniMOTD | Ranks, economy bridge, clickable `/menu` hub, `/guide` & starter book, custom command fee rules, native Bedrock Forms, live `/sb` HUD, styled chat/tab list, gradient MOTD |
-| **Economy & Market** | EconomyShopGUI, QuickShop-Hikari, AxTrade | `/shop`, `/sellgui`, `/sell`, chest shops (`/qs`), safe `/trade`, `$500` starter balance, `/buyclaimblocks` sink |
-| **RPG, Enchants & Quests** | AuraSkills, AuraMobs, CrazyEnchantments, EvenMoreFish, ODailyQuests | Leveling skills with `$` rewards, scaled leveled mobs, 80+ custom enchants (`/ce`), custom fishing & competitions (`/emf`), & daily quests (`/dq`) |
-| **Navigation** | Squaremap (`:8080`), JWaypoints (`/wp`), CrossplayNav (`/wtp`, `/nav`, `/pin`), HomeGUI (`/home`), TAB `/sb` HUD, Purpur `/compass` | Multi-dimension 2D map (Overworld/Nether/End) with live Claims, Shops & Public Pins (`/pin`), 3D GPS arrow + waypoint sharing (`/wp gui`), direct waypoint TP (`/wtp`, `$200`, Free VIP), temp coordinate GPS (`/nav`), unified 5s countdown UX across all teleports, NeatSort bridge for `/bp` backpack auto-sort on close, visual Homes GUI (8 default / 15 VIP), on-screen coords/biome/balance HUD, RPG bossbar compass |
+| **Crossplay** | Geyser-Spigot (`nethernet`), Floodgate, ViaVersion, `CrossplayFlatPanes.mcpack` | Java + Bedrock crossplay (`26.40`–`26.71` Bedrock, `26.1`–`26.4.1` Java), default flat 2D glass pane icons for Bedrock |
+| **Authentication** | AuthMeReloaded, FloodPass | Sky login barrier platform (`Y=260`) with player invisibility while authenticating; `/register` & `/login` for offline Java, auto Xbox Live login for Bedrock |
+| **Core & Polish** | LuckPerms, VaultUnlocked, PlaceholderAPI, PacketEvents, EssentialsX (Core/Chat/Spawn), DeluxeMenus, ConditionalEvents, BedrockMenus, TAB, MiniMOTD | 3-tier sequential ranks, economy bridge, categorized `/menu` hub, `/guide` & multi-page handbook, native Bedrock Forms across all core menus, live `/sb` HUD (with in-game Day counter & quest summary), styled chat/tab list, gradient MOTD |
+| **Economy & Market** | EconomyShopGUI, QuickShop-Hikari, AxTrade | `/shop`, `/sellbox` (`/sellgui`), `/sell`, chest shops (`/qs`), safe `/trade`, `$500` starter balance, `/buyclaimblocks` sink |
+| **RPG, Enchants & Quests** | AuraSkills, LevelledMobs, CrazyEnchantments, EvenMoreFish, ODailyQuests | Passive skill abilities & stats with `$` rewards (mana & action bar disabled), location/rarity-based Lv. 1–10 mobs with combat traits/abilities on Lv. 7–10 & 6 named relics, 103 active custom enchants (`/ce`, QoL duplicates trimmed), custom fishing & competitions (`/emf`), & daily quests (`/dq`) |
+| **Navigation** | Squaremap (`:8080`), JWaypoints (`/wp`), CrossplayNav (`/wtp`, `/nav`, `/pin`), HomeGUI (`/home`), TAB `/sb` HUD, Purpur `/compass` | Multi-dimension 2D map (Overworld/Nether/End) with live Claims, Shops & Public Pins (`/pin`), 3D GPS arrow + waypoint sharing, direct waypoint TP (`/wtp`, `$200`, free VIP+), temp coordinate GPS (`/nav`), unified 5s countdown UX, NeatSort bridge for `/bp` auto-sort, Homes GUI, on-screen HUD, RPG bossbar compass |
 | **Protection & Rollback** | GriefPrevention, Bolt, CoreProtect, WorldEdit, WorldGuard | Land claims, individual `/lock` chest/door locking, block logging & rollback |
-| **Gathering & QoL** | VeinMiner, BetterTimber, FastLeafDecay, AxShulkers, NeatSort, SimpleBackpack, BlockElevator, GrindEnchantments, InvisibleItemFrames, UndyingPets, GSit, AxGraves | Sneak-mine veins, tree felling, fast leaf decay, handheld shulkers, auto-sort chests on close (`/neatsort`, Android/Bedrock & Java), `/bp` backpacks (18/36 VIP), Iron Block elevators, grindstone enchant extraction, invisible frames, pet totems, `/sit`, 30-min death graves |
+| **Gathering & QoL** | VeinMiner, BetterTimber, FastLeafDecay, AxShulkers, NeatSort, SimpleBackpack, BlockElevator, GrindEnchantments, InvisibleItemFrames, UndyingPets, GSit, AxGraves, CrossplayNav Anvil QoL | Sneak-mine veins, tree felling, fast leaf decay, handheld shulkers, auto-sort chests/backpacks on close, `/bp` backpacks (18/27/36/54 slots), Iron Block elevators, grindstone enchant extraction, 0 XP anvil repairs & renames (combines capped at 39 levels — no "Too Expensive!"), invisible frames, pet totems, `/sit`, 30-min death graves |
 | **World Generation** | Dungeons and Taverns v6.2.0, Structory v1.3.18+26.3, Explorify v1.6.6, Incendium v5.5.4+26.3, Nullscape v2.0.1+26.3, True Ending v1.1.4d *(Datapacks)* | Overworld dungeons/ruins, Nether overhaul with custom bosses/weapons, End terrain overhaul, and multi-phase Ender Dragon fight |
 | **Performance** | Chunky, Anti-Xray Mode 1, `ALTERNATE_CURRENT` redstone, `VIEW_DISTANCE=8` | Low-lag chunk streaming over playit.gg UDP and pre-generation |
 
@@ -33,16 +33,21 @@ A production-ready **Purpur `26.3`** Minecraft server running in Docker Compose 
 ## Quick Start & Operations
 
 ```bash
-make init        # create .env from .env.example with random RCON_PASSWORD
+make init          # create .env from .env.example with random RCON_PASSWORD
 # set PLAYIT_SECRET_KEY in .env (and create data/plugins/Geyser-Spigot/nxs.token, chmod 600, for Bedrock NetherNet)
-make datapacks   # download missing 26.3 structure datapacks (idempotent)
-make up          # start mc-server, mc-backup, playit-agent
-make status      # check container health and ports
-make ranks       # configure LuckPerms ranks, permissions, and gamerules
-make pregen      # pre-generate overworld chunks via Chunky (default radius 3000)
-make backup      # trigger an immediate backup to ./backups/
-make test        # verify Java, Bedrock NXS signaling, and Squaremap endpoints
-make validate    # validate Compose, YAML, and shell/Python syntax
+make flat-panes    # generate/refresh Bedrock flat 2D glass panes pack & Geyser mappings (tracked in git)
+make datapacks     # download missing 26.3 structure datapacks (idempotent)
+make up            # start mc-server, mc-backup, playit-agent (first boot downloads Purpur + 47 plugins)
+make build-plugin  # compile CrossplayNav-1.0.0.jar via eclipse-temurin:25-jdk Docker image
+make restart       # restart mc-server to load CrossplayNav-1.0.0.jar
+make status        # check container health and ports
+make papi          # download required PlaceholderAPI expansions (Player, Server, Essentials, Vault, GriefPrevention)
+make sky-spawn     # place 3x3 invisible barrier platform at Y=259 above spawn & configure AuthMe/spawn.yml
+make ranks         # configure LuckPerms ranks (default -> vip -> vip_plus -> vip_plusplus -> mod -> admin) & gamerules
+make pregen        # pre-generate overworld chunks via Chunky (default radius 3000)
+make backup        # trigger an immediate backup to ./backups/
+make test          # verify Java, Bedrock NXS signaling, and Squaremap endpoints
+make validate      # validate Compose, YAML, and shell/Python syntax
 ```
 
 Grant Admin in-game:
@@ -54,14 +59,17 @@ docker compose exec mc-server rcon-cli "lp user <YourUsername> parent set admin"
 
 ## Player Quick Reference
 
-- **Onboarding & Hub:** `/menu` (clickable server hub — also `/hub`), `/guide [topic]` (command reference), `/kit guide` (written handbook, auto-given to new players)
-- **Authentication:** Java `/register <pw> <pw>` then `/login <pw>` • Bedrock auto-signs in via FloodPass (`.` prefix)
-- **Economy & Market:** `/bal`, `/pay`, `/shop`, `/sellgui`, `/sell hand`, `/sell all`, `/worth`, `/ce` (80+ custom enchants), `/emf` & `/emf shop` (rare fish & `$` cash competitions; `/emf toggle fishing` for vanilla fish), hit a chest with an item for QuickShop (`/qs remove` to delete), `/trade <player>`
-- **Quests & Skills:** `/dq` (daily quests, pure `$` cash rewards), `/skills` (AuraSkills RPG progression)
-- **Navigation:** `/sb` (toggle coords/biome/balance HUD), `/compass` (or hold a compass), `/wp gui` / `/wp set <name> [x y z]` / `/wp activate <name>` / `/wp share` (unified 3D GPS waypoints, 20 free spots + friend sharing), `/wtp [name]` (direct waypoint TP GUI/command, `$200`, free for VIP), `/nav <x> [y] <z>` / `/nav off` (temporary 3D GPS), `/home` (clickable Homes GUI, `$100`, free for VIP; `/sethome <name>`, 8 default / 15 VIP), `/tpa <player>` (`$150`, free for VIP), `/back` (`$300`), `/spawn` (free) — unified 5s countdown warmup & 30s cooldown
-- **VIP Rank (`$25,000` in `/menu`):** Unlocks 36-slot Backpack (`/bp`), free `/home`, `/tpa` & `/wtp`, 15 homes, 6-row Ender Chest, `/workbench`, `/hat`
-- **Protection:** `/claim` (`/claimhelp`) for toggleable particle borders, claim info/resize/trust & Golden Shovel, plus right-click two corners directly, `/claimlist`, `/trust <player>`, `/buyclaimblocks`, `/lock` / `/unlock` (individual chests/doors)
-- **QoL:** `/bp` (18-slot Backpack, 36 for VIP), Auto-Sort chests on close (`/neatsort toggle`, works on Android/Bedrock & Java), Iron Block Elevators (Jump = Up, Crouch = Down), Grindstone + blank Book (extract enchants), Invisible Item Frames (8 frames + Phantom Membrane), Totem of Undying on pets, `/sit` / `/lay` / `/crawl`, sneak-mine ores (`VeinMiner`), chop bottom log (`BetterTimber`), right-click shulkers in hand (`AxShulkers`), `/rules`
+- **Onboarding & Hub:** `/menu` (categorized hub with native Bedrock Forms — also `/hub`), `/guide [topic]`, `/kit guide` (multi-page written handbook, auto-given to new players)
+- **Authentication:** Java `/register <pw> <pw>` then `/login <pw>` (on invisible sky platform) • Bedrock auto-signs in via FloodPass (`.` prefix)
+- **Economy & Market:** `/bal`, `/pay`, `/shop`, `/sellbox` (`/sellgui`), `/sell hand`, `/sell all`, `/worth`, `/ce` (103 custom enchants, native Bedrock forms), `/emf` & `/emf shop` (rare fish & `$` competitions), hit a chest with an item for QuickShop (`/qs remove` to delete), `/trade <player>`
+- **Quests, Skills & Mobs:** `/dq` (daily quests with rerolls & `$` cash rewards), `/skills` (AuraSkills passive RPG progression), LevelledMobs Lv. 1–10 (higher zones & rarities yield better loot, XP, cash bounties & rare relics)
+- **Navigation:** `/sb` (toggle HUD with Day counter, location & quest summary), `/compass`, `/wp gui` / `/wp set <name> [x y z]` / `/wp activate <name>` / `/wp share`, `/wtp [name]` (`$200`, free `VIP+`), `/nav <x> [y] <z>` / `/nav off`, `/home` (`$100`, free `VIP`; 8/15/22/30 homes), `/tpa <player>` (`$150`, free `VIP`), `/back` (`$300`, free `VIP+`), `/spawn` (free)
+- **Sequential Ranks (`/ranks` — must buy in order):**
+  - **`[VIP]` (`$25,000`, Green):** 15 homes, 27-slot bag, 4-row EC, free `/home` & `/tpa`, `/hat`, `/disposal`, GSit extras, `+250` claim blocks, CE limit `4`
+  - **`[VIP+]` (`$50,000`, Purple):** 22 homes, 36-slot bag, 5-row EC, free `/wtp` & `/back`, `/condense`, `/nick`, colored chat & signs, `+500` claim blocks, CE limit `5`
+  - **`[VIP++]` (`$100,000`, Gold):** 30 homes, 54-slot bag, 6-row EC, **all portable stations** (`/workbench`, `/enderchest`, `/anvil`, `/grindstone`, `/stonecutter`, `/loom`, `/smithingtable`, `/cartographytable`), no TP cooldowns, `/ptime` & `/pweather`, `+1,000` claim blocks, CE limit `6`
+- **Protection:** `/claim` (`/claimhelp`) with native Bedrock form & Golden Shovel, `/claimlist`, `/trust <player>`, `/buyclaimblocks`, `/lock` / `/unlock`
+- **QoL:** `/bp` (18/27/36/54-slot Backpack), Auto-Sort on close (`/neatsort toggle`), Iron Block Elevators, Grindstone enchant extraction, 0 XP anvil repairs & renames (max 39-level combines), Invisible Item Frames, Totem of Undying on pets, `/sit` / `/lay` / `/crawl`, sneak-mine ores (`VeinMiner`), chop bottom log (`BetterTimber`), handheld shulkers (`AxShulkers`), `/rules`
 
 ---
 
