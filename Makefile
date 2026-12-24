@@ -1,4 +1,4 @@
-.PHONY: help init up down restart status logs rcon backup ranks datapacks pregen test validate
+.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks pregen test validate
 
 SHELL := /usr/bin/env bash
 RADIUS ?= 3000
@@ -39,6 +39,12 @@ rcon: ## Open interactive RCON console
 backup: ## Trigger an immediate world backup
 	docker compose exec mc-backup backup now
 
+local: ## Switch server configs to local testing mode (no playit.gg)
+	./scripts/set-local-mode.sh
+
+prod: ## Switch server configs back to production mode (playit.gg + proxy-protocol)
+	./scripts/set-prod-mode.sh
+
 ranks: ## Configure LuckPerms ranks, permissions, and SMP gamerules
 	./scripts/setup-ranks.sh
 
@@ -54,4 +60,4 @@ test: ## Ping Java (25565) and Bedrock (19132) endpoints
 validate: ## Validate Docker Compose config, YAML files, and scripts
 	@PLAYIT_SECRET_KEY=$${PLAYIT_SECRET_KEY:-dummy} RCON_PASSWORD=$${RCON_PASSWORD:-dummy} docker compose config --quiet && echo "COMPOSE_OK"
 	@python3 -c 'import glob, yaml; files = sorted(glob.glob("**/*.yml", recursive=True)); [yaml.safe_load(open(f)) for f in files]; print(f"YAML_OK ({len(files)} files)")'
-	@python3 -m py_compile test_server.py test_bedrock.py && bash -n scripts/setup-ranks.sh scripts/setup-datapacks.sh scripts/pregen.sh && echo "SCRIPTS_OK"
+	@python3 -m py_compile test_server.py test_bedrock.py && bash -n scripts/setup-ranks.sh scripts/setup-datapacks.sh scripts/pregen.sh scripts/set-local-mode.sh scripts/set-prod-mode.sh && echo "SCRIPTS_OK"
