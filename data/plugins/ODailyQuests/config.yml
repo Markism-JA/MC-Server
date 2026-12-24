@@ -76,7 +76,7 @@ quest_periods:
       easy: 3
       medium: 3
       hard: 3
-    reroll_maximum: -1
+    reroll_maximum: 1
   
   weekly:
     # Quest files: plugins/ODailyQuests/quests/weekly/*.yml
@@ -361,10 +361,10 @@ take_items_for_get_quests: false
 complete_only_on_click: false
 
 # Determines if the quest can be rerolled even if it has already been completed, when using the reroll command.
-reroll_only_if_not_achieved: false
+reroll_only_if_not_achieved: true
 
 # Determines max amount of times a player can reroll their quest in a day
-reroll_maximum: -1
+reroll_maximum: 1
 
 # You can define aliases for the player command (/dailyquests) here.
 #
