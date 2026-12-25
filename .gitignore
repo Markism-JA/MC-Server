@@ -60,6 +60,12 @@ data/plugins/*
 !data/plugins/Geyser-Spigot/
 data/plugins/Geyser-Spigot/*
 !data/plugins/Geyser-Spigot/config.yml
+!data/plugins/Geyser-Spigot/custom_mappings/
+data/plugins/Geyser-Spigot/custom_mappings/*
+!data/plugins/Geyser-Spigot/custom_mappings/flat_glass_panes.json
+!data/plugins/Geyser-Spigot/packs/
+data/plugins/Geyser-Spigot/packs/*
+!data/plugins/Geyser-Spigot/packs/CrossplayFlatPanes.mcpack
 
 !data/plugins/floodgate/
 data/plugins/floodgate/*
@@ -178,6 +184,7 @@ data/plugins/squaremap/locale/*
 !data/plugins/JWaypoints/
 data/plugins/JWaypoints/*
 !data/plugins/JWaypoints/config.yml
+!data/plugins/JWaypoints/designs.yml
 
 .idea/
 .vscode/
