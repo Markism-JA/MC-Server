@@ -302,12 +302,10 @@ public final class BedrockCommandTreeBuilder {
 
             case "graves" -> addLiteralGroup(enums, root, List.of("list", "help"), true, null);
 
-            case "recipe" -> {
-                addLiteralGroup(enums, root, List.of("hand"), true,
-                        node -> node.then(arg("number", IntegerArgumentType.integer(), true)));
-                root.then(arg("item", itemStackType(), true)
-                        .then(arg("number", IntegerArgumentType.integer(), true)));
-            }
+            // Keep single-overload STRING arg (matches proven-working 75e3974); dual hand/item
+            // overloads with optional trailing INT broke Android Bedrock 26.71 completions globally.
+            // Bare /recipe still opens a native Bedrock Cumulus form (Held Item / Search).
+            case "recipe" -> root.then(arg("item", itemStackType(), true));
 
             case "worth" -> {
                 addLiteralGroup(enums, root, List.of("hand"), true, null);
