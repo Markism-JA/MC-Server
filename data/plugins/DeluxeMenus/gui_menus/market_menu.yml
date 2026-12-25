@@ -21,14 +21,14 @@ items:
       - 35
       - 36
       - 44
-      - 45
       - 46
+      - 48
+      - 50
       - 52
-      - 53
     display_name: ' '
 
   border_accent:
-    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    material: YELLOW_STAINED_GLASS_PANE
     slots:
       - 3
       - 4
@@ -92,7 +92,7 @@ items:
     lore:
       - '&7Buy and sell items across every category.'
       - ''
-      - '&8[&7/shop&8] &e▸ Click to open'
+      - '&8/shop &e▸ Click to open'
     click_commands:
       - '[player] economyshopgui:shop'
 
@@ -121,7 +121,7 @@ items:
     lore:
       - '&7Drop items in to sell safely at shop prices.'
       - ''
-      - '&8[&7/sellgui&8] &e▸ Click to open'
+      - '&8/sellgui &e▸ Click to open'
     click_commands:
       - '[player] sellgui'
 
@@ -150,7 +150,7 @@ items:
     lore:
       - '&7Browse player listings or sell with /ah sell.'
       - ''
-      - '&8[&7/ah&8] &e▸ Click to open'
+      - '&8/ah &e▸ Click to open'
     click_commands:
       - '[player] ah'
 
@@ -179,7 +179,7 @@ items:
     lore:
       - '&7Check the richest players on the server.'
       - ''
-      - '&8[&7/baltop&8] &e▸ Click to view'
+      - '&8/baltop &e▸ Click to view'
     click_commands:
       - '[close]'
       - '[player] baltop'
@@ -187,7 +187,7 @@ items:
   # Row 6: Navigation
   back_to_menu_bedrock:
     material: ARROW
-    slot: 48
+    slot: 45
     priority: 1
     display_name: '&1&l< Back'
     lore:
@@ -204,7 +204,7 @@ items:
 
   back_to_menu:
     material: ARROW
-    slot: 48
+    slot: 45
     priority: 2
     display_name: '&e&l← Back'
     lore:
@@ -229,7 +229,7 @@ items:
 
   topic_guide_bedrock:
     material: BOOK
-    slot: 50
+    slot: 53
     priority: 1
     display_name: '&3&lMarket Guide'
     lore:
@@ -246,16 +246,24 @@ items:
 
   topic_guide:
     material: BOOK
-    slot: 50
+    slot: 53
     priority: 2
-    display_name: '&b&lMarket Guide'
+    display_name: '&e&lMarket Guide'
     lore:
-      - '&8▪ &fServer Shop &7(/shop): buy & sell items'
-      - '&8▪ &fSell Items &7(/sellgui): safest way to sell'
-      - '&8▪ &fQuick Sell &7(/sell hand, /sellall)'
-      - '&8▪ &fAuctions &7(/ah, /ah sell <price>)'
-      - '&8▪ &fChest Shops &7(Shift + Left-Click a chest)'
-      - '&8▪ &fSafe Trade &7(/trade <player> or Shift+R-Click)'
-      - '&8▪ &fBalances &7(/balance, /pay, /baltop)'
+      - '&e▪ Server Shop &8(&7/shop&8)'
+      - '  &7Browse categories to buy supplies or sell extra'
+      - '  &7items directly with the server economy.'
       - ''
-      - '&8Hover to read'
+      - '&6▪ Sell Safely &8(&7/sellgui&8)'
+      - '  &7Drop loot inside and close to sell at shop'
+      - '  &7prices. Any unsellable items return safely.'
+      - ''
+      - '&a▪ Player Auctions &8(&7/ah&8)'
+      - '  &7Browse listings or use &f/ah sell <price>'
+      - '  &7to list held gear. &a[VIP] &7gets 10 slots.'
+      - ''
+      - '&b▪ Chest Shops & Trade &8(&7/qs, /trade&8)'
+      - '  &7Sneak + hit a chest holding an item to sell'
+      - '  &7offline, or sneak + interact to trade safely.'
+      - ''
+      - '&8Quick: &7/sell hand, /sellall, /baltop'

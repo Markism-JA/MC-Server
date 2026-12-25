@@ -449,38 +449,38 @@ main-menu-nav-bar:
   enabled: true
   items:
     1:
-      material: player_head
-      skullowner: '%player_name%'
-      name: '%player_displayname%'
-      lore:
-      - '%translations-money%: &a%player_balance%'
-    2:
-      material: BLACK_STAINED_GLASS_PANE
-      name: ' '
-    3:
-      material: BLACK_STAINED_GLASS_PANE
-      name: ' '
-    4:
-      material: LIGHT_BLUE_STAINED_GLASS_PANE
-      name: ' '
-    5:
-      material: LIGHT_BLUE_STAINED_GLASS_PANE
-      name: ' '
-    6:
-      material: LIGHT_BLUE_STAINED_GLASS_PANE
-      name: ' '
-    7:
-      material: BLACK_STAINED_GLASS_PANE
-      name: ' '
-    8:
-      material: BLACK_STAINED_GLASS_PANE
-      name: ' '
-    9:
       material: ARROW
       name: '&e&l← Back'
       lore:
       - '&7Return to Market'
       action: BACK
+    2:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+    3:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+    4:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+    5:
+      material: player_head
+      skullowner: '%player_name%'
+      name: '%player_displayname%'
+      lore:
+      - '%translations-money%: &a%player_balance%'
+    6:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+    7:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+    8:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
+    9:
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
 
 # The 'default' navigation bar for every shop category
 # Note that disabling the navigation bar here, will also disable it for every shop category which does not have its own navigation bar configured
@@ -488,13 +488,13 @@ shops-nav-bar:
   enabled: true
   items:
     1:
-      material: BLACK_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     2:
-      material: BLACK_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     3:
-      material: LIGHT_BLUE_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     4:
       material: red_stained_glass_pane
@@ -503,7 +503,7 @@ shops-nav-bar:
       paginated:
         enabled: true
         orElse:
-          material: BLACK_STAINED_GLASS_PANE
+          material: GRAY_STAINED_GLASS_PANE
           name: ' '
     5:
       material: NETHER_STAR
@@ -515,13 +515,13 @@ shops-nav-bar:
       paginated:
         enabled: true
         orElse:
-          material: BLACK_STAINED_GLASS_PANE
+          material: GRAY_STAINED_GLASS_PANE
           name: ' '
     7:
-      material: LIGHT_BLUE_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     8:
-      material: BLACK_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     9:
       material: ARROW
@@ -540,13 +540,13 @@ transaction-screens-nav-bar:
       lore:
       - '%translations-money%: &a%player_balance%'
     2:
-      material: BLACK_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     3:
-      material: BLACK_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     4:
-      material: LIGHT_BLUE_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     5:
       material: REDSTONE_TORCH
@@ -556,16 +556,16 @@ transaction-screens-nav-bar:
       paginated:
         enabled: true
         orElse:
-          material: LIGHT_BLUE_STAINED_GLASS_PANE
+          material: GRAY_STAINED_GLASS_PANE
           name: ' '
     6:
-      material: LIGHT_BLUE_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     7:
-      material: BLACK_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     8:
-      material: BLACK_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     9:
       material: ARROW
@@ -582,7 +582,7 @@ shopstands-transaction-screens-nav-bar:
       skullowner: '%player_name%'
       name: '%player_displayname%'
       lore:
-      - '%translations-money%: &a%player_balance%'
+      - '%translations-money%: &c%player_balance%'
     2:
       material: air
     3:
@@ -615,13 +615,13 @@ sellgui-nav-bar:
       lore:
       - '&7Sell items & return to Market'
     2:
-      material: BLACK_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     3:
-      material: BLACK_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     4:
-      material: LIGHT_BLUE_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     5:
       material: NETHER_STAR
@@ -632,16 +632,16 @@ sellgui-nav-bar:
       - '&7sellable is sold at shop prices.'
       - '&8Unsellable items return safely.'
     6:
-      material: LIGHT_BLUE_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     7:
-      material: BLACK_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     8:
-      material: BLACK_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
     9:
-      material: BLACK_STAINED_GLASS_PANE
+      material: GRAY_STAINED_GLASS_PANE
       name: ' '
 
 

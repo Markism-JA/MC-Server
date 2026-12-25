@@ -1,5 +1,5 @@
 Settings:
-  GUIName: '&b&lCrossplay SMP &8• &bTinkerer' #Name of the Tinker GUI
+  GUIName: '&4&lTinkerer' #Name of the Tinker GUI
   Currency: XP_Total #The currency you wish to use.
   TradeButton: '&eClick to accept the trade' #The Red Buttons in the Tinkerer
   TradeButton-Type: "RED_STAINED_GLASS_PANE"

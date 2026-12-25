@@ -717,7 +717,7 @@ menus:
     modifiers_additive: "Modifiers (Additive)"
     modifiers_multiplicative: "Modifiers (Multiplicative)"
   skills:
-    skills_title: "<aqua><bold>Crossplay SMP</bold></aqua> <dark_gray>• <light_purple>Skills"
+    skills_title: "Your Skills"
     your_skills: "Your Skills"
     your_skills_desc: "Upgrade Skills by doing various tasks to unlock valuable stat boosts, abilities, and more!"
     your_skills_hover: "Hover over a Skill for more information!"
@@ -752,7 +752,7 @@ menus:
     job_limit: You have reached your limit on jobs. Quit an active job first to select this one.
     job_cooldown: Job selection is on cooldown. You can select again in {time}.
   stats:
-    stats_title: "<aqua><bold>Crossplay SMP</bold></aqua> <dark_gray>• <aqua>Stats"
+    stats_title: "Your Stats"
     skills: "Skills"
     added_drop: "+{value} Drop"
     added_drops: "+{value} Drops"

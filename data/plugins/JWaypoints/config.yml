@@ -65,7 +65,7 @@ quick_creation:
 gui:
   # Title of the waypoint list. Leave empty for the built-in "ᴡᴀʏᴘᴏɪɴᴛꜱ › ʟɪꜱᴛ".
   # Supports legacy (&6, &a) and hex colors (&#7FD3FF), e.g. "&#7FD3FFMy Waypoints"
-  title: "&b&lCrossplay SMP &8• &bWaypoints"
+  title: "&3&lWaypoints"
 
 # ========================================
 # Update Checker

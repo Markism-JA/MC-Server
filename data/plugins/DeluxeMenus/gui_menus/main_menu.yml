@@ -44,8 +44,6 @@ items:
     slots:
       - 10
       - 11
-      - 12
-      - 14
       - 15
       - 16
       - 19
@@ -66,7 +64,65 @@ items:
       - 43
     display_name: ' '
 
-  # Row 2: Player Profile Card
+  # Row 2: Backpack (left), Player Profile Card (center), Ender Chest (right)
+  backpack_shortcut_bedrock:
+    material: CHEST
+    slot: 12
+    priority: 1
+    display_name: '&6&lBackpack'
+    lore:
+      - '&8Portable bag (kept on death)'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bp<delay=2>'
+
+  backpack_shortcut:
+    material: CHEST
+    slot: 12
+    priority: 2
+    display_name: '&6&lBackpack'
+    lore:
+      - '&7Open your portable storage kept on death.'
+      - ''
+      - '&8/bp &e▸ Click to open'
+    click_commands:
+      - '[player] bp'
+
+  enderchest_shortcut_bedrock:
+    material: ENDER_CHEST
+    slot: 14
+    priority: 1
+    display_name: '&5&lEnder Chest'
+    lore:
+      - '&8Private storage anywhere'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] crossplayux:openec<delay=2>'
+
+  enderchest_shortcut:
+    material: ENDER_CHEST
+    slot: 14
+    priority: 2
+    display_name: '&5&lEnder Chest'
+    lore:
+      - '&7Access your private Ender Chest from anywhere.'
+      - ''
+      - '&8/openec &e▸ Click to open'
+    click_commands:
+      - '[player] crossplayux:openec'
+
   stats_card_bedrock:
     material: head-%player_name%
     slot: 13
@@ -91,12 +147,26 @@ items:
     priority: 2
     display_name: '&b&l%player_name%'
     lore:
-      - '&7Rank: %vault_prefix%'
-      - '&7Balance: &a$%vault_eco_balance_formatted%'
-      - '&7Claims: &6%griefprevention_remainingclaims% &7blocks'
-      - '&7Skill Total: &dLv. %auraskills_power%'
+      - '&b▪ Profile'
+      - '  &7Rank: %vault_prefix%'
+      - '  &7Balance: &a$%vault_eco_balance_formatted%'
+      - '  &7Claims: &6%griefprevention_remainingclaims% &7blocks'
+      - '  &7Auctions: &e%ah_active_listings% &7active'
       - ''
-      - '&8Click to refresh'
+      - '&d▪ Skills & Stats'
+      - '  &7Power: &dLv. %auraskills_power% &8(Avg %auraskills_average_int% • #%auraskills_rank%)'
+      - '  &c❤ %auraskills_hp_max% HP &8• &6⚔ %auraskills_strength_int% STR &8• &b✦ %auraskills_mana_max_int% Mana'
+      - '  &a♣ %auraskills_luck_int% Luck &8• &3★ %auraskills_wisdom_int% Wis &8• &7⛨ %auraskills_toughness_int% Tough'
+      - ''
+      - '&3▪ Activities'
+      - '  &7Quests: &b%odailyquests_achieved%&7/9 today &8(&f%odailyquests_total% &7total&8)'
+      - '  &7Rerolls: &e%crossplay_rerolls_left%&7/%crossplay_rerolls_max% &8(%crossplay_rerolls_reset%)'
+      - '  &7Fishing: &3%emf_total_fish_caught_player% caught &8(&b%emf_fish_caught_out_of_total_player% &7journal • &6%emf_total_competitions_won_player% wins&8)'
+      - ''
+      - '&6▪ Server Top'
+      - '  &7#1 Skills: &f%auraskills_lb_power_1_name% &8(&dLv. %auraskills_lb_power_1_value%&8)'
+      - ''
+      - '&e▸ Click to refresh'
     click_commands:
       - '[refresh]'
 
@@ -126,7 +196,7 @@ items:
     lore:
       - '&7Browse shops, sell items, and trade with other players.'
       - ''
-      - '&8[&7/market&8] &e▸ Click to open'
+      - '&8/market &e▸ Click to open'
     click_commands:
       - '[openguimenu] market_menu'
 
@@ -155,7 +225,7 @@ items:
     lore:
       - '&7Track your character progression, quests, and upgrades.'
       - ''
-      - '&8[&7/progress&8] &e▸ Click to open'
+      - '&8/progress &e▸ Click to open'
     click_commands:
       - '[openguimenu] progress_menu'
 
@@ -184,17 +254,17 @@ items:
     lore:
       - '&7Manage saved locations, navigation, and land protection.'
       - ''
-      - '&8[&7/travel&8] &e▸ Click to open'
+      - '&8/travel &e▸ Click to open'
     click_commands:
       - '[openguimenu] travel_menu'
 
   tools_bedrock:
-    material: CHEST
+    material: ANVIL
     slot: 32
     priority: 1
     display_name: '&6&lTools'
     lore:
-      - '&8Backpack, graves & HUD'
+      - '&8Graves, shortcuts & HUD'
     view_requirement:
       requirements:
         is_bedrock:
@@ -206,14 +276,14 @@ items:
       - '[openguimenu] tools_menu<delay=2>'
 
   tools:
-    material: CHEST
+    material: ANVIL
     slot: 32
     priority: 2
     display_name: '&6&lTools'
     lore:
-      - '&7Access portable storage, recovery tools, and HUD settings.'
+      - '&7Access death graves, hotbar shortcuts, and HUD settings.'
       - ''
-      - '&8[&7/tools&8] &e▸ Click to open'
+      - '&8/tools &e▸ Click to open'
     click_commands:
       - '[openguimenu] tools_menu'
 
@@ -242,7 +312,7 @@ items:
     lore:
       - '&7View and unlock permanent server perks with in-game cash.'
       - ''
-      - '&8[&7/ranks&8] &e▸ Click to open'
+      - '&8/ranks &e▸ Click to open'
     click_commands:
       - '[openguimenu] ranks_menu'
 
@@ -272,7 +342,7 @@ items:
     lore:
       - '&7Claim the starter handbook and read quick in-menu guides.'
       - ''
-      - '&8[&7/tutorials&8] &e▸ Click to open'
+      - '&8/tutorials &e▸ Click to open'
     click_commands:
       - '[openguimenu] guides_menu'
 
@@ -321,7 +391,7 @@ items:
       - '&e5. &fKeep farms reasonable to avoid server lag'
       - '&e6. &fKeep your &b/login &fpassword private'
       - ''
-      - '&8[&7/rules&8] &e▸ Click to print'
+      - '&8/rules &e▸ Click to print'
     click_commands:
       - '[close]'
       - '[player] rules'

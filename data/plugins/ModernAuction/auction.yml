@@ -300,23 +300,23 @@ gui:
   preview:
     shulker-title: Shulker Preview
     bundle-title: Bundle Preview
-    available-java: §9▶ Right-click to Preview Contents
+    available-java: §9▸ Alt-select to Preview Contents
     available-bedrock: §9> Right-click or Sneak+Left to Preview
-    disabled-java: '§8Right-click preview: Containers only'
+    disabled-java: '§8Preview: Containers only'
     disabled-bedrock: '§8Preview: Containers only (Right / Sneak+Left)'
   
   main:
-    title: §b§lCrossplay SMP §8• §eAuctions §7(%page%/%max_pages%)
+    title: §8§lAuction House §7• %page%/%max_pages%
     
     no-listings:
-      title: §eNo Listings
+      title: §e§lNo Listings
       empty-message: <gray>No active listings right now.
       search-message: '<gray>No listing matched: <white>%search%'
     
     listing:
-      title: §e%item%
-      purchase-hint: §6▶ Left-click to Review Purchase
-      owner-hint: §a▶ Click to Manage Auction
+      title: §e§l%item%
+      purchase-hint: §e▸ Click to review purchase
+      owner-hint: §a▸ Click to manage listing
       
       owner-lore:
       - §8Auction Listing
@@ -341,53 +341,52 @@ gui:
       - '%preview_hint%'
     
     my-items:
-      name: §eMy Listings
+      name: §e§lMy Listings
       lore:
-      - §7Manage active, expired,
+      - §7Manage your active, expired,
       - §7and sold auction listings.
       - ''
-      - §6▶ Click to Browse
+      - §e▸ Click to browse
     
     search:
-      name: §bSearch Item
+      name: §b§lSearch Item
       lore:
-      - §7Click to search by item name
-      - §7or merchant (e.g. §f@Player§7).
+      - §7Search by item name or seller
+      - §7(for example §f@Player§7).
       - ''
-      - §6▶ Click to Search
+      - §e▸ Click to search
     
     create-listing:
-      name: §a§l➕ Sell Item
+      name: §a§l+ Sell Item
       lore:
-      - §7Hold an item in your main
-      - §7hand and click here to list
-      - §7it on the auction house!
+      - §7Hold an item in your main hand
+      - §7to list it on the auction house.
       - ''
-      - §a▶ Click to Create Listing
+      - §a▸ Click to create listing
     
     previous-page:
-      name: §cPrevious Page
+      name: §b§l← Previous Page
       lore:
       - §7Go back one page.
       - ''
-      - §6▶ Click to Continue
+      - §e▸ Click to continue
     
     next-page:
-      name: §aNext Page
+      name: §b§lNext Page →
       lore:
       - §7View more listings.
       - ''
-      - §6▶ Click to Continue
+      - §e▸ Click to continue
     
     refresh:
-      name: §eRefresh Listings
+      name: §e§lRefresh Listings
       lore:
       - §7Reload current auction data.
       - ''
-      - §6▶ Click to Refresh
+      - §e▸ Click to refresh
     
     filter:
-      name: §bSort Listings
+      name: §b§lSort Listings
       selected-prefix: '§b» '
       unselected-prefix: §8» §7
       option-newest: Newest to Oldest
@@ -398,45 +397,45 @@ gui:
       option-ending-soon: Ending Soonest
     
     collection-bin:
-      name: §6Collection Bin §8(/ah bin)
+      name: §6§lCollection Bin
       lore:
-      - §7Claim purchased, won, or
-      - §7reclaimed items when your
-      - §7inventory was full!
+      - §7Claim purchased, won, or reclaimed
+      - §7items when your inventory was full.
       - ''
-      - §6▶ Click to Open Collection Bin
+      - §e▸ Click to open bin
   
   confirm-purchase:
-    title: §b§lCrossplay SMP §8• §aConfirm Purchase
+    title: §8§lConfirm Purchase
     confirm-button:
-      name: §a§lCONFIRM PURCHASE
+      name: §a§lConfirm Purchase
       lore:
       - '§7Price: §a$%price%'
-      - §8This transaction cannot be undone.
+      - §7This purchase cannot be undone.
       - ''
-      - §a▶ Click to Buy Instantly
+      - §a▸ Click to buy now
     cancel-button:
-      name: §c§lCANCEL
+      name: §c§lCancel
       lore:
       - §7Abort purchase and return.
       - ''
-      - §c▶ Click to Cancel
+      - §c▸ Click to cancel
   
   my-items:
-    title: §b§lCrossplay SMP §8• §eMy Listings
+    title: §8§lMy Listings
     
     summary:
-      name: §eMy Listings
+      name: §e§lMy Listings
       lore:
       - '§7Active: §f%active%'
       - '§7Expired: §f%expired%'
       - '§7Sold: §f%sold%'
     
     back:
-      name: §cBack
+      name: §e§l← Back
       lore:
-      - §7Return to auction main page.
-      - §6▶ Click to Continue
+      - §7Return to the auction house.
+      - ''
+      - §e▸ Click to return
     
     claim-all:
       name: §a§lClaim All Expired
@@ -444,27 +443,33 @@ gui:
       - §7Collect all expired and won items
       - §7directly into your inventory.
       - ''
-      - §a▶ Click to Claim All
+      - §a▸ Click to claim all
     
     previous-page:
-      name: §cPrevious Page
+      name: §b§l← Previous Page
       lore:
-      - §6▶ Click to Continue
+      - §7Go back one page.
+      - ''
+      - §e▸ Click to continue
     
     next-page:
-      name: §aNext Page
+      name: §b§lNext Page →
       lore:
-      - §6▶ Click to Continue
+      - §7View more listings.
+      - ''
+      - §e▸ Click to continue
     
     refresh:
-      name: §ePage Refresh
+      name: §e§lRefresh Page
       lore:
-      - §6▶ Click to Refresh
+      - §7Reload your listings.
+      - ''
+      - §e▸ Click to refresh
     
     listing:
-      title: §e%item%
-      reclaim-active-hint: §6▶ Left-click to remove and reclaim
-      reclaim-expired-hint: §6▶ Left-click to reclaim item
+      title: §e§l%item%
+      reclaim-active-hint: §e▸ Click to remove and reclaim
+      reclaim-expired-hint: §e▸ Click to reclaim item
       
       active-lore:
       - '§7Status: §aActive'

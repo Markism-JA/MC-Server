@@ -59,10 +59,10 @@
 &0shop by category.
 
 &2/shop
-&0Left: Buy
-&0Right: Sell
-&0Shift+Right:
-&0Sell all matching
+&0Select any item
+&0to buy or sell
+&0using its tooltip
+&0options.
 
 &2&lMarket: Selling
 &8&m--------------
@@ -88,7 +88,7 @@
 
 &0Safe trade:
 &2/trade <player>
-&8Or Shift+R-click!
+&8Or sneak+interact!
 
 &2&lChest Shops
 &8&m--------------
@@ -96,8 +96,8 @@
 &0even offline!
 
 &01. Hold an item
-&02. Shift + Left-
-&0   click a chest
+&02. Sneak + hit a
+&0   chest
 &03. Type a price
 
 &0Find & manage:
@@ -176,9 +176,9 @@
 &0grief or theft!
 
 &0Use Golden Shovel
-&0& right-click two
-&0opposite corners
-&0of your land.
+&0on two opposite
+&0corners of your
+&0land.
 
 &0Start: &1150 blks
 &0Earn: &2+120/hour
@@ -203,7 +203,8 @@
 &0outside claims!
 
 &2/lock
-&0Then click block.
+&0Then interact w/
+&0the block.
 &2/unlock
 &0Remove a lock.
 
@@ -231,9 +232,9 @@
 
 &03 rerolls/day
 &0(midnight reset).
-&0Right-click any
-&0quest in &2/dq &0to
-&0reroll it!
+&0Use &2/dq reroll
+&0to swap quests in
+&0&2/dq&0!
 &5&lCustom Enchants
 &8&m--------------
 &080+ custom book

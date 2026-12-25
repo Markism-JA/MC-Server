@@ -21,14 +21,14 @@ items:
       - 35
       - 36
       - 44
-      - 45
       - 46
+      - 48
+      - 50
       - 52
-      - 53
     display_name: ' '
 
   border_accent:
-    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    material: CYAN_STAINED_GLASS_PANE
     slots:
       - 3
       - 4
@@ -90,7 +90,7 @@ items:
     lore:
       - '&7Teleport to your saved homes (8 default, 15 VIP).'
       - ''
-      - '&8[&7/home&8] &e▸ Click to open'
+      - '&8/home &e▸ Click to open'
     click_commands:
       - '[player] home'
 
@@ -119,9 +119,10 @@ items:
     lore:
       - '&7Save locations and customize 3D GPS arrows.'
       - ''
-      - '&8[&7/wp gui&8] &e▸ Click to open'
+      - '&8/wp gui &e▸ Click to open'
     click_commands:
-      - '[player] wp gui'
+      - '[close]'
+      - '[player] crossplaynav:wpgui<delay=2>'
 
   waypoint_tp_bedrock:
     material: ENDER_PEARL
@@ -148,10 +149,10 @@ items:
     lore:
       - '&7Fast-travel to saved waypoints & public pins.'
       - ''
-      - '&8[&7/wtp&8] &e▸ Click to open'
+      - '&8/wtp &e▸ Click to open'
     click_commands:
       - '[close]'
-      - '[player] wtp'
+      - '[player] wtp<delay=2>'
 
   spawn_bedrock:
     material: OAK_DOOR
@@ -178,13 +179,15 @@ items:
     lore:
       - '&7Return safely to world spawn for free.'
       - ''
-      - '&8[&7/spawn&8] &e▸ Click to teleport'
+      - '&8/spawn &e▸ Click to teleport'
     click_commands:
       - '[close]'
       - '[player] spawn'
 
   claims_bedrock:
     material: GOLDEN_SHOVEL
+    item_flags:
+      - HIDE_ATTRIBUTES
     slot: 31
     priority: 1
     display_name: '&6&lClaims'
@@ -202,16 +205,18 @@ items:
 
   claims:
     material: GOLDEN_SHOVEL
+    item_flags:
+      - HIDE_ATTRIBUTES
     slot: 31
     priority: 2
     display_name: '&6&lClaims'
     lore:
       - '&7Protect land, manage borders & trust friends.'
       - ''
-      - '&8[&7/claims&8] &e▸ Click to open'
+      - '&8/claims &e▸ Click to open'
     click_commands:
       - '[close]'
-      - '[player] claimhelp'
+      - '[player] crossplayux:openclaims<delay=2>'
 
   web_map_bedrock:
     material: FILLED_MAP
@@ -239,7 +244,7 @@ items:
     lore:
       - '&7Explore live worlds, claims, shops & pins online.'
       - ''
-      - '&8[&7/map&8] &e▸ Click for link'
+      - '&8/map &e▸ Click for link'
     click_commands:
       - '[close]'
       - '[console] tellraw %player_name% ["",{"text":"2D Map » ","color":"aqua","bold":true},{"text":"csmp.shares.zrok.io","color":"white","underlined":true,"click_event":{"action":"open_url","url":"https://csmp.shares.zrok.io"}},{"text":"  "},{"text":"[Copy]","color":"green","click_event":{"action":"copy_to_clipboard","value":"https://csmp.shares.zrok.io"}}]'
@@ -248,7 +253,7 @@ items:
   # Row 6: Navigation
   back_to_menu_bedrock:
     material: ARROW
-    slot: 48
+    slot: 45
     priority: 1
     display_name: '&1&l< Back'
     lore:
@@ -265,7 +270,7 @@ items:
 
   back_to_menu:
     material: ARROW
-    slot: 48
+    slot: 45
     priority: 2
     display_name: '&e&l← Back'
     lore:
@@ -290,7 +295,7 @@ items:
 
   topic_guide_bedrock:
     material: BOOK
-    slot: 50
+    slot: 53
     priority: 1
     display_name: '&3&lTravel Guide'
     lore:
@@ -307,16 +312,22 @@ items:
 
   topic_guide:
     material: BOOK
-    slot: 50
+    slot: 53
     priority: 2
     display_name: '&b&lTravel Guide'
     lore:
-      - '&8▪ &fHomes &7(/sethome, /home): 8 (15 VIP), $100/TP'
-      - '&8▪ &fWaypoints &7(/wp gui, /wp designs): 3D GPS'
-      - '&8▪ &fWaypoint TP &7(/wtp): $200 (Free VIP), 5s warmup'
-      - '&8▪ &fPins & Nav &7(/pin, /unpin, /nav <pin|x z>)'
-      - '&8▪ &fClaims &7(/claims): Golden Shovel protection'
-      - '&8▪ &fWeb Map &7(/map, /map link, /map hide|show)'
-      - '&8▪ &fBasics &7(/spawn free, /tpa, /back)'
+      - '&a▪ Personal Homes &8(&7/sethome, /home&8)'
+      - '  &7Save up to 8 homes (15 for &a[VIP]&7). Warps'
+      - '  &7cost $100 each, or free with &a[VIP]&7.'
       - ''
-      - '&8Hover to read'
+      - '&b▪ 3D Waypoints & GPS &8(&7/wp gui&8)'
+      - '  &7Pin spots and follow a floating 3D arrow'
+      - '  &7with 15 styles, arrival sounds & particles.'
+      - ''
+      - '&3▪ Waypoint TP & Pins &8(&7/wtp, /pin&8)'
+      - '  &7Fast-travel to your waypoints or shared'
+      - '  &7public pins for $200 (free for &a[VIP]&7).'
+      - ''
+      - '&6▪ Claims & Web Map &8(&7/claims, /map&8)'
+      - '  &7Protect your land with a Golden Shovel and'
+      - '  &7explore worlds, claims & pins online.'

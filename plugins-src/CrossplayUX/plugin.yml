@@ -3,7 +3,7 @@ version: 1.0.0
 main: com.crossplaysmp.ux.CrossplayUxPlugin
 api-version: '1.21'
 author: CrossplaySMP
-description: Cross-platform HUD placeholders, toggleable /menuitem hotbar star, and Java /dq right-click quest reroll UX.
+description: Cross-platform HUD placeholders, /menuitem hotbar star, /handbook guide book, /openec shortcut, Java /dq reroll UX, and Java GUI Back bridge.
 softdepend: [PlaceholderAPI, floodgate, ODailyQuests]
 
 commands:
@@ -12,8 +12,32 @@ commands:
     aliases: [hubitem]
     usage: /menuitem [on|off]
     permission: crossplayux.menuitem
+  handbook:
+    description: Claim the Crossplay SMP Guide written book
+    usage: /handbook
+    permission: crossplayux.handbook
+  openec:
+    description: Open your personal Ender Chest
+    usage: /openec
+    permission: crossplayux.openec
+  openclaims:
+    description: Open the Land Claims menu with a Back button
+    usage: /openclaims
+    permission: crossplayux.openclaims
 
 permissions:
   crossplayux.menuitem:
     description: Allow toggling the hotbar Server Menu item
+    default: true
+  crossplayux.handbook:
+    description: Allow claiming the Crossplay SMP Guide book
+    default: true
+  crossplayux.handbook.bypass:
+    description: Bypass the 30-second /handbook cooldown
+    default: op
+  crossplayux.openec:
+    description: Allow opening your personal Ender Chest from the menu
+    default: true
+  crossplayux.openclaims:
+    description: Allow opening the Land Claims menu from the hub
     default: true

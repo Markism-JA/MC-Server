@@ -1,17 +1,18 @@
-# Language configuration for GriefPreventionEasyGUI
-# To switch languages, change "language" in config.yml (e.g. "bg" for Bulgarian)
 gui:
-  title: §b§lCrossplay SMP §8• §6Claims
-  back: §7← Back
-  previous_page: §7← Previous Page
-  next_page: §7Next Page →
+  title: §6§lLand Claims
+  back: §e§l← Back
+  previous_page: §b§l← Previous Page
+  next_page: §b§lNext Page →
   autoclaim:
     name: §a§lAuto Claim
     lore:
-    - §7Choose a claim size
-    - '§eYour blocks: §f%blocks%'
+    - §7Automatically protect an area around
+    - §7where you are standing.
+    - '§7Your blocks: §f%blocks%'
+    - ''
+    - §e▸ Click to pick claim size
   autoclaim_gui:
-    title: §b§lCrossplay SMP §8• §6Claim Size
+    title: §6§lClaim Size
     small_name: §a§lSmall Claim
     medium_name: §e§lMedium Claim
     large_name: §6§lLarge Claim
@@ -23,35 +24,44 @@ gui:
   giveshovel:
     name: §6§lGet Golden Shovel
     lore:
-    - §7Free claim shovel
-    - '§eStatus: %status%'
+    - §7Receive a Golden Shovel to mark
+    - §7two opposite corners manually.
+    - '§7Status: %status%'
+    - ''
+    - §e▸ Click to claim shovel
     status_ready: §aReady!
     status_cooldown: '§cCooldown: %time%'
   myclaims:
     name: §e§lMy Claims
     lore:
-    - §7View all your claims
+    - §7Browse, teleport to, or manage
+    - §7all of your protected claims.
+    - ''
+    - §e▸ Click to view claims
   claiminfo_button:
     name: §b§lClaim Info
     lore:
-    - §7Info on this claim
+    - §7Inspect the claim you are currently
+    - §7standing inside.
+    - ''
+    - §e▸ Click to inspect claim
   claimlist:
-    title: §b§lCrossplay SMP §8• §6My Claims
+    title: §6§lMy Claims
     empty: §7You have no claims.
   claiminfo:
-    title: §b§lCrossplay SMP §8• §6Claim Info
+    title: §6§lClaim Info
     info_name: §e§lClaim Info
     trusted_name: §b§lTrusted Players
     teleport_name: §d§lTeleport
     resize_name: §6§lResize Claim
     abandon_name: §c§lAbandon Claim
   trust:
-    title: §b§lCrossplay SMP §8• §6Trusted Players
+    title: §6§lTrusted Players
     add_name: §a§lAdd Player
     add_prompt: '§eType the name of the player you want to trust:'
     add_error: §cInvalid name! Try again.
   trustlevel:
-    title: §b§lCrossplay SMP §8• §6Trust: %player%
+    title: '§6§lTrust: %player%'
     container_name: §6§lContainer Access
     container_label: container access
     build_name: §e§lBuild Access
@@ -59,8 +69,8 @@ gui:
     full_name: §c§lFull Access
     full_label: full access
   resize:
-    title_direction: §b§lCrossplay SMP §8• §6Resize Direction
-    title_resize: §b§lCrossplay SMP §8• §6Resize (%dir%)
+    title_direction: §6§lChoose Direction
+    title_resize: §6§lResize - %dir%
     north: §b§lNorth
     south: §b§lSouth
     east: §b§lEast
@@ -111,43 +121,39 @@ gui:
   visualizer:
     name: §b§lBoundary Visualizer
     lore:
-    - §8§m----------------------------
-    - §7Automatically shows claim
-    - §7boundaries with particles.
+    - §7Automatically outline nearby claim
+    - §7borders with glowing particles.
+    - '§7Status: %status%'
     - ''
-    - '§eStatus: %status%'
-    - §7Click to toggle!
-    - §8§m----------------------------
+    - §e▸ Click to toggle
     status_on: §a§lON
     status_off: §c§lOFF
   help:
-    name: '§b§lGuide: §fHow to protect your builds?'
+    name: §b§lClaim Guide
     lore:
-    - §8§m--------------------------------
-    - '§e§lKey steps:'
-    - §71. Get the §6Golden Shovel §7from the menu.
-    - §72. §fRight-click §7on the ground.
-    - §73. Go to the opposite corner (diagonally).
-    - §74. §fRight-click §7on the ground again.
-    - §aDone! You now have a protected area.
+    - '§eQuick Steps:'
+    - §6▪ §7Take the §fGolden Shovel §7from this menu.
+    - §6▪ §7Use it on one corner of your build.
+    - §6▪ §7Walk to the opposite corner and use it again.
+    - §a▪ §7Done! Your land and chests are protected.
     - ''
-    - '§e§lUseful commands:'
-    - §b/trust [name] §8- §fGive access to a friend
-    - §b/untrust [name] §8- §fRemove someone's access
-    - §b/claimslist §8- §fSee all your claims
-    - §b/abandonclaim §8- §fDelete current claim
-    - ''
-    - §7§o* Your claim prevents others from
-    - §7§obreaking blocks or opening your chests.
-    - §8§m--------------------------------
+    - '§eHelpful Commands:'
+    - §b/trust <name> §8- §7Allow a friend inside
+    - §b/untrust <name> §8- §7Remove a player's access
+    - §b/claimslist §8- §7List all of your claims
+    - §b/abandonclaim §8- §7Delete the current claim
   confirm:
-    title: §b§lCrossplay SMP §8• §cDelete Claim?
+    title: §c§lConfirm Deletion?
     warning_name: §e§lAre you sure?
     warning_lore:
-    - §7You will delete this claim.
-    confirm_name: §a§lYES, DELETE
+    - §7This permanently deletes the claim.
+    confirm_name: §c§lConfirm Delete
     confirm_lore:
-    - §7Deletes the claim permanently.
-    cancel_name: §c§lCANCEL
+    - §7Permanently remove this claim.
+    - ''
+    - §c▸ Click to delete
+    cancel_name: §a§lKeep Claim
     cancel_lore:
-    - §7Go back.
+    - §7Cancel and return to the menu.
+    - ''
+    - §e▸ Click to go back

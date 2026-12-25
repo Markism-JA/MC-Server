@@ -7,7 +7,7 @@
 # ======================================================
 player_interface:
   size: 45
-  inventory_name: "&b&lCrossplay SMP &8• &bDaily Quests"
+  inventory_name: "#0057ff&lDaily Quests"
   # disable the status of the quest if you want to handle it manually by placeholders
   disable_status: false
   # the 3 following lines will not be used if disable_status is set to true
@@ -74,7 +74,7 @@ player_interface:
         name: "&e&l← Back"
         lore:
           - "&7Return to Progress"
-        slot: 40
+        slot: 37
     5:
       type: CLOSE
       item:
@@ -82,7 +82,7 @@ player_interface:
         name: "&c&lClose"
         lore:
           - "&7Close this menu."
-        slot: 41
+        slot: 45
     1:
       type: PLAYER_COMMAND
       item:
@@ -90,15 +90,11 @@ player_interface:
         name: '&b&l✦ Daily Quests'
         texture: cdcdee6d06df234b8e603328b96c57f3a312e79aabfc3be72a8b421878ed68cf
         lore:
-          - ' &3▪ &7Every day you get a new'
-          - ' &3▪ &7set of quests.'
+          - '&7Every day you get a fresh set'
+          - '&7of quests across three tiers.'
           - ''
-          - ' &3▪ &7Completing quests will'
-          - ' &3▪ &7give you money!'
-          - ''
-          - ' &8(&7!&8) &7Completing categories will'
-          - '  &7 give you extra rewards too'
-          - ''
+          - '&7Finish quests for cash, and finish'
+          - '&7a full category for bonus rewards.'
         slot: 1
     2:
       type: PLAYER_COMMAND
@@ -107,47 +103,41 @@ player_interface:
         name: "&b&l✦ Daily Reroll"
         texture: bc8def67a12622ead1decd3d89364257b531896d87e469813131ca235b5c7
         lore:
-          - ' &3▪ &7Swap an unfinished quest for'
-          - ' &3▪ &7a new one (&e%crossplay_rerolls_max% &7rerolls per day).'
-          - ' &3▪ &7Rerolls left: &e%crossplay_rerolls_left%&7/%crossplay_rerolls_max%'
-          - ' &3▪ &7Refreshes in: &b%crossplay_rerolls_reset% &8(midnight)'
+          - '&7Swap an unfinished quest for a new one'
+          - '&7(&e%crossplay_rerolls_max% &7rerolls per day).'
+          - '&7Rerolls left: &e%crossplay_rerolls_left%&7/%crossplay_rerolls_max%'
+          - '&7Refreshes in: &b%crossplay_rerolls_reset% &8(midnight)'
           - ''
-          - ' &8(&7!&8) &e▸ Right-click any quest &7to reroll'
-          - ' &8(&7!&8) &7Or run &f/dq reroll daily <1-9>'
+          - '&e▸ Reroll with &f/dq reroll daily <1-9>'
         slot: 9
     3:
       type: FILL
       item:
-        material: BLACK_STAINED_GLASS_PANE
+        material: BLUE_STAINED_GLASS_PANE
         slot:
           - 2
           - 3
+          - 4
+          - 6
+          - 7
+          - 8
           - 10
           - 18
           - 19
           - 27
           - 28
           - 36
-          - 37
           - 38
+          - 39
+          - 40
+          - 41
+          - 42
+          - 43
           - 44
-          - 45
-          - 7
-          - 8
     4:
       type: FILL
       item:
-        material: LIGHT_BLUE_STAINED_GLASS_PANE
-        slot:
-          - 4
-          - 6
-          - 39
-          - 42
-          - 43
-    6:
-      type: FILL
-      item:
-        material: GRAY_STAINED_GLASS_PANE
+        material: CYAN_STAINED_GLASS_PANE
         slot:
           - 11
           - 13

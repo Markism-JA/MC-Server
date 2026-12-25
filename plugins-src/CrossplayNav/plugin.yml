@@ -28,6 +28,10 @@ commands:
     aliases: [delpin, removepin]
     usage: /unpin <name>
     permission: crossplaynav.pin
+  wpgui:
+    description: Open the redesigned Java Waypoints menu
+    usage: /wpgui [settings|designs|sounds|particles]
+    permission: crossplaynav.wpgui
 
 permissions:
   crossplaynav.wtp:
@@ -38,6 +42,9 @@ permissions:
     default: true
   crossplaynav.pin:
     description: Allow creating and removing your own public map pins
+    default: true
+  crossplaynav.wpgui:
+    description: Allow opening the Java Waypoints GUI
     default: true
   crossplaynav.pin.admin:
     description: Allow removing any player's public map pins and bypassing pin limit

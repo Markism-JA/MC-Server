@@ -50,6 +50,13 @@ public final class CrossplayNavPlugin extends JavaPlugin {
         }
         getServer().getPluginManager().registerEvents(waypointTpManager, this);
 
+        WaypointGuiManager waypointGuiManager = new WaypointGuiManager(this, jwp, waypointTpManager);
+        PluginCommand wpGuiCmd = getCommand("wpgui");
+        if (wpGuiCmd != null) {
+            wpGuiCmd.setExecutor(waypointGuiManager);
+        }
+        getServer().getPluginManager().registerEvents(waypointGuiManager, this);
+
         NavCommand navCmdExecutor = new NavCommand(jwp, pinStore);
         PluginCommand navCmd = getCommand("nav");
         if (navCmd != null) {

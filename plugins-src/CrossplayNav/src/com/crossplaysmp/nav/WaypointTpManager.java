@@ -65,6 +65,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
     private final PublicPinStore pinStore;
     private final NamespacedKey wtpKey;
     private final NamespacedKey wtpKindKey;
+    private final NamespacedKey wtpPageKey;
 
     private final Map<UUID, PendingTp> activeWarmups = new ConcurrentHashMap<>();
     private final Map<UUID, Long> cooldownUntil = new ConcurrentHashMap<>();
@@ -77,6 +78,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         this.pinStore = pinStore;
         this.wtpKey = new NamespacedKey(plugin, "wtp_name");
         this.wtpKindKey = new NamespacedKey(plugin, "wtp_kind");
+        this.wtpPageKey = new NamespacedKey(plugin, "wtp_page");
     }
 
     private boolean isFree(Player player) {
@@ -135,6 +137,10 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
     }
 
     public void openGui(Player player) {
+        openGui(player, 0);
+    }
+
+    public void openGui(Player player, int requestedPage) {
         Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
         List<String> wpNames = new ArrayList<>();
         if (wps != null) {
@@ -145,32 +151,42 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         List<PublicPinStore.PublicPin> pins = new ArrayList<>(pinStore.getAllPins());
         pins.sort(Comparator.comparing(PublicPinStore.PublicPin::name, String.CASE_INSENSITIVE_ORDER));
 
-        boolean bedrock = isBedrockPlayer(player);
-        Component title = bedrock
-                ? Component.text("Waypoints & Public Pins")
-                : CrossplayNavPlugin.MM.deserialize("<aqua><bold>Crossplay SMP</bold></aqua> <dark_gray>\u2022 <aqua>Waypoint TP");
+        final int perSection = 14; // 2 rows of 7 slots each
+        int wpPages = Math.max(1, (wpNames.size() + perSection - 1) / perSection);
+        int pinPages = Math.max(1, (pins.size() + perSection - 1) / perSection);
+        int maxPages = Math.max(wpPages, pinPages);
+        int page = Math.max(0, Math.min(requestedPage, maxPages - 1));
 
-        WtpMenuHolder holder = new WtpMenuHolder();
+        boolean bedrock = isBedrockPlayer(player);
+        String pageSuffix = maxPages > 1 ? " <dark_gray>(" + (page + 1) + "/" + maxPages + ")" : "";
+        Component title = bedrock
+                ? Component.text(maxPages > 1
+                        ? "Waypoints & Pins (" + (page + 1) + "/" + maxPages + ")"
+                        : "Waypoints & Public Pins")
+                : CrossplayNavPlugin.MM.deserialize("<dark_aqua><bold>\u2726 Waypoint Teleporter</bold></dark_aqua>" + pageSuffix);
+
+        WtpMenuHolder holder = new WtpMenuHolder(page);
         Inventory inv = Bukkit.createInventory(holder, 54, title);
         holder.inventory = inv;
 
-        // Hub-consistent 54-slot frame
-        ItemStack blackPane = createFiller(Material.BLACK_STAINED_GLASS_PANE);
-        ItemStack bluePane = createFiller(Material.LIGHT_BLUE_STAINED_GLASS_PANE);
-        ItemStack grayPane = createFiller(Material.GRAY_STAINED_GLASS_PANE);
-        int[] blackSlots = {0, 1, 2, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 45, 46, 52, 53};
-        int[] blueSlots = {3, 4, 5, 47, 51};
-        for (int s : blackSlots) inv.setItem(s, blackPane);
-        for (int s : blueSlots) inv.setItem(s, bluePane);
-        int[] innerSlots = {
+        // Distinct Astral Portal Frame (blue top/bottom rails, cyan side pillars, open interior)
+        ItemStack blueRail = createFiller(Material.BLUE_STAINED_GLASS_PANE);
+        ItemStack cyanPillar = createFiller(Material.CYAN_STAINED_GLASS_PANE);
+        int[] blueSlots = {0, 1, 2, 3, 4, 5, 6, 7, 8, 46, 47, 48, 50, 51, 52, 53};
+        int[] cyanSlots = {9, 17, 18, 26, 27, 35, 36, 44};
+        for (int s : blueSlots) inv.setItem(s, blueRail);
+        for (int s : cyanSlots) inv.setItem(s, cyanPillar);
+
+        int[] wpSlots = {
                 10, 11, 12, 13, 14, 15, 16,
-                19, 20, 21, 22, 23, 24, 25,
+                19, 20, 21, 22, 23, 24, 25
+        };
+        int[] pinSlots = {
                 28, 29, 30, 31, 32, 33, 34,
                 37, 38, 39, 40, 41, 42, 43
         };
-        for (int s : innerSlots) inv.setItem(s, grayPane);
 
-        // Native Back & Close buttons
+        // Native Back (bottom-left slot 45) & Close (center slot 49) buttons
         ItemStack back = new ItemStack(Material.ARROW);
         ItemMeta backMeta = back.getItemMeta();
         if (backMeta != null) {
@@ -183,7 +199,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
             backMeta.getPersistentDataContainer().set(wtpKindKey, PersistentDataType.STRING, "back");
             back.setItemMeta(backMeta);
         }
-        inv.setItem(48, back);
+        inv.setItem(45, back);
 
         ItemStack close = new ItemStack(Material.BARRIER);
         ItemMeta closeMeta = close.getItemMeta();
@@ -198,7 +214,16 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
             close.setItemMeta(closeMeta);
         }
         inv.setItem(49, close);
-        inv.setItem(50, blackPane);
+
+        // Conditional Pagination (only shown when out of slots and more than 1 page exists)
+        if (maxPages > 1) {
+            if (page > 0) {
+                inv.setItem(47, createPageButton(bedrock, false, page - 1, page + 1, maxPages));
+            }
+            if (page < maxPages - 1) {
+                inv.setItem(51, createPageButton(bedrock, true, page + 1, page + 1, maxPages));
+            }
+        }
 
         if (wpNames.isEmpty() && pins.isEmpty()) {
             ItemStack empty = new ItemStack(Material.COMPASS);
@@ -219,11 +244,9 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         }
 
         boolean free = isFree(player);
-        int idx = 0;
-        for (String name : wpNames) {
-            if (idx >= innerSlots.length) {
-                break;
-            }
+        int wpStart = page * perSection;
+        for (int i = 0; i < wpSlots.length && (wpStart + i) < wpNames.size(); i++) {
+            String name = wpNames.get(wpStart + i);
             Location loc = wps.get(name);
             if (loc == null || loc.getWorld() == null) {
                 continue;
@@ -237,10 +260,13 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
             ItemMeta meta = item.getItemMeta();
             if (meta != null) {
                 meta.displayName(CrossplayNavPlugin.MM
-                        .deserialize("<aqua>" + CrossplayNavPlugin.escapeMiniMessage(name))
+                        .deserialize("<aqua><bold>" + CrossplayNavPlugin.escapeMiniMessage(name) + "</bold></aqua>")
                         .decoration(TextDecoration.ITALIC, false));
 
                 List<Component> lore = new ArrayList<>();
+                lore.add(CrossplayNavPlugin.MM
+                        .deserialize("<gray>Personal Waypoint</gray>")
+                        .decoration(TextDecoration.ITALIC, false));
                 lore.add(CrossplayNavPlugin.MM
                         .deserialize("<gray>World: <white>" + formatWorld(loc.getWorld()))
                         .decoration(TextDecoration.ITALIC, false));
@@ -256,8 +282,9 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                             .deserialize("<gray>Cost: <yellow>$" + (int) COST + " <dark_gray>(Free for [VIP])")
                             .decoration(TextDecoration.ITALIC, false));
                 }
+                lore.add(Component.empty());
                 lore.add(CrossplayNavPlugin.MM
-                        .deserialize(bedrock ? "<green>> Click to teleport" : "<green>\u25B8 Click to teleport")
+                        .deserialize(bedrock ? "<yellow>> Click to teleport" : "<yellow>\u25B8 Click to teleport")
                         .decoration(TextDecoration.ITALIC, false));
 
                 meta.lore(lore);
@@ -265,31 +292,22 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                 meta.getPersistentDataContainer().set(wtpKindKey, PersistentDataType.STRING, "wp");
                 item.setItemMeta(meta);
             }
-            inv.setItem(innerSlots[idx++], item);
+            inv.setItem(wpSlots[i], item);
         }
 
-        // Start public pins on a new row if space allows
-        if (idx > 0 && !pins.isEmpty()) {
-            int rem = idx % 7;
-            if (rem != 0 && (idx + (7 - rem)) < innerSlots.length) {
-                idx += (7 - rem);
-            }
-        }
-
-        for (PublicPinStore.PublicPin pin : pins) {
-            if (idx >= innerSlots.length) {
-                break;
-            }
+        int pinStart = page * perSection;
+        for (int i = 0; i < pinSlots.length && (pinStart + i) < pins.size(); i++) {
+            PublicPinStore.PublicPin pin = pins.get(pinStart + i);
             ItemStack item = new ItemStack(Material.LODESTONE);
             ItemMeta meta = item.getItemMeta();
             if (meta != null) {
                 meta.displayName(CrossplayNavPlugin.MM
-                        .deserialize((bedrock ? "<gold>* " : "<gold>\u2605 ") + CrossplayNavPlugin.escapeMiniMessage(pin.name()))
+                        .deserialize((bedrock ? "<gold><bold>* " : "<gold><bold>\u2605 ") + CrossplayNavPlugin.escapeMiniMessage(pin.name()) + "</bold></gold>")
                         .decoration(TextDecoration.ITALIC, false));
 
                 List<Component> lore = new ArrayList<>();
                 lore.add(CrossplayNavPlugin.MM
-                        .deserialize("<dark_gray>Public Pin by <white>" + CrossplayNavPlugin.escapeMiniMessage(pin.ownerName()))
+                        .deserialize("<gray>Public Pin by <white>" + CrossplayNavPlugin.escapeMiniMessage(pin.ownerName()))
                         .decoration(TextDecoration.ITALIC, false));
                 lore.add(CrossplayNavPlugin.MM
                         .deserialize("<gray>World: <white>" + PublicPinStore.formatWorldName(pin.worldName()))
@@ -306,8 +324,9 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                             .deserialize("<gray>Cost: <yellow>$" + (int) COST + " <dark_gray>(Free for [VIP])")
                             .decoration(TextDecoration.ITALIC, false));
                 }
+                lore.add(Component.empty());
                 lore.add(CrossplayNavPlugin.MM
-                        .deserialize(bedrock ? "<green>> Click to teleport" : "<green>\u25B8 Click to teleport")
+                        .deserialize(bedrock ? "<yellow>> Click to teleport" : "<yellow>\u25B8 Click to teleport")
                         .decoration(TextDecoration.ITALIC, false));
 
                 meta.lore(lore);
@@ -315,10 +334,33 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                 meta.getPersistentDataContainer().set(wtpKindKey, PersistentDataType.STRING, "pin");
                 item.setItemMeta(meta);
             }
-            inv.setItem(innerSlots[idx++], item);
+            inv.setItem(pinSlots[i], item);
         }
 
         player.openInventory(inv);
+    }
+
+    private ItemStack createPageButton(boolean bedrock, boolean next, int targetPage, int currentPage, int maxPages) {
+        ItemStack item = new ItemStack(Material.ARROW);
+        ItemMeta meta = item.getItemMeta();
+        if (meta != null) {
+            String label = next
+                    ? (bedrock ? "<aqua><bold>Next Page ></bold></aqua>" : "<aqua><bold>Next Page \u2192</bold></aqua>")
+                    : (bedrock ? "<aqua><bold>< Previous Page</bold></aqua>" : "<aqua><bold>\u2190 Previous Page</bold></aqua>");
+            meta.displayName(CrossplayNavPlugin.MM.deserialize(label).decoration(TextDecoration.ITALIC, false));
+            meta.lore(List.of(
+                    CrossplayNavPlugin.MM.deserialize("<gray>Page <white>" + currentPage + "<dark_gray>/<white>" + maxPages).decoration(TextDecoration.ITALIC, false),
+                    Component.empty(),
+                    CrossplayNavPlugin.MM.deserialize(bedrock
+                            ? (next ? "<yellow>> Click for next page" : "<yellow>> Click for previous page")
+                            : (next ? "<yellow>\u25B8 Click for next page" : "<yellow>\u25B8 Click for previous page"))
+                            .decoration(TextDecoration.ITALIC, false)
+            ));
+            meta.getPersistentDataContainer().set(wtpKindKey, PersistentDataType.STRING, "page");
+            meta.getPersistentDataContainer().set(wtpPageKey, PersistentDataType.INTEGER, targetPage);
+            item.setItemMeta(meta);
+        }
+        return item;
     }
 
     private static ItemStack createFiller(Material mat) {
@@ -601,6 +643,13 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
             player.closeInventory();
             return;
         }
+        if ("page".equals(kind)) {
+            Integer targetPage = clicked.getItemMeta().getPersistentDataContainer().get(wtpPageKey, PersistentDataType.INTEGER);
+            if (targetPage != null) {
+                openGui(player, targetPage);
+            }
+            return;
+        }
         String name = clicked.getItemMeta().getPersistentDataContainer().get(wtpKey, PersistentDataType.STRING);
         if (name == null || name.isEmpty()) {
             return;
@@ -675,6 +724,11 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
 
     private static final class WtpMenuHolder implements InventoryHolder {
         Inventory inventory;
+        final int page;
+
+        WtpMenuHolder(int page) {
+            this.page = page;
+        }
 
         @Override
         public Inventory getInventory() {

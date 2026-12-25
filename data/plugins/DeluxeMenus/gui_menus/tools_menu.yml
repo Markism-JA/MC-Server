@@ -2,7 +2,7 @@ menu_title: '&b&lCrossplay SMP &8%crossplay_sym_dot% &6Tools'
 open_command:
   - tools
 register_command: true
-size: 54
+size: 45
 items:
   border_dark:
     material: BLACK_STAINED_GLASS_PANE
@@ -19,22 +19,20 @@ items:
       - 26
       - 27
       - 35
-      - 36
-      - 44
-      - 45
-      - 46
-      - 52
-      - 53
+      - 37
+      - 39
+      - 41
+      - 43
     display_name: ' '
 
   border_accent:
-    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    material: ORANGE_STAINED_GLASS_PANE
     slots:
       - 3
       - 4
       - 5
-      - 47
-      - 51
+      - 38
+      - 42
     display_name: ' '
 
   inner_filler:
@@ -48,57 +46,22 @@ items:
       - 15
       - 16
       - 19
-      - 20
-      - 22
-      - 24
+      - 21
+      - 23
       - 25
       - 28
       - 29
+      - 30
       - 31
+      - 32
       - 33
       - 34
-      - 37
-      - 38
-      - 39
-      - 40
-      - 41
-      - 42
-      - 43
     display_name: ' '
 
-  # Centered 2-over-2 Layout (Rows 3 & 4)
-  backpack_bedrock:
-    material: CHEST
-    slot: 21
-    priority: 1
-    display_name: '&6&lBackpack'
-    lore:
-      - '&818 slots (36 VIP) | Safe'
-    view_requirement:
-      requirements:
-        is_bedrock:
-          type: string equals
-          input: '%crossplay_is_bedrock%'
-          output: 'yes'
-    click_commands:
-      - '[close]'
-      - '[player] bp<delay=2>'
-
-  backpack:
-    material: CHEST
-    slot: 21
-    priority: 2
-    display_name: '&6&lBackpack'
-    lore:
-      - '&7Portable storage kept on death (18 / 36 VIP slots).'
-      - ''
-      - '&8[&7/bp&8] &e▸ Click to open'
-    click_commands:
-      - '[player] bp'
-
+  # Centered 3-item Row (Row 3)
   graves_bedrock:
     material: SKELETON_SKULL
-    slot: 23
+    slot: 20
     priority: 1
     display_name: '&4&lGraves'
     lore:
@@ -115,20 +78,20 @@ items:
 
   graves:
     material: SKELETON_SKULL
-    slot: 23
+    slot: 20
     priority: 2
     display_name: '&c&lGraves'
     lore:
       - '&7View coordinates & timers for active death graves.'
       - ''
-      - '&8[&7/axgraves list&8] &e▸ Click to view'
+      - '&8/axgraves list &e▸ Click to view'
     click_commands:
       - '[close]'
       - '[player] axgraves list'
 
   menu_item_bedrock:
     material: NETHER_STAR
-    slot: 30
+    slot: 22
     priority: 1
     display_name: '&3&lMenu Item'
     lore:
@@ -146,20 +109,20 @@ items:
 
   menu_item:
     material: NETHER_STAR
-    slot: 30
+    slot: 22
     priority: 2
     display_name: '&b&lMenu Item'
     lore:
       - '&7Toggle the locked hotbar Menu Star (%crossplay_menuitem%&7).'
       - ''
-      - '&8[&7/menuitem&8] &e▸ Click to toggle'
+      - '&8/menuitem &e▸ Click to toggle'
     click_commands:
       - '[player] menuitem'
       - '[refresh]'
 
   hud_toggle_bedrock:
     material: COMPASS
-    slot: 32
+    slot: 24
     priority: 1
     display_name: '&3&lToggle HUD'
     lore:
@@ -176,21 +139,21 @@ items:
 
   hud_toggle:
     material: COMPASS
-    slot: 32
+    slot: 24
     priority: 2
     display_name: '&3&lToggle HUD'
     lore:
       - '&7Show or hide your live sidebar HUD.'
       - ''
-      - '&8[&7/sb&8] &e▸ Click to toggle'
+      - '&8/sb &e▸ Click to toggle'
     click_commands:
       - '[close]'
       - '[player] sb'
 
-  # Row 6: Navigation
+  # Bottom Row: Back (bottom-left), Close (center), Guide (bottom-right)
   back_to_menu_bedrock:
     material: ARROW
-    slot: 48
+    slot: 36
     priority: 1
     display_name: '&1&l< Back'
     lore:
@@ -207,7 +170,7 @@ items:
 
   back_to_menu:
     material: ARROW
-    slot: 48
+    slot: 36
     priority: 2
     display_name: '&e&l← Back'
     lore:
@@ -217,7 +180,7 @@ items:
 
   close_menu:
     material: BARRIER
-    slot: 49
+    slot: 40
     display_name: '&c&lClose'
     lore:
       - '&7Close this menu.'
@@ -232,7 +195,7 @@ items:
 
   topic_guide_bedrock:
     material: BOOK
-    slot: 50
+    slot: 44
     priority: 1
     display_name: '&3&lTools Guide'
     lore:
@@ -249,15 +212,22 @@ items:
 
   topic_guide:
     material: BOOK
-    slot: 50
+    slot: 44
     priority: 2
-    display_name: '&b&lTools Guide'
+    display_name: '&6&lTools Guide'
     lore:
-      - '&8▪ &fBackpack &7(/bp): 18/36 VIP slots, kept on death'
-      - '&8▪ &fDeath Graves &7(/axgraves list): saved 30 mins'
-      - '&8▪ &fMenu Star &7(/menuitem): hotbar slot 9 shortcut'
-      - '&8▪ &fAuto-Sort &7(/sort): sorts chests on close'
-      - '&8▪ &fMining & Chop &7crouch ores & chop base log'
-      - '&8▪ &fExtras &7in-hand shulkers, Iron elevators, /sit'
+      - '&c▪ Death Graves &8(&7/axgraves list&8)'
+      - '  &7When you die, your items and XP stay safe in'
+      - '  &7a grave for 30 minutes with exact coords.'
       - ''
-      - '&8Hover to read'
+      - '&b▪ Menu Star & Sort &8(&7/menuitem, /sort&8)'
+      - '  &7Toggle the optional slot-9 Menu Star (OFF by'
+      - '  &7default) and auto-sort chests in one tap.'
+      - ''
+      - '&e▪ Vein Mining & Tree Felling'
+      - '  &7Hold crouch while mining ores to break the'
+      - '  &7vein, or chop the bottom log to fell trees.'
+      - ''
+      - '&a▪ Survival Extras &8(&7/sit, /lay, /crawl&8)'
+      - '  &7Open shulkers in hand, build Iron Block'
+      - '  &7elevators, and protect pets with Pet Totems.'

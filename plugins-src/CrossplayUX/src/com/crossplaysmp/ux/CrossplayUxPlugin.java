@@ -23,6 +23,18 @@ public final class CrossplayUxPlugin extends JavaPlugin {
             menuItemCmd.setTabCompleter(menuItemManager);
         }
 
+        GuideBookCommand handbookCmd = new GuideBookCommand();
+        pm.registerEvents(handbookCmd, this);
+        PluginCommand hb = getCommand("handbook");
+        if (hb != null) {
+            hb.setExecutor(handbookCmd);
+        }
+
+        PluginCommand ec = getCommand("openec");
+        if (ec != null) {
+            ec.setExecutor(new OpenEnderChestCommand());
+        }
+
         boolean papiHooked = false;
         if (pm.isPluginEnabled("PlaceholderAPI")) {
             expansion = new CrossplayExpansion(this, menuItemManager);
@@ -38,9 +50,15 @@ public final class CrossplayUxPlugin extends JavaPlugin {
             rerollHooked = true;
         }
 
-        pm.registerEvents(new GuiBackBridgeListener(this), this);
+        GuiBackBridgeListener backBridge = new GuiBackBridgeListener(this);
+        pm.registerEvents(backBridge, this);
 
-        getLogger().info("CrossplayUX enabled (/menuitem + Java GuiBackBridge"
+        PluginCommand claimsCmd = getCommand("openclaims");
+        if (claimsCmd != null) {
+            claimsCmd.setExecutor(new OpenClaimsCommand(backBridge));
+        }
+
+        getLogger().info("CrossplayUX enabled (/menuitem + /handbook + /openec + /openclaims + Java GuiBackBridge"
                 + (papiHooked ? " + PAPI %crossplay_*%" : "")
                 + (rerollHooked ? " + Java /dq right-click reroll" : "")
                 + ").");

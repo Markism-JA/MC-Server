@@ -12,20 +12,29 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryOpenEvent;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.Plugin;
 
+import java.lang.reflect.Method;
 import java.util.List;
+import java.util.Locale;
+import java.util.Set;
+import java.util.function.Consumer;
 
 /**
- * Adds/tags consistent Back arrows in Java feature GUIs so players can return
- * directly to their parent Hub category (/market, /progress, /travel) without
- * retyping /menu. Strictly Java-only (Bedrock players are skipped).
+ * Adds/tags bottom-left Back arrows inside Java feature GUIs (including InvUI's packet-based
+ * Land Claims window) and polishes the Homes border.
+ * Strictly Java-only (Bedrock players are skipped).
  */
 public final class GuiBackBridgeListener implements Listener {
     private static final PlainTextComponentSerializer PLAIN = PlainTextComponentSerializer.plainText();
+    private static final Set<String> CLAIM_CMDS = Set.of(
+            "/claim", "/claims", "/claimhelp", "/griefpreventioneasygui:claimhelp"
+    );
 
     private final CrossplayUxPlugin plugin;
     private final NamespacedKey backTargetKey;
@@ -37,42 +46,129 @@ public final class GuiBackBridgeListener implements Listener {
         this.backDelayKey = new NamespacedKey(plugin, "gui_back_delay");
     }
 
-    private record Route(String parentCmd, String parentLabel, long delayTicks, int preferredSlot, boolean injectIfNeeded, boolean tagExistingArrow, boolean recheckAfterClick) {}
+    private record Route(
+            String id,
+            String parentCmd,
+            String parentLabel,
+            long delayTicks,
+            int preferredSlot,
+            boolean injectIfNeeded,
+            boolean tagExistingArrow,
+            boolean recheckAfterClick
+    ) {}
 
-    private Route matchRoute(String plainTitle) {
-        if (plainTitle == null || plainTitle.isEmpty()) {
+    private Route matchRoute(String rawTitle) {
+        if (rawTitle == null || rawTitle.isEmpty()) {
             return null;
         }
-        if (plainTitle.equals("Crossplay SMP \u2022 Shop")) {
-            return new Route("market", "Market", 1L, 53, false, true, false);
+        String t = rawTitle.trim();
+        String low = t.toLowerCase(Locale.ROOT);
+        if (t.equals("Server Shop")) {
+            return new Route("shop", "market", "Market", 1L, 45, false, true, false);
         }
-        if (plainTitle.equals("Crossplay SMP \u2022 Sell Items")) {
-            // Safe close: let EconomyShopGUI process/return items first, then open /market 2 ticks later.
-            return new Route("market", "Market", 2L, 45, false, true, false);
+        if (t.equals("Sell Items")) {
+            return new Route("sellgui", "market", "Market", 2L, 45, false, true, false);
         }
-        if (plainTitle.startsWith("Crossplay SMP \u2022 Auctions")) {
-            // Top-left slot 0 is free in AuctionMainGUI (buttons sit on 2, 4, 6, 8 and 45..53).
-            return new Route("market", "Market", 1L, 0, true, false, true);
+        if (low.contains("auction house")) {
+            return new Route("auctions", "market", "Market", 1L, 0, true, false, true);
         }
-        if (plainTitle.equals("Crossplay SMP \u2022 Skills")) {
-            return new Route("progress", "Progress", 1L, 36, true, true, false);
+        if (t.equals("Your Skills")) {
+            return new Route("skills", "progress", "Progress", 1L, 36, true, true, false);
         }
-        if (plainTitle.equals("Crossplay SMP \u2022 Enchants")) {
-            return new Route("progress", "Progress", 1L, 48, true, true, false);
+        if (low.contains("custom enchants")) {
+            return new Route("enchants", "progress", "Progress", 1L, 45, true, true, false);
         }
-        if (plainTitle.equals("Crossplay SMP \u2022 Fishing")) {
-            return new Route("progress", "Progress", 1L, 48, false, true, false);
+        if (t.equals("Fishing Hub")) {
+            return new Route("fishing", "progress", "Progress", 1L, 45, false, true, false);
         }
-        if (plainTitle.equals("Crossplay SMP \u2022 Homes")) {
-            return new Route("travel", "Travel", 1L, 48, true, false, true);
+        if (low.startsWith("my homes")) {
+            return new Route("homes", "travel", "Travel", 1L, 45, true, false, true);
         }
-        if (plainTitle.equals("Crossplay SMP \u2022 Waypoints")) {
-            return new Route("travel", "Travel", 1L, 48, true, false, true);
-        }
-        if (plainTitle.equals("Crossplay SMP \u2022 Claims")) {
-            return new Route("travel", "Travel", 1L, -1, true, false, false);
+        if (t.equals("Land Claims")) {
+            return new Route("claims", "travel", "Travel", 1L, -1, true, false, false);
         }
         return null;
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onCommandPreprocess(PlayerCommandPreprocessEvent event) {
+        Player player = event.getPlayer();
+        if (CrossplayExpansion.isBedrockPlayer(player)) {
+            return;
+        }
+        String msg = event.getMessage().trim();
+        int space = msg.indexOf(' ');
+        String main = (space >= 0 ? msg.substring(0, space) : msg).toLowerCase(Locale.ROOT);
+        if (CLAIM_CMDS.contains(main)) {
+            scheduleClaimsBackInjection(player);
+        }
+    }
+
+    public void scheduleClaimsBackInjection(Player player) {
+        for (long delay : new long[]{2L, 5L}) {
+            Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                if (player.isOnline()) {
+                    injectClaimsBackButton(player);
+                }
+            }, delay);
+        }
+    }
+
+    private void injectClaimsBackButton(Player player) {
+        try {
+            Plugin gpe = Bukkit.getPluginManager().getPlugin("GriefPreventionEasyGUI");
+            if (gpe == null || !gpe.isEnabled()) {
+                return;
+            }
+            ClassLoader cl = gpe.getClass().getClassLoader();
+            Class<?> wmClass = Class.forName("org.hope.griefPreventionEasyGUI.libs.invui.window.WindowManager", true, cl);
+            Class<?> windowClass = Class.forName("org.hope.griefPreventionEasyGUI.libs.invui.window.Window", true, cl);
+            Class<?> guiClass = Class.forName("org.hope.griefPreventionEasyGUI.libs.invui.gui.Gui", true, cl);
+            Class<?> itemClass = Class.forName("org.hope.griefPreventionEasyGUI.libs.invui.item.Item", true, cl);
+            Class<?> builderClass = Class.forName("org.hope.griefPreventionEasyGUI.libs.invui.item.Item$Builder", true, cl);
+
+            Object wm = wmClass.getMethod("getInstance").invoke(null);
+            Object window = wmClass.getMethod("getOpenWindow", Player.class).invoke(wm, player);
+            if (window == null) {
+                return;
+            }
+            @SuppressWarnings("unchecked")
+            List<Object> guis = (List<Object>) windowClass.getMethod("getGuis").invoke(window);
+            if (guis == null || guis.isEmpty()) {
+                return;
+            }
+            Object gui = guis.get(0);
+            int height = (int) guiClass.getMethod("getHeight").invoke(gui);
+            if (height < 3) {
+                return;
+            }
+            int targetSlot = (height - 1) * 9;
+
+            ItemStack arrow = createBackArrow(new Route("claims", "travel", "Travel", 2L, targetSlot, true, false, false));
+            Object builder = itemClass.getMethod("builder").invoke(null);
+            builder = builderClass.getMethod("setItemProvider", ItemStack.class).invoke(builder, arrow);
+
+            Consumer<Object> clickHandler = click -> {
+                try {
+                    windowClass.getMethod("close").invoke(window);
+                } catch (Throwable ignored) {
+                    player.closeInventory();
+                }
+                Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                    if (player.isOnline()) {
+                        Bukkit.dispatchCommand(player, "travel");
+                    }
+                }, 2L);
+            };
+            builder = builderClass.getMethod("addClickHandler", Consumer.class).invoke(builder, clickHandler);
+            Object invUiItem = builderClass.getMethod("build").invoke(builder);
+
+            Method setItem = guiClass.getMethod("setItem", int.class, itemClass);
+            setItem.invoke(gui, targetSlot, invUiItem);
+            windowClass.getMethod("sendAllDataToViewer").invoke(window);
+        } catch (Throwable t) {
+            plugin.getLogger().warning("Could not inject Back button into Land Claims GUI: " + t.getMessage());
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
@@ -89,15 +185,18 @@ public final class GuiBackBridgeListener implements Listener {
             return;
         }
         Inventory top = event.getView().getTopInventory();
+        decorateAndApply(top, route);
         Bukkit.getScheduler().runTask(plugin, () -> {
-            if (!player.isOnline() || !player.getOpenInventory().getTopInventory().equals(top)) {
+            if (!player.isOnline()) {
                 return;
             }
-            applyBackButton(top, route);
+            if (player.getOpenInventory().getTopInventory().equals(top)) {
+                decorateAndApply(top, route);
+            }
         });
     }
 
-    @EventHandler(priority = EventPriority.HIGHEST)
+    @EventHandler(priority = EventPriority.LOWEST)
     public void onInventoryClick(InventoryClickEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) {
             return;
@@ -109,6 +208,9 @@ public final class GuiBackBridgeListener implements Listener {
         if (event.getClickedInventory() == null || !event.getClickedInventory().equals(top)) {
             return;
         }
+
+        String title = PLAIN.serialize(event.getView().title());
+        Route route = matchRoute(title);
 
         ItemStack clicked = event.getCurrentItem();
         if (clicked != null && clicked.hasItemMeta()) {
@@ -128,8 +230,23 @@ public final class GuiBackBridgeListener implements Listener {
             }
         }
 
-        String title = PLAIN.serialize(event.getView().title());
-        Route route = matchRoute(title);
+        // Fallback: catch Back arrows even if a plugin cloned/replaced the ItemMeta (e.g. Custom Enchants)
+        if (route != null && clicked != null && clicked.getType() == Material.ARROW) {
+            String arrowName = (clicked.hasItemMeta() && clicked.getItemMeta().displayName() != null)
+                    ? PLAIN.serialize(clicked.getItemMeta().displayName()).toLowerCase(Locale.ROOT)
+                    : "";
+            if (arrowName.contains("back") || event.getSlot() == route.preferredSlot()) {
+                event.setCancelled(true);
+                player.closeInventory();
+                Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                    if (player.isOnline()) {
+                        Bukkit.dispatchCommand(player, route.parentCmd());
+                    }
+                }, route.delayTicks());
+                return;
+            }
+        }
+
         if (route != null && route.recheckAfterClick()) {
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (!player.isOnline()) {
@@ -139,9 +256,36 @@ public final class GuiBackBridgeListener implements Listener {
                 String openTitle = PLAIN.serialize(player.getOpenInventory().title());
                 Route openRoute = matchRoute(openTitle);
                 if (openRoute != null) {
-                    applyBackButton(openTop, openRoute);
+                    decorateAndApply(openTop, openRoute);
                 }
             });
+        }
+    }
+
+    private void decorateAndApply(Inventory top, Route route) {
+        if ("homes".equals(route.id())) {
+            polishHomesBorder(top);
+        }
+        applyBackButton(top, route);
+    }
+
+    private void polishHomesBorder(Inventory top) {
+        if (top.getSize() < 54) {
+            return;
+        }
+        ItemStack green = makePane(Material.GREEN_STAINED_GLASS_PANE);
+        ItemStack lime = makePane(Material.LIME_STAINED_GLASS_PANE);
+        int[] greenSlots = {0, 1, 2, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44};
+        int[] limeSlots = {3, 5};
+        for (int s : greenSlots) {
+            if (isAirOrBlankPane(top.getItem(s))) {
+                top.setItem(s, green);
+            }
+        }
+        for (int s : limeSlots) {
+            if (isAirOrBlankPane(top.getItem(s))) {
+                top.setItem(s, lime);
+            }
         }
     }
 
@@ -161,7 +305,6 @@ public final class GuiBackBridgeListener implements Listener {
         }
 
         if (!route.injectIfNeeded()) {
-            // Fallback: scan bottom row for an ARROW if slot shifted
             int bottomStart = size - 9;
             for (int slot = bottomStart; slot < size; slot++) {
                 ItemStack item = top.getItem(slot);
@@ -183,26 +326,12 @@ public final class GuiBackBridgeListener implements Listener {
 
     private int findSafeSlot(Inventory top, int preferredSlot) {
         int size = top.getSize();
-        if (preferredSlot >= 0 && preferredSlot < size) {
-            ItemStack existing = top.getItem(preferredSlot);
-            if (isSafeToReplace(existing)) {
-                return preferredSlot;
-            }
+        if (preferredSlot >= 0 && preferredSlot < size && isSafeToReplace(top.getItem(preferredSlot))) {
+            return preferredSlot;
         }
         int bottomStart = size - 9;
-        // Prefer centered-left (col 3), left edge (col 0), then right edge (col 8), then any bottom-row pane/air.
-        int[] candidates = new int[]{
-                bottomStart + 3,
-                bottomStart,
-                bottomStart + 8,
-                bottomStart + 1,
-                bottomStart + 2,
-                bottomStart + 4,
-                bottomStart + 5,
-                bottomStart + 6,
-                bottomStart + 7
-        };
-        for (int c : candidates) {
+        for (int offset = 0; offset < 9; offset++) {
+            int c = bottomStart + offset;
             if (c >= 0 && c < size && isSafeToReplace(top.getItem(c))) {
                 return c;
             }
@@ -214,20 +343,42 @@ public final class GuiBackBridgeListener implements Listener {
         if (item == null || item.getType().isAir()) {
             return true;
         }
-        Material mat = item.getType();
-        if (mat.name().endsWith("_STAINED_GLASS_PANE") || mat == Material.GLASS_PANE) {
-            // Replace only blank filler panes (or our own already-tagged arrow).
-            if (!item.hasItemMeta()) {
-                return true;
-            }
-            ItemMeta meta = item.getItemMeta();
-            Component name = meta.displayName();
-            return name == null || PLAIN.serialize(name).trim().isEmpty();
+        if (isBlankPane(item)) {
+            return true;
         }
-        if (mat == Material.ARROW && item.hasItemMeta()) {
+        if (item.getType() == Material.ARROW && item.hasItemMeta()) {
             return item.getItemMeta().getPersistentDataContainer().has(backTargetKey, PersistentDataType.STRING);
         }
         return false;
+    }
+
+    private static boolean isAirOrBlankPane(ItemStack item) {
+        return item == null || item.getType().isAir() || isBlankPane(item);
+    }
+
+    private static boolean isBlankPane(ItemStack item) {
+        if (item == null) {
+            return false;
+        }
+        Material mat = item.getType();
+        if (!mat.name().endsWith("_STAINED_GLASS_PANE") && mat != Material.GLASS_PANE) {
+            return false;
+        }
+        if (!item.hasItemMeta()) {
+            return true;
+        }
+        Component name = item.getItemMeta().displayName();
+        return name == null || PLAIN.serialize(name).trim().isEmpty();
+    }
+
+    private static ItemStack makePane(Material mat) {
+        ItemStack pane = new ItemStack(mat);
+        ItemMeta meta = pane.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Component.text(" "));
+            pane.setItemMeta(meta);
+        }
+        return pane;
     }
 
     private ItemStack createBackArrow(Route route) {

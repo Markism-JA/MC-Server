@@ -55,14 +55,14 @@ enchantment-costs-loaded: Successfully loaded %amount% enchantment costs from en
 shop-prefix: '&9&lShop &8&l>> '
 
 #Main Shop Inventory
-inventory-main-shop-title: '&b&lCrossplay SMP &8• &aShop'
+inventory-main-shop-title: '&8&lServer Shop'
 profile: '&aProfile'
 name: '&6Name'
 money: '&6Balance'
 level: '&6Level'
 
 # SellGUI inventory
-inventory-sellgui-title: '&b&lCrossplay SMP &8• &6Sell Items'
+inventory-sellgui-title: '&8&lSell Items'
 
 #Buystacks Inventory title
 inventory-buystacks-title: '&8Buying stacks &a&l> &r&8%item%'

@@ -23,14 +23,14 @@ items:
       - 35
       - 36
       - 44
-      - 45
       - 46
+      - 48
+      - 50
       - 52
-      - 53
     display_name: ' '
 
   border_accent:
-    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    material: WHITE_STAINED_GLASS_PANE
     slots:
       - 3
       - 4
@@ -80,7 +80,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] kit guide'
+      - '[player] handbook'
 
   guide_book:
     material: ENCHANTED_BOOK
@@ -88,12 +88,13 @@ items:
     priority: 2
     display_name: '&b&lHandbook'
     lore:
-      - '&7Claim the multi-page Server Handbook.'
+      - '&7Claim the Crossplay SMP handbook to read'
+      - '&7full tips and commands anytime you play.'
       - ''
-      - '&8[&7/kit guide&8] &a▸ Click to claim'
+      - '&8/handbook &a▸ Click to claim'
     click_commands:
       - '[close]'
-      - '[player] kit guide'
+      - '[player] handbook'
 
   # Row 4: 7 Topic Guides
   guide_economy_bedrock:
@@ -119,15 +120,21 @@ items:
     priority: 2
     display_name: '&e&lMarket'
     lore:
-      - '&8▪ &fServer Shop &7(/shop): buy & sell items'
-      - '&8▪ &fSell Items &7(/sellgui): drop items in safely'
-      - '&8▪ &fQuick Sell &7(/sell hand, /sellall)'
-      - '&8▪ &fAuctions &7(/ah, /ah sell <price>)'
-      - '&8▪ &fChest Shops &7(Shift + Left-Click a chest)'
-      - '&8▪ &fSafe Trade &7(/trade <player> or Shift+R-Click)'
-      - '&8▪ &fBalances &7(/balance, /pay, /baltop)'
+      - '&e▪ Server Shop &8(&7/shop&8)'
+      - '  &7Browse categories to buy supplies or sell extra'
+      - '  &7items directly with the server economy.'
       - ''
-      - '&8Hover to read'
+      - '&6▪ Sell Safely &8(&7/sellgui&8)'
+      - '  &7Drop loot inside and close the menu to sell'
+      - '  &7everything valid. Unsellable items come back.'
+      - ''
+      - '&a▪ Player Auctions &8(&7/ah&8)'
+      - '  &7Buy gear from other players or run &f/ah sell'
+      - '  &7to list your held item. &a[VIP] &7gets 10 slots.'
+      - ''
+      - '&b▪ Chest Shops & Trading &8(&7/qs, /trade&8)'
+      - '  &7Sneak + hit a chest holding an item to sell'
+      - '  &7offline, or sneak + interact to trade safely.'
 
   guide_nav_bedrock:
     material: MAP
@@ -152,17 +159,26 @@ items:
     priority: 2
     display_name: '&a&lTravel'
     lore:
-      - '&8▪ &fHomes &7(/sethome, /home): 8 (15 VIP), $100/TP'
-      - '&8▪ &fWaypoints &7(/wp gui, /wp designs): 3D GPS'
-      - '&8▪ &fWaypoint TP &7(/wtp): $200 (Free VIP), 5s warmup'
-      - '&8▪ &fPins & Nav &7(/pin, /unpin, /nav <pin|x z>)'
-      - '&8▪ &fWeb Map &7(/map, /map link, /map hide|show)'
-      - '&8▪ &fBasics &7(/spawn free, /tpa, /back, /sb)'
+      - '&a▪ Personal Homes &8(&7/sethome, /home&8)'
+      - '  &7Save up to 8 homes (15 for &a[VIP]&7). Warps'
+      - '  &7cost $100 per teleport, or free with &a[VIP]&7.'
       - ''
-      - '&8Hover to read'
+      - '&b▪ 3D Waypoints & GPS &8(&7/wp gui&8)'
+      - '  &7Pin favorite locations and follow a floating'
+      - '  &73D arrow with 15 styles, sounds, and effects.'
+      - ''
+      - '&3▪ Waypoint TP & Pins &8(&7/wtp, /pin&8)'
+      - '  &7Fast-travel to your saved waypoints or shared'
+      - '  &7public landmarks for $200 (free for &a[VIP]&7).'
+      - ''
+      - '&e▪ Live 2D Web Map &8(&7/map&8)'
+      - '  &7Explore worlds, claims, shops, and public pins'
+      - '  &7in your browser. Toggle with &f/map hide&7.'
 
   guide_claims_bedrock:
     material: GOLDEN_SHOVEL
+    item_flags:
+      - HIDE_ATTRIBUTES
     slot: 30
     priority: 1
     display_name: '&6&lClaims'
@@ -180,21 +196,32 @@ items:
 
   guide_claims:
     material: GOLDEN_SHOVEL
+    item_flags:
+      - HIDE_ATTRIBUTES
     slot: 30
     priority: 2
     display_name: '&6&lClaims'
     lore:
-      - '&8▪ &fClaim Land &7Golden Shovel: R-click 2 corners'
-      - '&8▪ &fBlocks &7start 150 (+120/hr) or /buyclaimblocks'
-      - '&8▪ &fMenu &7(/claims): resize, borders & info'
-      - '&8▪ &fTrust &7(/trust <name>, /untrust <name>)'
-      - '&8▪ &fManage &7(/claimslist, /abandonclaim)'
-      - '&8▪ &fSingle Locks &7(/lock, /unlock chests/doors)'
+      - '&6▪ Protect Your Land'
+      - '  &7Hold a Golden Shovel and use it on two opposite'
+      - '  &7corners to guard your builds and containers.'
       - ''
-      - '&8Hover to read'
+      - '&a▪ Claim Blocks &8(&7/buyclaimblocks&8)'
+      - '  &7Start with 150 claim blocks and earn +120 every'
+      - '  &7hour played, or buy extra blocks for $5 each.'
+      - ''
+      - '&b▪ Manage & Trust &8(&7/claims, /trust&8)'
+      - '  &7Resize claims, toggle borders, teleport to them,'
+      - '  &7or share access safely with friends.'
+      - ''
+      - '&e▪ Single Container Locks &8(&7/lock, /unlock&8)'
+      - '  &7Protect individual chests, barrels, hoppers, or'
+      - '  &7doors anywhere, even outside a land claim.'
 
   guide_rpg_bedrock:
     material: DIAMOND_SWORD
+    item_flags:
+      - HIDE_ATTRIBUTES
     slot: 31
     priority: 1
     display_name: '&5&lProgress'
@@ -212,21 +239,32 @@ items:
 
   guide_rpg:
     material: DIAMOND_SWORD
+    item_flags:
+      - HIDE_ATTRIBUTES
     slot: 31
     priority: 2
     display_name: '&d&lProgress'
     lore:
-      - '&8▪ &fSkills &7(/skills, /stats): passive stats & perks'
-      - '&8▪ &fDaily Quests &7(/dq): 9 tasks & 3 rerolls/day'
-      - '&8▪ &fEnchants &7(/ce): 80+ books, dust & scrolls'
-      - '&8▪ &fSalvage & Merge &7(/tinker, /blacksmith)'
-      - '&8▪ &fFishing &7(/emf, /emf shop, /emf toggle fishing)'
-      - '&8▪ &fLeveled Mobs &7scale HP & loot in custom worlds'
+      - '&d▪ RPG Skills &8(&7/skills, /stats&8)'
+      - '  &7Level Mining, Farming, Combat, Fishing, and more'
+      - '  &7to unlock permanent stats and passive abilities.'
       - ''
-      - '&8Hover to read'
+      - '&b▪ Daily Quests &8(&7/dq&8)'
+      - '  &7Complete 9 fresh daily tasks for cash & bonuses,'
+      - '  &7with 3 rerolls refreshing every midnight.'
+      - ''
+      - '&5▪ Custom Enchants &8(&7/ce&8)'
+      - '  &7Collect 80+ books across 4 tiers. Use &f/tinker'
+      - '  &7to salvage for XP and &f/blacksmith &7to merge.'
+      - ''
+      - '&3▪ Fishing & Scaled Mobs &8(&7/emf&8)'
+      - '  &7Catch rare fish with baits in timed contests and'
+      - '  &7battle stronger leveled mobs for better loot.'
 
   guide_qol_bedrock:
     material: IRON_PICKAXE
+    item_flags:
+      - HIDE_ATTRIBUTES
     slot: 32
     priority: 1
     display_name: '&3&lTools & Extras'
@@ -244,18 +282,27 @@ items:
 
   guide_qol:
     material: IRON_PICKAXE
+    item_flags:
+      - HIDE_ATTRIBUTES
     slot: 32
     priority: 2
     display_name: '&f&lTools & Extras'
     lore:
-      - '&8▪ &fBackpack &7(/bp): 18/36 VIP slots, kept on death'
-      - '&8▪ &fDeath Graves &7(/axgraves list): saved 30 mins'
-      - '&8▪ &fMenu Star &7(/menuitem): hotbar slot 9 shortcut'
-      - '&8▪ &fAuto-Sort &7(/sort): sorts chests on close'
-      - '&8▪ &fMining & Chop &7crouch ores & chop base log'
-      - '&8▪ &fExtras &7in-hand shulkers, Iron elevators, /sit'
+      - '&6▪ Backpack & Graves &8(&7/bp, /axgraves list&8)'
+      - '  &7Carry a death-safe portable bag (18 slots, 36'
+      - '  &7for &a[VIP]&7) plus 30-minute loot graves on death.'
       - ''
-      - '&8Hover to read'
+      - '&b▪ Menu Star & Sorting &8(&7/menuitem, /sort&8)'
+      - '  &7Toggle the optional slot-9 Menu Star (OFF by'
+      - '  &7default) and neatly auto-sort containers.'
+      - ''
+      - '&e▪ Vein Mining & Tree Felling'
+      - '  &7Hold crouch while mining ores to break whole'
+      - '  &7veins, or chop the bottom log to fell trees.'
+      - ''
+      - '&a▪ Survival Extras &8(&7/sit, /lay, /crawl&8)'
+      - '  &7Open shulkers in hand, build Iron Block'
+      - '  &7elevators, and protect pets with Pet Totems.'
 
   guide_vip_bedrock:
     material: EXPERIENCE_BOTTLE
@@ -280,15 +327,21 @@ items:
     priority: 2
     display_name: '&a&lVIP Rank'
     lore:
-      - '&8▪ &fPrice: &a$25,000 &7in-game cash (permanent)'
-      - '&8▪ &f15 Homes &7(vs 8) & 36-slot Backpack (vs 18)'
-      - '&8▪ &f6-row Ender Chest &7(54 slots)'
-      - '&8▪ &fFree &b/home&7, &b/tpa &7& &b/wtp &7teleports'
-      - '&8▪ &fPortable &b/workbench &7& &b/hat &7commands'
-      - '&8▪ &f10 &b/ah &7listings & 2% tax rate'
-      - '&8▪ &fGreen &a[VIP] &7tag in chat & tab'
+      - '&a▪ One-Time Unlock &8(&a$25,000 cash&8)'
+      - '  &7A permanent rank earned purely with in-game'
+      - '  &7money through &f/ranks&7. No real-money paywall.'
       - ''
-      - '&8Hover to read'
+      - '&e▪ Extra Storage & Homes'
+      - '  &7Unlock 15 homes, a 36-slot death-safe Backpack,'
+      - '  &7and a full 6-row (54-slot) Ender Chest.'
+      - ''
+      - '&b▪ Free Travel & Handy Commands'
+      - '  &7Free &f/home&7, &f/tpa&7, &f/wtp&7 warps plus'
+      - '  &7portable &f/workbench &7and &f/hat &7anywhere.'
+      - ''
+      - '&6▪ Market & Chat Perks'
+      - '  &7Post up to 10 &f/ah &7listings with lower 2%'
+      - '  &7tax and wear a green &a[VIP] &7tag in chat.'
 
   guide_mobile_bedrock:
     material: SPYGLASS
@@ -313,19 +366,22 @@ items:
     priority: 2
     display_name: '&b&lMobile'
     lore:
-      - '&8▪ &fTouch Forms &7for core Bedrock menus'
-      - '&8▪ &fBest Setting &7Video → UI Profile → Classic UI'
-      - '&8▪ &fLink Java + Bedrock:'
-      - '&7  1) Java: &f/linkaccount <BedrockName>'
-      - '&7  2) Bedrock: &f/linkaccount <JavaName> <code>'
-      - '&7  Undo: &f/unlinkaccount'
+      - '&b▪ Native Touch Forms'
+      - '  &7Bedrock players get clean native form menus'
+      - '  &7for shops, claims, homes, quests, and guides.'
       - ''
-      - '&8Hover to read'
+      - '&e▪ Best Mobile Display Setting'
+      - '  &7Open Settings → Video → UI Profile and choose'
+      - '  &7Classic UI for the cleanest menu layouts.'
+      - ''
+      - '&a▪ Link Java & Bedrock Accounts'
+      - '  &7On Java: &f/linkaccount <BedrockName>'
+      - '  &7On Bedrock: &f/linkaccount <JavaName> <code>'
 
   # Row 6: Navigation
   back_to_menu_bedrock:
     material: ARROW
-    slot: 48
+    slot: 45
     priority: 1
     display_name: '&1&l< Back'
     lore:
@@ -342,7 +398,7 @@ items:
 
   back_to_menu:
     material: ARROW
-    slot: 48
+    slot: 45
     priority: 2
     display_name: '&e&l← Back'
     lore:
@@ -367,7 +423,7 @@ items:
 
   rules_bedrock:
     material: PAPER
-    slot: 50
+    slot: 53
     priority: 1
     display_name: '&4&lRules'
     lore:
@@ -384,7 +440,7 @@ items:
 
   rules:
     material: PAPER
-    slot: 50
+    slot: 53
     priority: 2
     display_name: '&c&lRules'
     lore:
@@ -395,7 +451,7 @@ items:
       - '&e5. &fKeep farms reasonable to avoid server lag'
       - '&e6. &fKeep your &b/login &fpassword private'
       - ''
-      - '&8[&7/rules&8] &e▸ Click to print'
+      - '&8/rules &e▸ Click to print'
     click_commands:
       - '[close]'
       - '[player] rules'

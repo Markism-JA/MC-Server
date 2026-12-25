@@ -23,10 +23,10 @@ items:
       - 35
       - 36
       - 44
-      - 45
       - 46
+      - 48
+      - 50
       - 52
-      - 53
     display_name: ' '
 
   border_accent:
@@ -89,7 +89,7 @@ items:
       - '&8▪ &f10 &b/ah &flistings & 2% tax'
       - '&8▪ &fGreen &a[VIP] &ftag in chat & tab'
       - ''
-      - '&8[&7/workbench&8] &e▸ Click to open'
+      - '&8/workbench &e▸ Click to open'
     view_requirement:
       requirements:
         is_vip:
@@ -117,7 +117,7 @@ items:
       - '&8▪ &f10 &b/ah &flistings & 2% tax'
       - '&8▪ &fGreen &a[VIP] &ftag in chat & tab'
       - ''
-      - '&8[&7$25,000&8] &a▸ Click to unlock'
+      - '&8$25,000 &a▸ Click to unlock'
     click_requirement:
       requirements:
         has_cash:
@@ -143,7 +143,7 @@ items:
     lore:
       - '&7Open a portable crafting table anywhere.'
       - ''
-      - '&8[&7/workbench&8] &e▸ Click to open'
+      - '&8/workbench &e▸ Click to open'
     view_requirement:
       requirements:
         is_vip:
@@ -155,13 +155,15 @@ items:
 
   perk_hat:
     material: IRON_HELMET
+    item_flags:
+      - HIDE_ATTRIBUTES
     slot: 32
     priority: 1
     display_name: '&6&lWear Hat'
     lore:
       - '&7Wear the item in your hand as a hat.'
       - ''
-      - '&8[&7/hat&8] &e▸ Click to equip'
+      - '&8/hat &e▸ Click to equip'
     view_requirement:
       requirements:
         is_vip:
@@ -174,7 +176,7 @@ items:
   # Row 6: Navigation
   back_to_menu:
     material: ARROW
-    slot: 48
+    slot: 45
     display_name: '&e&l← Back'
     lore:
       - '&7Return to the main hub.'
@@ -192,15 +194,21 @@ items:
 
   vip_guide:
     material: BOOK
-    slot: 50
-    display_name: '&b&lVIP Guide'
+    slot: 53
+    display_name: '&a&lVIP Guide'
     lore:
-      - '&8▪ &fPrice: &a$25,000 &7in-game cash (permanent)'
-      - '&8▪ &f15 Homes &7(vs 8) & 36-slot Backpack (vs 18)'
-      - '&8▪ &f6-row Ender Chest &7(54 slots)'
-      - '&8▪ &fFree &b/home&7, &b/tpa &7& &b/wtp &7teleports'
-      - '&8▪ &fPortable &b/workbench &7& &b/hat &7commands'
-      - '&8▪ &f10 &b/ah &7listings & 2% tax rate'
-      - '&8▪ &fGreen &a[VIP] &7tag in chat & tab'
+      - '&a▪ One-Time Unlock &8(&a$25,000 cash&8)'
+      - '  &7Permanent perks bought once with in-game'
+      - '  &7money. Zero real-money pay-to-win needed.'
       - ''
-      - '&8Hover to read'
+      - '&e▪ Extra Storage & Homes'
+      - '  &7Unlock 15 homes, a 36-slot death-safe'
+      - '  &7Backpack, and a 6-row (54-slot) E-Chest.'
+      - ''
+      - '&b▪ Free Travel & Tools'
+      - '  &7Free &f/home&7, &f/tpa&7, &f/wtp&7 warps plus'
+      - '  &7portable &f/workbench &7and &f/hat &7anywhere.'
+      - ''
+      - '&6▪ Market & Chat Perks'
+      - '  &710 &f/ah &7listings, lower 2% auction tax,'
+      - '  &7and a green &a[VIP] &7tag in chat and tab.'

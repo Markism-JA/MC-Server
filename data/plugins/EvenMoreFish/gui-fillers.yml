@@ -1,6 +1,6 @@
 seagrass-filler:
   item:
-    material: black_stained_glass_pane
+    material: seagrass
     displayname: ' '
     hide-tooltip: true
   character: '1'
@@ -8,7 +8,7 @@ seagrass-filler:
 
 light_blue_stained_glass_pane-filler:
   item:
-    material: black_stained_glass_pane
+    material: light_blue_stained_glass_pane
     displayname: ' '
     hide-tooltip: true
   character: '2'
@@ -16,7 +16,7 @@ light_blue_stained_glass_pane-filler:
 
 cyan_stained_glass_pane-filler:
   item:
-    material: gray_stained_glass_pane
+    material: cyan_stained_glass_pane
     displayname: ' '
     hide-tooltip: true
   character: '3'
@@ -32,7 +32,7 @@ gray_stained_glass_pane-filler:
 
 kelp-filler:
   item:
-    material: light_blue_stained_glass_pane
+    material: kelp
     displayname: ' '
     hide-tooltip: true
   character: '5'
@@ -40,7 +40,7 @@ kelp-filler:
 
 grass-filler:
   item:
-    material: light_blue_stained_glass_pane
+    material: short_grass
     displayname: ' '
     hide-tooltip: true
   character: '6'

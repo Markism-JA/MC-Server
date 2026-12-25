@@ -30,7 +30,7 @@ buttons:
     name-key: 'home-list.create'
     lore-key: 'home-list.create'
   search:
-    slot: 45
+    slot: 46
     icon: 'vanilla:compass'
     name-key: 'home-list.search'
     lore-key: 'home-list.search'
@@ -56,5 +56,5 @@ buttons:
     lore-key: 'common.close'
 
 filler:
-  enabled: true
-  icon: 'vanilla:gray_stained_glass_pane'
+  enabled: false
+  icon: 'vanilla:black_stained_glass_pane'
