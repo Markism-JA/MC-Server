@@ -1,4 +1,4 @@
-.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build build-plugins pregen map-render test validate
+.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build build-plugins papi pregen map-render test validate
 
 SHELL := /usr/bin/env bash
 RADIUS ?= 3000
@@ -57,6 +57,13 @@ floodgate-db: ## Download Floodgate SQLite database extension for opt-in account
 
 build: ## Build custom plugins in plugins-src/ (filter with PLUGIN=Name)
 	./scripts/build-plugins.sh $(PLUGIN)
+
+papi: ## Download required PlaceholderAPI expansions and reload
+	@for exp in Player Server Essentials Vault GriefPrevention; do \
+		echo "> papi ecloud download $$exp"; \
+		docker compose exec -T mc-server rcon-cli "papi ecloud download $$exp"; \
+	done
+	docker compose exec -T mc-server rcon-cli "papi reload"
 
 pregen: ## Pre-generate overworld chunks via Chunky (override with RADIUS=5000)
 	./scripts/pregen.sh world $(RADIUS)

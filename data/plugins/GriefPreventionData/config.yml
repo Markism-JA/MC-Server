@@ -8,8 +8,8 @@ GriefPrevention:
   Claims:
     Mode:
       world_the_end: Disabled
-      world_nether: Disabled
       world: Survival
+      world_nether: Disabled
     PreventGlobalMonsterEggs: true
     PreventTheft: true
     HoppersRequireBuildTrust: false

@@ -1,0 +1,19 @@
+name: CrossplayUX
+version: 1.0.0
+main: com.crossplaysmp.ux.CrossplayUxPlugin
+api-version: '1.21'
+author: CrossplaySMP
+description: Cross-platform HUD placeholders, toggleable /menuitem hotbar star, and Java /dq right-click quest reroll UX.
+softdepend: [PlaceholderAPI, floodgate, ODailyQuests]
+
+commands:
+  menuitem:
+    description: Toggle the hotbar Server Menu quick-access item
+    aliases: [hubitem]
+    usage: /menuitem [on|off]
+    permission: crossplayux.menuitem
+
+permissions:
+  crossplayux.menuitem:
+    description: Allow toggling the hotbar Server Menu item
+    default: true

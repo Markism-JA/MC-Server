@@ -134,6 +134,8 @@ data/plugins/NeatSort/*
 !data/plugins/ODailyQuests/
 data/plugins/ODailyQuests/*
 !data/plugins/ODailyQuests/config.yml
+!data/plugins/ODailyQuests/messages.yml
+!data/plugins/ODailyQuests/playerInterface.yml
 
 !data/plugins/BedrockMenus/
 data/plugins/BedrockMenus/*
