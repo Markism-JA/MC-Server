@@ -1,0 +1,23 @@
+# Optional IPv6 fallback overlay — opt-in via MC_IPV6_FALLBACK=always (or auto) in .env.
+# Default in scripts/compose-up.sh is MC_IPV6_FALLBACK=never so upstream IPv4-only prod stays untouched.
+#
+# NOTE: enable_ipv6 without an explicit ipam subnet only auto-assigns a ULA pool on Docker Engine 27+.
+# On older Docker versions (e.g., some LTS distros), uncomment the ipam block below:
+# networks:
+#   mc-net:
+#     enable_ipv6: true
+#     ipam:
+#       config:
+#         - subnet: 172.28.0.0/16
+#         - subnet: fd00:2556:5::/64
+networks:
+  mc-net:
+    enable_ipv6: true
+
+services:
+  mc-server:
+    environment:
+      MC_IMAGE_HELPER_OPTS: "-Djava.net.preferIPv6Addresses=true"
+      JVM_DD_OPTS: "java.net.preferIPv6Addresses=true"
+    healthcheck:
+      start_period: 300s

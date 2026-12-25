@@ -87,7 +87,7 @@ PY
 
 if [[ -f "${OVERRIDE_FILE}" ]]; then
   rm -f "${OVERRIDE_FILE}"
-  echo "Removed docker-compose.override.yml (playit-agent re-enabled)"
+  echo "Removed docker-compose.override.yml (USES_PROXY_PROTOCOL restored; playit-agent & mc-map-tunnel re-enabled)"
 else
   echo "Unchanged docker-compose.override.yml (already removed)"
 fi
@@ -97,8 +97,8 @@ cat <<'EOF'
 Production mode is enabled.
 
 Next steps:
-  1. Start or restart all services (including playit-agent):
+  1. Start or restart all services (including playit-agent and mc-map-tunnel):
        make up
      or if already running:
-       make restart && docker compose up -d playit-agent
+       make restart && docker compose up -d playit-agent mc-map-tunnel
 EOF

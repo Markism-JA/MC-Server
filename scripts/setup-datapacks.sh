@@ -22,18 +22,34 @@ install_datapack() {
   python3 - "$slug" "$MC_VERSION" "$DATAPACK_DIR" <<'PY'
 import json
 import os
+import subprocess
 import sys
+import tempfile
 import urllib.parse
-import urllib.request
 
 slug, mc_version, dest_dir = sys.argv[1], sys.argv[2], sys.argv[3]
+USER_AGENT = "mc-server-setup/1.0"
 loaders = urllib.parse.quote(json.dumps(["datapack"]))
 versions = urllib.parse.quote(json.dumps([mc_version]))
 url = f"https://api.modrinth.com/v2/project/{slug}/version?loaders={loaders}&game_versions={versions}"
-req = urllib.request.Request(url, headers={"User-Agent": "mc-server-setup/1.0"})
 
-with urllib.request.urlopen(req, timeout=20) as resp:
-    releases = json.load(resp)
+raw = subprocess.check_output(
+    [
+        "curl",
+        "-fsSL",
+        "--retry",
+        "2",
+        "--connect-timeout",
+        "15",
+        "--max-time",
+        "30",
+        "-A",
+        USER_AGENT,
+        url,
+    ],
+    text=True,
+)
+releases = json.loads(raw)
 
 if not releases:
     raise SystemExit(f"No datapack release found on Modrinth for '{slug}' ({mc_version})")
@@ -51,9 +67,33 @@ if not chosen:
     raise SystemExit(f"No .zip file found for '{slug}' ({mc_version})")
 
 dest = os.path.join(dest_dir, chosen["filename"])
-dl_req = urllib.request.Request(chosen["url"], headers={"User-Agent": "mc-server-setup/1.0"})
-with urllib.request.urlopen(dl_req, timeout=60) as resp, open(dest, "wb") as out:
-    out.write(resp.read())
+fd, tmp_path = tempfile.mkstemp(dir=dest_dir, suffix=".zip.tmp")
+os.close(fd)
+try:
+    subprocess.run(
+        [
+            "curl",
+            "-fsSL",
+            "--retry",
+            "2",
+            "--connect-timeout",
+            "15",
+            "--max-time",
+            "120",
+            "-A",
+            USER_AGENT,
+            "-o",
+            tmp_path,
+            chosen["url"],
+        ],
+        check=True,
+    )
+    os.chmod(tmp_path, 0o644)
+    os.replace(tmp_path, dest)
+except Exception:
+    if os.path.exists(tmp_path):
+        os.unlink(tmp_path)
+    raise
 
 print(f"[ok] Saved {dest}")
 PY
