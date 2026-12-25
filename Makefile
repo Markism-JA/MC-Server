@@ -61,7 +61,7 @@ build: ## Build custom plugins in plugins-src/ (filter with PLUGIN=Name)
 test-plugins: ## Build and run offline tests for custom plugins (filter with PLUGIN=Name)
 	./scripts/build-plugins.sh --test $(PLUGIN)
 
-check-hooks: ## Verify CrossplayNav startup reflection hooks in latest.log
+check-hooks: ## Verify CrossplayCore startup reflection hooks in latest.log
 	python3 test_server.py --hooks-only --check-hooks data/logs/latest.log
 
 pregen: ## Pre-generate overworld chunks via Chunky (override with RADIUS=5000)

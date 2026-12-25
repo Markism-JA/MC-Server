@@ -1,5 +1,5 @@
 Events:
-  # Bare /map shortcut is now handled by CrossplayNav (BedrockCommandForms) via
+  # Bare /map shortcut is now handled by CrossplayCore (BedrockCommandForms) via
   # FloodgateApi so linked Bedrock accounts (whose usernames don't start with '.')
   # receive the clean Bedrock output instead of Java tellraw.
   map_bare_bedrock:
@@ -15,7 +15,7 @@ Events:
       - 'message: &7Type in your browser & bookmark it! &8(&f/map hide &8/ &f/map show&8)'
     enabled: false
 
-  # Disabled: handled by CrossplayNav via FloodgateApi.
+  # Disabled: handled by CrossplayCore via FloodgateApi.
   map_bare_java:
     type: player_command
     conditions:

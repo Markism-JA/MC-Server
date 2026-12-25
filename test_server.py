@@ -226,7 +226,7 @@ def test_squaremap(host: str, port: int, timeout: float, map_url: str | None = N
 
 
 def check_startup_hooks(log_path: str) -> bool:
-    print(f"[Hooks]       Checking CrossplayNav startup hooks in {log_path}...")
+    print(f"[Hooks]       Checking CrossplayCore startup hooks in {log_path}...")
     path = Path(log_path)
     if not path.is_file():
         print(f"[Hooks]       FAIL: Log file not found: {log_path}")
@@ -235,24 +235,24 @@ def check_startup_hooks(log_path: str) -> bool:
     lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
     boot_start = 0
     for idx, line in enumerate(lines):
-        if "Loading server plugin CrossplayNav" in line or "Starting minecraft server" in line:
+        if "Loading server plugin CrossplayCore" in line or "Starting minecraft server" in line:
             boot_start = idx
     boot_lines = lines[boot_start:]
 
-    enabled_ok = any("CrossplayNav 1.0.0 enabled" in line for line in boot_lines)
+    enabled_ok = any("CrossplayCore 1.0.0 enabled" in line for line in boot_lines)
     patched_re = re.compile(r"Patched \d+ command descriptions")
     patched_ok = any(patched_re.search(line) for line in boot_lines)
     bad_re = re.compile(
         r"Could not reflect|Could not hook|Could not initialize|Could not patch|Could not unwrap|Failed to|Exception|\bERROR\b|\bWARN\b"
     )
-    bad_lines = [line for line in boot_lines if "CrossplayNav" in line and bad_re.search(line)]
+    bad_lines = [line for line in boot_lines if "CrossplayCore" in line and bad_re.search(line)]
 
     ok = enabled_ok and patched_ok and not bad_lines
     if ok:
-        print("[Hooks]       OK | CrossplayNav enabled, descriptions patched, 0 hook warnings/errors")
+        print("[Hooks]       OK | CrossplayCore enabled, descriptions patched, 0 hook warnings/errors")
     else:
         if not enabled_ok:
-            print("[Hooks]       FAIL: Missing 'CrossplayNav 1.0.0 enabled' in latest boot")
+            print("[Hooks]       FAIL: Missing 'CrossplayCore 1.0.0 enabled' in latest boot")
         if not patched_ok:
             print("[Hooks]       FAIL: Missing 'Patched <N> command descriptions' in latest boot")
         for line in bad_lines[:10]:
@@ -283,9 +283,9 @@ def main() -> int:
         const="data/logs/latest.log",
         default=None,
         metavar="LOG_PATH",
-        help="Assert CrossplayNav startup reflection hooks in latest.log (default: data/logs/latest.log)",
+        help="Assert CrossplayCore startup reflection hooks in latest.log (default: data/logs/latest.log)",
     )
-    parser.add_argument("--hooks-only", action="store_true", help="Only run the CrossplayNav startup hook check")
+    parser.add_argument("--hooks-only", action="store_true", help="Only run the CrossplayCore startup hook check")
     parser.add_argument("--timeout", type=float, default=3.0, help="Socket/HTTP timeout in seconds (default: 3.0)")
 
     proxy_group = parser.add_mutually_exclusive_group()

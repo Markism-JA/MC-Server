@@ -1,0 +1,50 @@
+name: CrossplayCore
+version: 1.0.0
+main: com.crossplaysmp.core.CrossplayCorePlugin
+api-version: '1.21'
+author: CrossplaySMP
+description: Core SMP glue — /wtp waypoint teleport, /nav 3D GPS, /pin Squaremap layers, Bedrock command UX/forms, and plugin compat bridges.
+depend: [JWaypoints, Vault]
+softdepend: [Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, Geyser-Spigot, EconomyShopGUI]
+
+commands:
+  wtp:
+    description: Teleport to a waypoint or public pin
+    aliases: [wptp, waypointtp]
+    usage: /wtp [waypoint|pin]
+    permission: crossplaycore.wtp
+  nav:
+    description: 3D GPS navigation to pins or coords
+    aliases: [navigate, gps]
+    usage: /nav <pin> | /nav <x> [y] <z> | /nav off
+    permission: crossplaycore.nav
+  pin:
+    description: Create, list, or remove public map pins
+    aliases: [mappin, landmark]
+    usage: /pin <name> | /pin list | /pin remove <name>
+    permission: crossplaycore.pin
+  unpin:
+    description: Remove one of your public map pins
+    aliases: [delpin, removepin]
+    usage: /unpin <name>
+    permission: crossplaycore.pin
+
+permissions:
+  crossplaycore.wtp:
+    description: Allow using /wtp
+    default: true
+  crossplaycore.nav:
+    description: Allow using /nav
+    default: true
+  crossplaycore.pin:
+    description: Allow creating and removing your own public map pins
+    default: true
+  crossplaycore.pin.admin:
+    description: Allow removing any player's public map pins and bypassing pin limit
+    default: op
+  crossplaycore.wtp.bypasscooldown:
+    description: Bypass /wtp 30s cooldown
+    default: op
+  crossplaycore.commands.unfiltered:
+    description: Show all unfiltered commands in autocomplete
+    default: false
