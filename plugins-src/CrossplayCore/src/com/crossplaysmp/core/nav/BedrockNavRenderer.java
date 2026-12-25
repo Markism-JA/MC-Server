@@ -1,5 +1,6 @@
 package com.crossplaysmp.core.nav;
 
+import com.crossplaysmp.core.CrossplayCoreConfig;
 import com.crossplaysmp.core.CrossplayCorePlugin;
 
 import me.jWaypoints.JWaypoints;
@@ -77,7 +78,7 @@ public final class BedrockNavRenderer {
     private BukkitTask task;
     private int tickCounter;
 
-    public BedrockNavRenderer(CrossplayCorePlugin plugin, JWaypoints jwp) {
+    public BedrockNavRenderer(CrossplayCorePlugin plugin, CrossplayCoreConfig config, JWaypoints jwp) {
         this.plugin = plugin;
         this.jwp = jwp;
 
@@ -101,7 +102,8 @@ public final class BedrockNavRenderer {
 
         this.arrowRenderer = reflectArrowRenderer(jwp);
 
-        this.task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 10L, 2L);
+        long intervalTicks = config.getBedrockNavIntervalTicks();
+        this.task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 10L, intervalTicks);
     }
 
     private ArrowRenderer reflectArrowRenderer(JWaypoints jwp) {

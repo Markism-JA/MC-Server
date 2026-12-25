@@ -1,7 +1,6 @@
 package com.crossplaysmp.core.compat;
 
 import com.crossplaysmp.core.CrossplayCorePlugin;
-
 import com.earth2me.essentials.AsyncTeleport;
 import net.ess3.api.IUser;
 import net.ess3.api.events.teleport.TeleportWarmupEvent;
@@ -61,9 +60,13 @@ public final class TeleportFeedbackListener implements Listener {
     }
 
     public void shutdown() {
-        for (UUID uuid : new ArrayList<>(activeTasks.keySet())) {
+        for (UUID uuid : new ArrayList<>(activeWarmupsKeys())) {
             cancelTask(uuid);
         }
+    }
+
+    private ArrayList<UUID> activeWarmupsKeys() {
+        return new ArrayList<>(activeTasks.keySet());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)

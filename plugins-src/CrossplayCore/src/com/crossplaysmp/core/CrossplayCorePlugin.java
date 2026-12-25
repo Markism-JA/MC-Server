@@ -1,20 +1,9 @@
 package com.crossplaysmp.core;
 
 import com.crossplaysmp.core.auth.AuthMeLoginVisibilityListener;
-import com.crossplaysmp.core.bforms.BedrockAuctionCommand;
-import com.crossplaysmp.core.bforms.BedrockBaltopCommand;
-import com.crossplaysmp.core.bforms.BedrockClaimsCommand;
-import com.crossplaysmp.core.bforms.BedrockEnchantsCommand;
-import com.crossplaysmp.core.bforms.BedrockFishingCommand;
-import com.crossplaysmp.core.bforms.BedrockGuideCommand;
-import com.crossplaysmp.core.bforms.BedrockHomesCommand;
-import com.crossplaysmp.core.bforms.BedrockProfileCommand;
-import com.crossplaysmp.core.bforms.BedrockQuestsCommand;
-import com.crossplaysmp.core.bforms.BedrockRanksCommand;
-import com.crossplaysmp.core.bforms.BedrockSellGuiCommand;
-import com.crossplaysmp.core.bforms.BedrockShopCommand;
-import com.crossplaysmp.core.bforms.BedrockSkillsCommand;
-import com.crossplaysmp.core.bforms.BedrockWaypointsCommand;
+import com.crossplaysmp.core.bedrock.BedrockCommandEnhancer;
+import com.crossplaysmp.core.bedrock.BedrockCommandForms;
+import com.crossplaysmp.core.bedrock.BedrockMenuForms;
 import com.crossplaysmp.core.compat.BackpackSortListener;
 import com.crossplaysmp.core.compat.ShopBedrockCacheListener;
 import com.crossplaysmp.core.compat.TeleportFeedbackListener;
@@ -31,6 +20,7 @@ import com.crossplaysmp.core.ux.MenuItemManager;
 import com.crossplaysmp.core.ux.OpenClaimsCommand;
 import com.crossplaysmp.core.ux.OpenEnderChestCommand;
 import com.crossplaysmp.core.ux.QuestRerollListener;
+import com.earth2me.essentials.Essentials;
 import me.jWaypoints.JWaypoints;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -39,6 +29,10 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.RegisteredServiceProvider;
@@ -49,20 +43,25 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-public final class CrossplayCorePlugin extends JavaPlugin {
+public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
     public static final MiniMessage MM = MiniMessage.miniMessage();
     private static final ConcurrentHashMap<UUID, Long> PRIORITY_ACTIONBAR_UNTIL = new ConcurrentHashMap<>();
 
+    private PublicPinStore pinStore;
     private WaypointTpManager waypointTpManager;
     private TeleportFeedbackListener teleportFeedbackListener;
     private SquaremapIntegration squaremapIntegration;
     private BedrockNavRenderer bedrockNavRenderer;
+    private BedrockCommandEnhancer bedrockCommandEnhancer;
     private AuthMeLoginVisibilityListener authVisibilityListener;
     private MenuItemManager menuItemManager;
     private CrossplayExpansion expansion;
 
     @Override
     public void onEnable() {
+        saveDefaultConfig();
+        CrossplayCoreConfig config = CrossplayCoreConfig.fromYaml(getConfig());
+
         PluginManager pm = getServer().getPluginManager();
 
         Plugin jwpPlugin = pm.getPlugin("JWaypoints");
@@ -79,12 +78,14 @@ public final class CrossplayCorePlugin extends JavaPlugin {
             return;
         }
 
+        pm.registerEvents(this, this);
+
         Economy economy = rsp.getProvider();
         List<String> modules = new ArrayList<>();
 
         // --- Nav / Pins / Map / Compat ---
-        PublicPinStore pinStore = new PublicPinStore(this);
-        this.waypointTpManager = new WaypointTpManager(this, jwp, economy, pinStore);
+        this.pinStore = new PublicPinStore(this, config);
+        this.waypointTpManager = new WaypointTpManager(this, config, jwp, economy, pinStore);
 
         PluginCommand wtpCmd = getCommand("wtp");
         if (wtpCmd != null) {
@@ -117,12 +118,16 @@ public final class CrossplayCorePlugin extends JavaPlugin {
             unpinCmd.setExecutor(pinStore);
             unpinCmd.setTabCompleter(pinStore);
         }
-        modules.add("nav/pins");
+        modules.add("nav");
 
-        if (pm.isPluginEnabled("Essentials")) {
+        Essentials essentials = (pm.isPluginEnabled("Essentials")
+                && pm.getPlugin("Essentials") instanceof Essentials ess)
+                ? ess : null;
+
+        if (essentials != null) {
             this.teleportFeedbackListener = new TeleportFeedbackListener(this);
             pm.registerEvents(teleportFeedbackListener, this);
-            modules.add("essentials-countdown");
+            modules.add("essentials-tp-sync");
         }
 
         if (pm.isPluginEnabled("SimpleBackpack") && pm.isPluginEnabled("NeatSort")) {
@@ -138,17 +143,37 @@ public final class CrossplayCorePlugin extends JavaPlugin {
 
         if (pm.isPluginEnabled("squaremap")) {
             try {
-                this.squaremapIntegration = new SquaremapIntegration(this, pinStore);
-                pinStore.setOnChange(squaremapIntegration::refreshPins);
+                this.squaremapIntegration = new SquaremapIntegration(this, config, pinStore);
                 modules.add("squaremap");
             } catch (Throwable ex) {
                 getLogger().warning("Could not initialize Squaremap integration: " + ex.getMessage());
             }
         }
 
+        // --- Bedrock Command UX & Command Forms ---
+        this.bedrockCommandEnhancer = new BedrockCommandEnhancer(this, config, jwp, pinStore, essentials);
+        pm.registerEvents(bedrockCommandEnhancer, this);
+        pinStore.setOnChange(() -> {
+            if (squaremapIntegration != null) {
+                squaremapIntegration.refreshPins();
+            }
+            if (bedrockCommandEnhancer != null) {
+                bedrockCommandEnhancer.refreshBedrockPlayers();
+            }
+        });
+        modules.add(bedrockCommandEnhancer.isBrigadierHookActive() ? "bedrock-commands" : "command-declutter");
+
+        BedrockCommandForms bedrockCommandForms = new BedrockCommandForms(
+                this, config, pinStore, essentials, bedrockCommandEnhancer
+        );
+        pm.registerEvents(bedrockCommandForms, this);
+        if (bedrockCommandForms.isActive()) {
+            modules.add("bedrock-cmd-forms");
+        }
+
         if (pm.isPluginEnabled("floodgate")) {
             try {
-                this.bedrockNavRenderer = new BedrockNavRenderer(this, jwp);
+                this.bedrockNavRenderer = new BedrockNavRenderer(this, config, jwp);
                 modules.add("bedrock-nav-arrow");
             } catch (Throwable ex) {
                 getLogger().warning("Could not initialize Bedrock nav arrow renderer: " + ex.getMessage());
@@ -219,144 +244,24 @@ public final class CrossplayCorePlugin extends JavaPlugin {
         }
         modules.add("ux");
 
-        // --- Bedrock Forms ---
-        List<String> bforms = new ArrayList<>();
-
-        PluginCommand bguideCmd = getCommand("bguide");
-        if (bguideCmd != null) {
-            bguideCmd.setExecutor(new BedrockGuideCommand(this));
-            bforms.add("/bguide");
-        }
-
-        PluginCommand bprofileCmd = getCommand("bprofile");
-        if (bprofileCmd != null) {
-            bprofileCmd.setExecutor(new BedrockProfileCommand(this));
-            bforms.add("/bprofile");
-        }
-
-        if (pm.isPluginEnabled("EconomyShopGUI")) {
-            BedrockShopCommand shopCmd = new BedrockShopCommand(this, economy);
-            pm.registerEvents(shopCmd, this);
-            PluginCommand cmd = getCommand("bshop");
-            if (cmd != null) {
-                cmd.setExecutor(shopCmd);
-            }
-
-            BedrockSellGuiCommand sellGuiCmd = new BedrockSellGuiCommand(this, economy);
-            pm.registerEvents(sellGuiCmd, this);
-            PluginCommand sellCmd = getCommand("bsellgui");
-            if (sellCmd != null) {
-                sellCmd.setExecutor(sellGuiCmd);
-            }
-            bforms.add("/bshop");
-            bforms.add("/bsellgui");
-        }
-
-        if (pm.isPluginEnabled("ModernAuction")) {
-            BedrockAuctionCommand ahCmd = new BedrockAuctionCommand(this, economy);
-            pm.registerEvents(ahCmd, this);
-            PluginCommand cmd = getCommand("bah");
-            if (cmd != null) {
-                cmd.setExecutor(ahCmd);
-            }
-            bforms.add("/bah");
-        }
-
-        if (pm.isPluginEnabled("ODailyQuests")) {
-            BedrockQuestsCommand questsCmd = new BedrockQuestsCommand(this);
-            pm.registerEvents(questsCmd, this);
-            PluginCommand cmd = getCommand("bquests");
-            if (cmd != null) {
-                cmd.setExecutor(questsCmd);
-            }
-            bforms.add("/bquests");
-        }
-
-        if (pm.isPluginEnabled("AuraSkills")) {
-            BedrockSkillsCommand skillsCmd = new BedrockSkillsCommand(this);
-            pm.registerEvents(skillsCmd, this);
-            PluginCommand sCmd = getCommand("bskills");
-            if (sCmd != null) {
-                sCmd.setExecutor(skillsCmd);
-            }
-            PluginCommand stCmd = getCommand("bstats");
-            if (stCmd != null) {
-                stCmd.setExecutor(skillsCmd);
-            }
-            bforms.add("/bskills");
-            bforms.add("/bstats");
-        }
-
-        if (pm.isPluginEnabled("EvenMoreFish")) {
-            BedrockFishingCommand fishCmd = new BedrockFishingCommand(this);
-            pm.registerEvents(fishCmd, this);
-            PluginCommand cmd = getCommand("bfish");
-            if (cmd != null) {
-                cmd.setExecutor(fishCmd);
-            }
-            bforms.add("/bfish");
-        }
-
-        if (pm.isPluginEnabled("CrazyEnchantments")) {
-            BedrockEnchantsCommand ceCmd = new BedrockEnchantsCommand(this, economy);
-            pm.registerEvents(ceCmd, this);
-            PluginCommand cmd = getCommand("bce");
-            if (cmd != null) {
-                cmd.setExecutor(ceCmd);
-            }
-            bforms.add("/bce");
-        }
-
-        if (pm.isPluginEnabled("Essentials")) {
-            BedrockHomesCommand homesCmd = new BedrockHomesCommand(this);
-            pm.registerEvents(homesCmd, this);
-            PluginCommand cmd = getCommand("bhomes");
-            if (cmd != null) {
-                cmd.setExecutor(homesCmd);
-            }
-            bforms.add("/bhomes");
-
-            BedrockBaltopCommand baltopCmd = new BedrockBaltopCommand(this);
-            pm.registerEvents(baltopCmd, this);
-            PluginCommand btCmd = getCommand("bbaltop");
-            if (btCmd != null) {
-                btCmd.setExecutor(baltopCmd);
-            }
-            bforms.add("/bbaltop");
-        }
-
-        BedrockWaypointsCommand wpCmd = new BedrockWaypointsCommand(this, jwp, pinStore);
-        pm.registerEvents(wpCmd, this);
-        PluginCommand bwpCmd = getCommand("bwp");
-        if (bwpCmd != null) {
-            bwpCmd.setExecutor(wpCmd);
-        }
-        bforms.add("/bwp");
-
-        if (pm.isPluginEnabled("GriefPrevention")) {
-            BedrockClaimsCommand claimsFormCmd = new BedrockClaimsCommand(this, jwp);
-            pm.registerEvents(claimsFormCmd, this);
-            PluginCommand cmd = getCommand("bclaims");
-            if (cmd != null) {
-                cmd.setExecutor(claimsFormCmd);
-            }
-            bforms.add("/bclaims");
-        }
-
-        BedrockRanksCommand ranksCmd = new BedrockRanksCommand(this, economy);
-        pm.registerEvents(ranksCmd, this);
-        PluginCommand branksCmd = getCommand("branks");
-        if (branksCmd != null) {
-            branksCmd.setExecutor(ranksCmd);
-        }
-        bforms.add("/branks");
+        // --- Bedrock Menu Forms ---
+        List<String> menuForms = BedrockMenuForms.registerAll(this, jwp, economy, pinStore);
 
         getLogger().info("CrossplayCore 1.0.0 enabled [modules: " + String.join(", ", modules)
-                + "; bforms: " + String.join(", ", bforms) + "].");
+                + "; menu-forms: " + String.join(", ", menuForms) + "].");
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        PRIORITY_ACTIONBAR_UNTIL.remove(event.getPlayer().getUniqueId());
     }
 
     @Override
     public void onDisable() {
+        if (bedrockCommandEnhancer != null) {
+            bedrockCommandEnhancer.shutdown();
+            bedrockCommandEnhancer = null;
+        }
         if (waypointTpManager != null) {
             waypointTpManager.shutdown();
             waypointTpManager = null;
@@ -384,6 +289,11 @@ public final class CrossplayCorePlugin extends JavaPlugin {
             }
             expansion = null;
         }
+        if (pinStore != null) {
+            pinStore.shutdown();
+            pinStore = null;
+        }
+        PRIORITY_ACTIONBAR_UNTIL.clear();
     }
 
     public static void markPriorityActionBar(Player player, long durationMs) {

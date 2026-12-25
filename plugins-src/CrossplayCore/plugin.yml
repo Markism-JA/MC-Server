@@ -3,42 +3,42 @@ version: 1.0.0
 main: com.crossplaysmp.core.CrossplayCorePlugin
 api-version: '1.21'
 author: CrossplaySMP
-description: Unified Crossplay SMP plugin — /wtp, /nav, /pin, /wpgui, Squaremap layers, AuthMe sky-spawn visibility, HUD/UX helpers, Java GUI Back bridge, and Bedrock-native Cumulus forms.
+description: Unified SMP core — nav/pins/map/compat, Bedrock command UX & forms, AuthMe sky-spawn login visibility, and UX/GUI bridges.
 depend: [JWaypoints, Vault]
-softdepend: [AuthMe, Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, Geyser-Spigot, EconomyShopGUI, PlaceholderAPI, ODailyQuests, HomeGUI, ModernAuction, AuraSkills, EvenMoreFish, CrazyEnchantments]
+softdepend: [AuthMe, Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, Geyser-Spigot, PlaceholderAPI, EconomyShopGUI, ModernAuction, ODailyQuests, AuraSkills, EvenMoreFish, CrazyEnchantments]
 
 commands:
   wtp:
-    description: Teleport to one of your /wp waypoints or a public /pin (or open the TP GUI)
+    description: Teleport to a waypoint or public pin
     aliases: [wptp, waypointtp]
     usage: /wtp [waypoint|pin]
     permission: crossplaycore.wtp
   nav:
-    description: Navigate temporarily to a public /pin or coordinates using JWaypoints 3D GPS
+    description: 3D GPS navigation to pins or coords
     aliases: [navigate, gps]
     usage: /nav <pin> | /nav <x> [y] <z> | /nav off
     permission: crossplaycore.nav
   pin:
-    description: Create a public landmark pin on the 2D Squaremap (or list pins)
+    description: Create, list, or remove public map pins
     aliases: [mappin, landmark]
-    usage: /pin <name> | /pin list
+    usage: /pin <name> | /pin list | /pin remove <name>
     permission: crossplaycore.pin
   unpin:
-    description: Remove one of your public Squaremap pins
+    description: Remove one of your public map pins
     aliases: [delpin, removepin]
     usage: /unpin <name>
     permission: crossplaycore.pin
   wpgui:
-    description: Open the redesigned Java Waypoints menu
-    usage: /wpgui [settings|designs|sounds|particles]
+    description: Open the styled Java Waypoints GUI
+    usage: /wpgui
     permission: crossplaycore.wpgui
   menuitem:
-    description: Toggle the hotbar Server Menu quick-access item
-    aliases: [hubitem]
-    usage: /menuitem [on|off]
+    description: Toggle the hotbar Server Menu item
+    aliases: [hubitem, compassitem]
+    usage: /menuitem [on|off|toggle|give]
     permission: crossplaycore.menuitem
   handbook:
-    description: Claim the Crossplay SMP Guide written book
+    description: Claim the Crossplay SMP Guide book
     usage: /handbook
     permission: crossplaycore.handbook
   openec:
@@ -46,20 +46,21 @@ commands:
     usage: /openec
     permission: crossplaycore.openec
   openclaims:
-    description: Open the Land Claims menu with a Back button
+    description: Open the Land Claims menu from the hub
     usage: /openclaims
     permission: crossplaycore.openclaims
   bguide:
-    description: Open a Bedrock-native tutorial guide form with a single Back button
-    usage: /bguide <topic> [returnMenu]
+    description: Show a Bedrock tutorial guide form (or topic picker when omitted)
+    aliases: [guide]
+    usage: /bguide [topic] [returnMenu]
     permission: crossplaycore.bguide
   bprofile:
-    description: Open the Bedrock-native Character Profile form
+    description: Show the Bedrock Character Profile form
     usage: /bprofile
     permission: crossplaycore.bprofile
   bshop:
     description: Open the Bedrock-native server shop form
-    usage: /bshop [section] [page]
+    usage: /bshop
     permission: crossplaycore.bshop
   bsellgui:
     description: Open the Bedrock-native quick-sell form
@@ -95,10 +96,10 @@ commands:
     permission: crossplaycore.bhomes
   bbaltop:
     description: Open the Bedrock-native Balance Leaderboard form
-    usage: /bbaltop [page]
+    usage: /bbaltop
     permission: crossplaycore.bbaltop
   bwp:
-    description: Open the Bedrock-native Waypoints and Public Pins form
+    description: Open the Bedrock-native Waypoints form
     usage: /bwp
     permission: crossplaycore.bwp
   bclaims:
@@ -129,6 +130,9 @@ permissions:
   crossplaycore.wtp.bypasscooldown:
     description: Bypass /wtp 30s cooldown
     default: op
+  crossplaycore.commands.unfiltered:
+    description: Show all unfiltered commands in autocomplete
+    default: false
   crossplaycore.menuitem:
     description: Allow toggling the hotbar Server Menu item
     default: true

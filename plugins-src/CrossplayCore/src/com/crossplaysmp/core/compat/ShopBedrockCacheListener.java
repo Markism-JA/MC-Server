@@ -1,7 +1,6 @@
 package com.crossplaysmp.core.compat;
 
 import com.crossplaysmp.core.CrossplayCorePlugin;
-
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

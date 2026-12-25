@@ -361,7 +361,7 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
         boolean free = player.hasPermission(WaypointTpManager.FREE_PERM);
         String costLine = free
                 ? "<gray>Cost: <green>FREE [VIP]</green></gray>"
-                : "<gray>Cost: <yellow>$" + (int) WaypointTpManager.COST + "</yellow> <dark_gray>(Free for [VIP])</dark_gray></gray>";
+                : "<gray>Cost: <yellow>$" + (int) wtpManager.getCost() + "</yellow> <dark_gray>(Free for [VIP])</dark_gray></gray>";
         inv.setItem(22, item(
                 Material.ENDER_PEARL,
                 "<aqua><bold>Teleport Here</bold></aqua>",

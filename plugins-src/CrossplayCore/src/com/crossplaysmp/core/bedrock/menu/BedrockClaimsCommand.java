@@ -1,4 +1,4 @@
-package com.crossplaysmp.core.bforms;
+package com.crossplaysmp.core.bedrock.menu;
 
 import com.crossplaysmp.core.CrossplayCorePlugin;
 

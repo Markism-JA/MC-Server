@@ -1,6 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+RUN_TESTS=0
+for arg in "$@"; do
+  case "${arg}" in
+    --test) RUN_TESTS=1 ;;
+    *)
+      echo "ERROR: Unknown argument '${arg}' (supported: --test)" >&2
+      exit 1
+      ;;
+  esac
+done
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/../.." && pwd)"
 BUILD_DIR="$(mktemp -d)"
@@ -20,20 +31,24 @@ parse_javac_major() {
   return 1
 }
 
-# Purpur 26.3 API targets Java 25 (classfile version 69); prefer JDK 25+ from PATH.
+# Purpur 26.3 API targets Java 25 (classfile version 69).
+# Prefer JDK 25+ from PATH (matches scripts/build-plugins.sh and Docker eclipse-temurin:25-jdk).
 JAVAC_BIN=""
 JAR_BIN=""
+JAVA_BIN=""
 if cand="$(command -v javac 2>/dev/null || true)" && [[ -n "${cand}" && -x "${cand}" ]]; then
   if major="$(parse_javac_major "${cand}")" && [[ "${major}" -ge 25 ]]; then
     jdk_dir="$(dirname "${cand}")"
     JAVAC_BIN="${jdk_dir}/javac"
     JAR_BIN="${jdk_dir}/jar"
+    JAVA_BIN="${jdk_dir}/java"
   fi
 fi
 
 if [[ -z "${JAVAC_BIN}" ]] && [[ -x /usr/lib/jvm/java-27-jdk/bin/javac ]]; then
   JAVAC_BIN="/usr/lib/jvm/java-27-jdk/bin/javac"
   JAR_BIN="/usr/lib/jvm/java-27-jdk/bin/jar"
+  JAVA_BIN="/usr/lib/jvm/java-27-jdk/bin/java"
 fi
 
 if [[ -z "${JAVAC_BIN}" ]]; then
@@ -49,7 +64,8 @@ while IFS= read -r jar; do CP_JARS+=("${jar}"); done < <(find "${REPO_ROOT}/data
 # Transitive API dependencies required by javac
 for lib_dir in \
   "${REPO_ROOT}/data/libraries/com/google/guava/guava" \
-  "${REPO_ROOT}/data/libraries/net/md-5/bungeecord-chat"; do
+  "${REPO_ROOT}/data/libraries/net/md-5/bungeecord-chat" \
+  "${REPO_ROOT}/data/libraries/com/mojang/brigadier"; do
   if [[ -d "${lib_dir}" ]]; then
     jar="$(find "${lib_dir}" -name '*.jar' | sort -V | tail -n 1)"
     if [[ -n "${jar}" ]]; then
@@ -121,3 +137,47 @@ OUT_JAR="${REPO_ROOT}/data/plugins/CrossplayCore-1.0.0.jar"
 
 echo "Built ${OUT_JAR} successfully."
 ls -lh "${OUT_JAR}"
+
+if [[ "${RUN_TESTS}" -eq 1 ]]; then
+  echo "Running CrossplayCore offline test suite..."
+  mkdir -p "${BUILD_DIR}/test-classes"
+
+  TEST_CP_JARS=("${OUT_JAR}")
+  while IFS= read -r jar; do TEST_CP_JARS+=("${jar}"); done < <(find "${REPO_ROOT}/data/libraries/org/purpurmc/purpur/purpur-api" -name '*.jar' | sort -V | tail -n 1)
+
+  for extra_dir in \
+    "${REPO_ROOT}/data/libraries/io/netty" \
+    "${REPO_ROOT}/data/libraries/com/google/guava" \
+    "${REPO_ROOT}/data/libraries/com/mojang/brigadier" \
+    "${REPO_ROOT}/data/libraries/org/yaml/snakeyaml"; do
+    if [[ -d "${extra_dir}" ]]; then
+      while IFS= read -r jar; do TEST_CP_JARS+=("${jar}"); done < <(find "${extra_dir}" -name '*.jar' | sort)
+    fi
+  done
+
+  for artifact_dir in "${REPO_ROOT}"/data/libraries/net/kyori/*; do
+    if [[ -d "${artifact_dir}" ]]; then
+      jar="$(find "${artifact_dir}" -name '*.jar' | sort -V | tail -n 1)"
+      if [[ -n "${jar}" ]]; then
+        TEST_CP_JARS+=("${jar}")
+      fi
+    fi
+  done
+
+  for jar in "${REPO_ROOT}"/data/plugins/*.jar; do
+    if [[ -f "${jar}" ]]; then
+      case "$(basename "${jar}")" in
+        CrossplayCore-*.jar|CrossplayNav-*.jar|CrossplayUX-*.jar|CrossplayBForms-*.jar|CrossplayAuth-*.jar) continue ;;
+      esac
+      TEST_CP_JARS+=("${jar}")
+    fi
+  done
+
+  TEST_CP="$(IFS=:; echo "${TEST_CP_JARS[*]}")"
+
+  TEST_SRCS=()
+  while IFS= read -r f; do TEST_SRCS+=("${f}"); done < <(find "${SCRIPT_DIR}/test" -name '*.java' | sort)
+
+  "${JAVAC_BIN}" --release 25 -cp "${TEST_CP}" -d "${BUILD_DIR}/test-classes" "${TEST_SRCS[@]}"
+  "${JAVA_BIN}" -cp "${BUILD_DIR}/test-classes:${TEST_CP}" com.crossplaysmp.core.CrossplayCoreTestRunner "${SCRIPT_DIR}/resources/config.yml"
+fi

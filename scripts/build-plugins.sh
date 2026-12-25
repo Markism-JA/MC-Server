@@ -10,6 +10,18 @@ PLUGIN_BUILD_IMAGE="${PLUGIN_BUILD_IMAGE:-eclipse-temurin:25-jdk}"
 USE_DOCKER="${USE_DOCKER:-auto}"
 MIN_JAVA_VERSION="${MIN_JAVA_VERSION:-25}"
 
+RUN_TESTS=0
+for arg in "$@"; do
+  case "${arg}" in
+    --test) RUN_TESTS=1 ;;
+    CrossplayCore) ;;
+    *)
+      echo "ERROR: Unknown argument '${arg}' (supported: --test, CrossplayCore)" >&2
+      exit 1
+      ;;
+  esac
+done
+
 parse_javac_major() {
   local javac_path="$1"
   local ver_out major
@@ -93,7 +105,7 @@ if [[ "${BUILD_IN_DOCKER:-0}" != "1" ]]; then
       -v "${REPO_ROOT}:${REPO_ROOT}" \
       -w "${REPO_ROOT}" \
       "${PLUGIN_BUILD_IMAGE}" \
-      bash "${REPO_ROOT}/scripts/build-plugins.sh"
+      bash "${REPO_ROOT}/scripts/build-plugins.sh" "$@"
   else
     export PATH="${jdk_bin}:${PATH}"
   fi
@@ -113,4 +125,8 @@ fi
 
 mkdir -p "${PLUGINS_OUT_DIR}"
 echo "===> Building CrossplayCore"
-bash "${CORE_DIR}/build.sh"
+if [[ "${RUN_TESTS}" -eq 1 ]]; then
+  bash "${CORE_DIR}/build.sh" --test
+else
+  bash "${CORE_DIR}/build.sh"
+fi

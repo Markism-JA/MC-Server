@@ -1,4 +1,4 @@
-package com.crossplaysmp.core.bforms;
+package com.crossplaysmp.core.bedrock.menu;
 
 import com.crossplaysmp.core.CrossplayCorePlugin;
 
@@ -11,6 +11,9 @@ import org.geysermc.cumulus.form.SimpleForm;
 import org.geysermc.cumulus.util.FormImage;
 import org.geysermc.floodgate.api.FloodgateApi;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
@@ -204,6 +207,16 @@ public final class BedrockGuideCommand implements CommandExecutor {
             )
     );
 
+    private static final List<String> TOPIC_ORDER = List.of(
+            "economy", "nav", "claims", "rpg", "qol", "vip", "mobile", "rules"
+    );
+
+    public static List<String> getTopicKeys() {
+        List<String> keys = new ArrayList<>(GUIDES.keySet());
+        keys.sort(String.CASE_INSENSITIVE_ORDER);
+        return Collections.unmodifiableList(keys);
+    }
+
     private final CrossplayCorePlugin plugin;
 
     public BedrockGuideCommand(CrossplayCorePlugin plugin) {
@@ -216,50 +229,129 @@ public final class BedrockGuideCommand implements CommandExecutor {
             sender.sendMessage("This command can only be used by players.");
             return true;
         }
+
+        boolean isBedrock = isFloodgatePlayer(player);
+
         if (args.length < 1) {
-            player.sendMessage(CrossplayCorePlugin.MM.deserialize("<red>Usage: /bguide <topic> [returnMenu]"));
+            if (isBedrock) {
+                openTopicPicker(player);
+            } else {
+                player.performCommand("guides");
+            }
             return true;
         }
 
         String topic = args[0].toLowerCase(Locale.ROOT);
         GuideEntry entry = GUIDES.get(topic);
         if (entry == null) {
-            player.sendMessage(CrossplayCorePlugin.MM.deserialize("<red>Unknown guide topic: <white>"
-                    + CrossplayCorePlugin.escapeMiniMessage(topic)));
+            if (isBedrock) {
+                player.sendMessage(CrossplayCorePlugin.MM.deserialize("<red>Unknown guide topic: <white>"
+                        + CrossplayCorePlugin.escapeMiniMessage(topic)
+                        + "</white>. Try <white>/guide</white> to pick a chapter."));
+            } else {
+                player.performCommand("guides");
+            }
             return true;
         }
 
         String requestedReturn = args.length >= 2 ? args[1].toLowerCase(Locale.ROOT) : "tutorials";
         String returnCmd = ALLOWED_RETURNS.contains(requestedReturn) ? requestedReturn : "tutorials";
 
-        if (plugin.getServer().getPluginManager().isPluginEnabled("floodgate")) {
-            FloodgateApi api = FloodgateApi.getInstance();
-            if (api != null && api.isFloodgatePlayer(player.getUniqueId())) {
-                boolean isRules = topic.equals("rules");
-                SimpleForm.Builder form = SimpleForm.builder()
-                        .title(entry.title())
-                        .content(entry.body());
-                if (isRules) {
-                    form.button(BedrockTextUtil.btnColor("\u00A74", "Print Rules in Chat", "Post rules in chat"),
-                            FormImage.Type.PATH, "textures/items/paper");
-                }
-                form.button(BedrockTextUtil.backBtn(null), FormImage.Type.PATH, "textures/items/arrow");
-                form.validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
-                    if (!player.isOnline()) {
-                        return;
-                    }
-                    if (isRules && resp.clickedButtonId() == 0) {
-                        player.chat("/rules");
-                    } else {
-                        player.chat("/" + returnCmd);
-                    }
-                }));
-                api.sendForm(player.getUniqueId(), form);
-                return true;
+        if (isBedrock) {
+            openGuideEntryForm(player, topic, entry, returnCmd);
+            return true;
+        }
+
+        player.performCommand("guides");
+        return true;
+    }
+
+    private void openTopicPicker(Player player) {
+        FloodgateApi api = FloodgateApi.getInstance();
+        if (api == null) {
+            player.performCommand("guides");
+            return;
+        }
+        SimpleForm.Builder form = SimpleForm.builder()
+                .title(BedrockTextUtil.title("Crossplay SMP Guide", "\u00A7b"))
+                .content("\u00A77Pick a guide chapter to read:")
+                .button(BedrockTextUtil.btnColor("\u00A7b", "Full Guides Menu", "Open /guides hub"),
+                        FormImage.Type.PATH, "textures/items/book_enchanted");
+
+        List<String> topics = new ArrayList<>();
+        for (String key : TOPIC_ORDER) {
+            GuideEntry entry = GUIDES.get(key);
+            if (entry != null) {
+                topics.add(key);
+                String label = switch (key) {
+                    case "economy" -> "Market & Economy";
+                    case "nav" -> "Travel & Waypoints";
+                    case "claims" -> "Claims & Locks";
+                    case "rpg" -> "RPG & Progression";
+                    case "qol" -> "Tools & QoL";
+                    case "vip" -> "VIP Rank Guide";
+                    case "mobile" -> "Mobile & Bedrock Tips";
+                    case "rules" -> "Server Rules";
+                    default -> Character.toUpperCase(key.charAt(0)) + key.substring(1);
+                };
+                form.button(BedrockTextUtil.btnColor("\u00A7e", label, "/guide " + key),
+                        FormImage.Type.PATH, "textures/items/book_normal");
             }
         }
 
-        player.chat("/tutorials");
-        return true;
+        form.validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!player.isOnline()) {
+                return;
+            }
+            int idx = resp.clickedButtonId();
+            if (idx == 0) {
+                player.performCommand("guides");
+                return;
+            }
+            int topicIdx = idx - 1;
+            if (topicIdx >= 0 && topicIdx < topics.size()) {
+                String chosen = topics.get(topicIdx);
+                GuideEntry chosenEntry = GUIDES.get(chosen);
+                if (chosenEntry != null) {
+                    openGuideEntryForm(player, chosen, chosenEntry, "tutorials");
+                }
+            }
+        }));
+        api.sendForm(player.getUniqueId(), form);
+    }
+
+    private void openGuideEntryForm(Player player, String topic, GuideEntry entry, String returnCmd) {
+        FloodgateApi api = FloodgateApi.getInstance();
+        if (api == null) {
+            return;
+        }
+        boolean isRules = topic.equals("rules");
+        SimpleForm.Builder form = SimpleForm.builder()
+                .title(entry.title())
+                .content(entry.body());
+        if (isRules) {
+            form.button(BedrockTextUtil.btnColor("\u00A74", "Print Rules in Chat", "Post rules in chat"),
+                    FormImage.Type.PATH, "textures/items/paper");
+        }
+        form.button(BedrockTextUtil.backBtn(null), FormImage.Type.PATH, "textures/items/arrow");
+        form.validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!player.isOnline()) {
+                return;
+            }
+            if (isRules && resp.clickedButtonId() == 0) {
+                player.chat("/rules");
+            } else {
+                player.chat("/" + returnCmd);
+            }
+        }));
+        api.sendForm(player.getUniqueId(), form);
+    }
+
+    private boolean isFloodgatePlayer(Player player) {
+        if (!plugin.getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            return false;
+        }
+        FloodgateApi api = FloodgateApi.getInstance();
+        return api != null && api.isFloodgatePlayer(player.getUniqueId());
     }
 }

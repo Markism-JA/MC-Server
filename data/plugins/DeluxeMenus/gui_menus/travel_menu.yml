@@ -233,8 +233,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[message] &b&l2D Map &8> &fcsmp.shares.zrok.io'
-      - '[message] &7Type in your browser & bookmark it! &8(&f/map hide &8/ &f/map show&8)'
+      - '[player] map'
 
   web_map_java:
     material: FILLED_MAP
@@ -247,8 +246,7 @@ items:
       - '&8/map &e▸ Click for link'
     click_commands:
       - '[close]'
-      - '[console] tellraw %player_name% ["",{"text":"2D Map » ","color":"aqua","bold":true},{"text":"csmp.shares.zrok.io","color":"white","underlined":true,"click_event":{"action":"open_url","url":"https://csmp.shares.zrok.io"}},{"text":"  "},{"text":"[Copy]","color":"green","click_event":{"action":"copy_to_clipboard","value":"https://csmp.shares.zrok.io"}}]'
-      - '[message] &8(&f/map link &7for your exact spot &8• &f/map hide &8/ &f/map show&8)'
+      - '[player] map'
 
   # Row 6: Navigation (Bedrock puts Guide before < Back so < Back sits beside Close)
   topic_guide_bedrock:

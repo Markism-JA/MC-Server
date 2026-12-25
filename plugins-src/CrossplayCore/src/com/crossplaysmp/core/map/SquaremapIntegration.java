@@ -1,8 +1,8 @@
 package com.crossplaysmp.core.map;
 
+import com.crossplaysmp.core.CrossplayCoreConfig;
 import com.crossplaysmp.core.CrossplayCorePlugin;
 import com.crossplaysmp.core.pins.PublicPinStore;
-
 import com.ghostchu.quickshop.api.QuickShopAPI;
 import com.ghostchu.quickshop.api.obj.QUser;
 import com.ghostchu.quickshop.api.shop.Shop;
@@ -14,6 +14,11 @@ import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.World;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.scheduler.BukkitTask;
@@ -41,8 +46,15 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-public final class SquaremapIntegration {
+/**
+ * Publishes GriefPrevention claims, QuickShop-Hikari shops, and Public Pins as
+ * Squaremap layers using event-driven dirty flags, debounced refreshes, cached
+ * UUID->name lookups, and a low-frequency fallback safety sweep.
+ */
+public final class SquaremapIntegration implements Listener {
     private static final Key CLAIMS_LAYER_KEY = Key.of("crossplaycore_claims");
     private static final Key SHOPS_LAYER_KEY = Key.of("crossplaycore_shops");
     private static final Key PINS_LAYER_KEY = Key.of("crossplaycore_pins");
@@ -66,23 +78,114 @@ public final class SquaremapIntegration {
     private final Squaremap squaremap;
     private final boolean gpEnabled;
     private final boolean qsEnabled;
+    private final long debounceTicks;
 
     private final Map<WorldIdentifier, SimpleLayerProvider> claimLayers = new HashMap<>();
     private final Map<WorldIdentifier, SimpleLayerProvider> shopLayers = new HashMap<>();
     private final Map<WorldIdentifier, SimpleLayerProvider> pinLayers = new HashMap<>();
-    private BukkitTask refreshTask;
+    private final ConcurrentHashMap<UUID, String> playerNameCache = new ConcurrentHashMap<>();
 
-    public SquaremapIntegration(CrossplayCorePlugin plugin, PublicPinStore pinStore) {
+    private final AtomicBoolean claimsDirty = new AtomicBoolean(true);
+    private final AtomicBoolean shopsDirty = new AtomicBoolean(true);
+    private final AtomicBoolean pinsDirty = new AtomicBoolean(true);
+    private final AtomicBoolean flushScheduled = new AtomicBoolean(false);
+    private volatile BukkitTask pendingDebounceTask;
+    private BukkitTask fallbackTask;
+
+    public SquaremapIntegration(CrossplayCorePlugin plugin, CrossplayCoreConfig config, PublicPinStore pinStore) {
         this.plugin = plugin;
         this.pinStore = pinStore;
         this.squaremap = SquaremapProvider.get();
         this.gpEnabled = Bukkit.getPluginManager().isPluginEnabled("GriefPrevention");
         this.qsEnabled = Bukkit.getPluginManager().isPluginEnabled("QuickShop-Hikari");
+        this.debounceTicks = config.getSquaremapDebounceTicks();
+
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            playerNameCache.put(p.getUniqueId(), p.getName());
+        }
 
         registerIcons();
         registerLayers();
 
-        this.refreshTask = Bukkit.getScheduler().runTaskTimer(plugin, this::refreshAll, 40L, 300L);
+        Bukkit.getPluginManager().registerEvents(this, plugin);
+        if (gpEnabled) {
+            Bukkit.getPluginManager().registerEvents(new GpClaimListener(this::markClaimsDirty), plugin);
+        }
+        if (qsEnabled) {
+            Bukkit.getPluginManager().registerEvents(new QsShopListener(this::markShopsDirty), plugin);
+        }
+
+        // Initial debounced load shortly after startup
+        scheduleDebouncedFlush();
+
+        long fallbackTicks = config.getSquaremapFallbackRefreshSeconds() * 20L;
+        this.fallbackTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (gpEnabled) {
+                claimsDirty.set(true);
+            }
+            if (qsEnabled) {
+                shopsDirty.set(true);
+            }
+            flushDirty();
+        }, fallbackTicks, fallbackTicks);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        Player p = event.getPlayer();
+        playerNameCache.put(p.getUniqueId(), p.getName());
+    }
+
+    private void markClaimsDirty() {
+        if (!gpEnabled) {
+            return;
+        }
+        claimsDirty.set(true);
+        scheduleDebouncedFlush();
+    }
+
+    private void markShopsDirty() {
+        if (!qsEnabled) {
+            return;
+        }
+        shopsDirty.set(true);
+        scheduleDebouncedFlush();
+    }
+
+    public void refreshPins() {
+        pinsDirty.set(true);
+        scheduleDebouncedFlush();
+    }
+
+    private void scheduleDebouncedFlush() {
+        if (!flushScheduled.compareAndSet(false, true)) {
+            return;
+        }
+        if (!plugin.isEnabled()) {
+            flushScheduled.set(false);
+            return;
+        }
+        try {
+            pendingDebounceTask = Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                pendingDebounceTask = null;
+                flushScheduled.set(false);
+                flushDirty();
+            }, debounceTicks);
+        } catch (IllegalStateException ex) {
+            flushScheduled.set(false);
+        }
+    }
+
+    private void flushDirty() {
+        if (gpEnabled && claimsDirty.compareAndSet(true, false)) {
+            refreshClaims();
+        }
+        if (qsEnabled && shopsDirty.compareAndSet(true, false)) {
+            refreshShops();
+        }
+        if (pinsDirty.compareAndSet(true, false)) {
+            refreshPinsNow();
+        }
     }
 
     private void registerIcons() {
@@ -146,7 +249,7 @@ public final class SquaremapIntegration {
         if (qsEnabled) {
             refreshShops();
         }
-        refreshPins();
+        refreshPinsNow();
     }
 
     public void refreshClaims() {
@@ -294,7 +397,7 @@ public final class SquaremapIntegration {
         }
     }
 
-    public void refreshPins() {
+    private void refreshPinsNow() {
         for (SimpleLayerProvider layer : pinLayers.values()) {
             layer.clearMarkers();
         }
@@ -336,10 +439,17 @@ public final class SquaremapIntegration {
     }
 
     public void shutdown() {
-        if (refreshTask != null) {
-            refreshTask.cancel();
-            refreshTask = null;
+        BukkitTask debounce = pendingDebounceTask;
+        if (debounce != null) {
+            debounce.cancel();
+            pendingDebounceTask = null;
         }
+        flushScheduled.set(false);
+        if (fallbackTask != null) {
+            fallbackTask.cancel();
+            fallbackTask = null;
+        }
+        playerNameCache.clear();
         for (MapWorld mapWorld : squaremap.mapWorlds()) {
             if (mapWorld.layerRegistry().hasEntry(CLAIMS_LAYER_KEY)) {
                 mapWorld.layerRegistry().unregister(CLAIMS_LAYER_KEY);
@@ -361,7 +471,7 @@ public final class SquaremapIntegration {
         return CLAIM_PALETTE[idx];
     }
 
-    private static String formatTrustList(List<String> raw) {
+    private String formatTrustList(List<String> raw) {
         if (raw == null || raw.isEmpty()) {
             return "";
         }
@@ -376,8 +486,13 @@ public final class SquaremapIntegration {
             }
             try {
                 UUID uuid = UUID.fromString(entry);
-                OfflinePlayer op = Bukkit.getOfflinePlayer(uuid);
-                names.add(op.getName() != null ? op.getName() : entry.substring(0, 8));
+                String cached = playerNameCache.computeIfAbsent(uuid, u -> {
+                    OfflinePlayer op = Bukkit.getOfflinePlayer(u);
+                    return (op.getName() != null && !op.getName().isBlank())
+                            ? op.getName()
+                            : u.toString().substring(0, 8);
+                });
+                names.add(cached);
             } catch (IllegalArgumentException ex) {
                 names.add(entry);
             }
@@ -454,7 +569,6 @@ public final class SquaremapIntegration {
         g.setColor(new Color(0xF59E0B));
         g.setStroke(new BasicStroke(1.5f));
         g.drawRoundRect(1, 1, 13, 13, 4, 4);
-        // Emerald diamond center
         int[] xs = {8, 12, 8, 4};
         int[] ys = {3, 8, 13, 8};
         g.setColor(new Color(0x10B981));

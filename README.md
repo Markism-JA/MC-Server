@@ -57,6 +57,8 @@ docker compose exec mc-server rcon-cli "lp user <YourUsername> parent set admin"
 
 ## Player Quick Reference
 
+> See [COMMANDS.md](COMMANDS.md) for the complete command reference (all subcommands, arguments, and Bedrock forms).
+
 - **Onboarding & Hub:** `/menu` (clickable server hub — also `/hub`), `/guide [topic]` (command reference), `/kit guide` (written handbook, auto-given to new players)
 - **Authentication:** Java `/register <pw> <pw>` then `/login <pw>` • Bedrock auto-signs in via FloodPass (`.` prefix) • Optional cross-platform linking: `/linkaccount <BedrockName>` on Java (after `/login`), then `/linkaccount <JavaName> <code>` on Bedrock (`/unlinkaccount` to undo)
 - **Economy & Market:** `/bal`, `/pay`, `/shop`, `/sellgui`, `/sell hand`, `/sell all`, `/worth`, `/ah`, `/ah sell <price>`, `/ce` (80+ custom enchants), `/emf` & `/emf shop` (rare fish & `$` cash competitions; `/emf toggle fishing` for vanilla fish), hit a chest with an item for QuickShop (`/qs remove` to delete), `/trade <player>`

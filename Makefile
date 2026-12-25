@@ -1,4 +1,4 @@
-.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build papi flat-panes sky-spawn pregen map-render test validate
+.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build papi flat-panes sky-spawn test-plugins check-hooks pregen map-render test validate
 
 SHELL := /usr/bin/env bash
 RADIUS ?= 3000
@@ -69,6 +69,12 @@ flat-panes: ## Regenerate Bedrock flat 2D glass panes resource pack and Geyser m
 
 sky-spawn: ## Build AuthMe sky login barrier platform above spawn and write spawn.yml
 	./scripts/setup-sky-spawn.sh
+
+test-plugins: ## Build and run offline tests for custom plugins (filter with PLUGIN=Name)
+	./scripts/build-plugins.sh --test $(PLUGIN)
+
+check-hooks: ## Verify CrossplayCore startup reflection hooks in latest.log
+	python3 test_server.py --hooks-only --check-hooks data/logs/latest.log
 
 pregen: ## Pre-generate overworld chunks via Chunky (override with RADIUS=5000)
 	./scripts/pregen.sh world $(RADIUS)

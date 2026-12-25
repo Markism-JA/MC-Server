@@ -2,7 +2,6 @@ package com.crossplaysmp.core.nav;
 
 import com.crossplaysmp.core.CrossplayCorePlugin;
 import com.crossplaysmp.core.pins.PublicPinStore;
-
 import me.jWaypoints.JWaypoints;
 import org.bukkit.Location;
 import org.bukkit.World;
