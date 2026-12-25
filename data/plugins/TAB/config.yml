@@ -98,6 +98,7 @@ scoreboard:
       title: "<#38bdf8>&lCrossplay SMP</#34d399>"
       lines:
         - "&7%world% &8| &fDay %crossplay_day% &8| &e%player_world_time_12%"
+        - ""
         - "<#38bdf8>&lCharacter</#34d399>"
         - " %vault_group% &8| &a$%vault_eco_balance_formatted%"
         - " &7Claims: &6%griefprevention_remainingclaims% &7blks &8| &dSkill Lv. %auraskills_power%"
