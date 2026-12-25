@@ -136,3 +136,28 @@ services:
       mc-server:
         condition: service_started
     restart: unless-stopped
+
+  mc-map-tunnel:
+    image: openziti/zrok2:latest
+    container_name: mc-map-tunnel
+    stop_grace_period: 15s
+    networks:
+      - mc-net
+    entrypoint: ["/bin/sh", "/scripts/zrok-entrypoint.sh"]
+    environment:
+      PFXLOG_NO_JSON: "true"
+      HOST_NAME: "${HOST_NAME:-mc-host}"
+      ZROK_ENABLE_TOKEN: "${ZROK_ENABLE_TOKEN:?Set ZROK_ENABLE_TOKEN in .env}"
+      ZROK_MAP_NAME: "${ZROK_MAP_NAME:-csmp}"
+      ZROK_MAP_NAMESPACE: "${ZROK_MAP_NAMESPACE:-public}"
+      ZROK_TARGET: "http://mc-server:8080"
+    volumes:
+      - zrok-data:/home/ziggy
+      - ./scripts/zrok-entrypoint.sh:/scripts/zrok-entrypoint.sh:ro
+    depends_on:
+      mc-server:
+        condition: service_started
+    restart: unless-stopped
+
+volumes:
+  zrok-data:

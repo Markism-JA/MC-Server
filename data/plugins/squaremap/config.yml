@@ -3,14 +3,14 @@ settings:
     language-file: lang-en.yml
     debug-mode: false
     update-checker: true
-    web-address: http://192.168.100.3:8080
+    web-address: https://csmp.shares.zrok.io
     web-directory:
         path: web
         auto-update: true
     image-quality:
         compress-images:
-            enabled: false
-            value: 0.0
+            enabled: true
+            value: 0.75
     internal-webserver:
         enabled: true
         bind: 0.0.0.0
@@ -25,7 +25,7 @@ settings:
             pinned: pinned
     render-progress-logging:
         enabled: true
-        interval-seconds: 1
+        interval-seconds: 10
     commands:
         main-command-label: squaremap
         main-command-aliases:
@@ -100,7 +100,7 @@ world-settings:
                 enabled: 'false'
         player-tracker:
             enabled: true
-            update-interval-seconds: 1
+            update-interval-seconds: 3
             show-controls: true
             default-hidden: false
             layer-priority: 2

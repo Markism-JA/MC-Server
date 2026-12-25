@@ -1,6 +1,7 @@
 .env
 *.env
 docker-compose.override.yml
+.zrok/
 playit/playit.token
 playit/secret.key
 backups/
@@ -148,6 +149,7 @@ data/plugins/ConditionalEvents/*
 !data/plugins/ConditionalEvents/events/
 data/plugins/ConditionalEvents/events/*
 !data/plugins/ConditionalEvents/events/homegui_cost.yml
+!data/plugins/ConditionalEvents/events/map_shortcut.yml
 
 !data/plugins/QuickShop-Hikari/
 data/plugins/QuickShop-Hikari/*

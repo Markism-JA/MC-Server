@@ -200,21 +200,28 @@ def test_bedrock_nethernet_tcp(host: str, port: int, timeout: float) -> bool:
         return False
 
 
-def test_squaremap(host: str, port: int, timeout: float) -> bool:
-    url = f"http://{host}:{port}"
-    print(f"[Squaremap]   Testing {url}...")
-    start = time.monotonic()
-    try:
-        with urllib.request.urlopen(url, timeout=timeout) as resp:
-            latency_ms = (time.monotonic() - start) * 1000
-            if resp.status == 200:
-                print(f"[Squaremap]   OK ({latency_ms:.1f} ms) | HTTP {resp.status}")
-                return True
-            print(f"[Squaremap]   FAIL: Unexpected HTTP {resp.status}")
-            return False
-    except (urllib.error.URLError, OSError) as exc:
-        print(f"[Squaremap]   FAIL: {exc}")
-        return False
+def test_squaremap(host: str, port: int, timeout: float, map_url: str | None = None) -> bool:
+    if map_url:
+        base = map_url.rstrip("/")
+        targets = [f"{base}/", f"{base}/tiles/settings.json"]
+    else:
+        targets = [f"http://{host}:{port}"]
+    all_ok = True
+    for url in targets:
+        print(f"[Squaremap]   Testing {url}...")
+        start = time.monotonic()
+        try:
+            with urllib.request.urlopen(url, timeout=timeout) as resp:
+                latency_ms = (time.monotonic() - start) * 1000
+                if resp.status == 200:
+                    print(f"[Squaremap]   OK ({latency_ms:.1f} ms) | HTTP {resp.status}")
+                else:
+                    print(f"[Squaremap]   FAIL: Unexpected HTTP {resp.status}")
+                    all_ok = False
+        except (urllib.error.URLError, OSError) as exc:
+            print(f"[Squaremap]   FAIL: {exc}")
+            all_ok = False
+    return all_ok
 
 
 def main() -> int:
@@ -232,6 +239,7 @@ def main() -> int:
         help="Bedrock check mode (default: nxs)",
     )
     parser.add_argument("--squaremap-port", type=int, default=8080, help="Squaremap HTTP port (default: 8080)")
+    parser.add_argument("--map-url", default=None, help="Optional public Squaremap URL (e.g. https://csmp.shares.zrok.io)")
     parser.add_argument("--skip-squaremap", action="store_true", help="Skip the Squaremap HTTP check")
     parser.add_argument("--timeout", type=float, default=3.0, help="Socket/HTTP timeout in seconds (default: 3.0)")
 
@@ -262,7 +270,7 @@ def main() -> int:
         else:
             results.append(test_bedrock_nethernet_tcp(args.host, args.bedrock_port, args.timeout))
     if not args.java_only and not args.bedrock_only and not args.skip_squaremap:
-        results.append(test_squaremap(args.host, args.squaremap_port, args.timeout))
+        results.append(test_squaremap(args.host, args.squaremap_port, args.timeout, args.map_url))
 
     return 0 if all(results) else 1
 

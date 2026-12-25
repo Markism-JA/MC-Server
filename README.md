@@ -26,7 +26,7 @@ A production-ready **Purpur `26.3`** Minecraft server running in Docker Compose 
 
 - **Java Edition (`26.1`–`26.4.1`):** `appearances-crm.tun.ply.gg` *(PROXY protocol enabled)*
 - **Bedrock / Pocket Edition (`26.40`–`26.71`, official client):** `stalling-jabber.tun.ply.gg` | Port **`19132`** *(playit.gg NetherNet tunnel + NXS signaling)*
-- **Live 2D Web Map (Squaremap):** `http://127.0.0.1:8080` *(or `http://<LAN-IP>:8080`)*
+- **Live 2D Web Map (Squaremap):** `https://csmp.shares.zrok.io` *(tunneled via `zrok2`; local fallback: `http://127.0.0.1:8080`)*
 
 ---
 
@@ -34,13 +34,14 @@ A production-ready **Purpur `26.3`** Minecraft server running in Docker Compose 
 
 ```bash
 make init        # create .env from .env.example with random RCON_PASSWORD
-# set PLAYIT_SECRET_KEY in .env (and create data/plugins/Geyser-Spigot/nxs.token, chmod 600, for Bedrock NetherNet)
+# set PLAYIT_SECRET_KEY and ZROK_ENABLE_TOKEN in .env (and create data/plugins/Geyser-Spigot/nxs.token, chmod 600, for Bedrock NetherNet)
 make datapacks   # download missing 26.3 structure datapacks (idempotent)
 make build       # build all custom plugins in plugins-src/ (or PLUGIN=CrossplayNav)
-make up          # start mc-server, mc-backup, playit-agent
+make up          # start mc-server, mc-backup, playit-agent, mc-map-tunnel
 make status      # check container health and ports
 make ranks       # configure LuckPerms ranks, permissions, and gamerules
 make pregen      # pre-generate overworld chunks via Chunky (default radius 3000)
+make map-render  # render Squaremap tiles for Overworld, Nether & End in the background
 make backup      # trigger an immediate backup to ./backups/
 make test        # verify Java, Bedrock NXS signaling, and Squaremap endpoints
 make validate    # validate Compose, YAML, and shell/Python syntax
@@ -59,7 +60,7 @@ docker compose exec mc-server rcon-cli "lp user <YourUsername> parent set admin"
 - **Authentication:** Java `/register <pw> <pw>` then `/login <pw>` • Bedrock auto-signs in via FloodPass (`.` prefix)
 - **Economy & Market:** `/bal`, `/pay`, `/shop`, `/sellgui`, `/sell hand`, `/sell all`, `/worth`, `/ah`, `/ah sell <price>`, `/ce` (80+ custom enchants), `/emf` & `/emf shop` (rare fish & `$` cash competitions; `/emf toggle fishing` for vanilla fish), hit a chest with an item for QuickShop (`/qs remove` to delete), `/trade <player>`
 - **Quests & Skills:** `/dq` (daily quests, pure `$` cash rewards), `/skills` (AuraSkills RPG progression)
-- **Navigation:** `/sb` (toggle coords/biome/balance HUD), `/compass` (or hold a compass), `/wp gui` / `/wp set <name> [x y z]` / `/wp activate <name>` / `/wp share` (unified 3D GPS waypoints, 20 free spots + friend sharing), `/wtp [name]` (direct waypoint TP GUI/command, `$200`, free for VIP), `/nav <x> [y] <z>` / `/nav off` (temporary 3D GPS), `/home` (clickable Homes GUI, `$100`, free for VIP; `/sethome <name>`, 8 default / 15 VIP), `/tpa <player>` (`$150`, free for VIP), `/back` (`$300`), `/spawn` (free) — unified 5s countdown warmup & 30s cooldown
+- **Navigation:** `/map` (clickable live 2D web map link; `/map hide` / `/map show`), `/sb` (toggle coords/biome/balance HUD), `/compass` (or hold a compass), `/wp gui` / `/wp set <name> [x y z]` / `/wp activate <name>` / `/wp share` (unified 3D GPS waypoints, 20 free spots + friend sharing), `/wtp [name]` (direct waypoint TP GUI/command, `$200`, free for VIP), `/nav <x> [y] <z>` / `/nav off` (temporary 3D GPS), `/home` (clickable Homes GUI, `$100`, free for VIP; `/sethome <name>`, 8 default / 15 VIP), `/tpa <player>` (`$150`, free for VIP), `/back` (`$300`), `/spawn` (free) — unified 5s countdown warmup & 30s cooldown
 - **VIP Rank (`$25,000` in `/menu`):** Unlocks 36-slot Backpack (`/bp`), free `/home`, `/tpa` & `/wtp`, 15 homes, 6-row Ender Chest, `/workbench`, `/hat`, 10 `/ah` listings & 2% `/ah` tax
 - **Protection:** `/claim` (`/claimhelp`) for toggleable particle borders, claim info/resize/trust & Golden Shovel, plus right-click two corners directly, `/claimlist`, `/trust <player>`, `/buyclaimblocks`, `/lock` / `/unlock` (individual chests/doors)
 - **QoL:** `/bp` (18-slot Backpack, 36 for VIP), Auto-Sort chests on close (`/neatsort toggle`, works on Android/Bedrock & Java), Iron Block Elevators (Jump = Up, Crouch = Down), Grindstone + blank Book (extract enchants), Invisible Item Frames (8 frames + Phantom Membrane), Totem of Undying on pets, `/sit` / `/lay` / `/crawl`, sneak-mine ores (`VeinMiner`), chop bottom log (`BetterTimber`), right-click shulkers in hand (`AxShulkers`), `/rules`
