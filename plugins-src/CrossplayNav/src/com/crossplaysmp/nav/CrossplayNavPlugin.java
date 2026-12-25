@@ -22,6 +22,7 @@ public final class CrossplayNavPlugin extends JavaPlugin {
     private TeleportFeedbackListener teleportFeedbackListener;
     private SquaremapIntegration squaremapIntegration;
     private BedrockNavRenderer bedrockNavRenderer;
+    private BedrockCommandEnhancer bedrockCommandEnhancer;
 
     @Override
     public void onEnable() {
@@ -92,12 +93,22 @@ public final class CrossplayNavPlugin extends JavaPlugin {
         if (getServer().getPluginManager().isPluginEnabled("squaremap")) {
             try {
                 this.squaremapIntegration = new SquaremapIntegration(this, pinStore);
-                pinStore.setOnChange(squaremapIntegration::refreshPins);
                 mapHooked = true;
             } catch (Throwable ex) {
                 getLogger().warning("Could not initialize Squaremap integration: " + ex.getMessage());
             }
         }
+
+        this.bedrockCommandEnhancer = new BedrockCommandEnhancer(this, pinStore);
+        getServer().getPluginManager().registerEvents(bedrockCommandEnhancer, this);
+        pinStore.setOnChange(() -> {
+            if (squaremapIntegration != null) {
+                squaremapIntegration.refreshPins();
+            }
+            if (bedrockCommandEnhancer != null) {
+                bedrockCommandEnhancer.refreshBedrockPlayers();
+            }
+        });
 
         boolean bedrockArrowHooked = false;
         if (getServer().getPluginManager().isPluginEnabled("floodgate")) {
@@ -127,11 +138,15 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 + (bpSortHooked ? " + Backpack sort" : "")
                 + (mapHooked ? " + Squaremap layers" : "")
                 + (bedrockArrowHooked ? " + Bedrock nav arrow" : "")
-                + (shopCacheHooked ? " + Shop Bedrock cache sync" : "") + ")");
+                + (shopCacheHooked ? " + Shop Bedrock cache sync" : "")
+                + (bedrockCommandEnhancer.isPacketHookActive() ? " + Bedrock command completions" : " + Command declutter") + ")");
     }
 
     @Override
     public void onDisable() {
+        if (bedrockCommandEnhancer != null) {
+            bedrockCommandEnhancer.shutdown();
+        }
         if (waypointTpManager != null) {
             waypointTpManager.shutdown();
         }
