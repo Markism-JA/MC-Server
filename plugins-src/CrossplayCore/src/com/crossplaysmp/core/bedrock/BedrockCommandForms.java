@@ -181,6 +181,10 @@ public final class BedrockCommandForms implements Listener {
                 event.setCancelled(true);
                 openGuideForm(player);
             }
+            case "recipe" -> {
+                event.setCancelled(true);
+                openRecipeForm(player);
+            }
             default -> {
             }
         }
@@ -576,6 +580,51 @@ public final class BedrockCommandForms implements Listener {
             }
         });
         sendForm(player, builder.build());
+    }
+
+    private void openRecipeForm(Player player) {
+        ItemStack hand = player.getInventory().getItemInMainHand();
+        if (hand != null && hand.getType() != Material.AIR && hand.getAmount() > 0) {
+            String itemName = formatMaterialName(hand.getType());
+            SimpleForm form = SimpleForm.builder()
+                    .title("Crafting Recipe (/recipe)")
+                    .content("Choose how to look up a crafting recipe:")
+                    .button("Held Item: " + itemName)
+                    .button("Search by Item Name...")
+                    .validResultHandler(response -> {
+                        int idx = response.clickedButtonId();
+                        if (idx == 0) {
+                            runCommandSync(player, "recipe hand");
+                        } else if (idx == 1) {
+                            Bukkit.getScheduler().runTask(plugin, () -> {
+                                if (player.isOnline()) {
+                                    openRecipeSearchForm(player);
+                                }
+                            });
+                        }
+                    })
+                    .build();
+            sendForm(player, form);
+        } else {
+            openRecipeSearchForm(player);
+        }
+    }
+
+    private void openRecipeSearchForm(Player player) {
+        CustomForm form = CustomForm.builder()
+                .title("Crafting Recipe (/recipe)")
+                .input("Item Name", "e.g. piston, hopper, oak_planks")
+                .validResultHandler(response -> {
+                    String raw = response.asInput().trim();
+                    String normalized = raw.replaceAll("\\s+", "_").toLowerCase(Locale.ROOT);
+                    if (!normalized.matches("[a-z0-9_:-]{1,64}")) {
+                        sendMessageSync(player, "<red>Enter a valid item name (e.g. piston or diamond_pickaxe).</red>");
+                        return;
+                    }
+                    runCommandSync(player, "recipe " + normalized);
+                })
+                .build();
+        sendForm(player, form);
     }
 
     private void openQuickShopForm(Player player) {

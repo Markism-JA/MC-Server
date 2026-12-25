@@ -24,7 +24,7 @@ import java.util.function.Consumer;
 final class GeyserCommandTelemetry {
     private static final List<String> WATCHLIST = List.of(
             "emf", "ah", "trade", "qs", "dq", "bp", "bolt", "graves", "recipe",
-            "map", "wtp", "nav", "pin", "wp", "market"
+            "map", "wtp", "nav", "pin", "wp", "shop"
     );
     private static final Set<String> DETAIL_CMDS = Set.of(
             "emf", "ah", "trade", "qs", "dq", "bolt", "graves", "recipe"

@@ -704,7 +704,7 @@ public final class BedrockCommandEnhancer implements Listener {
                         + ", pin=" + childCount(root, "pin")
                         + ", nav=" + childCount(root, "nav")
                         + ", wp=" + childCount(root, "wp")
-                        + ", market=" + childCount(root, "market")
+                        + ", shop=" + childCount(root, "shop")
                         + ")";
                 if (hasIssue) {
                     plugin.getLogger().warning(summary + " details=" + audit.details);

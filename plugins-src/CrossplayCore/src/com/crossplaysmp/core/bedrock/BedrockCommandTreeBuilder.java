@@ -90,7 +90,7 @@ public final class BedrockCommandTreeBuilder {
                  "containertrust", "pay", "msg", "r", "linkaccount", "recipe",
                  "baltop", "help", "buyclaimblocks", "sellclaimblocks" -> 2;
             // Dynamic list commands last so they can freely reorder literals to avoid collisions
-            case "unpin", "home", "delhome", "warp", "shop", "market", "guide", "nav", "wtp" -> 3;
+            case "unpin", "home", "delhome", "warp", "shop", "guide", "nav", "wtp" -> 3;
             default -> 4;
         };
     }
@@ -101,7 +101,7 @@ public final class BedrockCommandTreeBuilder {
                  "tpaccept", "tpdeny", "trade", "pay", "msg", "r", "linkaccount",
                  "nav", "wtp", "pin", "unpin", "home", "delhome", "sethome",
                  "kit", "warp", "wp", "ah", "emf", "bp", "map", "bolt", "qs",
-                 "skills", "shop", "market", "guide", "ce", "sell", "dq",
+                 "skills", "shop", "guide", "ce", "sell", "dq",
                  "neatsort", "veinminer", "graves", "recipe", "worth",
                  "baltop", "help", "buyclaimblocks", "sellclaimblocks" -> true;
             default -> false;
@@ -276,7 +276,7 @@ public final class BedrockCommandTreeBuilder {
                     List.of("rank", "top", "sources", "toggle", "claimitems", "help"),
                     true, null);
 
-            case "shop", "market" -> addEnumOrFallback(enums, root, shopSections, "section", true, null);
+            case "shop" -> addEnumOrFallback(enums, root, shopSections, "section", true, null);
 
             case "guide" -> addEnumOrFallback(enums, root, guides, "topic", true, null);
 
@@ -302,7 +302,12 @@ public final class BedrockCommandTreeBuilder {
 
             case "graves" -> addLiteralGroup(enums, root, List.of("list", "help"), true, null);
 
-            case "recipe" -> root.then(arg("item", itemStackType(), true));
+            case "recipe" -> {
+                addLiteralGroup(enums, root, List.of("hand"), true,
+                        node -> node.then(arg("number", IntegerArgumentType.integer(), true)));
+                root.then(arg("item", itemStackType(), true)
+                        .then(arg("number", IntegerArgumentType.integer(), true)));
+            }
 
             case "worth" -> {
                 addLiteralGroup(enums, root, List.of("hand"), true, null);

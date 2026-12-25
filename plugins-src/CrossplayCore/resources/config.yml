@@ -41,7 +41,6 @@ bedrock:
       - unlinkaccount
       # Economy / Shops / Trading
       - shop
-      - market
       - sellgui
       - sell
       - worth
@@ -111,7 +110,6 @@ bedrock:
     descriptions:
       menu: "Open the Server Hub menu"
       shop: "Open the Server Shop"
-      market: "Open the Server Shop (alias for /shop)"
       sellgui: "Drop items in a box to sell safely"
       sell: "Sell held item or inventory to shop"
       worth: "Check item sell value"

@@ -102,11 +102,11 @@ public final class CrossplayCoreTestRunner {
         assertEquals("squaremap.fallback-refresh-seconds default", 120, cfg.getSquaremapFallbackRefreshSeconds());
         assertEquals("bedrock.nav-arrow.interval-ticks default", 4L, cfg.getBedrockNavIntervalTicks());
         assertEquals("bedrock.commands.debug-telemetry default", false, cfg.isBedrockCommandDebugTelemetry());
-        assertTrue("curated commands >= 67", cfg.getCuratedCommands().size() >= 67,
+        assertTrue("curated commands >= 66", cfg.getCuratedCommands().size() >= 66,
                 "actual=" + cfg.getCuratedCommands().size());
         assertTrue("java-only contains login", cfg.getJavaOnlyCuratedCommands().contains("login"),
                 "actual=" + cfg.getJavaOnlyCuratedCommands());
-        assertTrue("descriptions >= 76", cfg.getCommandDescriptions().size() >= 76,
+        assertTrue("descriptions >= 75", cfg.getCommandDescriptions().size() >= 75,
                 "actual=" + cfg.getCommandDescriptions().size());
         return cfg;
     }
