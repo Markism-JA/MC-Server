@@ -1,20 +1,23 @@
 package com.crossplaysmp.nav;
 
+import com.destroystokyo.paper.event.brigadier.AsyncPlayerSendCommandsEvent;
 import com.earth2me.essentials.Essentials;
 import com.earth2me.essentials.User;
-import com.github.retrooper.packetevents.PacketEvents;
-import com.github.retrooper.packetevents.event.PacketListenerAbstract;
-import com.github.retrooper.packetevents.event.PacketListenerCommon;
-import com.github.retrooper.packetevents.event.PacketListenerPriority;
-import com.github.retrooper.packetevents.event.PacketSendEvent;
-import com.github.retrooper.packetevents.protocol.chat.Node;
-import com.github.retrooper.packetevents.protocol.chat.Parsers;
-import com.github.retrooper.packetevents.protocol.packettype.PacketType;
-import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDeclareCommands;
+import com.mojang.brigadier.Command;
+import com.mojang.brigadier.arguments.ArgumentType;
+import com.mojang.brigadier.arguments.DoubleArgumentType;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+import com.mojang.brigadier.tree.ArgumentCommandNode;
+import com.mojang.brigadier.tree.CommandNode;
+import com.mojang.brigadier.tree.LiteralCommandNode;
+import com.mojang.brigadier.tree.RootCommandNode;
+import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
 import me.jWaypoints.JWaypoints;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.command.Command;
 import org.bukkit.command.CommandMap;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
@@ -30,11 +33,15 @@ import org.geysermc.floodgate.api.FloodgateApi;
 
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -52,22 +59,26 @@ import java.util.regex.Pattern;
  *     Geyser-Spigot's SpigotCommandRegistry for Bedrock's / command list).
  *  2) Declutters command suggestions via PlayerCommandSendEvent (removes namespaced,
  *     Essentials e* aliases, and redundant duplicates; staff keep full list; Java keeps
- *     /changepassword).
- *  3) Enriches Bedrock's Brigadier command tree (DECLARE_COMMANDS) via PacketEvents
- *     so Geyser emits native tappable player pickers, item pickers, subcommand chips,
- *     and dynamic per-player home/waypoint/warp/pin/shop/guide chips without competing
- *     generic STRING overloads.
+ *     AuthMe player auth commands).
+ *  3) Enriches Bedrock's Brigadier command tree natively via Paper's
+ *     AsyncPlayerSendCommandsEvent (no PacketEvents required) while strictly enforcing
+ *     two Bedrock AvailableCommandsPacket invariants:
+ *       a) Monotonic parameter optionality (required* then optional* only — every
+ *          enriched root node has isExecutable=false so param[0] is always required).
+ *       b) Globally unique CommandEnumData names across sibling literal groups
+ *          (reordering compatible literals so Geyser emits collision-free enum names).
  */
 public final class BedrockCommandEnhancer implements Listener {
     private static final int MAX_DYNAMIC_ITEMS = 30;
     private static final Pattern SAFE_LITERAL = Pattern.compile("[a-zA-Z0-9_.-]{1,32}");
+    private static final Command<Object> DUMMY_EXEC = ctx -> 1;
 
     private static final Set<String> CURATED_COMMANDS = Set.of(
             // Core / Hub / Info
             "menu", "help", "rules", "guide", "motd", "list", "ping",
             "afk", "map", "sb", "linkaccount", "unlinkaccount",
             // Economy / Shops / Trading
-            "shop", "sellgui", "sell", "worth", "bal", "baltop",
+            "shop", "market", "sellgui", "sell", "worth", "bal", "baltop",
             "pay", "ah", "trade", "qs",
             // Travel / Homes / Nav
             "spawn", "home", "sethome", "delhome", "back", "warp",
@@ -84,13 +95,17 @@ public final class BedrockCommandEnhancer implements Listener {
             "msg", "r"
     );
 
-    private static final Set<String> JAVA_ONLY_CURATED = Set.of("changepassword");
+    private static final Set<String> JAVA_ONLY_CURATED = Set.of(
+            "login", "l", "register", "reg", "logout",
+            "changepassword", "changepass", "unregister"
+    );
 
     private static final Map<String, String> COMMAND_DESCRIPTIONS;
     static {
         Map<String, String> d = new LinkedHashMap<>();
         d.put("menu", "Open the Server Hub menu");
         d.put("shop", "Open the Server Shop");
+        d.put("market", "Open the Server Shop (alias for /shop)");
         d.put("sellgui", "Drop items in a box to sell safely");
         d.put("sell", "Sell held item or inventory to shop");
         d.put("worth", "Check item sell value");
@@ -156,7 +171,14 @@ public final class BedrockCommandEnhancer implements Listener {
         d.put("motd", "Show the server welcome message");
         d.put("linkaccount", "Link Java & Bedrock accounts");
         d.put("unlinkaccount", "Unlink your Java/Bedrock account");
+        d.put("login", "Log in to your server account");
+        d.put("l", "Log in to your server account");
+        d.put("register", "Register your server account");
+        d.put("reg", "Register your server account");
+        d.put("logout", "Log out of your server account");
         d.put("changepassword", "Change your login password");
+        d.put("changepass", "Change your login password");
+        d.put("unregister", "Unregister your server account");
         COMMAND_DESCRIPTIONS = Collections.unmodifiableMap(d);
     }
 
@@ -171,7 +193,13 @@ public final class BedrockCommandEnhancer implements Listener {
     private volatile List<String> serverWarps = Collections.emptyList();
     private volatile List<String> serverShopSections = Collections.emptyList();
     private volatile List<String> guideChapters = Collections.emptyList();
-    private PacketListenerCommon packetListener;
+
+    private volatile boolean argTypesInitialized;
+    private ArgumentType<?> playerProfileArgType;
+    private ArgumentType<?> itemStackArgType;
+    private ArgumentType<?> messageArgType;
+    private boolean removeMethodResolved;
+    private Method removeCommandMethod;
 
     public BedrockCommandEnhancer(
             CrossplayNavPlugin plugin,
@@ -185,16 +213,24 @@ public final class BedrockCommandEnhancer implements Listener {
         this.essentials = essentials;
         this.floodgatePresent = plugin.getServer().getPluginManager().isPluginEnabled("floodgate");
         refreshStaticLists();
-        Bukkit.getScheduler().runTaskLater(plugin, this::patchCommandDescriptions, 1L);
-        registerPacketListener();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            patchCommandDescriptions();
+            initNativeArgTypes();
+        }, 1L);
     }
 
-    public boolean isPacketHookActive() {
-        return packetListener != null;
+    public boolean isBrigadierHookActive() {
+        return floodgatePresent;
     }
 
     public List<String> getGuideChapters() {
         return guideChapters;
+    }
+
+    public void shutdown() {
+        playerHomes.clear();
+        playerWaypoints.clear();
+        loggedJoinEnrich.clear();
     }
 
     private void patchCommandDescriptions() {
@@ -202,7 +238,7 @@ public final class BedrockCommandEnhancer implements Listener {
             CommandMap commandMap = Bukkit.getServer().getCommandMap();
             int patched = 0;
             for (Map.Entry<String, String> entry : COMMAND_DESCRIPTIONS.entrySet()) {
-                Command cmd = commandMap.getCommand(entry.getKey());
+                org.bukkit.command.Command cmd = commandMap.getCommand(entry.getKey());
                 if (cmd != null) {
                     cmd.setDescription(entry.getValue());
                     patched++;
@@ -214,45 +250,62 @@ public final class BedrockCommandEnhancer implements Listener {
         }
     }
 
-    private void registerPacketListener() {
-        if (!floodgatePresent || !plugin.getServer().getPluginManager().isPluginEnabled("packetevents")) {
+    private synchronized void initNativeArgTypes() {
+        if (argTypesInitialized) {
             return;
         }
+        this.playerProfileArgType = unwrapNativeArgType(safeCreate(() -> ArgumentTypes.playerProfiles(), "playerProfiles"), "playerProfiles");
+        this.itemStackArgType = unwrapNativeArgType(safeCreate(() -> ArgumentTypes.itemStack(), "itemStack"), "itemStack");
+        this.messageArgType = unwrapNativeArgType(safeCreate(() -> ArgumentTypes.signedMessage(), "signedMessage"), "signedMessage");
+        this.argTypesInitialized = true;
+    }
+
+    private ArgumentType<?> safeCreate(java.util.function.Supplier<ArgumentType<?>> supplier, String label) {
         try {
-            PacketListenerAbstract listener = new PacketListenerAbstract(PacketListenerPriority.HIGH) {
-                @Override
-                public void onPacketSend(PacketSendEvent event) {
-                    if (event.getPacketType() != PacketType.Play.Server.DECLARE_COMMANDS) {
-                        return;
-                    }
-                    if (event.getUser() == null || event.getUser().getUUID() == null) {
-                        return;
-                    }
-                    if (!isFloodgatePlayer(event.getUser().getUUID())) {
-                        return;
-                    }
-                    try {
-                        enrichDeclareCommands(event);
-                    } catch (Throwable ex) {
-                        plugin.getLogger().warning("Failed to enrich Bedrock command tree: " + ex.getMessage());
-                    }
-                }
-            };
-            this.packetListener = PacketEvents.getAPI().getEventManager().registerListener(listener);
+            return supplier.get();
         } catch (Throwable ex) {
-            plugin.getLogger().warning("Could not hook PacketEvents for Bedrock command completions: " + ex.getMessage());
-            this.packetListener = null;
+            plugin.getLogger().warning("Could not create Paper argument type '" + label + "', falling back to word: " + ex.getMessage());
+            return null;
         }
     }
 
-    public void shutdown() {
-        if (packetListener != null) {
-            try {
-                PacketEvents.getAPI().getEventManager().unregisterListener(packetListener);
-            } catch (Throwable ignored) {
-            }
-            packetListener = null;
+    private ArgumentType<?> unwrapNativeArgType(ArgumentType<?> paperType, String label) {
+        if (paperType == null) {
+            return StringArgumentType.word();
         }
+        try {
+            Method m = paperType.getClass().getMethod("nativeNmsArgumentType");
+            Object nms = m.invoke(paperType);
+            if (nms instanceof ArgumentType<?> unwrapped) {
+                return unwrapped;
+            }
+            plugin.getLogger().warning("Paper argument type '" + label + "' unwrapped to unexpected class "
+                    + (nms != null ? nms.getClass().getName() : "null") + ", falling back to word");
+        } catch (Throwable ex) {
+            plugin.getLogger().warning("Could not unwrap Paper argument type '" + label + "', falling back to word: " + ex.getMessage());
+        }
+        return StringArgumentType.word();
+    }
+
+    private ArgumentType<?> playerProfilesType() {
+        if (!argTypesInitialized) {
+            initNativeArgTypes();
+        }
+        return playerProfileArgType != null ? playerProfileArgType : StringArgumentType.word();
+    }
+
+    private ArgumentType<?> itemStackType() {
+        if (!argTypesInitialized) {
+            initNativeArgTypes();
+        }
+        return itemStackArgType != null ? itemStackArgType : StringArgumentType.word();
+    }
+
+    private ArgumentType<?> messageType() {
+        if (!argTypesInitialized) {
+            initNativeArgTypes();
+        }
+        return messageArgType != null ? messageArgType : StringArgumentType.word();
     }
 
     public void refreshStaticLists() {
@@ -485,125 +538,139 @@ public final class BedrockCommandEnhancer implements Listener {
         }
     }
 
-    private void enrichDeclareCommands(PacketSendEvent event) {
-        WrapperPlayServerDeclareCommands wrapper = new WrapperPlayServerDeclareCommands(event);
-        List<Node> nodes = new ArrayList<>(wrapper.getNodes());
-        int rootIndex = wrapper.getRootIndex();
-        if (rootIndex < 0 || rootIndex >= nodes.size()) {
+    @EventHandler(priority = EventPriority.HIGH)
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public void onAsyncSendCommands(AsyncPlayerSendCommandsEvent<?> event) {
+        if (event.isAsynchronous() || !event.hasFiredAsync()) {
+            return;
+        }
+        Player player = event.getPlayer();
+        if (!isFloodgatePlayer(player.getUniqueId())) {
             return;
         }
 
-        Node root = nodes.get(rootIndex);
-        List<Integer> rootChildren = root.getChildren();
-        if (rootChildren == null || rootChildren.isEmpty()) {
-            return;
-        }
-
-        UUID uuid = event.getUser().getUUID();
+        RootCommandNode root = event.getCommandNode();
+        UUID uuid = player.getUniqueId();
         List<String> pinNames = getSafePinNames();
         List<String> homeNames = playerHomes.getOrDefault(uuid, Collections.emptyList());
         List<String> wpNames = playerWaypoints.getOrDefault(uuid, Collections.emptyList());
         List<String> warpNames = serverWarps;
         List<String> shopSections = serverShopSections;
         List<String> guides = guideChapters;
-        boolean changed = false;
+
+        // Snapshot existing root command names so we only enrich commands this player can actually see
+        List<String> presentNames = new ArrayList<>();
         boolean sawMap = false;
         boolean sawBp = false;
-        int enrichedCount = 0;
-
-        for (int childIndex : rootChildren) {
-            if (childIndex < 0 || childIndex >= nodes.size()) {
-                continue;
-            }
-            Node cmdNode = nodes.get(childIndex);
-            String name = cmdNode.getName().orElse(null);
-            if (name == null) {
-                continue;
-            }
+        for (Object obj : root.getChildren()) {
+            CommandNode<?> child = (CommandNode<?>) obj;
+            String name = child.getName();
             String lower = name.toLowerCase(Locale.ROOT);
             if (lower.equals("map")) {
                 sawMap = true;
             } else if (lower.equals("bp")) {
                 sawBp = true;
             }
-            List<Integer> newChildren = buildCommandChildren(
-                    nodes, lower, pinNames, homeNames, wpNames, warpNames, shopSections, guides
-            );
-            if (newChildren == null) {
-                continue;
+            if (isEnrichedCommand(lower)) {
+                presentNames.add(name);
             }
-
-            // Preserve executable flag on commands that work with zero args
-            byte flags = cmdNode.getFlags();
-            if (shouldBeExecutable(lower)) {
-                flags = (byte) (flags | Node.FLAG_EXECUTABLE);
-            }
-            // Clear redirect so Geyser walks our new typed children directly
-            flags = (byte) (flags & ~Node.FLAG_REDIRECT);
-
-            cmdNode.setFlags(flags);
-            cmdNode.setChildren(newChildren);
-            changed = true;
-            enrichedCount++;
         }
 
-        // Safeguard Paper Brigadier alias roots that may be pruned when their primary label is hidden
-        List<Integer> updatedRootChildren = null;
+        EnumNameTracker enumTracker = new EnumNameTracker();
+        Set<String> enrichedRoots = new LinkedHashSet<>();
+
+        // Process static-heavy commands first so their clean single-literal names are claimed consistently,
+        // then dynamic enum commands which can reorder their first literal to avoid any collision.
+        List<String> toBuild = new ArrayList<>();
+        for (String name : presentNames) {
+            toBuild.add(name);
+        }
         if (!sawMap) {
-            List<Integer> mapChildren = buildCommandChildren(
-                    nodes, "map", pinNames, homeNames, wpNames, warpNames, shopSections, guides
-            );
-            if (mapChildren != null) {
-                updatedRootChildren = new ArrayList<>(rootChildren);
-                updatedRootChildren.add(addLiteral(nodes, "map", true, mapChildren));
-                changed = true;
-                enrichedCount++;
-            }
+            toBuild.add("map");
         }
         if (!sawBp) {
-            List<Integer> bpChildren = buildCommandChildren(
-                    nodes, "bp", pinNames, homeNames, wpNames, warpNames, shopSections, guides
-            );
-            if (bpChildren != null) {
-                if (updatedRootChildren == null) {
-                    updatedRootChildren = new ArrayList<>(rootChildren);
-                }
-                updatedRootChildren.add(addLiteral(nodes, "bp", true, bpChildren));
-                changed = true;
-                enrichedCount++;
-            }
+            toBuild.add("bp");
         }
-        if (updatedRootChildren != null) {
-            root.setChildren(updatedRootChildren);
-        }
+        toBuild.sort((a, b) -> Integer.compare(buildPriority(a), buildPriority(b)));
 
-        if (changed) {
-            wrapper.setNodes(nodes);
-            event.markForReEncode(true);
+        for (String originalName : toBuild) {
+            String lower = originalName.toLowerCase(Locale.ROOT);
+            LiteralCommandNode built = buildCommandNode(
+                    lower, enumTracker, pinNames, homeNames, wpNames, warpNames, shopSections, guides
+            );
+            if (built == null) {
+                continue;
+            }
+            // Remove existing node (if present) before adding our clean Bedrock node
+            removeRootCommand(root, originalName);
+            if (!originalName.equals(lower)) {
+                removeRootCommand(root, lower);
+            }
+            root.addChild(built);
+            enrichedRoots.add(lower);
         }
 
         if (loggedJoinEnrich.add(uuid)) {
-            int totalRoot = root.getChildren() != null ? root.getChildren().size() : 0;
-            plugin.getLogger().info("Bedrock command tree for " + event.getUser().getName()
-                    + ": " + totalRoot + " commands (" + enrichedCount + " enriched, /map="
-                    + (sawMap ? "native" : "injected") + ", /bp="
-                    + (sawBp ? "native" : "injected") + ")");
+            AuditResult audit = auditTree(root, enrichedRoots);
+            int totalRoot = root.getChildren().size();
+            String summary = "Bedrock command tree for " + player.getName()
+                    + ": " + totalRoot + " commands (" + enrichedRoots.size() + " enriched"
+                    + ", /map=" + (sawMap ? "native" : "injected")
+                    + ", /bp=" + (sawBp ? "native" : "injected")
+                    + ", monotonicViolations=" + audit.monotonicViolations
+                    + ", enumCollisions=" + audit.enumCollisions
+                    + ", wtp=" + childCount(root, "wtp")
+                    + ", ah=" + childCount(root, "ah")
+                    + ", pin=" + childCount(root, "pin")
+                    + ", nav=" + childCount(root, "nav")
+                    + ", wp=" + childCount(root, "wp")
+                    + ", market=" + childCount(root, "market")
+                    + ")";
+            if (audit.monotonicViolations > 0 || audit.enumCollisions > 0) {
+                plugin.getLogger().warning(summary + " details=" + audit.details);
+            } else {
+                plugin.getLogger().info(summary);
+            }
         }
     }
 
-    private boolean shouldBeExecutable(String cmd) {
-        return switch (cmd) {
-            case "wtp", "home", "ah", "emf", "bp", "map", "dq", "neatsort",
-                 "veinminer", "graves", "wp", "kit", "warp", "shop", "guide",
-                 "ce", "skills", "qs", "tpaccept", "tpdeny", "baltop", "worth",
-                 "help", "pin" -> true;
+    private int buildPriority(String name) {
+        return switch (name.toLowerCase(Locale.ROOT)) {
+            // Single-literal roots first so their exact name is reserved cleanly
+            case "emf", "bp", "map", "kit", "sethome" -> 1;
+            // Fixed subcommand trees next
+            case "pin", "wp", "ah", "qs", "bolt", "trade", "dq", "neatsort",
+                 "veinminer", "graves", "skills", "ce", "sell", "worth",
+                 "tpa", "tpaccept", "tpdeny", "trust", "untrust", "accesstrust",
+                 "containertrust", "pay", "msg", "r", "linkaccount", "recipe",
+                 "baltop", "help", "buyclaimblocks", "sellclaimblocks" -> 2;
+            // Dynamic list commands last so they can freely reorder literals to avoid collisions
+            case "unpin", "home", "delhome", "warp", "shop", "market", "guide", "nav", "wtp" -> 3;
+            default -> 4;
+        };
+    }
+
+    private boolean isEnrichedCommand(String lower) {
+        return switch (lower) {
+            case "tpa", "trust", "untrust", "accesstrust", "containertrust",
+                 "tpaccept", "tpdeny", "trade", "pay", "msg", "r", "linkaccount",
+                 "nav", "wtp", "pin", "unpin", "home", "delhome", "sethome",
+                 "kit", "warp", "wp", "ah", "emf", "bp", "map", "bolt", "qs",
+                 "skills", "shop", "market", "guide", "ce", "sell", "dq",
+                 "neatsort", "veinminer", "graves", "recipe", "worth",
+                 "baltop", "help", "buyclaimblocks", "sellclaimblocks" -> true;
             default -> false;
         };
     }
 
-    private List<Integer> buildCommandChildren(
-            List<Node> nodes,
+    /**
+     * Builds a fresh Brigadier LiteralCommandNode with command==null (isExecutable=false)
+     * so Geyser emits param[0].optional=false and every overload stays strictly monotonic.
+     */
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private LiteralCommandNode buildCommandNode(
             String cmd,
+            EnumNameTracker enums,
             List<String> pinNames,
             List<String> homeNames,
             List<String> wpNames,
@@ -611,322 +678,509 @@ public final class BedrockCommandEnhancer implements Listener {
             List<String> shopSections,
             List<String> guides
     ) {
-        return switch (cmd) {
+        // Root command ALWAYS has command == null (isExecutable=false)
+        LiteralArgumentBuilder root = LiteralArgumentBuilder.literal(cmd);
+
+        switch (cmd) {
             case "tpa", "trust", "untrust", "accesstrust", "containertrust",
                  "tpaccept", "tpdeny" ->
-                    List.of(addArg(nodes, "player", Parsers.GAME_PROFILE, null, true, Collections.emptyList()));
+                    root.then(arg("player", playerProfilesType(), true));
 
             case "trade" -> {
-                int acceptPlayer = addArg(nodes, "player", Parsers.GAME_PROFILE, null, true, Collections.emptyList());
-                int denyPlayer = addArg(nodes, "player", Parsers.GAME_PROFILE, null, true, Collections.emptyList());
-                yield List.of(
-                        addArg(nodes, "player", Parsers.GAME_PROFILE, null, true, Collections.emptyList()),
-                        addLiteral(nodes, "accept", false, List.of(acceptPlayer)),
-                        addLiteral(nodes, "deny", false, List.of(denyPlayer)),
-                        addLiteral(nodes, "toggle", true, Collections.emptyList()),
-                        addLiteral(nodes, "help", true, Collections.emptyList())
-                );
+                root.then(arg("player", playerProfilesType(), true));
+                addLiteralGroup(enums, root, List.of("accept", "deny"), false,
+                        node -> node.then(arg("player", playerProfilesType(), true)));
+                addLiteralGroup(enums, root, List.of("toggle", "help"), true, null);
             }
 
-            case "pay" -> {
-                int amount = addArg(nodes, "amount", Parsers.BRIGADIER_DOUBLE, List.of((byte) 0), true, Collections.emptyList());
-                yield List.of(addArg(nodes, "player", Parsers.GAME_PROFILE, null, false, List.of(amount)));
-            }
+            case "pay" ->
+                    root.then(arg("player", playerProfilesType(), false)
+                            .then(arg("amount", DoubleArgumentType.doubleArg(), true)));
 
-            case "msg" -> {
-                int message = addArg(nodes, "message", Parsers.MESSAGE, null, true, Collections.emptyList());
-                yield List.of(addArg(nodes, "player", Parsers.GAME_PROFILE, null, false, List.of(message)));
-            }
+            case "msg" ->
+                    root.then(arg("player", playerProfilesType(), false)
+                            .then(arg("message", messageType(), true)));
 
             case "r" ->
-                    List.of(addArg(nodes, "message", Parsers.MESSAGE, null, true, Collections.emptyList()));
+                    root.then(arg("message", messageType(), true));
 
-            case "linkaccount" -> {
-                int code = addArg(nodes, "code", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), true, Collections.emptyList());
-                yield List.of(addArg(nodes, "player", Parsers.GAME_PROFILE, null, true, List.of(code)));
-            }
+            case "linkaccount" ->
+                    root.then(arg("player", playerProfilesType(), true)
+                            .then(arg("code", IntegerArgumentType.integer(), true)));
 
             case "nav" -> {
-                List<Integer> children = new ArrayList<>();
-                children.add(addLiteral(nodes, "off", true, Collections.emptyList()));
-                for (String pin : pinNames) {
-                    children.add(addLiteral(nodes, pin, true, Collections.emptyList()));
-                }
-                int zNode = addArg(nodes, "z", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), true, Collections.emptyList());
-                int zOrYNode = addArg(nodes, "z_or_y", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), true, List.of(zNode));
-                int xNode = addArg(nodes, "x", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), false, List.of(zOrYNode));
-                children.add(xNode);
-                yield children;
+                List<String> targets = new ArrayList<>();
+                targets.add("off");
+                targets.addAll(pinNames);
+                addEnumLiterals(enums, root, targets, true, null);
+                root.then(arg("x", IntegerArgumentType.integer(), false)
+                        .then(arg("z_or_y", IntegerArgumentType.integer(), true)
+                                .then(arg("z", IntegerArgumentType.integer(), true))));
             }
 
             case "wtp" -> {
                 Set<String> merged = new LinkedHashSet<>();
                 merged.addAll(pinNames);
                 merged.addAll(wpNames);
-                yield addEnumOrFallback(nodes, new ArrayList<>(merged), "waypoint");
+                addEnumOrFallback(enums, root, new ArrayList<>(merged), "waypoint", true, null);
             }
 
             case "pin" -> {
-                int setName = addArg(nodes, "name", Parsers.BRIGADIER_STRING, List.of(0), true, Collections.emptyList());
-                List<Integer> removeChildren = addEnumOrFallback(nodes, pinNames, "name");
-                yield List.of(
-                        addLiteral(nodes, "list", true, Collections.emptyList()),
-                        addLiteral(nodes, "help", true, Collections.emptyList()),
-                        addLiteral(nodes, "set", false, List.of(setName)),
-                        addLiteral(nodes, "remove", true, removeChildren)
-                );
+                addLiteralGroup(enums, root, List.of("list", "help"), true, null);
+                if (pinNames.isEmpty()) {
+                    // Put 'remove' before 'set' when pinNames is empty so Geyser names the merged
+                    // {remove, set} <word> group 'remove' and never collides with /wp's 'set' enum.
+                    addLiteralGroup(enums, root, List.of("remove"), false,
+                            node -> node.then(arg("name", StringArgumentType.word(), true)));
+                    addLiteralGroup(enums, root, List.of("set"), false,
+                            node -> node.then(arg("name", StringArgumentType.word(), true)));
+                } else {
+                    addLiteralGroup(enums, root, List.of("set"), false,
+                            node -> node.then(arg("name", StringArgumentType.word(), true)));
+                    addLiteralGroup(enums, root, List.of("remove"), true,
+                            node -> addEnumOrFallback(enums, node, pinNames, "name", true, null));
+                }
             }
 
-            case "unpin" -> addEnumOrFallback(nodes, pinNames, "name");
+            case "unpin" -> addEnumOrFallback(enums, root, pinNames, "name", true, null);
 
-            case "home", "delhome" -> addEnumOrFallback(nodes, homeNames, "name");
+            case "home", "delhome" -> addEnumOrFallback(enums, root, homeNames, "name", true, null);
 
-            case "sethome" ->
-                    List.of(addArg(nodes, "name", Parsers.BRIGADIER_STRING, List.of(0), true, Collections.emptyList()));
+            case "sethome" -> root.then(arg("name", StringArgumentType.word(), true));
 
-            case "kit" -> List.of(addLiteral(nodes, "guide", true, Collections.emptyList()));
+            case "kit" -> addLiteralGroup(enums, root, List.of("guide"), true, null);
 
-            case "warp" -> addEnumOrFallback(nodes, warpNames, "name");
+            case "warp" -> addEnumOrFallback(enums, root, warpNames, "name", true, null);
 
             case "wp" -> {
-                int setName = addArg(nodes, "name", Parsers.BRIGADIER_STRING, List.of(0), true, Collections.emptyList());
-                List<Integer> removeChildren = addEnumOrFallback(nodes, wpNames, "name");
-                List<Integer> activateChildren = addEnumOrFallback(nodes, wpNames, "name");
-                List<Integer> shareChildren;
+                addLiteralGroup(enums, root,
+                        List.of("deactivate", "gui", "list", "current", "design", "sound", "distance", "silent"),
+                        true, null);
                 if (wpNames.isEmpty()) {
-                    int targetPlayer = addArg(nodes, "player", Parsers.GAME_PROFILE, null, true, Collections.emptyList());
-                    shareChildren = List.of(addArg(nodes, "waypoint", Parsers.BRIGADIER_STRING, List.of(0), false, List.of(targetPlayer)));
+                    // Put 'activate, remove' before 'set' when wpNames is empty so Geyser names the
+                    // merged {activate, remove, set} <word> group 'activate' instead of 'set'.
+                    addLiteralGroup(enums, root, List.of("activate", "remove"), false,
+                            node -> node.then(arg("name", StringArgumentType.word(), true)));
+                    addLiteralGroup(enums, root, List.of("set"), true,
+                            node -> node.then(arg("name", StringArgumentType.word(), true)));
                 } else {
-                    int targetPlayer = addArg(nodes, "player", Parsers.GAME_PROFILE, null, true, Collections.emptyList());
-                    shareChildren = new ArrayList<>();
-                    for (String wp : wpNames) {
-                        shareChildren.add(addLiteral(nodes, wp, false, List.of(targetPlayer)));
-                    }
+                    addLiteralGroup(enums, root, List.of("set"), true,
+                            node -> node.then(arg("name", StringArgumentType.word(), true)));
+                    addLiteralGroup(enums, root, List.of("activate", "remove"), false,
+                            node -> addEnumOrFallback(enums, node, wpNames, "name", true, null));
                 }
-                yield List.of(
-                        addLiteral(nodes, "gui", true, Collections.emptyList()),
-                        addLiteral(nodes, "list", true, Collections.emptyList()),
-                        addLiteral(nodes, "set", true, List.of(setName)),
-                        addLiteral(nodes, "remove", false, removeChildren),
-                        addLiteral(nodes, "activate", false, activateChildren),
-                        addLiteral(nodes, "deactivate", true, Collections.emptyList()),
-                        addLiteral(nodes, "share", false, shareChildren),
-                        addLiteral(nodes, "current", true, Collections.emptyList()),
-                        addLiteral(nodes, "design", true, Collections.emptyList()),
-                        addLiteral(nodes, "sound", true, Collections.emptyList()),
-                        addLiteral(nodes, "distance", true, Collections.emptyList()),
-                        addLiteral(nodes, "silent", true, Collections.emptyList())
-                );
+                addLiteralGroup(enums, root, List.of("share"), false, node -> {
+                    if (wpNames.isEmpty()) {
+                        node.then(arg("waypoint", StringArgumentType.word(), false)
+                                .then(arg("player", playerProfilesType(), true)));
+                    } else {
+                        addEnumLiterals(enums, node, wpNames, false,
+                                wpNode -> wpNode.then(arg("player", playerProfilesType(), true)));
+                    }
+                });
             }
 
             case "ah" -> {
-                int sellAmount = addArg(nodes, "amount", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), true, Collections.emptyList());
-                int sellPrice = addArg(nodes, "price", Parsers.BRIGADIER_DOUBLE, List.of((byte) 0), true, List.of(sellAmount));
-                int binAmount = addArg(nodes, "amount", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), true, Collections.emptyList());
-                int binPrice = addArg(nodes, "price", Parsers.BRIGADIER_DOUBLE, List.of((byte) 0), true, List.of(binAmount));
-                int quickAmount = addArg(nodes, "amount", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), true, Collections.emptyList());
-                int orderPrice = addArg(nodes, "priceEach", Parsers.BRIGADIER_DOUBLE, List.of((byte) 0), true, Collections.emptyList());
-                int orderAmount = addArg(nodes, "amount", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), false, List.of(orderPrice));
-                int orderItem = addArg(nodes, "item", Parsers.ITEM_STACK, null, false, List.of(orderAmount));
-                int valueItem = addArg(nodes, "item", Parsers.ITEM_STACK, null, true, Collections.emptyList());
-                yield List.of(
-                        addLiteral(nodes, "sell", true, List.of(sellPrice)),
-                        addLiteral(nodes, "bin", false, List.of(binPrice)),
-                        addLiteral(nodes, "quicksell", true, List.of(quickAmount)),
-                        addLiteral(nodes, "orders", true, Collections.emptyList()),
-                        addLiteral(nodes, "order", false, List.of(orderItem)),
-                        addLiteral(nodes, "top", true, Collections.emptyList()),
-                        addLiteral(nodes, "value", true, List.of(valueItem)),
-                        addLiteral(nodes, "watch", true, Collections.emptyList()),
-                        addLiteral(nodes, "history", true, Collections.emptyList()),
-                        addLiteral(nodes, "claimall", true, Collections.emptyList()),
-                        addLiteral(nodes, "help", true, Collections.emptyList())
-                );
+                addLiteralGroup(enums, root,
+                        List.of("orders", "top", "watch", "history", "claimall", "help"),
+                        true, null);
+                addLiteralGroup(enums, root, List.of("sell", "bin"), true,
+                        node -> node.then(arg("price", DoubleArgumentType.doubleArg(), true)
+                                .then(arg("amount", IntegerArgumentType.integer(), true))));
+                addLiteralGroup(enums, root, List.of("quicksell"), true,
+                        node -> node.then(arg("amount", IntegerArgumentType.integer(), true)));
+                addLiteralGroup(enums, root, List.of("order"), false,
+                        node -> node.then(arg("item", itemStackType(), false)
+                                .then(arg("amount", IntegerArgumentType.integer(), false)
+                                        .then(arg("priceEach", DoubleArgumentType.doubleArg(), true)))));
+                addLiteralGroup(enums, root, List.of("value"), true,
+                        node -> node.then(arg("item", itemStackType(), true)));
             }
 
             case "emf" -> {
-                int fishing = addLiteral(nodes, "fishing", true, Collections.emptyList());
-                yield List.of(
-                        addLiteral(nodes, "gui", true, Collections.emptyList()),
-                        addLiteral(nodes, "shop", true, Collections.emptyList()),
-                        addLiteral(nodes, "sellall", true, Collections.emptyList()),
-                        addLiteral(nodes, "journal", true, Collections.emptyList()),
-                        addLiteral(nodes, "top", true, Collections.emptyList()),
-                        addLiteral(nodes, "next", true, Collections.emptyList()),
-                        addLiteral(nodes, "applybaits", true, Collections.emptyList()),
-                        addLiteral(nodes, "toggle", true, List.of(fishing)),
-                        addLiteral(nodes, "help", true, Collections.emptyList())
-                );
+                addLiteralGroup(enums, root,
+                        List.of("journal", "gui", "shop", "sellall", "top", "next", "applybaits", "help"),
+                        true, null);
+                addLiteralGroup(enums, root, List.of("toggle"), true,
+                        node -> addLiteralGroup(enums, node, List.of("fishing"), true, null));
             }
 
-            case "bp" -> {
-                int invitePlayer = addArg(nodes, "player", Parsers.GAME_PROFILE, null, true, Collections.emptyList());
-                int invite = addLiteral(nodes, "invite", false, List.of(invitePlayer));
-                int accept = addLiteral(nodes, "accept", true, Collections.emptyList());
-                int leave = addLiteral(nodes, "leave", true, Collections.emptyList());
-                yield List.of(addLiteral(nodes, "team", true, List.of(invite, accept, leave)));
-            }
+            case "bp" ->
+                    // team MUST be exec=false because invite requires player (avoids [false, true, false])
+                    addLiteralGroup(enums, root, List.of("team"), false, team -> {
+                        addLiteralGroup(enums, team, List.of("accept", "leave"), true, null);
+                        addLiteralGroup(enums, team, List.of("invite"), false,
+                                inv -> inv.then(arg("player", playerProfilesType(), true)));
+                    });
 
-            case "map" -> List.of(
-                    addLiteral(nodes, "link", true, Collections.emptyList()),
-                    addLiteral(nodes, "hide", true, Collections.emptyList()),
-                    addLiteral(nodes, "show", true, Collections.emptyList())
-            );
+            case "map" -> addLiteralGroup(enums, root, List.of("link", "hide", "show"), true, null);
 
             case "bolt" -> {
-                int trustPlayer = addArg(nodes, "player", Parsers.GAME_PROFILE, null, true, Collections.emptyList());
-                int transferPlayer = addArg(nodes, "player", Parsers.GAME_PROFILE, null, true, Collections.emptyList());
-                yield List.of(
-                        addLiteral(nodes, "lock", true, Collections.emptyList()),
-                        addLiteral(nodes, "unlock", true, Collections.emptyList()),
-                        addLiteral(nodes, "info", true, Collections.emptyList()),
-                        addLiteral(nodes, "edit", true, Collections.emptyList()),
-                        addLiteral(nodes, "group", true, Collections.emptyList()),
-                        addLiteral(nodes, "mode", true, Collections.emptyList()),
-                        addLiteral(nodes, "trust", false, List.of(trustPlayer)),
-                        addLiteral(nodes, "transfer", false, List.of(transferPlayer)),
-                        addLiteral(nodes, "help", true, Collections.emptyList())
-                );
+                addLiteralGroup(enums, root,
+                        List.of("lock", "unlock", "info", "edit", "group", "mode", "help"),
+                        true, null);
+                addLiteralGroup(enums, root, List.of("trust", "transfer"), false,
+                        node -> node.then(arg("player", playerProfilesType(), true)));
             }
 
             case "qs" -> {
-                int createPrice = addArg(nodes, "price", Parsers.BRIGADIER_DOUBLE, List.of((byte) 0), true, Collections.emptyList());
-                int editPrice = addArg(nodes, "amount", Parsers.BRIGADIER_DOUBLE, List.of((byte) 0), true, Collections.emptyList());
-                int qty = addArg(nodes, "qty", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), true, Collections.emptyList());
-                int findItem = addArg(nodes, "item", Parsers.ITEM_STACK, null, true, Collections.emptyList());
-                int transferPlayer = addArg(nodes, "player", Parsers.GAME_PROFILE, null, true, Collections.emptyList());
-                yield List.of(
-                        addLiteral(nodes, "create", false, List.of(createPrice)),
-                        addLiteral(nodes, "buy", true, Collections.emptyList()),
-                        addLiteral(nodes, "sell", true, Collections.emptyList()),
-                        addLiteral(nodes, "price", false, List.of(editPrice)),
-                        addLiteral(nodes, "amount", false, List.of(qty)),
-                        addLiteral(nodes, "remove", true, Collections.emptyList()),
-                        addLiteral(nodes, "find", false, List.of(findItem)),
-                        addLiteral(nodes, "info", true, Collections.emptyList()),
-                        addLiteral(nodes, "staff", true, Collections.emptyList()),
-                        addLiteral(nodes, "transfer", false, List.of(transferPlayer)),
-                        addLiteral(nodes, "toggledisplay", true, Collections.emptyList()),
-                        addLiteral(nodes, "help", true, Collections.emptyList())
-                );
+                addLiteralGroup(enums, root,
+                        List.of("buy", "sell", "remove", "info", "staff", "toggledisplay", "help"),
+                        true, null);
+                addLiteralGroup(enums, root, List.of("create", "price"), false,
+                        node -> node.then(arg("price", DoubleArgumentType.doubleArg(), true)));
+                addLiteralGroup(enums, root, List.of("amount"), false,
+                        node -> node.then(arg("qty", IntegerArgumentType.integer(), true)));
+                addLiteralGroup(enums, root, List.of("find"), false,
+                        node -> node.then(arg("item", itemStackType(), true)));
+                addLiteralGroup(enums, root, List.of("transfer"), false,
+                        node -> node.then(arg("player", playerProfilesType(), true)));
             }
 
-            case "skills" -> List.of(
-                    addLiteral(nodes, "top", true, Collections.emptyList()),
-                    addLiteral(nodes, "rank", true, Collections.emptyList()),
-                    addLiteral(nodes, "sources", true, Collections.emptyList()),
-                    addLiteral(nodes, "actionbar", true, Collections.emptyList()),
-                    addLiteral(nodes, "claimitems", true, Collections.emptyList()),
-                    addLiteral(nodes, "multiplier", true, Collections.emptyList()),
-                    addLiteral(nodes, "help", true, Collections.emptyList())
-            );
+            case "skills" -> addLiteralGroup(enums, root,
+                    List.of("rank", "top", "sources", "actionbar", "claimitems", "multiplier", "help"),
+                    true, null);
 
-            case "shop" -> addEnumOrFallback(nodes, shopSections, "section");
+            case "shop", "market" -> addEnumOrFallback(enums, root, shopSections, "section", true, null);
 
-            case "guide" -> addEnumOrFallback(nodes, guides, "topic");
+            case "guide" -> addEnumOrFallback(enums, root, guides, "topic", true, null);
 
-            case "ce" -> List.of(
-                    addLiteral(nodes, "help", true, Collections.emptyList()),
-                    addLiteral(nodes, "limit", true, Collections.emptyList())
-            );
+            case "ce" -> addLiteralGroup(enums, root, List.of("limit", "help"), true, null);
 
-            case "sell" -> List.of(
-                    addLiteral(nodes, "hand", true, Collections.emptyList()),
-                    addLiteral(nodes, "inventory", true, Collections.emptyList())
-            );
+            case "sell" -> addLiteralGroup(enums, root, List.of("inventory", "hand"), true, null);
 
             case "dq" -> {
-                int easy = addLiteral(nodes, "easy", true, Collections.emptyList());
-                int medium = addLiteral(nodes, "medium", true, Collections.emptyList());
-                int hard = addLiteral(nodes, "hard", true, Collections.emptyList());
-                int slot = addArg(nodes, "slot", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), true, Collections.emptyList());
-                yield List.of(
-                        addLiteral(nodes, "me", true, Collections.emptyList()),
-                        addLiteral(nodes, "show", false, List.of(easy, medium, hard)),
-                        addLiteral(nodes, "reroll", false, List.of(slot))
-                );
+                addLiteralGroup(enums, root, List.of("me"), true, null);
+                addLiteralGroup(enums, root, List.of("show"), false,
+                        node -> addLiteralGroup(enums, node, List.of("easy", "medium", "hard"), true, null));
+                addLiteralGroup(enums, root, List.of("reroll"), false,
+                        node -> node.then(arg("slot", IntegerArgumentType.integer(), true)));
             }
 
             case "neatsort" -> {
-                int invOn = addLiteral(nodes, "on", true, Collections.emptyList());
-                int invOff = addLiteral(nodes, "off", true, Collections.emptyList());
-                yield List.of(
-                        addLiteral(nodes, "toggle", true, Collections.emptyList()),
-                        addLiteral(nodes, "on", true, Collections.emptyList()),
-                        addLiteral(nodes, "off", true, Collections.emptyList()),
-                        addLiteral(nodes, "inv", true, List.of(invOn, invOff)),
-                        addLiteral(nodes, "status", true, Collections.emptyList())
-                );
+                addLiteralGroup(enums, root, List.of("status", "toggle", "on", "off"), true, null);
+                addLiteralGroup(enums, root, List.of("inv"), true,
+                        node -> addLiteralGroup(enums, node, List.of("on", "off"), true, null));
             }
 
-            case "veinminer" -> List.of(
-                    addLiteral(nodes, "toggle", true, Collections.emptyList()),
-                    addLiteral(nodes, "help", true, Collections.emptyList())
-            );
+            case "veinminer" -> addLiteralGroup(enums, root, List.of("toggle", "help"), true, null);
 
-            case "graves" -> List.of(
-                    addLiteral(nodes, "list", true, Collections.emptyList()),
-                    addLiteral(nodes, "help", true, Collections.emptyList())
-            );
+            case "graves" -> addLiteralGroup(enums, root, List.of("list", "help"), true, null);
 
-            case "recipe" -> List.of(
-                    addArg(nodes, "item", Parsers.ITEM_STACK, null, true, Collections.emptyList())
-            );
+            case "recipe" -> root.then(arg("item", itemStackType(), true));
 
-            case "worth" -> List.of(
-                    addLiteral(nodes, "hand", true, Collections.emptyList()),
-                    addArg(nodes, "item", Parsers.ITEM_STACK, null, true, Collections.emptyList())
-            );
+            case "worth" -> {
+                addLiteralGroup(enums, root, List.of("hand"), true, null);
+                root.then(arg("item", itemStackType(), true));
+            }
 
-            case "baltop", "help" -> List.of(
-                    addArg(nodes, "page", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), true, Collections.emptyList())
-            );
+            case "baltop", "help" -> root.then(arg("page", IntegerArgumentType.integer(), true));
 
             case "buyclaimblocks", "sellclaimblocks" ->
-                    List.of(addArg(nodes, "amount", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), true, Collections.emptyList()));
+                    root.then(arg("amount", IntegerArgumentType.integer(), true));
 
-            default -> null;
-        };
+            default -> {
+                return null;
+            }
+        }
+
+        return root.build();
+    }
+
+    @FunctionalInterface
+    private interface NodeCustomizer {
+        @SuppressWarnings("rawtypes")
+        void customize(LiteralArgumentBuilder node);
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private RequiredArgumentBuilder arg(String name, ArgumentType<?> type, boolean executable) {
+        RequiredArgumentBuilder b = RequiredArgumentBuilder.argument(name, type);
+        if (executable) {
+            b.executes(DUMMY_EXEC);
+        }
+        return b;
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void addLiteralGroup(
+            EnumNameTracker enums,
+            LiteralArgumentBuilder parent,
+            List<String> literals,
+            boolean executable,
+            NodeCustomizer customizer
+    ) {
+        List<String> ordered = enums.claimAndOrder(literals);
+        if (ordered == null) {
+            // Fallback to plain insertion (audit will warn if ever reached)
+            ordered = literals;
+        }
+        for (String lit : ordered) {
+            LiteralArgumentBuilder node = LiteralArgumentBuilder.literal(lit);
+            if (executable) {
+                node.executes(DUMMY_EXEC);
+            }
+            if (customizer != null) {
+                customizer.customize(node);
+            }
+            parent.then(node);
+        }
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void addEnumLiterals(
+            EnumNameTracker enums,
+            LiteralArgumentBuilder parent,
+            List<String> items,
+            boolean executable,
+            NodeCustomizer customizer
+    ) {
+        List<String> ordered = enums.claimAndOrder(items);
+        if (ordered == null) {
+            // Dynamic list cannot avoid enum-name collision; emit generic word argument instead
+            parent.then(arg("value", StringArgumentType.word(), executable));
+            return;
+        }
+        for (String item : ordered) {
+            LiteralArgumentBuilder node = LiteralArgumentBuilder.literal(item);
+            if (executable) {
+                node.executes(DUMMY_EXEC);
+            }
+            if (customizer != null) {
+                customizer.customize(node);
+            }
+            parent.then(node);
+        }
+    }
+
+    @SuppressWarnings("rawtypes")
+    private void addEnumOrFallback(
+            EnumNameTracker enums,
+            LiteralArgumentBuilder parent,
+            List<String> items,
+            String fallbackArgName,
+            boolean executable,
+            NodeCustomizer customizer
+    ) {
+        if (items == null || items.isEmpty()) {
+            parent.then(arg(fallbackArgName, StringArgumentType.word(), executable));
+            return;
+        }
+        List<String> capped = items.size() > MAX_DYNAMIC_ITEMS * 2
+                ? items.subList(0, MAX_DYNAMIC_ITEMS * 2)
+                : items;
+        List<String> ordered = enums.claimAndOrder(capped);
+        if (ordered == null) {
+            parent.then(arg(fallbackArgName, StringArgumentType.word(), executable));
+            return;
+        }
+        for (String item : ordered) {
+            LiteralArgumentBuilder node = LiteralArgumentBuilder.literal(item);
+            if (executable) {
+                node.executes(DUMMY_EXEC);
+            }
+            if (customizer != null) {
+                customizer.customize(node);
+            }
+            parent.then(node);
+        }
     }
 
     /**
-     * When dynamic/enum items exist, emit ONLY literal enum nodes so Bedrock displays
-     * tappable suggestion chips instead of hiding them behind a competing STRING overload.
-     * Fall back to a STRING argument only when the list is empty.
+     * Tracks Geyser CommandEnumData names across the entire command tree.
+     * Geyser merges compatible sibling literal nodes into a single CommandEnumData
+     * whose name is the FIRST literal child inserted into parent's LinkedHashMap.
      */
-    private List<Integer> addEnumOrFallback(List<Node> nodes, List<String> items, String fallbackArgName) {
-        if (items == null || items.isEmpty()) {
-            return List.of(addArg(nodes, fallbackArgName, Parsers.BRIGADIER_STRING, List.of(0), true, Collections.emptyList()));
+    private static final class EnumNameTracker {
+        private final Map<String, Set<String>> claimed = new HashMap<>();
+
+        List<String> claimAndOrder(List<String> literals) {
+            if (literals == null || literals.isEmpty()) {
+                return Collections.emptyList();
+            }
+            Set<String> valueSet = new LinkedHashSet<>(literals);
+            String chosen = null;
+            for (String candidate : literals) {
+                String key = candidate.toLowerCase(Locale.ROOT);
+                Set<String> existing = claimed.get(key);
+                if (existing == null || existing.equals(valueSet)) {
+                    chosen = candidate;
+                    break;
+                }
+            }
+            if (chosen == null) {
+                return null;
+            }
+            claimed.put(chosen.toLowerCase(Locale.ROOT), valueSet);
+            if (chosen.equals(literals.get(0))) {
+                return literals;
+            }
+            List<String> reordered = new ArrayList<>(literals.size());
+            reordered.add(chosen);
+            for (String lit : literals) {
+                if (!lit.equals(chosen)) {
+                    reordered.add(lit);
+                }
+            }
+            return reordered;
         }
-        List<Integer> out = new ArrayList<>(items.size());
-        for (String item : items) {
-            out.add(addLiteral(nodes, item, true, Collections.emptyList()));
-            if (out.size() >= MAX_DYNAMIC_ITEMS * 2) {
-                break;
+    }
+
+    private static final class AuditResult {
+        int monotonicViolations;
+        int enumCollisions;
+        final List<String> details = new ArrayList<>();
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private AuditResult auditTree(RootCommandNode root, Set<String> enrichedRoots) {
+        AuditResult res = new AuditResult();
+        Map<String, Set<String>> enumMap = new HashMap<>();
+        for (String cmdName : enrichedRoots) {
+            CommandNode node = root.getChild(cmdName);
+            if (node != null) {
+                auditNode(cmdName, node, new ArrayList<>(), enumMap, res);
             }
         }
-        return out;
+        return res;
     }
 
-    private int addLiteral(List<Node> nodes, String name, boolean executable, List<Integer> children) {
-        byte flags = (byte) (Node.TYPE_LITERAL | (executable ? Node.FLAG_EXECUTABLE : 0));
-        Node node = new Node(flags, new ArrayList<>(children), 0, name, (Parsers.Parser) null, null, null);
-        nodes.add(node);
-        return nodes.size() - 1;
-    }
-
-    private int addArg(
-            List<Node> nodes,
-            String name,
-            Parsers.Parser parser,
-            List<Object> properties,
-            boolean executable,
-            List<Integer> children
+    @SuppressWarnings("rawtypes")
+    private void auditNode(
+            String path,
+            CommandNode parent,
+            List<Boolean> optionals,
+            Map<String, Set<String>> enumMap,
+            AuditResult res
     ) {
-        byte flags = (byte) (Node.TYPE_ARGUMENT | (executable ? Node.FLAG_EXECUTABLE : 0));
-        Node node = new Node(flags, new ArrayList<>(children), 0, name, parser, properties, null);
-        nodes.add(node);
-        return nodes.size() - 1;
+        boolean parentExec = parent.getCommand() != null;
+        Collection<CommandNode> children = parent.getChildren();
+        if (children.isEmpty()) {
+            boolean seenOptional = false;
+            for (boolean opt : optionals) {
+                if (opt) {
+                    seenOptional = true;
+                } else if (seenOptional) {
+                    res.monotonicViolations++;
+                    if (res.details.size() < 8) {
+                        res.details.add("monotonic@" + path + optionals);
+                    }
+                    break;
+                }
+            }
+            return;
+        }
+
+        // Simulate Geyser's grouping of compatible literal children under parent
+        List<List<CommandNode>> literalGroups = new ArrayList<>();
+        for (CommandNode child : children) {
+            if (child instanceof LiteralCommandNode) {
+                boolean merged = false;
+                for (List<CommandNode> group : literalGroups) {
+                    if (isGeyserCompatible(group.get(0), child)) {
+                        group.add(child);
+                        merged = true;
+                        break;
+                    }
+                }
+                if (!merged) {
+                    List<CommandNode> g = new ArrayList<>();
+                    g.add(child);
+                    literalGroups.add(g);
+                }
+            } else if (child instanceof ArgumentCommandNode) {
+                List<Boolean> next = new ArrayList<>(optionals);
+                next.add(parentExec);
+                auditNode(path + " <" + child.getName() + ">", child, next, enumMap, res);
+            }
+        }
+
+        for (List<CommandNode> group : literalGroups) {
+            String enumName = group.get(0).getName();
+            Set<String> values = new LinkedHashSet<>();
+            for (CommandNode n : group) {
+                values.add(n.getName());
+            }
+            String key = enumName.toLowerCase(Locale.ROOT);
+            Set<String> existing = enumMap.putIfAbsent(key, values);
+            if (existing != null && !existing.equals(values)) {
+                res.enumCollisions++;
+                if (res.details.size() < 8) {
+                    res.details.add("enumCollision@" + path + ":" + enumName + " " + existing + " vs " + values);
+                }
+            }
+            CommandNode rep = group.get(0);
+            List<Boolean> next = new ArrayList<>(optionals);
+            next.add(parentExec);
+            auditNode(path + " " + enumName, rep, next, enumMap, res);
+        }
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private boolean isGeyserCompatible(CommandNode a, CommandNode b) {
+        if (a == b) {
+            return true;
+        }
+        Class<?> typeA = (a instanceof ArgumentCommandNode argA) ? argA.getType().getClass() : null;
+        Class<?> typeB = (b instanceof ArgumentCommandNode argB) ? argB.getType().getClass() : null;
+        if (typeA != typeB) {
+            return false;
+        }
+        Collection<CommandNode> ca = a.getChildren();
+        Collection<CommandNode> cb = b.getChildren();
+        if (ca.size() != cb.size()) {
+            return false;
+        }
+        for (CommandNode childA : ca) {
+            boolean matched = false;
+            for (CommandNode childB : cb) {
+                if (isGeyserCompatible(childA, childB)) {
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    @SuppressWarnings("rawtypes")
+    private int childCount(RootCommandNode root, String cmd) {
+        CommandNode n = root.getChild(cmd);
+        return n != null ? n.getChildren().size() : -1;
+    }
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    private void removeRootCommand(RootCommandNode root, String name) {
+        if (!removeMethodResolved) {
+            removeMethodResolved = true;
+            try {
+                removeCommandMethod = CommandNode.class.getMethod("removeCommand", String.class);
+            } catch (NoSuchMethodException ignored) {
+                removeCommandMethod = null;
+            }
+        }
+        if (removeCommandMethod != null) {
+            try {
+                removeCommandMethod.invoke(root, name);
+                return;
+            } catch (Throwable ignored) {
+            }
+        }
+        try {
+            for (String fieldName : new String[]{"children", "literals", "arguments"}) {
+                Field f = CommandNode.class.getDeclaredField(fieldName);
+                f.setAccessible(true);
+                Object map = f.get(root);
+                if (map instanceof Map m) {
+                    m.remove(name);
+                }
+            }
+        } catch (Throwable ex) {
+            plugin.getLogger().warning("Could not remove root command '" + name + "': " + ex.getMessage());
+        }
     }
 
     private List<String> getSafePinNames() {

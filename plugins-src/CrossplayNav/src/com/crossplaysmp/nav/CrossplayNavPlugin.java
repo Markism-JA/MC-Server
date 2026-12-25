@@ -147,7 +147,7 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 + (mapHooked ? " + Squaremap layers" : "")
                 + (bedrockArrowHooked ? " + Bedrock nav arrow" : "")
                 + (shopCacheHooked ? " + Shop Bedrock cache sync" : "")
-                + (bedrockCommandEnhancer.isPacketHookActive() ? " + Bedrock command completions" : " + Command declutter")
+                + (bedrockCommandEnhancer.isBrigadierHookActive() ? " + Bedrock command completions" : " + Command declutter")
                 + (bedrockCommandForms.isActive() ? " + Bedrock command forms" : "") + ")");
     }
 

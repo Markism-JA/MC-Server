@@ -16,7 +16,8 @@ while IFS= read -r jar; do CP_JARS+=("${jar}"); done < <(find "${REPO_ROOT}/data
 # Transitive API dependencies required by javac
 for lib_dir in \
   "${REPO_ROOT}/data/libraries/com/google/guava/guava" \
-  "${REPO_ROOT}/data/libraries/net/md-5/bungeecord-chat"; do
+  "${REPO_ROOT}/data/libraries/net/md-5/bungeecord-chat" \
+  "${REPO_ROOT}/data/libraries/com/mojang/brigadier"; do
   jar="$(find "${lib_dir}" -name '*.jar' | sort -V | tail -n 1)"
   if [ -n "${jar}" ]; then
     CP_JARS+=("${jar}")
@@ -41,7 +42,6 @@ for pattern in \
   "${REPO_ROOT}/data/plugins/squaremap-"*.jar \
   "${REPO_ROOT}/data/plugins/GriefPrevention"*.jar \
   "${REPO_ROOT}/data/plugins/QuickShop-Hikari"*.jar \
-  "${REPO_ROOT}/data/plugins/packetevents"*.jar \
   "${REPO_ROOT}/data/plugins/floodgate"*.jar; do
   for jar in ${pattern}; do
     if [ -f "${jar}" ]; then
