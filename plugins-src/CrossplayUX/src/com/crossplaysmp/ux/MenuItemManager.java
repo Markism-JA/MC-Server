@@ -76,16 +76,23 @@ public final class MenuItemManager implements CommandExecutor, TabCompleter, Lis
         return tag != null && tag == (byte) 1;
     }
 
-    private ItemStack createMenuItem() {
+    private ItemStack createMenuItem(Player player) {
+        boolean bedrock = CrossplayExpansion.isBedrockPlayer(player);
         ItemStack star = new ItemStack(Material.NETHER_STAR, 1);
         ItemMeta meta = star.getItemMeta();
         if (meta != null) {
+            String title = bedrock
+                    ? "<aqua><bold>Server Menu</bold></aqua>"
+                    : "<aqua><bold>\u2726 Server Menu \u2726</bold></aqua>";
+            String line1 = bedrock
+                    ? "<gray>Tap or right-click to open <white>/menu</white></gray>"
+                    : "<gray>Right-click to open <white>/menu</white></gray>";
             meta.displayName(CrossplayUxPlugin.MM
-                    .deserialize("<aqua><bold>Server Menu</bold></aqua>")
+                    .deserialize(title)
                     .decoration(TextDecoration.ITALIC, false));
             List<Component> lore = List.of(
                     CrossplayUxPlugin.MM
-                            .deserialize("<gray>Tap or right-click to open <white>/menu</white></gray>")
+                            .deserialize(line1)
                             .decoration(TextDecoration.ITALIC, false),
                     CrossplayUxPlugin.MM
                             .deserialize("<dark_gray>Toggle anytime with /menuitem</dark_gray>")
@@ -140,6 +147,7 @@ public final class MenuItemManager implements CommandExecutor, TabCompleter, Lis
         // Already locked in hotbar slot 9
         if (isMenuItem(inSlot)) {
             removeDuplicatesKeepingSlot(player, PREFERRED_SLOT);
+            inv.setItem(PREFERRED_SLOT, createMenuItem(player));
             return true;
         }
 
@@ -147,9 +155,8 @@ public final class MenuItemManager implements CommandExecutor, TabCompleter, Lis
         int existingMenuSlot = findMenuItemSlot(player);
         if (existingMenuSlot != -1) {
             removeDuplicatesKeepingSlot(player, existingMenuSlot);
-            ItemStack menuStack = inv.getItem(existingMenuSlot);
             inv.setItem(existingMenuSlot, inSlot);
-            inv.setItem(PREFERRED_SLOT, menuStack);
+            inv.setItem(PREFERRED_SLOT, createMenuItem(player));
             return true;
         }
 
@@ -157,7 +164,7 @@ public final class MenuItemManager implements CommandExecutor, TabCompleter, Lis
 
         // Fresh placement into empty slot 9
         if (inSlot == null || inSlot.getType().isAir()) {
-            inv.setItem(PREFERRED_SLOT, createMenuItem());
+            inv.setItem(PREFERRED_SLOT, createMenuItem(player));
             return true;
         }
 
@@ -175,7 +182,7 @@ public final class MenuItemManager implements CommandExecutor, TabCompleter, Lis
 
         String movedName = titleCase(inSlot.getType().name());
         inv.setItem(empty, inSlot);
-        inv.setItem(PREFERRED_SLOT, createMenuItem());
+        inv.setItem(PREFERRED_SLOT, createMenuItem(player));
         player.sendMessage("\u00A77Moved \u00A7f" + movedName + " \u00A77out of slot 9 to another slot.");
         return true;
     }

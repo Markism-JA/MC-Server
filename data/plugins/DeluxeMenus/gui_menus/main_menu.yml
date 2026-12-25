@@ -1,4 +1,4 @@
-menu_title: '&b&lCrossplay SMP &8| &fHub'
+menu_title: '&b&lCrossplay SMP &8%crossplay_sym_dot% &fHub'
 open_command:
   - menu
   - hub
@@ -126,7 +126,7 @@ items:
     lore:
       - '&7Shop, quick sell GUI, auctions & top balances.'
       - ''
-      - '&8/market &8- &e> Click to open'
+      - '&8/market &8• &e▸ Click to open'
     click_commands:
       - '[openguimenu] market_menu'
 
@@ -155,7 +155,7 @@ items:
     lore:
       - '&7Skills, custom enchants, quests & fishing.'
       - ''
-      - '&8/progress &8- &e> Click to open'
+      - '&8/progress &8• &e▸ Click to open'
     click_commands:
       - '[openguimenu] progress_menu'
 
@@ -184,7 +184,7 @@ items:
     lore:
       - '&7Homes, waypoints, 2D web map & land claims.'
       - ''
-      - '&8/travel &8- &e> Click to open'
+      - '&8/travel &8• &e▸ Click to open'
     click_commands:
       - '[openguimenu] travel_menu'
 
@@ -213,7 +213,7 @@ items:
     lore:
       - '&7Backpack, death graves, /menuitem & /sb HUD.'
       - ''
-      - '&8/tools &8- &e> Click to open'
+      - '&8/tools &8• &e▸ Click to open'
     click_commands:
       - '[openguimenu] tools_menu'
 
@@ -241,12 +241,12 @@ items:
     display_name: '&a&l[VIP] Rank'
     lore:
       - '&7Permanent upgrade bought with in-game cash:'
-      - '&8- &a&l[VIP] &8(&f$25,000&8)'
+      - '&8▪ &a&l[VIP] &8(&f$25,000&8)'
       - '&7  15 homes, 36-slot bag, 6-row EC,'
       - '&7  free /home, /tpa & /wtp, /workbench, /hat,'
       - '&7  10 /ah listings & 2% tax.'
       - ''
-      - '&8/ranks &8- &e> Click to open'
+      - '&8/ranks &8• &e▸ Click to open'
     click_commands:
       - '[openguimenu] ranks_menu'
 
@@ -276,7 +276,7 @@ items:
     lore:
       - '&7Starter handbook and server guides.'
       - ''
-      - '&8/tutorials &8- &e> Click to open'
+      - '&8/tutorials &8• &e▸ Click to open'
     click_commands:
       - '[openguimenu] guides_menu'
 
@@ -320,7 +320,7 @@ items:
     lore:
       - '&7Read the server rules in chat.'
       - ''
-      - '&8/rules &8- &e> Click to view'
+      - '&8/rules &8• &e▸ Click to view'
     click_commands:
       - '[close]'
       - '[player] rules'

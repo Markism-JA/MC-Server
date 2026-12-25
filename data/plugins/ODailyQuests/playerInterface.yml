@@ -25,9 +25,9 @@ player_interface:
     item_name: '&b%player_name%'
     item_description:
       - '&3Status: '
-      - ' &3&l| &7Completed quests: &b%achieved%&3/&b%quest_count%'
-      - ' &3&l| &7Total completed quests: &b%odailyquests_total%'
-      - ' &3&l| &7New quests in: &b%drawIn%'
+      - ' &3▪ &7Completed quests: &b%achieved%&3/&b%quest_count%'
+      - ' &3▪ &7Total completed quests: &b%odailyquests_total%'
+      - ' &3▪ &7New quests in: &b%drawIn%'
 
   # ========================================================
   # Available types : FILL, PLAYER_COMMAND, CONSOLE_COMMAND
@@ -76,14 +76,14 @@ player_interface:
       type: PLAYER_COMMAND
       item:
         material: CUSTOM_HEAD
-        name: '&b&lDaily Quests'
+        name: '&b&l✦ Daily Quests'
         texture: cdcdee6d06df234b8e603328b96c57f3a312e79aabfc3be72a8b421878ed68cf
         lore:
-          - ' &3&l| &7Every day you get a new'
-          - ' &3&l| &7set of quests.'
+          - ' &3▪ &7Every day you get a new'
+          - ' &3▪ &7set of quests.'
           - ''
-          - ' &3&l| &7Completing quests will'
-          - ' &3&l| &7give you money!'
+          - ' &3▪ &7Completing quests will'
+          - ' &3▪ &7give you money!'
           - ''
           - ' &8(&7!&8) &7Completing categories will'
           - '  &7 give you extra rewards too'
@@ -93,15 +93,15 @@ player_interface:
       type: PLAYER_COMMAND
       item:
         material: CUSTOM_HEAD
-        name: "&b&lDaily Reroll"
+        name: "&b&l✦ Daily Reroll"
         texture: bc8def67a12622ead1decd3d89364257b531896d87e469813131ca235b5c7
         lore:
-          - ' &3&l| &7Swap an unfinished quest for'
-          - ' &3&l| &7a new one (&e%crossplay_rerolls_max% &7rerolls per day).'
-          - ' &3&l| &7Rerolls left: &e%crossplay_rerolls_left%&7/%crossplay_rerolls_max%'
-          - ' &3&l| &7Refreshes in: &b%crossplay_rerolls_reset% &8(midnight)'
+          - ' &3▪ &7Swap an unfinished quest for'
+          - ' &3▪ &7a new one (&e%crossplay_rerolls_max% &7rerolls per day).'
+          - ' &3▪ &7Rerolls left: &e%crossplay_rerolls_left%&7/%crossplay_rerolls_max%'
+          - ' &3▪ &7Refreshes in: &b%crossplay_rerolls_reset% &8(midnight)'
           - ''
-          - ' &8(&7!&8) &eRight-click any quest &7to reroll'
+          - ' &8(&7!&8) &e▸ Right-click any quest &7to reroll'
           - ' &8(&7!&8) &7Or run &f/dq reroll daily <1-9>'
         slot: 9
     3:

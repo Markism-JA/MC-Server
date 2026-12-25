@@ -59,6 +59,28 @@ public final class CrossplayExpansion extends PlaceholderExpansion {
         switch (key) {
             case "is_bedrock":
                 return isBedrockPlayer(player) ? "yes" : "no";
+            case "sym_dot":
+                return isBedrockPlayer(player) ? "|" : "\u2022";
+            case "sym_bullet":
+                return isBedrockPlayer(player) ? "-" : "\u2022";
+            case "sym_sq":
+                return isBedrockPlayer(player) ? "-" : "\u25AA";
+            case "sym_arrow":
+                return isBedrockPlayer(player) ? ">" : "\u25B8";
+            case "sym_rarrow":
+                return isBedrockPlayer(player) ? ">" : "\u00BB";
+            case "sym_larrow":
+                return isBedrockPlayer(player) ? "<" : "\u2190";
+            case "sym_to":
+                return isBedrockPlayer(player) ? "->" : "\u2192";
+            case "sym_star":
+                return isBedrockPlayer(player) ? "*" : "\u2605";
+            case "sym_check":
+                return isBedrockPlayer(player) ? "+" : "\u2713";
+            case "sym_cross":
+                return isBedrockPlayer(player) ? "x" : "\u2717";
+            case "sym_spark":
+                return isBedrockPlayer(player) ? "*" : "\u2726";
             case "day": {
                 World mainWorld = Bukkit.getWorlds().isEmpty() ? player.getWorld() : Bukkit.getWorlds().get(0);
                 long day = (mainWorld.getFullTime() / 24000L) + 1L;

@@ -1,4 +1,4 @@
-menu_title: '&b&lCrossplay SMP &8| &aMarket'
+menu_title: '&b&lCrossplay SMP &8%crossplay_sym_dot% &aMarket'
 open_command:
   - market
 register_command: true
@@ -92,7 +92,7 @@ items:
     lore:
       - '&7Buy and sell items across all categories.'
       - ''
-      - '&8/shop &8- &e> Click to open'
+      - '&8/shop &8• &e▸ Click to open'
     click_commands:
       - '[player] economyshopgui:shop'
 
@@ -122,7 +122,7 @@ items:
       - '&7Drop items in to sell safely at /shop prices.'
       - '&8Safer than /sellall when carrying shulkers!'
       - ''
-      - '&8/sellgui &8- &e> Click to open'
+      - '&8/sellgui &8• &e▸ Click to open'
     click_commands:
       - '[player] sellgui'
 
@@ -152,7 +152,7 @@ items:
       - '&7Browse player-listed items & buy orders.'
       - '&8Hold an item & run /ah sell <price> [amount]'
       - ''
-      - '&8/ah &8- &e> Click to open'
+      - '&8/ah &8• &e▸ Click to open'
     click_commands:
       - '[player] ah'
 
@@ -181,7 +181,7 @@ items:
     lore:
       - '&7View the server balance leaderboard.'
       - ''
-      - '&8/baltop &8- &e> Click to view'
+      - '&8/baltop &8• &e▸ Click to view'
     click_commands:
       - '[close]'
       - '[player] baltop'
@@ -208,7 +208,7 @@ items:
     material: ARROW
     slot: 48
     priority: 2
-    display_name: '&e&l< Back'
+    display_name: '&e&l← Back'
     lore:
       - '&7Return to the main hub.'
     click_commands:
@@ -254,7 +254,7 @@ items:
     lore:
       - '&7Learn about /shop, /sellgui, /ah, chest shops & trade.'
       - ''
-      - '&8/guide economy &8- &e> Click to read'
+      - '&8/guide economy &8• &e▸ Click to read'
     click_commands:
       - '[close]'
       - '[player] guide economy'

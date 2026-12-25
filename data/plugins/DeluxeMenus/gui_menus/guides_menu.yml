@@ -1,4 +1,4 @@
-menu_title: '&b&lCrossplay SMP &8| &fGuide'
+menu_title: '&b&lCrossplay SMP &8%crossplay_sym_dot% &fGuide'
 open_command:
   - tutorials
   - tutorial
@@ -90,7 +90,7 @@ items:
     lore:
       - '&7Get a written guide book to keep.'
       - ''
-      - '&8/kit guide &8- &a> Click to claim'
+      - '&8/kit guide &8• &a▸ Click to claim'
     click_commands:
       - '[close]'
       - '[player] kit guide'
@@ -121,7 +121,7 @@ items:
     lore:
       - '&7Covers /shop, /sellgui, /ah, chest shops & trade.'
       - ''
-      - '&8/guide economy &8- &e> Click to read'
+      - '&8/guide economy &8• &e▸ Click to read'
     click_commands:
       - '[close]'
       - '[player] guide economy'
@@ -151,7 +151,7 @@ items:
     lore:
       - '&7Covers /home, /wp, /wtp, /pin, /map & /sb.'
       - ''
-      - '&8/guide nav &8- &e> Click to read'
+      - '&8/guide nav &8• &e▸ Click to read'
     click_commands:
       - '[close]'
       - '[player] guide nav'
@@ -181,7 +181,7 @@ items:
     lore:
       - '&7Covers Golden Shovel claims, /trust & /lock.'
       - ''
-      - '&8/guide claims &8- &e> Click to read'
+      - '&8/guide claims &8• &e▸ Click to read'
     click_commands:
       - '[close]'
       - '[player] guide claims'
@@ -211,7 +211,7 @@ items:
     lore:
       - '&7Covers AuraSkills, /dq, /ce, /emf, AuraMobs & worlds.'
       - ''
-      - '&8/guide rpg &8- &e> Click to read'
+      - '&8/guide rpg &8• &e▸ Click to read'
     click_commands:
       - '[close]'
       - '[player] guide rpg'
@@ -241,7 +241,7 @@ items:
     lore:
       - '&7Covers /bp, graves, /menuitem, /sort, elevators & more.'
       - ''
-      - '&8/guide qol &8- &e> Click to read'
+      - '&8/guide qol &8• &e▸ Click to read'
     click_commands:
       - '[close]'
       - '[player] guide qol'
@@ -271,7 +271,7 @@ items:
     lore:
       - '&7See all perks unlocked with permanent [VIP].'
       - ''
-      - '&8/guide vip &8- &e> Click to read'
+      - '&8/guide vip &8• &e▸ Click to read'
     click_commands:
       - '[close]'
       - '[player] guide vip'
@@ -301,7 +301,7 @@ items:
     lore:
       - '&7Covers Bedrock tips, Classic UI & /linkaccount.'
       - ''
-      - '&8/guide mobile &8- &e> Click to read'
+      - '&8/guide mobile &8• &e▸ Click to read'
     click_commands:
       - '[close]'
       - '[player] guide mobile'
@@ -328,7 +328,7 @@ items:
     material: ARROW
     slot: 48
     priority: 2
-    display_name: '&e&l< Back'
+    display_name: '&e&l← Back'
     lore:
       - '&7Return to the main hub.'
     click_commands:
@@ -374,7 +374,7 @@ items:
     lore:
       - '&7Read the server rules in chat.'
       - ''
-      - '&8/rules &8- &e> Click to view'
+      - '&8/rules &8• &e▸ Click to view'
     click_commands:
       - '[close]'
       - '[player] rules'

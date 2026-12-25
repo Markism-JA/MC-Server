@@ -1,4 +1,4 @@
-menu_title: '&b&lCrossplay SMP &8| &6Tools'
+menu_title: '&b&lCrossplay SMP &8%crossplay_sym_dot% &6Tools'
 open_command:
   - tools
 register_command: true
@@ -91,10 +91,10 @@ items:
     display_name: '&6&lBackpack'
     lore:
       - '&7Portable storage kept on death!'
-      - '&8Members: 18 slots | [VIP]: 36 slots'
+      - '&8Members: 18 slots • [VIP]: 36 slots'
       - '&8Auto-sorts on close (/sort toggle)'
       - ''
-      - '&8/bp &8- &e> Click to open'
+      - '&8/bp &8• &e▸ Click to open'
     click_commands:
       - '[player] bp'
 
@@ -124,7 +124,7 @@ items:
       - '&7View coords & timers for your active'
       - '&730-minute death graves.'
       - ''
-      - '&8/axgraves list &8- &e> Click to view'
+      - '&8/axgraves list &8• &e▸ Click to view'
     click_commands:
       - '[close]'
       - '[player] axgraves list'
@@ -157,7 +157,7 @@ items:
       - '&7hotbar slot 9 to open /menu anytime.'
       - '&7Status: %crossplay_menuitem%'
       - ''
-      - '&8/menuitem &8- &e> Click to toggle'
+      - '&8/menuitem &8• &e▸ Click to toggle'
     click_commands:
       - '[player] menuitem'
       - '[refresh]'
@@ -188,7 +188,7 @@ items:
       - '&7Show or hide your live sidebar with'
       - '&7XYZ, biome, balance, quests & more.'
       - ''
-      - '&8/sb &8- &e> Click to toggle'
+      - '&8/sb &8• &e▸ Click to toggle'
     click_commands:
       - '[close]'
       - '[player] sb'
@@ -215,7 +215,7 @@ items:
     material: ARROW
     slot: 48
     priority: 2
-    display_name: '&e&l< Back'
+    display_name: '&e&l← Back'
     lore:
       - '&7Return to the main hub.'
     click_commands:
@@ -261,7 +261,7 @@ items:
     lore:
       - '&7Covers /bp, graves, /menuitem, /sort, elevators & more.'
       - ''
-      - '&8/guide qol &8- &e> Click to read'
+      - '&8/guide qol &8• &e▸ Click to read'
     click_commands:
       - '[close]'
       - '[player] guide qol'

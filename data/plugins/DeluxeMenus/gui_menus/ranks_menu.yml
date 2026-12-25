@@ -1,4 +1,4 @@
-menu_title: '&b&lCrossplay SMP &8| &a[VIP] Rank'
+menu_title: '&b&lCrossplay SMP &8%crossplay_sym_dot% &a[VIP] Rank'
 open_command:
   - ranks
   - rank
@@ -81,15 +81,15 @@ items:
       - '&8Status: &aUnlocked (Permanent)'
       - ''
       - '&a&lYour Active Perks:'
-      - '&8- &f15 Homes &7(vs 8)'
-      - '&8- &f36-slot Backpack &7(vs 18, kept on death)'
-      - '&8- &f6-row Ender Chest &7(54 slots)'
-      - '&8- &fFree &b/home&f, &b/tpa &f& &b/wtp'
-      - '&8- &fPortable &b/workbench &f& &b/hat'
-      - '&8- &f10 &b/ah &flistings & 2% tax'
-      - '&8- &fGreen &a[VIP] &ftag in chat & tab'
+      - '&8▪ &f15 Homes &7(vs 8)'
+      - '&8▪ &f36-slot Backpack &7(vs 18, kept on death)'
+      - '&8▪ &f6-row Ender Chest &7(54 slots)'
+      - '&8▪ &fFree &b/home&f, &b/tpa &f& &b/wtp'
+      - '&8▪ &fPortable &b/workbench &f& &b/hat'
+      - '&8▪ &f10 &b/ah &flistings & 2% tax'
+      - '&8▪ &fGreen &a[VIP] &ftag in chat & tab'
       - ''
-      - '&e> Click to open /workbench'
+      - '&e▸ Click to open /workbench'
     view_requirement:
       requirements:
         is_vip:
@@ -109,15 +109,15 @@ items:
       - '&8Your Balance: &a$%vault_eco_balance_formatted%'
       - ''
       - '&a&lPerks Included:'
-      - '&8- &f15 Homes &7(vs 8)'
-      - '&8- &f36-slot Backpack &7(vs 18, kept on death)'
-      - '&8- &f6-row Ender Chest &7(54 slots)'
-      - '&8- &fFree &b/home&f, &b/tpa &f& &b/wtp'
-      - '&8- &fPortable &b/workbench &f& &b/hat'
-      - '&8- &f10 &b/ah &flistings & 2% tax'
-      - '&8- &fGreen &a[VIP] &ftag in chat & tab'
+      - '&8▪ &f15 Homes &7(vs 8)'
+      - '&8▪ &f36-slot Backpack &7(vs 18, kept on death)'
+      - '&8▪ &f6-row Ender Chest &7(54 slots)'
+      - '&8▪ &fFree &b/home&f, &b/tpa &f& &b/wtp'
+      - '&8▪ &fPortable &b/workbench &f& &b/hat'
+      - '&8▪ &f10 &b/ah &flistings & 2% tax'
+      - '&8▪ &fGreen &a[VIP] &ftag in chat & tab'
       - ''
-      - '&e> Click to purchase [VIP]'
+      - '&e▸ Click to purchase [VIP]'
     click_requirement:
       requirements:
         has_cash:
@@ -143,7 +143,7 @@ items:
     lore:
       - '&7Open a portable crafting table anywhere.'
       - ''
-      - '&8/workbench &8- &e> Click to open'
+      - '&8/workbench &8• &e▸ Click to open'
     view_requirement:
       requirements:
         is_vip:
@@ -161,7 +161,7 @@ items:
     lore:
       - '&7Wear the item in your hand as a hat.'
       - ''
-      - '&8/hat &8- &e> Click to equip'
+      - '&8/hat &8• &e▸ Click to equip'
     view_requirement:
       requirements:
         is_vip:
@@ -175,7 +175,7 @@ items:
   back_to_menu:
     material: ARROW
     slot: 48
-    display_name: '&e&l< Back'
+    display_name: '&e&l← Back'
     lore:
       - '&7Return to the main hub.'
     click_commands:
@@ -197,7 +197,7 @@ items:
     lore:
       - '&7Read the full [VIP] perks summary in chat.'
       - ''
-      - '&8/guide vip &8- &e> Click to read'
+      - '&8/guide vip &8• &e▸ Click to read'
     click_commands:
       - '[close]'
       - '[player] guide vip'

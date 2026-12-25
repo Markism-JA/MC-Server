@@ -2,9 +2,9 @@
 # To switch languages, change "language" in config.yml (e.g. "bg" for Bulgarian)
 gui:
   title: §6§lGriefPrevention
-  back: §7Back
-  previous_page: §7Previous Page
-  next_page: §7Next Page
+  back: §7← Back
+  previous_page: §7← Previous Page
+  next_page: §7Next Page →
   autoclaim:
     name: §a§lAuto Claim
     lore:

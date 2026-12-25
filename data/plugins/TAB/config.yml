@@ -80,7 +80,7 @@ scoreboard:
       title: "<#38bdf8>&lCrossplay SMP</#34d399>"
       display-condition: "%player-version-id%>=765;%bedrock%=false"
       lines:
-        - "&7%world% &8| &fDay %crossplay_day% &8| &e%player_world_time_12%"
+        - "&7%world% &8• &fDay %crossplay_day% &8• &e%player_world_time_12%"
         - ""
         - "<#38bdf8>&lCharacter</#34d399>"
         - " &7Rank||%vault_group%"
