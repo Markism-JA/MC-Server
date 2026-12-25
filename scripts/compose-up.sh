@@ -4,9 +4,50 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
-MC_IPV6_FALLBACK="${MC_IPV6_FALLBACK:-auto}"
+ENV_FILE="${REPO_ROOT}/.env"
 IPV6_OVERLAY="${REPO_ROOT}/docker-compose.ipv6.yml"
 OVERRIDE_FILE="${REPO_ROOT}/docker-compose.override.yml"
+
+# Safely read a single key from .env without sourcing arbitrary shell code.
+read_dotenv_var() {
+  local key="$1"
+  local file="$2"
+  [[ -f "${file}" ]] || return 0
+  python3 - "${key}" "${file}" <<'PY'
+import sys
+
+key, path = sys.argv[1], sys.argv[2]
+value = ""
+with open(path, encoding="utf-8") as f:
+    for raw in f:
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        if line.startswith("export "):
+            line = line[7:].strip()
+        if "=" not in line:
+            continue
+        k, v = line.split("=", 1)
+        if k.strip() != key:
+            continue
+        v = v.strip()
+        if len(v) >= 2 and v[0] == v[-1] and v[0] in ("'", '"'):
+            v = v[1:-1]
+        elif "#" in v:
+            v = v.split("#", 1)[0].strip()
+        value = v
+print(value)
+PY
+}
+
+# Precedence: (1) shell env var, (2) .env file, (3) default "never".
+if [[ -n "${MC_IPV6_FALLBACK:-}" ]]; then
+  RAW_MODE="${MC_IPV6_FALLBACK}"
+else
+  RAW_MODE="$(read_dotenv_var "MC_IPV6_FALLBACK" "${ENV_FILE}")"
+  RAW_MODE="${RAW_MODE:-never}"
+fi
+MODE="$(printf '%s' "${RAW_MODE}" | tr '[:upper:]' '[:lower:]')"
 
 PROBE_URLS=(
   "https://api.purpurmc.org/"
@@ -17,14 +58,14 @@ PROBE_URLS=(
 
 USE_IPV6=0
 
-case "${MC_IPV6_FALLBACK}" in
-  always)
-    echo "[net] MC_IPV6_FALLBACK=always — enabling docker-compose.ipv6.yml overlay."
-    USE_IPV6=1
-    ;;
-  never)
-    echo "[net] MC_IPV6_FALLBACK=never — using default IPv4 stack."
+case "${MODE}" in
+  never|off)
+    echo "[net] MC_IPV6_FALLBACK=${MODE} — skipping probes, using default IPv4 stack."
     USE_IPV6=0
+    ;;
+  always)
+    echo "[net] MC_IPV6_FALLBACK=always — skipping probes, enabling docker-compose.ipv6.yml overlay."
+    USE_IPV6=1
     ;;
   auto)
     if ! command -v curl >/dev/null 2>&1; then
@@ -60,20 +101,24 @@ case "${MC_IPV6_FALLBACK}" in
     fi
     ;;
   *)
-    echo "ERROR: Invalid MC_IPV6_FALLBACK='${MC_IPV6_FALLBACK}' (expected: auto, always, never)." >&2
+    echo "ERROR: Invalid MC_IPV6_FALLBACK='${RAW_MODE}' (expected: never, off, auto, always)." >&2
     exit 1
     ;;
 esac
 
-COMPOSE_ARGS=(-f "${REPO_ROOT}/docker-compose.yml")
-if [[ -f "${OVERRIDE_FILE}" ]]; then
-  COMPOSE_ARGS+=(-f "${OVERRIDE_FILE}")
-fi
-if [[ "${USE_IPV6}" -eq 1 ]]; then
-  COMPOSE_ARGS+=(-f "${IPV6_OVERLAY}")
-fi
+build_compose_args() {
+  COMPOSE_ARGS=(-f "${REPO_ROOT}/docker-compose.yml")
+  if [[ -f "${OVERRIDE_FILE}" ]]; then
+    COMPOSE_ARGS+=(-f "${OVERRIDE_FILE}")
+  fi
+  if [[ "${USE_IPV6}" -eq 1 ]]; then
+    COMPOSE_ARGS+=(-f "${IPV6_OVERLAY}")
+  fi
+}
 
-# Recreate the network cleanly if switching between IPv4-only and dual-stack IPv6.
+build_compose_args
+
+# Warn/abort so running players and tunnels are never dropped.
 project_name="$(docker compose "${COMPOSE_ARGS[@]}" config --format json 2>/dev/null | python3 -c 'import json, sys; print(json.load(sys.stdin).get("name", ""))' 2>/dev/null || true)"
 if [[ -n "${project_name}" ]]; then
   net_name="${project_name}_mc-net"
@@ -84,8 +129,20 @@ if [[ -n "${project_name}" ]]; then
       desired_v6="true"
     fi
     if [[ -n "${current_v6}" && "${current_v6}" != "${desired_v6}" ]]; then
-      echo "[net] Existing network ${net_name} has EnableIPv6=${current_v6} (desired=${desired_v6}) — recreating stack..."
-      docker compose "${COMPOSE_ARGS[@]}" down
+      if [[ "${MODE}" == "auto" ]]; then
+        echo "[net] WARNING: Existing network ${net_name} has EnableIPv6=${current_v6} (probe wanted ${desired_v6})." >&2
+        echo "[net] Keeping current mode to avoid restarting running containers; run 'make down && make up' to switch." >&2
+        if [[ "${current_v6}" == "true" ]]; then
+          USE_IPV6=1
+        else
+          USE_IPV6=0
+        fi
+        build_compose_args
+      else
+        echo "[net] ERROR: Existing network ${net_name} has EnableIPv6=${current_v6}, but MC_IPV6_FALLBACK=${MODE} requires ${desired_v6}." >&2
+        echo "[net] Refusing to tear down running containers automatically. Run 'make down && make up' to recreate ${net_name}." >&2
+        exit 1
+      fi
     fi
   fi
 fi
