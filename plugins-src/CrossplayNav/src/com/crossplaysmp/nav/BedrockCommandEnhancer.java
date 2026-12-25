@@ -78,6 +78,7 @@ public final class BedrockCommandEnhancer implements Listener {
     private final boolean floodgatePresent;
     private final ConcurrentHashMap<UUID, List<String>> playerHomes = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<UUID, List<String>> playerWaypoints = new ConcurrentHashMap<>();
+    private final Set<UUID> loggedJoinEnrich = ConcurrentHashMap.newKeySet();
     private volatile List<String> serverWarps = Collections.emptyList();
     private PacketListenerCommon packetListener;
 
@@ -243,6 +244,7 @@ public final class BedrockCommandEnhancer implements Listener {
         UUID uuid = event.getPlayer().getUniqueId();
         playerHomes.remove(uuid);
         playerWaypoints.remove(uuid);
+        loggedJoinEnrich.remove(uuid);
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -322,6 +324,8 @@ public final class BedrockCommandEnhancer implements Listener {
         List<String> wpNames = playerWaypoints.getOrDefault(uuid, Collections.emptyList());
         List<String> warpNames = serverWarps;
         boolean changed = false;
+        boolean sawMap = false;
+        int enrichedCount = 0;
 
         for (int childIndex : rootChildren) {
             if (childIndex < 0 || childIndex >= nodes.size()) {
@@ -333,6 +337,9 @@ public final class BedrockCommandEnhancer implements Listener {
                 continue;
             }
             String lower = name.toLowerCase(Locale.ROOT);
+            if (lower.equals("map")) {
+                sawMap = true;
+            }
             List<Integer> newChildren = buildCommandChildren(nodes, lower, pinNames, homeNames, wpNames, warpNames);
             if (newChildren == null) {
                 continue;
@@ -349,11 +356,31 @@ public final class BedrockCommandEnhancer implements Listener {
             cmdNode.setFlags(flags);
             cmdNode.setChildren(newChildren);
             changed = true;
+            enrichedCount++;
+        }
+
+        if (!sawMap) {
+            List<Integer> mapChildren = buildCommandChildren(nodes, "map", pinNames, homeNames, wpNames, warpNames);
+            if (mapChildren != null) {
+                int mapIndex = addLiteral(nodes, "map", true, mapChildren);
+                List<Integer> updatedRootChildren = new ArrayList<>(rootChildren);
+                updatedRootChildren.add(mapIndex);
+                root.setChildren(updatedRootChildren);
+                changed = true;
+                enrichedCount++;
+            }
         }
 
         if (changed) {
             wrapper.setNodes(nodes);
             event.markForReEncode(true);
+        }
+
+        if (loggedJoinEnrich.add(uuid)) {
+            int totalRoot = root.getChildren() != null ? root.getChildren().size() : 0;
+            plugin.getLogger().info("Bedrock command tree for " + event.getUser().getName()
+                    + ": " + totalRoot + " commands (" + enrichedCount + " enriched, /map="
+                    + (sawMap ? "native" : "injected") + ")");
         }
     }
 
