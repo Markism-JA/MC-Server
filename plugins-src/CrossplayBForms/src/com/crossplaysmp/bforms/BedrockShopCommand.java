@@ -16,6 +16,7 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.Container;
+import org.bukkit.block.CreatureSpawner;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
@@ -449,26 +450,26 @@ public final class BedrockShopCommand implements CommandExecutor, Listener {
 
             String priceLine;
             if (canBuy && canSell) {
-                priceLine = "\u00A7aBuy $" + formatMoney(buyPrice) + " \u00A78| \u00A7eSell $" + formatMoney(sellPrice);
+                priceLine = "\u00A72Buy $" + formatMoney(buyPrice) + " \u00A78| \u00A76Sell $" + formatMoney(sellPrice);
             } else if (canBuy) {
-                priceLine = "\u00A7aBuy $" + formatMoney(buyPrice);
+                priceLine = "\u00A72Buy $" + formatMoney(buyPrice);
             } else {
-                priceLine = "\u00A7eSell $" + formatMoney(sellPrice);
+                priceLine = "\u00A76Sell $" + formatMoney(sellPrice);
             }
 
-            addButton(form, itemName + "\n" + "\u00A7r" + priceLine, texture);
+            addButton(form, "\u00A70\u00A7l" + stripColors(itemName) + "\n\u00A7r" + priceLine, texture);
             actions.add(() -> openItemForm(player, resolved, page, parentSection, item));
         }
 
         if (page > 1) {
             int prevPage = page - 1;
-            addButton(form, "\u00A7b\u00A7l< Previous Page", "textures/items/arrow");
+            addButton(form, "\u00A71\u00A7l< Previous Page", "textures/items/arrow");
             actions.add(() -> openSectionPage(player, resolved, prevPage, parentSection));
         }
 
         if (page < totalPages) {
             int nextPage = page + 1;
-            addButton(form, "\u00A7b\u00A7lNext Page >", "textures/items/arrow");
+            addButton(form, "\u00A71\u00A7lNext Page >", "textures/items/arrow");
             actions.add(() -> openSectionPage(player, resolved, nextPage, parentSection));
         }
 
@@ -984,6 +985,31 @@ public final class BedrockShopCommand implements CommandExecutor, Listener {
                     };
                     return "\u00A7b" + pName + suffix;
                 }
+            }
+
+            if (give.getType() == Material.SPAWNER) {
+                if (meta instanceof BlockStateMeta bsm && bsm.getBlockState() instanceof CreatureSpawner cs
+                        && cs.getSpawnedType() != null) {
+                    return "\u00A7f" + titleCase(cs.getSpawnedType().name()) + " Spawner";
+                }
+                ItemStack shopDisplay = item.getShopItem();
+                if (shopDisplay != null && shopDisplay.hasItemMeta()) {
+                    Component sComp = shopDisplay.getItemMeta().displayName();
+                    if (sComp != null) {
+                        String sClean = stripColors(cleanText(LegacyComponentSerializer.legacySection().serialize(sComp), false));
+                        if (!sClean.isEmpty() && !sClean.equalsIgnoreCase("Monster Spawner") && !sClean.equalsIgnoreCase("Spawner")) {
+                            return "\u00A7f" + sClean;
+                        }
+                    }
+                }
+                String path = item.getItemPath();
+                if (path != null && !path.isBlank()) {
+                    String key = path.contains(".") ? path.substring(path.lastIndexOf('.') + 1) : path;
+                    if (!key.isBlank()) {
+                        return "\u00A7f" + titleCase(key);
+                    }
+                }
+                return "\u00A7fSpawner";
             }
 
             return "\u00A7f" + titleCase(give.getType().name());

@@ -226,7 +226,7 @@ items:
     priority: 1
     display_name: '&5&lProgress'
     lore:
-      - '&8Skills, quests & AuraMobs'
+      - '&8Skills, quests & scaled mobs'
     view_requirement:
       requirements:
         is_bedrock:
@@ -378,14 +378,14 @@ items:
       - '  &7On Java: &f/linkaccount <BedrockName>'
       - '  &7On Bedrock: &f/linkaccount <JavaName> <code>'
 
-  # Row 6: Navigation
-  back_to_menu_bedrock:
-    material: ARROW
+  # Row 6: Navigation (Bedrock puts Rules before < Back so < Back sits beside Close)
+  rules_bedrock:
+    material: PAPER
     slot: 45
     priority: 1
-    display_name: '&1&l< Back'
+    display_name: '&4&lRules'
     lore:
-      - '&8Return to Hub'
+      - '&8Read server rules'
     view_requirement:
       requirements:
         is_bedrock:
@@ -394,7 +394,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[openguimenu] main_menu<delay=2>'
+      - '[player] bguide rules tutorials<delay=2>'
 
   back_to_menu:
     material: ARROW
@@ -403,6 +403,12 @@ items:
     display_name: '&e&l← Back'
     lore:
       - '&7Return to the main hub.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     click_commands:
       - '[openguimenu] main_menu'
 
@@ -421,13 +427,13 @@ items:
     click_commands:
       - '[close]'
 
-  rules_bedrock:
-    material: PAPER
+  back_to_menu_bedrock:
+    material: ARROW
     slot: 53
     priority: 1
-    display_name: '&4&lRules'
+    display_name: '&1&l< Back'
     lore:
-      - '&8Read server rules'
+      - '&8Return to Hub'
     view_requirement:
       requirements:
         is_bedrock:
@@ -436,13 +442,19 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] rules'
+      - '[openguimenu] main_menu<delay=2>'
 
   rules:
     material: PAPER
     slot: 53
     priority: 2
     display_name: '&c&lRules'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     lore:
       - '&e1. &fBe respectful &8- &7no harassment or toxicity'
       - '&e2. &fNo griefing, stealing, or raiding claimed bases'

@@ -26,13 +26,14 @@ menu:
   # Exclude specific sub-GUIs inside otherwise-converted plugins (e.g. EvenMoreFish & CrazyEnchantments)
   # that require putting real items into slots, plus deposit/storage titles as defense-in-depth.
   excluded-titles:
+    - "Sell Items"
     - "SellGUI"
     - "Sell Fish"
     - "Apply Baits"
-    - "The Black Smith"
-    - "Crazy Tinkerer"
+    - "Blacksmith"
+    - "Tinkerer"
     - "Rolling the Scrambler"
-    - "Simple Backpack"
+    - "Backpack"
 
   # Items mentioning right/shift click open a full-lore detail screen with dedicated click buttons.
   detail-screen: true

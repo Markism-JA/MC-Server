@@ -117,7 +117,7 @@ public final class BedrockHomesCommand implements CommandExecutor, Listener {
             final Location finalLoc = loc;
             String sub;
             if (loc != null && loc.getWorld() != null) {
-                sub = "\u00A7f" + formatWorld(loc.getWorld().getName())
+                sub = "\u00A78" + formatWorld(loc.getWorld().getName())
                         + " (" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ() + ")";
             } else {
                 sub = "\u00A7fTap for options";

@@ -222,7 +222,7 @@ public final class BedrockQuestsCommand implements CommandExecutor, Listener {
             }
 
             String texture = done ? "textures/items/emerald" : iconForQuestItem(quest.getMenuItem());
-            form.button(catTag + " \u00A70" + BedrockTextUtil.stripColors(name) + "\n" + "\u00A7r" + statusLine,
+            form.button(catTag + " \u00A70\u00A7l" + BedrockTextUtil.stripColors(name) + "\n" + "\u00A7r" + statusLine,
                     FormImage.Type.PATH, texture);
             actions.add(() -> openQuestDetail(player, activePq, quest, prog, idxCopy));
             slotIdx++;

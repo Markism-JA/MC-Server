@@ -135,7 +135,7 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
                 : "Hold an item to sell";
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7b\u00A7lCrossplay SMP \u00A78| \u00A7eAuctions")
+                .title(BedrockTextUtil.title("Auctions", "\u00A76"))
                 .content("\u00A77Balance: \u00A7a$" + BedrockTextUtil.formatMoney(economy.getBalance(player))
                         + " \u00A78| \u00A77Active: \u00A7f" + activeCount
                         + "\n\u00A77Your Listings: \u00A7e" + myActive + "/" + maxListings
@@ -143,23 +143,23 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
 
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("\u00A7a\u00A7lBrowse Auctions\n\u00A7f" + activeCount + " active listings",
+        form.button(BedrockTextUtil.btnColor("\u00A72", "Browse Auctions", activeCount + " active listings"),
                 FormImage.Type.PATH, "textures/items/gold_ingot");
         actions.add(() -> openBrowseForm(player, AuctionManager.FilterMode.NEWEST_TO_OLDEST, null, 1));
 
-        form.button("\u00A7b\u00A7lSearch Auctions\n\u00A77Filter by item name",
+        form.button(BedrockTextUtil.btnColor("\u00A71", "Search Auctions", "Filter by item name"),
                 FormImage.Type.PATH, "textures/items/compass_item");
         actions.add(() -> openSearchForm(player));
 
-        form.button("\u00A7e\u00A7lSell Held Item\n\u00A77" + heldSub,
+        form.button(BedrockTextUtil.btnColor("\u00A76", "Sell Held Item", heldSub),
                 FormImage.Type.PATH, "textures/items/emerald");
         actions.add(() -> openSellForm(player));
 
-        form.button("\u00A7fMy Listings\n\u00A77" + myActive + "/" + maxListings + " active",
+        form.button(BedrockTextUtil.btn("My Listings", myActive + "/" + maxListings + " active"),
                 FormImage.Type.PATH, "textures/blocks/chest_front");
         actions.add(() -> openMyListingsForm(player));
 
-        form.button("\u00A76Claim Expired & Bin\n\u00A77" + expiredCount + " expired | " + binCount + " in bin",
+        form.button(BedrockTextUtil.btnColor("\u00A76", "Claim Expired & Bin", expiredCount + " expired | " + binCount + " in bin"),
                 FormImage.Type.PATH, "textures/items/hopper");
         actions.add(() -> {
             if (claimTotal <= 0) {
@@ -182,7 +182,7 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
             }, 2L);
         });
 
-        form.button("\u00A7e\u00A7l< Back to Market", FormImage.Type.PATH, "textures/items/arrow");
+        form.button(BedrockTextUtil.backBtn("Market"), FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> player.chat("/market"));
 
         form.validResultHandler(resp -> {
@@ -216,9 +216,9 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
         int start = (page - 1) * PAGE_SIZE;
         int end = Math.min(all.size(), start + PAGE_SIZE);
 
-        String title = "\u00A7e\u00A7lAuctions"
+        String title = BedrockTextUtil.subTitle("\u00A76", "Auctions"
                 + (normalizedQuery != null ? ": " + normalizedQuery : "")
-                + (totalPages > 1 ? " \u00A77(" + page + "/" + totalPages + ")" : "");
+                + (totalPages > 1 ? " (" + page + "/" + totalPages + ")" : ""));
 
         String content = "\u00A77Sort: \u00A7f" + formatFilter(filter)
                 + " \u00A78| \u00A77Showing: \u00A7f" + all.size()
@@ -230,12 +230,12 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
 
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("\u00A7bSort: " + formatFilter(filter) + "\n\u00A77Tap to switch sort",
+        form.button(BedrockTextUtil.btnColor("\u00A71", "Sort: " + formatFilter(filter), "Tap to switch sort"),
                 FormImage.Type.PATH, "textures/items/compass_item");
         actions.add(() -> openBrowseForm(player, filter.next(), normalizedQuery, 1));
 
         if (normalizedQuery != null) {
-            form.button("\u00A7cClear Search (" + normalizedQuery + ")",
+            form.button(BedrockTextUtil.btnColor("\u00A74", "Clear Search", normalizedQuery),
                     FormImage.Type.PATH, "textures/blocks/barrier");
             actions.add(() -> openBrowseForm(player, filter, null, 1));
         }
@@ -249,31 +249,33 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
             double curBid = Math.max(entry.getHighestBid(), entry.getStartingBid());
             String priceLine;
             if (bin > 0 && entry.isHybrid()) {
-                priceLine = "\u00A7a$" + BedrockTextUtil.formatMoney(bin)
-                        + " \u00A78| \u00A7eBid $" + BedrockTextUtil.formatMoney(curBid);
+                priceLine = "\u00A72$" + BedrockTextUtil.formatMoney(bin)
+                        + " \u00A78| Bid $" + BedrockTextUtil.formatMoney(curBid);
             } else if (bin > 0) {
-                priceLine = "\u00A7a$" + BedrockTextUtil.formatMoney(bin);
+                priceLine = "\u00A72$" + BedrockTextUtil.formatMoney(bin);
             } else {
-                priceLine = "\u00A7eBid $" + BedrockTextUtil.formatMoney(curBid);
+                priceLine = "\u00A76Bid $" + BedrockTextUtil.formatMoney(curBid);
             }
             UUID entryId = entry.getId();
-            form.button("\u00A7f" + name + "\n" + priceLine,
+            form.button("\u00A70\u00A7l" + name + "\n\u00A7r" + priceLine,
                     FormImage.Type.PATH, iconForItem(item));
             actions.add(() -> openEntryDetail(player, entryId, filter, normalizedQuery, page));
         }
 
         if (page > 1) {
             int prev = page - 1;
-            form.button("\u00A7b< Previous Page", FormImage.Type.PATH, "textures/items/arrow");
+            form.button(BedrockTextUtil.btnColor("\u00A71", "< Previous Page", "Page " + prev + " of " + totalPages),
+                    FormImage.Type.PATH, "textures/items/arrow");
             actions.add(() -> openBrowseForm(player, filter, normalizedQuery, prev));
         }
         if (page < totalPages) {
             int next = page + 1;
-            form.button("\u00A7bNext Page >", FormImage.Type.PATH, "textures/items/arrow");
+            form.button(BedrockTextUtil.btnColor("\u00A71", "Next Page >", "Page " + next + " of " + totalPages),
+                    FormImage.Type.PATH, "textures/items/arrow");
             actions.add(() -> openBrowseForm(player, filter, normalizedQuery, next));
         }
 
-        form.button("\u00A7e\u00A7l< Back to Auctions", FormImage.Type.PATH, "textures/items/arrow");
+        form.button(BedrockTextUtil.backBtn("Auctions"), FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> openAuctionHub(player));
 
         form.validResultHandler(resp -> {
@@ -337,13 +339,13 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
         lines.add("\u00A77Your Balance: \u00A7a$" + BedrockTextUtil.formatMoney(economy.getBalance(player)));
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7e\u00A7l" + name)
+                .title(BedrockTextUtil.subTitle("\u00A76", name))
                 .content(String.join("\n", lines));
 
         List<Runnable> actions = new ArrayList<>();
 
         if (!isOwner && entry.getBinPrice() > 0) {
-            form.button("\u00A7a\u00A7lBuy Now ($" + BedrockTextUtil.formatMoney(entry.getBinPrice()) + ")",
+            form.button(BedrockTextUtil.btnColor("\u00A72", "Buy Now", "$" + BedrockTextUtil.formatMoney(entry.getBinPrice())),
                     FormImage.Type.PATH, "textures/items/emerald");
             actions.add(() -> {
                 AuctionManager.PurchaseResult res = am.purchaseBin(player, entryId);
@@ -357,12 +359,14 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
         }
 
         if (!isOwner && (entry.isBidOnly() || entry.isHybrid())) {
-            form.button("\u00A7ePlace Bid", FormImage.Type.PATH, "textures/items/gold_ingot");
+            form.button(BedrockTextUtil.btnColor("\u00A76", "Place Bid", "Current: $" + BedrockTextUtil.formatMoney(curBid)),
+                    FormImage.Type.PATH, "textures/items/gold_ingot");
             actions.add(() -> openBidForm(player, entryId, name, curBid, filter, query, page));
         }
 
         if (isOwner) {
-            form.button("\u00A7cCancel & Reclaim Listing", FormImage.Type.PATH, "textures/blocks/barrier");
+            form.button(BedrockTextUtil.btnColor("\u00A74", "Cancel & Reclaim", "Return item to inventory"),
+                    FormImage.Type.PATH, "textures/blocks/barrier");
             actions.add(() -> {
                 AuctionManager.ReclaimResult res = am.reclaimOwnListing(player, entryId);
                 sendReclaimFeedback(player, res);
@@ -374,7 +378,7 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
             });
         }
 
-        form.button("\u00A7e\u00A7l< Back", FormImage.Type.PATH, "textures/items/arrow");
+        form.button(BedrockTextUtil.backBtn(null), FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> {
             if (filter != null) {
                 openBrowseForm(player, filter, query, page);
@@ -406,7 +410,7 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
         double suggested = Math.ceil(currentBid + 1);
 
         CustomForm.Builder form = CustomForm.builder()
-                .title("\u00A7e\u00A7lBid: " + itemName)
+                .title(BedrockTextUtil.subTitle("\u00A76", "Bid: " + itemName))
                 .label("\u00A77Current Bid: \u00A7e$" + BedrockTextUtil.formatMoney(currentBid)
                         + "\n\u00A77Your Balance: \u00A7a$" + BedrockTextUtil.formatMoney(economy.getBalance(player)))
                 .input("Bid Amount ($)", "Must exceed $" + BedrockTextUtil.formatMoney(currentBid),
@@ -441,7 +445,7 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
 
     private void openSearchForm(Player player) {
         CustomForm.Builder form = CustomForm.builder()
-                .title("\u00A7b\u00A7lSearch Auctions")
+                .title(BedrockTextUtil.subTitle("\u00A71", "Search Auctions"))
                 .input("Search Keyword", "e.g. diamond, pickaxe, book", "")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (!player.isOnline()) {
@@ -469,9 +473,9 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
         ItemStack held = player.getInventory().getItemInMainHand();
         if (held == null || held.getType().isAir()) {
             SimpleForm.Builder notice = SimpleForm.builder()
-                    .title("\u00A7e\u00A7lSell Held Item")
+                    .title(BedrockTextUtil.subTitle("\u00A76", "Sell Held Item"))
                     .content("\u00A7cHold the item you want to auction in your hand first!")
-                    .button("\u00A7e\u00A7l< Back to Auctions", FormImage.Type.PATH, "textures/items/arrow")
+                    .button(BedrockTextUtil.backBtn("Auctions"), FormImage.Type.PATH, "textures/items/arrow")
                     .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                         if (player.isOnline()) {
                             openAuctionHub(player);
@@ -496,7 +500,7 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
                 + " - $" + BedrockTextUtil.formatMoney(maxPrice);
 
         CustomForm.Builder form = CustomForm.builder()
-                .title("\u00A7e\u00A7lSell: " + name)
+                .title(BedrockTextUtil.subTitle("\u00A76", "Sell: " + name))
                 .label(info)
                 .input("Buy Now Price ($)", "Enter price (e.g. 500)", "")
                 .input("Amount to Sell", "1 - " + heldAmt, String.valueOf(heldAmt))
@@ -547,7 +551,7 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
         }
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A7e\u00A7lMy Listings")
+                .title(BedrockTextUtil.subTitle("\u00A76", "My Listings"))
                 .content(mine.isEmpty()
                         ? "\u00A77You have no active listings."
                         : "\u00A77Tap any listing to view or cancel it.");
@@ -560,12 +564,12 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
             double price = entry.getBinPrice() > 0 ? entry.getBinPrice()
                     : Math.max(entry.getHighestBid(), entry.getStartingBid());
             UUID id = entry.getId();
-            form.button("\u00A7f" + name + "\n\u00A7a$" + BedrockTextUtil.formatMoney(price),
+            form.button("\u00A70\u00A7l" + name + "\n\u00A7r\u00A72$" + BedrockTextUtil.formatMoney(price),
                     FormImage.Type.PATH, iconForItem(item));
             actions.add(() -> openEntryDetail(player, id, null, null, 1));
         }
 
-        form.button("\u00A7e\u00A7l< Back to Auctions", FormImage.Type.PATH, "textures/items/arrow");
+        form.button(BedrockTextUtil.backBtn("Auctions"), FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> openAuctionHub(player));
 
         form.validResultHandler(resp -> {

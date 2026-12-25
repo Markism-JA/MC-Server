@@ -748,9 +748,9 @@ public final class BedrockEnchantsCommand implements CommandExecutor, Listener {
         SimpleForm.Builder form = SimpleForm.builder()
                 .title(BedrockTextUtil.subTitle("Tinkerer & Blacksmith"))
                 .content("\u00A7fThese stations use a chest GUI.\n\u00A7ePick one to open:")
-                .button(BedrockTextUtil.btnColor("\u00A75", "The Crazy Tinkerer", "Salvage gear & books for dust"),
+                .button(BedrockTextUtil.btnColor("\u00A75", "Tinkerer", "Salvage gear & books for XP"),
                         FormImage.Type.PATH, "textures/items/nether_star")
-                .button(BedrockTextUtil.btnColor("\u00A76", "The Black Smith", "Merge 2 matching books/items"),
+                .button(BedrockTextUtil.btnColor("\u00A76", "Blacksmith", "Merge matching books or gear"),
                         FormImage.Type.PATH, "textures/blocks/anvil_base")
                 .button(BedrockTextUtil.backBtn("Enchants"),
                         FormImage.Type.PATH, "textures/items/arrow")

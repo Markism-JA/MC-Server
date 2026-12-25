@@ -169,7 +169,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] baltop'
+      - '[player] bbaltop<delay=2>'
 
   baltop:
     material: SUNFLOWER
@@ -184,14 +184,14 @@ items:
       - '[close]'
       - '[player] baltop'
 
-  # Row 6: Navigation
-  back_to_menu_bedrock:
-    material: ARROW
+  # Row 6: Navigation (Bedrock puts Guide before < Back so < Back sits beside Close)
+  topic_guide_bedrock:
+    material: BOOK
     slot: 45
     priority: 1
-    display_name: '&1&l< Back'
+    display_name: '&3&lMarket Guide'
     lore:
-      - '&8Return to Hub'
+      - '&8How shops & /ah work'
     view_requirement:
       requirements:
         is_bedrock:
@@ -200,7 +200,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[openguimenu] main_menu<delay=2>'
+      - '[player] bguide economy market<delay=2>'
 
   back_to_menu:
     material: ARROW
@@ -209,6 +209,12 @@ items:
     display_name: '&e&l← Back'
     lore:
       - '&7Return to the main hub.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     click_commands:
       - '[openguimenu] main_menu'
 
@@ -227,13 +233,13 @@ items:
     click_commands:
       - '[close]'
 
-  topic_guide_bedrock:
-    material: BOOK
+  back_to_menu_bedrock:
+    material: ARROW
     slot: 53
     priority: 1
-    display_name: '&3&lMarket Guide'
+    display_name: '&1&l< Back'
     lore:
-      - '&8How shops & /ah work'
+      - '&8Return to Hub'
     view_requirement:
       requirements:
         is_bedrock:
@@ -242,13 +248,19 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] bguide economy market<delay=2>'
+      - '[openguimenu] main_menu<delay=2>'
 
   topic_guide:
     material: BOOK
     slot: 53
     priority: 2
     display_name: '&e&lMarket Guide'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     lore:
       - '&e▪ Server Shop &8(&7/shop&8)'
       - '  &7Browse categories to buy supplies or sell extra'

@@ -11,6 +11,10 @@ commands:
     description: Open a Bedrock-native tutorial guide form with a single Back button
     usage: /bguide <topic> [returnMenu]
     permission: crossplaybforms.bguide
+  bprofile:
+    description: Open the Bedrock-native Character Profile form
+    usage: /bprofile
+    permission: crossplaybforms.bprofile
   bshop:
     description: Open the Bedrock-native server shop form
     usage: /bshop [section] [page]
@@ -47,6 +51,10 @@ commands:
     description: Open the Bedrock-native Homes form
     usage: /bhomes
     permission: crossplaybforms.bhomes
+  bbaltop:
+    description: Open the Bedrock-native Balance Leaderboard form
+    usage: /bbaltop [page]
+    permission: crossplaybforms.bbaltop
   bwp:
     description: Open the Bedrock-native Waypoints and Public Pins form
     usage: /bwp
@@ -63,6 +71,9 @@ commands:
 permissions:
   crossplaybforms.bguide:
     description: Allow viewing Bedrock tutorial guide forms
+    default: true
+  crossplaybforms.bprofile:
+    description: Allow viewing the Bedrock Character Profile form
     default: true
   crossplaybforms.bshop:
     description: Allow using the Bedrock-native server shop form
@@ -90,6 +101,9 @@ permissions:
     default: true
   crossplaybforms.bhomes:
     description: Allow using the Bedrock-native Homes form
+    default: true
+  crossplaybforms.bbaltop:
+    description: Allow using the Bedrock-native Balance Leaderboard form
     default: true
   crossplaybforms.bwp:
     description: Allow using the Bedrock-native Waypoints form

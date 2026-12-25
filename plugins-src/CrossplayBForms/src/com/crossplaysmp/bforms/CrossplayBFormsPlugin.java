@@ -38,6 +38,12 @@ public final class CrossplayBFormsPlugin extends JavaPlugin {
             hooked.add("/bguide");
         }
 
+        PluginCommand bprofileCmd = getCommand("bprofile");
+        if (bprofileCmd != null) {
+            bprofileCmd.setExecutor(new BedrockProfileCommand(this));
+            hooked.add("/bprofile");
+        }
+
         if (pm.isPluginEnabled("EconomyShopGUI") && economy != null) {
             BedrockShopCommand shopCmd = new BedrockShopCommand(this, economy);
             pm.registerEvents(shopCmd, this);
@@ -119,6 +125,14 @@ public final class CrossplayBFormsPlugin extends JavaPlugin {
                 cmd.setExecutor(homesCmd);
             }
             hooked.add("/bhomes");
+
+            BedrockBaltopCommand baltopCmd = new BedrockBaltopCommand(this);
+            pm.registerEvents(baltopCmd, this);
+            PluginCommand btCmd = getCommand("bbaltop");
+            if (btCmd != null) {
+                btCmd.setExecutor(baltopCmd);
+            }
+            hooked.add("/bbaltop");
         }
 
         JWaypoints jwp = null;

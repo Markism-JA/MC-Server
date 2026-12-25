@@ -5,6 +5,7 @@ import net.kyori.adventure.text.event.ClickEvent;
 import net.kyori.adventure.text.event.HoverEvent;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.command.Command;
@@ -63,7 +64,9 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
         }
         lastClaimMs.put(player.getUniqueId(), now);
 
-        ItemStack book = createHandbook();
+        ItemStack book = CrossplayExpansion.isBedrockPlayer(player)
+                ? createBedrockHandbook()
+                : createHandbook();
         Map<Integer, ItemStack> overflow = player.getInventory().addItem(book);
         if (!overflow.isEmpty()) {
             player.getWorld().dropItemNaturally(player.getLocation(), book);
@@ -450,6 +453,95 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                         cmd("/linkaccount <JE>\n<code>\n\n"),
                         note("Undo: /unlinkaccount")
                 )
+        );
+
+        book.setItemMeta(meta);
+        return book;
+    }
+
+    private static Component b(String legacy) {
+        return LegacyComponentSerializer.legacySection().deserialize(legacy);
+    }
+
+    /**
+     * Compact, pure-ASCII 29-page handbook tailored for Bedrock Edition's written-book
+     * renderer: every page stays well under 210 characters (including section color codes)
+     * so Geyser/Bedrock never truncates text or switches to forced-Unicode fonts.
+     */
+    public static ItemStack createBedrockHandbook() {
+        ItemStack book = new ItemStack(Material.WRITTEN_BOOK);
+        BookMeta meta = (BookMeta) book.getItemMeta();
+        if (meta == null) {
+            return book;
+        }
+
+        meta.setTitle("Crossplay SMP Guide");
+        meta.setAuthor("Crossplay SMP");
+        meta.setGeneration(BookMeta.Generation.ORIGINAL);
+        meta.lore(List.of(
+                CrossplayUxPlugin.MM.deserialize("<gray>Server Handbook</gray>").decoration(TextDecoration.ITALIC, false),
+                CrossplayUxPlugin.MM.deserialize("<gray>Open /menu or /tutorials anytime</gray>").decoration(TextDecoration.ITALIC, false)
+        ));
+
+        meta.addPages(
+                // Page 1: Cover
+                b("\u00A73\u00A7lCrossplay SMP\n\u00A78Server Handbook\n------------\n\n\u00A70Welcome! Turn\npages for tips\nand commands.\n\nRun \u00A72/menu\u00A70 or\n\u00A72/tutorials\u00A70\nanytime.\n\n\u00A78Turn page ->"),
+                // Page 2: Contents
+                b("\u00A71\u00A7lContents\n\u00A78------------\n\u00A71> Start & Rules\n\u00A72> Market & Shops\n\u00A73> Travel & Map\n\u00A76> Claims & Locks\n\u00A75> Progress & RPG\n\u00A76> Tools & Extras\n\u00A72> [VIP] Rank\n\u00A71> Bedrock & Link"),
+                // Page 3: Getting Started
+                b("\u00A71\u00A7lGetting Started\n\u00A78------------\n\u00A70Hub menu:\n\u00A72/menu\u00A70 (/hub)\n\nSidebar HUD:\n\u00A72/sidebar\u00A70 (/sb)\n\nHotbar Menu Star\n(OFF by default):\n\u00A72/menuitem"),
+                // Page 4: Server Rules
+                b("\u00A74\u00A7lServer Rules\n\u00A78------------\n\u00A761. \u00A70Be respectful.\n\u00A762. \u00A70No grief/theft.\n\u00A763. \u00A70No cheats/dupes.\n\u00A764. \u00A70Mutual PvP only.\n\u00A765. \u00A70Lag-free farms.\n\u00A766. \u00A70Guard \u00A72/login\u00A70."),
+                // Page 5: Server Shop
+                b("\u00A72\u00A7lServer Shop\n\u00A78------------\n\u00A70Buy & sell items\nby category.\n\n\u00A72/shop\n\u00A70Follow each item\nprompt to buy or\nsell.\n\nBulk sell fast:\n\u00A72/sellgui"),
+                // Page 6: Selling Items
+                b("\u00A72\u00A7lSelling Items\n\u00A78------------\n\u00A70Safest sell menu:\n\u00A72/sellgui\n\u00A70Drop items in &\nclose to sell at\nshop prices.\n\nQuick sell:\n\u00A72/sell hand\n/sellall \u00A74(careful)"),
+                // Page 7: Auctions & Trade
+                b("\u00A72\u00A7lAuctions & Trade\n\u00A78------------\n\u00A70Player market:\n\u00A72/ah\n/ah sell <price>\n\u00A78(VIP: 10, 2% tax)\n\n\u00A70Safe trade:\n\u00A72/trade <player>\n\u00A78Or sneak+interact"),
+                // Page 8: Chest Shops
+                b("\u00A72\u00A7lChest Shops\n\u00A78------------\n\u00A70Sell offline:\n\u00A761. \u00A70Hold item\n\u00A762. \u00A70Sneak+hit chest\n\u00A763. \u00A70Type a price\n\n\u00A72/qs\u00A70 manage\n\u00A72/balance /pay\n/baltop"),
+                // Page 9: Homes
+                b("\u00A73\u00A7lHomes\n\u00A78------------\n\u00A70Save homes and\nwarp anytime.\n\nDefault: \u00A718\n\u00A70[VIP]:   \u00A7215\n\u00A70Cost: \u00A76$100/TP\n\u00A78(Free for [VIP])\n\n\u00A72/sethome <name>\n/home"),
+                // Page 10: Basic Travel
+                b("\u00A73\u00A7lBasic Travel\n\u00A78------------\n\u00A72/spawn\n\u00A70World spawn (free)\n\n\u00A72/tpa <player>\n\u00A70Warp to a friend.\n\n\u00A72/back\n\u00A70Previous spot."),
+                // Page 11: Waypoints & GPS
+                b("\u00A73\u00A7lWaypoints & GPS\n\u00A78------------\n\u00A70Save spots and\nfollow a 3D GPS\narrow!\n\n\u00A72/wp gui\n\u00A7015 arrow designs,\nsounds & FX.\n\n\u00A72/wp set <name>\n/wp settings"),
+                // Page 12: Waypoint TP
+                b("\u00A73\u00A7lWaypoint TP\n\u00A78------------\n\u00A70Fast-travel to\nwaypoints & pins.\n\n\u00A72/wtp [name]\n\u00A70Cost: \u00A76$200\n\u00A70[VIP]: \u00A72FREE\n\u00A785s warmup, 30s CD\n\n\u00A72/pin  /unpin"),
+                // Page 13: Coords & 2D Map
+                b("\u00A73\u00A7lCoords & 2D Map\n\u00A78------------\n\u00A70Temp GPS:\n\u00A72/nav <pin|x z>\n\n\u00A702D Web Map:\n\u00A72/map\n\u00A71csmp.shares.\nzrok.io\n\n\u00A72/map link\n/map hide | show"),
+                // Page 14: Land Claims
+                b("\u00A76\u00A7lLand Claims\n\u00A78------------\n\u00A70Guard builds &\nchests from grief!\n\nUse Golden Shovel\non 2 opposite\ncorners of land.\n\nStart: \u00A71150 blks\n\u00A70Earn:  \u00A72+120/hr"),
+                // Page 15: Claim Controls
+                b("\u00A76\u00A7lClaim Controls\n\u00A78------------\n\u00A72/claims\n\u00A70Manage & auto-claim\n\n\u00A72/buyclaimblocks\n\u00A78$5 per block\n\n\u00A72/trust <name>\n/untrust <name>\n/abandonclaim"),
+                // Page 16: Chest Locks
+                b("\u00A76\u00A7lChest Locks\n\u00A78------------\n\u00A70Lock chests,\nbarrels, hoppers\nor doors outside\nclaims!\n\n\u00A72/lock\n\u00A70Then interact.\n\n\u00A72/unlock\n\u00A70Remove lock."),
+                // Page 17: RPG Skills
+                b("\u00A75\u00A7lRPG Skills\n\u00A78------------\n\u00A70Level Mining,\nFarming, Combat,\nFishing & more!\n\nEarn lasting HP,\nSTR, Luck & perks.\n\n\u00A72/skills  /stats"),
+                // Page 18: Daily Quests
+                b("\u00A75\u00A7lDaily Quests\n\u00A78------------\n\u00A709 fresh tasks\ndaily across 3\ntiers for cash!\n\n\u00A723 rerolls/day\n\u00A78(resets midnight)\n\n\u00A72/dq\n/dq reroll"),
+                // Page 19: Custom Enchants
+                b("\u00A75\u00A7lCustom Enchants\n\u00A78------------\n\u00A7080+ custom books\nfor tools, armor\n& weapons!\n\n\u00A72Common\u00A70, \u00A71Rare\u00A70,\n\u00A74Legendary\u00A70,\n\u00A75Mythical\n\n\u00A72/ce\u00A70 (/enchants)"),
+                // Page 20: Enchant Tools
+                b("\u00A75\u00A7lEnchant Tools\n\u00A78------------\n\u00A72Angel Dust\u00A70: +OK\n\u00A76Fixing Dust\u00A70: -risk\n\u00A73White Scroll\u00A70: safe\n\u00A75Black Scroll\u00A70: pull\n\n\u00A72/tinker\u00A70 salvage\n\u00A72/blacksmith\u00A70 merge"),
+                // Page 21: Custom Fishing
+                b("\u00A73\u00A7lCustom Fishing\n\u00A78------------\n\u00A70Catch rare fish,\nuse baits & join\ncontests!\n\n\u00A72/emf\u00A70 (/fish)\n\u00A72/emf shop\n\u00A70Sell caught fish.\n\n\u00A72/emf toggle"),
+                // Page 22: Mobs & Worlds
+                b("\u00A75\u00A7lMobs & Worlds\n\u00A78------------\n\u00A70Mobs scale with\nmore HP & better\nloot drops!\n\n\u00A72- \u00A70Overworld ruins\n\u00A74- \u00A70Nether castles\n\u00A75- \u00A70Expanded End\n  with rare loot"),
+                // Page 23: Bag & Graves
+                b("\u00A76\u00A7lBag & Graves\n\u00A78------------\n\u00A72/bp\u00A70 (Backpack)\nKept on death!\n18 slots (36 VIP)\n\n\u00A72/axgraves list\n\u00A7630-min\u00A70 graves\nsave loot & XP."),
+                // Page 24: Mining & Chop
+                b("\u00A76\u00A7lMining & Chop\n\u00A78------------\n\u00A73Vein Mining\n\u00A70Crouch + mine ore\nfor whole vein.\n\n\u00A72Tree Felling\n\u00A70Chop base log.\n\n\u00A72/sort\u00A70 auto-sort"),
+                // Page 25: Handy Extras
+                b("\u00A76\u00A7lHandy Extras\n\u00A78------------\n\u00A75- \u00A70Shulkers open\n  in hand\n\u00A76- \u00A702 Iron Blocks\n  = Elevator\n\u00A73- \u00A70Grindstone+Book\n\u00A72- \u00A70Pet Totems\n\u00A72/sit /lay /crawl"),
+                // Page 26: [VIP] Rank
+                b("\u00A72\u00A7l[VIP] Rank\n\u00A78------------\n\u00A70Permanent rank\nbought with cash!\n\nPrice: \u00A72$25,000\n\n\u00A72/ranks\n\u00A70View & unlock.\n\n\u00A78No real-money\npay-to-win needed."),
+                // Page 27: [VIP] Perks
+                b("\u00A72\u00A7l[VIP] Perks\n\u00A78------------\n\u00A72- \u00A7015 Homes\n\u00A72- \u00A7036-slot Bag\n\u00A72- \u00A7054-slot E-Chest\n\u00A72- \u00A70Free /home /tpa\n  /wtp warps\n\u00A72- \u00A70/workbench /hat\n\u00A72- \u00A7010 /ah, 2% tax"),
+                // Page 28: Bedrock Players
+                b("\u00A71\u00A7lBedrock Players\n\u00A78------------\n\u00A70Core menus open\nas touch forms!\n\nBest mobile UI:\n\u00A71Settings > Video\n> UI Profile\n> Classic UI\n\n\u00A72/menuitem"),
+                // Page 29: Account Linking
+                b("\u00A71\u00A7lAccount Linking\n\u00A78------------\n\u00A70Play Java on your\nphone or console!\n\n\u00A761. \u00A70Java:\n\u00A72/linkaccount <BE>\n\u00A762. \u00A70Bedrock:\n\u00A72/linkaccount <JE>\n<code>\n\n\u00A78/unlinkaccount")
         );
 
         book.setItemMeta(meta);

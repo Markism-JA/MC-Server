@@ -309,8 +309,8 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
             int cx = (less.getBlockX() + great.getBlockX()) / 2;
             int cz = (less.getBlockZ() + great.getBlockZ()) / 2;
             String worldName = formatWorld(less.getWorld());
-            String label = "\u00A7fClaim #" + index + " (" + claim.getWidth() + "x" + claim.getHeight() + ")"
-                    + "\n\u00A78" + worldName + " (" + cx + ", " + cz + ")";
+            String label = "\u00A70\u00A7lClaim #" + index + " (" + claim.getWidth() + "x" + claim.getHeight() + ")"
+                    + "\n\u00A7r\u00A78" + worldName + " (" + cx + ", " + cz + ")";
             form.button(label, FormImage.Type.PATH, "textures/blocks/chest_front");
             actions.add(() -> openClaimDetail(player, claim, index));
         }

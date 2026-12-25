@@ -150,14 +150,14 @@ items:
       - '[close]'
       - '[player] sb'
 
-  # Bottom Row: Back (bottom-left), Close (center), Guide (bottom-right)
-  back_to_menu_bedrock:
-    material: ARROW
+  # Bottom Row: Navigation (Bedrock puts Guide before < Back so < Back sits beside Close)
+  topic_guide_bedrock:
+    material: BOOK
     slot: 36
     priority: 1
-    display_name: '&1&l< Back'
+    display_name: '&3&lTools Guide'
     lore:
-      - '&8Return to Hub'
+      - '&8QoL tools & survival perks'
     view_requirement:
       requirements:
         is_bedrock:
@@ -166,7 +166,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[openguimenu] main_menu<delay=2>'
+      - '[player] bguide qol tools<delay=2>'
 
   back_to_menu:
     material: ARROW
@@ -175,6 +175,12 @@ items:
     display_name: '&e&l← Back'
     lore:
       - '&7Return to the main hub.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     click_commands:
       - '[openguimenu] main_menu'
 
@@ -193,13 +199,13 @@ items:
     click_commands:
       - '[close]'
 
-  topic_guide_bedrock:
-    material: BOOK
+  back_to_menu_bedrock:
+    material: ARROW
     slot: 44
     priority: 1
-    display_name: '&3&lTools Guide'
+    display_name: '&1&l< Back'
     lore:
-      - '&8QoL tools & survival perks'
+      - '&8Return to Hub'
     view_requirement:
       requirements:
         is_bedrock:
@@ -208,13 +214,19 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] bguide qol tools<delay=2>'
+      - '[openguimenu] main_menu<delay=2>'
 
   topic_guide:
     material: BOOK
     slot: 44
     priority: 2
     display_name: '&6&lTools Guide'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     lore:
       - '&c▪ Death Graves &8(&7/axgraves list&8)'
       - '  &7When you die, your items and XP stay safe in'

@@ -610,10 +610,8 @@ sellgui-nav-bar:
   enabled: true
   items:
     1:
-      material: ARROW
-      name: '&e&l← Back'
-      lore:
-      - '&7Sell items & return to Market'
+      material: GRAY_STAINED_GLASS_PANE
+      name: ' '
     2:
       material: GRAY_STAINED_GLASS_PANE
       name: ' '

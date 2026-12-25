@@ -1,9 +1,12 @@
 package com.crossplaysmp.bforms;
 
 import me.jWaypoints.JWaypoints;
+import me.jWaypoints.models.ArrowDesign;
+import me.jWaypoints.models.PlayerPreferences;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Sound;
+import org.bukkit.SoundCategory;
 import org.bukkit.World;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
@@ -23,6 +26,7 @@ import org.geysermc.floodgate.api.FloodgateApi;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -38,7 +42,8 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
     private static final int WTP_COOLDOWN_SEC = 30;
     private static final String WTP_FREE_PERM = "essentials.nocommandcost.wtp";
     private static final Set<String> INTERCEPTED_ROOTS = Set.of(
-            "/wp", "/waypoints", "/jwaypoints:wp", "/jwaypoints:waypoints"
+            "/wp", "/waypoint", "/waypoints",
+            "/jwaypoints:wp", "/jwaypoints:waypoint", "/jwaypoints:waypoints"
     );
 
     private record PinEntry(String name, String ownerName, String worldName, int x, int y, int z) {}
@@ -74,15 +79,23 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         if (!INTERCEPTED_ROOTS.contains(root)) {
             return;
         }
-        boolean openHub = parts.length == 1
-                || (parts.length == 2
-                && (parts[1].equalsIgnoreCase("gui") || parts[1].equalsIgnoreCase("list")));
-        if (!openHub) {
+        String sub = parts.length == 2 ? parts[1].toLowerCase(Locale.ROOT) : "";
+        boolean openHub = parts.length == 1 || sub.equals("gui") || sub.equals("list");
+        boolean openSettings = parts.length == 2 && sub.equals("settings");
+        boolean openDesigns = parts.length == 2 && sub.equals("designs");
+        if (!openHub && !openSettings && !openDesigns) {
             return;
         }
         event.setCancelled(true);
         Bukkit.getScheduler().runTask(plugin, () -> {
-            if (player.isOnline()) {
+            if (!player.isOnline()) {
+                return;
+            }
+            if (openSettings) {
+                openSettingsForm(player);
+            } else if (openDesigns) {
+                openDesignsForm(player);
+            } else {
                 openWaypointsHub(player);
             }
         });
@@ -174,9 +187,13 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                 FormImage.Type.PATH, "textures/items/map_filled");
         actions.add(() -> openNavCoordsForm(player));
 
-        form.button("\u00A76\u00A7lPublic Pins (" + pins.size() + ")\n\u00A7r\u00A78Shared map landmarks",
+        form.button(BedrockTextUtil.btnColor("\u00A76", "Public Pins (" + pins.size() + ")", "Shared map landmarks"),
                 FormImage.Type.PATH, "textures/items/name_tag");
         actions.add(() -> openPublicPinsList(player));
+
+        form.button(BedrockTextUtil.btnColor("\u00A73", "Settings", "Arrows, sounds & toggles"),
+                FormImage.Type.PATH, "textures/items/comparator");
+        actions.add(() -> openSettingsForm(player));
 
         if (wps != null && !wps.isEmpty()) {
             List<String> names = new ArrayList<>(wps.keySet());
@@ -379,15 +396,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                             player.sendMessage("\u00A7a3D GPS pointing to \u00A7f" + name + "\u00A7a.");
                         }
                         case 1 -> player.chat("/wtp " + name);
-                        case 2 -> {
-                            if (jwp.getWaypointManager().deleteWaypoint(player, name)) {
-                                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 0.9f);
-                                player.sendMessage("\u00A7eDeleted waypoint \u00A7f" + name + "\u00A7e.");
-                            } else {
-                                player.sendMessage("\u00A7cCould not delete waypoint \u00A7f" + name + "\u00A7c.");
-                            }
-                            openWaypointsHub(player);
-                        }
+                        case 2 -> openConfirmDelete(player, name, loc);
                         case 3 -> openWaypointsHub(player);
                         default -> {
                         }
@@ -395,6 +404,276 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                 }));
 
         FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
+    }
+
+    private void openConfirmDelete(Player player, String name, Location loc) {
+        String cleanName = BedrockTextUtil.cleanText(name);
+        String worldLabel = loc.getWorld() != null ? formatWorldName(loc.getWorld().getName()) : "Unknown";
+        String body = "\u00A7fDelete waypoint \u00A7e" + cleanName + "\u00A7f?\n"
+                + "\u00A77World: \u00A7f" + worldLabel + "\n"
+                + "\u00A77Coords: \u00A7f" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ()
+                + "\n\n\u00A7cThis cannot be undone.";
+
+        SimpleForm.Builder form = SimpleForm.builder()
+                .title(BedrockTextUtil.subTitle("\u00A74", "Delete Waypoint?"))
+                .content(body)
+                .button(BedrockTextUtil.btnColor("\u00A74", "Yes, Delete '" + cleanName + "'", "Remove forever"),
+                        FormImage.Type.PATH, "textures/blocks/barrier")
+                .button(BedrockTextUtil.btnColor("\u00A72", "Keep Waypoint", "Cancel & go back"),
+                        FormImage.Type.PATH, "textures/items/arrow")
+                .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (!player.isOnline()) {
+                        return;
+                    }
+                    if (resp.clickedButtonId() == 0) {
+                        if (jwp.getWaypointManager().deleteWaypoint(player, name)) {
+                            player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 0.9f);
+                            player.sendMessage("\u00A7eDeleted waypoint \u00A7f" + name + "\u00A7e.");
+                        } else {
+                            player.sendMessage("\u00A7cCould not delete waypoint \u00A7f" + name + "\u00A7c.");
+                        }
+                        openWaypointsHub(player);
+                    } else {
+                        openWaypointDetail(player, name, loc);
+                    }
+                }));
+
+        FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
+    }
+
+    private void openSettingsForm(Player player) {
+        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        String design = prettify(prefs.getArrowDesign());
+        String sound = prettify(prefs.getArrivalSound());
+        String particle = prettify(prefs.getArrivalParticle());
+        String body = String.join("\n",
+                "\u00A7b- Current Navigation Settings",
+                "\u00A77  Arrow Design: \u00A7f" + design,
+                "\u00A77  Arrival Sound: \u00A7f" + sound,
+                "\u00A77  Arrival Particle: \u00A7f" + particle,
+                "",
+                "\u00A7e- Toggles",
+                "\u00A77  Distance Bar: " + (prefs.isDistanceEnabled() ? "\u00A7aON" : "\u00A7cOFF")
+                        + " \u00A77| Tips: " + (prefs.isGuidanceMessagesEnabled() ? "\u00A7aON" : "\u00A7cOFF"),
+                "\u00A77  Silent: " + (prefs.isSilentMode() ? "\u00A7aON" : "\u00A7cOFF")
+                        + " \u00A77| Sound: " + (!prefs.isSoundDisabled() ? "\u00A7aON" : "\u00A7cOFF")
+                        + " \u00A77| FX: " + (!prefs.isParticlesDisabled() ? "\u00A7aON" : "\u00A7cOFF")
+        );
+
+        SimpleForm.Builder form = SimpleForm.builder()
+                .title(BedrockTextUtil.title("Waypoint Settings", "\u00A73"))
+                .content(body)
+                .button(BedrockTextUtil.btnColor("\u00A71", "Arrow Design", "Current: " + design),
+                        FormImage.Type.PATH, "textures/items/arrow")
+                .button(BedrockTextUtil.btnColor("\u00A76", "Arrival Sound", "Current: " + sound),
+                        FormImage.Type.PATH, "textures/items/record_cat")
+                .button(BedrockTextUtil.btnColor("\u00A75", "Arrival Particle", "Current: " + particle),
+                        FormImage.Type.PATH, "textures/items/blaze_powder")
+                .button(BedrockTextUtil.btnColor("\u00A72", "Navigation Toggles", "Bar, tips, silent & FX"),
+                        FormImage.Type.PATH, "textures/items/comparator")
+                .button(BedrockTextUtil.backBtn("Waypoints"),
+                        FormImage.Type.PATH, "textures/items/arrow")
+                .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (!player.isOnline()) {
+                        return;
+                    }
+                    switch (resp.clickedButtonId()) {
+                        case 0 -> openDesignsForm(player);
+                        case 1 -> openSoundsForm(player);
+                        case 2 -> openParticlesForm(player);
+                        case 3 -> openTogglesForm(player);
+                        case 4 -> openWaypointsHub(player);
+                        default -> { }
+                    }
+                }));
+
+        FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
+    }
+
+    private void openDesignsForm(Player player) {
+        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        String current = prefs.getArrowDesign();
+        Map<String, ArrowDesign> designs = jwp.getGuiManager().getArrowRenderer().getArrowDesigns();
+        List<String> ids = new ArrayList<>();
+
+        SimpleForm.Builder form = SimpleForm.builder()
+                .title(BedrockTextUtil.subTitle("\u00A71", "Arrow Designs"))
+                .content("\u00A7fTap a style for your 3D GPS arrow.");
+
+        for (Map.Entry<String, ArrowDesign> entry : designs.entrySet()) {
+            String id = entry.getKey();
+            ArrowDesign d = entry.getValue();
+            boolean sel = id.equalsIgnoreCase(current);
+            String label = prettify(d.getName() != null ? d.getName() : id);
+            String shape = prettify(d.getShape());
+            String motion = (d.getAnimation() != null && !d.getAnimation().isBlank()
+                    && !d.getAnimation().equalsIgnoreCase("none")) ? " | " + prettify(d.getAnimation()) : "";
+            String sub = sel ? "[Selected] " + shape : shape + motion;
+            form.button(BedrockTextUtil.btnColor(sel ? "\u00A72" : "\u00A70", label, sub),
+                    FormImage.Type.PATH, "textures/items/arrow");
+            ids.add(id);
+        }
+        form.button(BedrockTextUtil.backBtn("Settings"), FormImage.Type.PATH, "textures/items/arrow");
+
+        form.validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!player.isOnline()) {
+                return;
+            }
+            int idx = resp.clickedButtonId();
+            if (idx == ids.size()) {
+                openSettingsForm(player);
+                return;
+            }
+            if (idx >= 0 && idx < ids.size()) {
+                String picked = ids.get(idx);
+                prefs.setArrowDesign(picked);
+                jwp.getPreferencesManager().saveUserPreferences();
+                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.2f);
+                openDesignsForm(player);
+            }
+        }));
+
+        FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
+    }
+
+    private void openSoundsForm(Player player) {
+        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        String current = prefs.getArrivalSound();
+        Map<String, String> sounds = loadConfigSection("sounds.available");
+        List<String> ids = new ArrayList<>();
+
+        SimpleForm.Builder form = SimpleForm.builder()
+                .title(BedrockTextUtil.subTitle("\u00A76", "Arrival Sounds"))
+                .content("\u00A7fTap a sound to preview and select it.");
+
+        for (String id : sounds.keySet()) {
+            boolean sel = id.equalsIgnoreCase(current);
+            String sub = sel ? "[Selected]" : "Tap to preview & select";
+            form.button(BedrockTextUtil.btnColor(sel ? "\u00A72" : "\u00A70", prettify(id), sub),
+                    FormImage.Type.PATH, "textures/items/record_cat");
+            ids.add(id);
+        }
+        form.button(BedrockTextUtil.backBtn("Settings"), FormImage.Type.PATH, "textures/items/arrow");
+
+        form.validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!player.isOnline()) {
+                return;
+            }
+            int idx = resp.clickedButtonId();
+            if (idx == ids.size()) {
+                openSettingsForm(player);
+                return;
+            }
+            if (idx >= 0 && idx < ids.size()) {
+                String picked = ids.get(idx);
+                prefs.setArrivalSound(picked);
+                jwp.getPreferencesManager().saveUserPreferences();
+                String soundKey = sounds.get(picked);
+                if (soundKey != null && !soundKey.isBlank()) {
+                    try {
+                        player.playSound(player.getLocation(), soundKey, SoundCategory.MASTER, 1.0f, 1.0f);
+                    } catch (Throwable ignored) {
+                    }
+                }
+                openSoundsForm(player);
+            }
+        }));
+
+        FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
+    }
+
+    private void openParticlesForm(Player player) {
+        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        String current = prefs.getArrivalParticle();
+        Map<String, String> particles = loadConfigSection("particles.available");
+        List<String> ids = new ArrayList<>();
+
+        SimpleForm.Builder form = SimpleForm.builder()
+                .title(BedrockTextUtil.subTitle("\u00A75", "Arrival Particles"))
+                .content("\u00A7fTap an effect to show when you arrive.");
+
+        for (Map.Entry<String, String> entry : particles.entrySet()) {
+            String id = entry.getKey();
+            boolean sel = id.equalsIgnoreCase(current);
+            String desc = BedrockTextUtil.cleanText(entry.getValue());
+            String sub = sel ? "[Selected]" : desc;
+            form.button(BedrockTextUtil.btnColor(sel ? "\u00A72" : "\u00A70", prettify(id), sub),
+                    FormImage.Type.PATH, "textures/items/blaze_powder");
+            ids.add(id);
+        }
+        form.button(BedrockTextUtil.backBtn("Settings"), FormImage.Type.PATH, "textures/items/arrow");
+
+        form.validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!player.isOnline()) {
+                return;
+            }
+            int idx = resp.clickedButtonId();
+            if (idx == ids.size()) {
+                openSettingsForm(player);
+                return;
+            }
+            if (idx >= 0 && idx < ids.size()) {
+                String picked = ids.get(idx);
+                prefs.setArrivalParticle(picked);
+                jwp.getPreferencesManager().saveUserPreferences();
+                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.2f);
+                openParticlesForm(player);
+            }
+        }));
+
+        FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
+    }
+
+    private void openTogglesForm(Player player) {
+        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        CustomForm.Builder form = CustomForm.builder()
+                .title(BedrockTextUtil.subTitle("\u00A72", "Navigation Toggles"))
+                .toggle("Distance Bar", prefs.isDistanceEnabled())
+                .toggle("Guidance Messages", prefs.isGuidanceMessagesEnabled())
+                .toggle("Silent Mode", prefs.isSilentMode())
+                .toggle("Arrival Sound FX", !prefs.isSoundDisabled())
+                .toggle("Arrival Particles", !prefs.isParticlesDisabled())
+                .validResultHandler(resp -> {
+                    boolean dist = resp.asToggle(0);
+                    boolean tips = resp.asToggle(1);
+                    boolean silent = resp.asToggle(2);
+                    boolean soundOn = resp.asToggle(3);
+                    boolean partOn = resp.asToggle(4);
+                    Bukkit.getScheduler().runTask(plugin, () -> {
+                        if (!player.isOnline()) {
+                            return;
+                        }
+                        prefs.setDistanceEnabled(dist);
+                        prefs.setGuidanceMessagesEnabled(tips);
+                        prefs.setSilentMode(silent);
+                        prefs.setSoundDisabled(!soundOn);
+                        prefs.setParticlesDisabled(!partOn);
+                        jwp.getPreferencesManager().saveUserPreferences();
+                        player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.2f);
+                        openSettingsForm(player);
+                    });
+                });
+
+        FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
+    }
+
+    private Map<String, String> loadConfigSection(String path) {
+        Map<String, String> out = new LinkedHashMap<>();
+        ConfigurationSection sec = jwp.getConfig().getConfigurationSection(path);
+        if (sec != null) {
+            for (String key : sec.getKeys(false)) {
+                out.put(key, sec.getString(key, key));
+            }
+        }
+        return out;
+    }
+
+    private static String prettify(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return "";
+        }
+        String clean = BedrockTextUtil.cleanText(raw.replace('-', ' ').replace('_', ' '));
+        return BedrockTextUtil.titleCase(clean);
     }
 
     private static String formatWorldName(String name) {

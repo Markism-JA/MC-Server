@@ -41,6 +41,7 @@ items:
 
   inner_filler:
     material: GRAY_STAINED_GLASS_PANE
+    priority: 10
     slots:
       - 10
       - 11
@@ -125,13 +126,11 @@ items:
 
   stats_card_bedrock:
     material: head-%player_name%
-    slot: 13
+    slot: 10
     priority: 1
     display_name: '&1&l%player_name%'
     lore:
-      - '&2$%vault_eco_balance_formatted% &8| &5Lv. %auraskills_power%'
-      - '&8Rank: %vault_prefix%'
-      - '&8Claims: &6%griefprevention_remainingclaims% &8blocks'
+      - '&8$%vault_eco_balance_formatted% | Lv. %auraskills_power% | Tap for stats'
     view_requirement:
       requirements:
         is_bedrock:
@@ -139,13 +138,20 @@ items:
           input: '%crossplay_is_bedrock%'
           output: 'yes'
     click_commands:
-      - '[refresh]'
+      - '[close]'
+      - '[player] bprofile<delay=2>'
 
   stats_card:
     material: head-%player_name%
     slot: 13
     priority: 2
     display_name: '&b&l%player_name%'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     lore:
       - '&b▪ Profile'
       - '  &7Rank: %vault_prefix%'
@@ -376,7 +382,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] rules'
+      - '[player] bguide rules menu<delay=2>'
 
   rules:
     material: PAPER

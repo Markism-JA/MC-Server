@@ -66,9 +66,6 @@ public final class GuiBackBridgeListener implements Listener {
         if (t.equals("Server Shop")) {
             return new Route("shop", "market", "Market", 1L, 45, false, true, false);
         }
-        if (t.equals("Sell Items")) {
-            return new Route("sellgui", "market", "Market", 2L, 45, false, true, false);
-        }
         if (low.contains("auction house")) {
             return new Route("auctions", "market", "Market", 1L, 0, true, false, true);
         }

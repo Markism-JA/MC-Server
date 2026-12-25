@@ -13,9 +13,15 @@ import com.oheers.fish.baits.model.ApplicationResult;
 import com.oheers.fish.competition.Competition;
 import com.oheers.fish.competition.CompetitionEntry;
 import com.oheers.fish.competition.CompetitionManager;
+import com.oheers.fish.database.data.FishRarityKey;
+import com.oheers.fish.database.data.UserFishRarityKey;
+import com.oheers.fish.database.model.fish.FishStats;
+import com.oheers.fish.database.model.user.UserFishStats;
+import com.oheers.fish.database.model.user.UserReport;
 import com.oheers.fish.exceptions.MaxBaitReachedException;
 import com.oheers.fish.exceptions.MaxBaitsReachedException;
 import com.oheers.fish.fishing.items.FishManager;
+import com.oheers.fish.plugin.PluginDataManager;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
@@ -164,8 +170,8 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
         List<Runnable> actions = new ArrayList<>();
 
         String sellSub = fishCount > 0
-                ? "\u00A7f" + fishCount + " fish" + (worth > 0 ? " ($" + BedrockTextUtil.formatMoney(worth) + ")" : "")
-                : "\u00A7fNo custom fish in inv";
+                ? "\u00A78" + fishCount + " fish" + (worth > 0 ? " ($" + BedrockTextUtil.formatMoney(worth) + ")" : "")
+                : "\u00A78No custom fish in inv";
         form.button("\u00A72\u00A7lSell All Custom Fish\n" + "\u00A7r" + sellSub,
                 FormImage.Type.PATH, "textures/items/gold_ingot");
         actions.add(() -> {
@@ -230,7 +236,7 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
             }, 2L);
         });
 
-        form.button("\u00A70\u00A7lFish Rarities & Guide\n\u00A7r\u00A78Browse custom fish tiers",
+        form.button(BedrockTextUtil.btn("Fish Journal", "Track caught fish & records"),
                 FormImage.Type.PATH, "textures/items/book_writable");
         actions.add(() -> openRaritiesForm(player));
 
@@ -320,7 +326,7 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
                 name = BedrockTextUtil.titleCase(bait.getId());
             }
             String sub = "\u00A72$" + BedrockTextUtil.formatMoney(bait.getPurchasePrice())
-                    + " \u00A7f(x" + bait.getPurchaseQuantity() + ")";
+                    + " \u00A78(x" + bait.getPurchaseQuantity() + ")";
             form.button("\u00A70\u00A7l" + name + "\n" + "\u00A7r" + sub,
                     FormImage.Type.PATH, "textures/items/nautilus");
             actions.add(() -> {
@@ -514,23 +520,68 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
     }
 
     private void openRaritiesForm(Player player) {
-        SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A71\u00A7lFish Rarities & Guide")
-                .content("\u00A7fTap a rarity tier to browse its custom fish.");
+        PluginDataManager pdm = null;
+        UserReport report = null;
+        int userId = -1;
+        try {
+            pdm = EvenMoreFish.getInstance().getPluginDataManager();
+            if (pdm != null) {
+                report = pdm.getUserReportDataManager().peek(player.getUniqueId().toString());
+                userId = pdm.getUserManager().getCachedUserId(player.getUniqueId());
+                if (userId < 0) {
+                    pdm.preloadUserDataAsync(player.getUniqueId());
+                }
+            }
+        } catch (Throwable ignored) {
+        }
 
+        int totalSpecies = 0;
+        int totalDiscovered = 0;
         List<Runnable> actions = new ArrayList<>();
+        SimpleForm.Builder form = SimpleForm.builder()
+                .title(BedrockTextUtil.title("Fish Journal", "\u00A73"));
+
         for (IRarity rarity : FishManager.getInstance().getRarityMap().values()) {
             if (rarity == null || rarity.isDisabled()) {
                 continue;
             }
-            String rName = cleanComponent(rarity.getDisplayName(), BedrockTextUtil.titleCase(rarity.getId()));
-            int fishCount = (rarity.getFishList() != null) ? rarity.getFishList().size() : 0;
-            form.button(rName + "\n\u00A7r\u00A78" + fishCount + " fish species",
+            String rName = BedrockTextUtil.stripColors(cleanComponent(rarity.getDisplayName(), BedrockTextUtil.titleCase(rarity.getId())));
+            List<? extends IFish> list = rarity.getFishList();
+            int fishCount = (list != null) ? list.size() : 0;
+            int discovered = 0;
+            if (userId >= 0 && pdm != null && list != null) {
+                for (IFish fish : list) {
+                    if (fish == null) continue;
+                    try {
+                        UserFishStats ufs = pdm.getUserFishStatsDataManager().peek(UserFishRarityKey.of(userId, fish).toString());
+                        if (ufs != null && ufs.getQuantity() > 0) {
+                            discovered++;
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            }
+            totalSpecies += fishCount;
+            totalDiscovered += discovered;
+
+            String sub = (userId >= 0)
+                    ? "Discovered " + discovered + "/" + fishCount
+                    : fishCount + " fish species";
+            form.button(BedrockTextUtil.btn(rName, sub),
                     FormImage.Type.PATH, "textures/items/fish_raw");
             actions.add(() -> openRarityDetail(player, rarity));
         }
 
-        form.button("\u00A71\u00A7l< Back to Fishing", FormImage.Type.PATH, "textures/items/arrow");
+        int caughtTotal = report != null ? report.getNumFishCaught() : 0;
+        int compWins = report != null ? report.getCompetitionsWon() : 0;
+        String header = "\u00A7b- Your Progress\n"
+                + "\u00A77  Caught: \u00A7f" + caughtTotal + " fish"
+                + " \u00A77| Discovered: \u00A7a" + totalDiscovered + "/" + totalSpecies
+                + "\n\u00A77  Contests Won: \u00A76" + compWins
+                + "\n\n\u00A7fTap a rarity to view your catches.";
+        form.content(header);
+
+        form.button(BedrockTextUtil.backBtn("Fishing"), FormImage.Type.PATH, "textures/items/arrow");
         actions.add(() -> openFishingHub(player));
 
         form.validResultHandler(resp -> {
@@ -548,25 +599,63 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
     }
 
     private void openRarityDetail(Player player, IRarity rarity) {
-        String rName = cleanComponent(rarity.getDisplayName(), BedrockTextUtil.titleCase(rarity.getId()));
+        String rName = BedrockTextUtil.stripColors(cleanComponent(rarity.getDisplayName(), BedrockTextUtil.titleCase(rarity.getId())));
+        PluginDataManager pdm = null;
+        int userId = -1;
+        try {
+            pdm = EvenMoreFish.getInstance().getPluginDataManager();
+            if (pdm != null) {
+                userId = pdm.getUserManager().getCachedUserId(player.getUniqueId());
+            }
+        } catch (Throwable ignored) {
+        }
+
         List<String> lines = new ArrayList<>();
         List<? extends IFish> list = rarity.getFishList();
+        int discovered = 0;
         if (list == null || list.isEmpty()) {
-            lines.add("\u00A7fNo fish found in this rarity.");
+            lines.add("\u00A77No fish found in this rarity.");
         } else {
             for (IFish fish : list) {
                 if (fish == null) {
                     continue;
                 }
-                String fName = cleanComponent(fish.getDisplayName(), BedrockTextUtil.titleCase(fish.getId()));
-                lines.add(" \u00A7f- " + fName);
+                String fName = BedrockTextUtil.stripColors(cleanComponent(fish.getDisplayName(), BedrockTextUtil.titleCase(fish.getId())));
+                UserFishStats ufs = null;
+                FishStats fs = null;
+                if (pdm != null) {
+                    try {
+                        if (userId >= 0) {
+                            ufs = pdm.getUserFishStatsDataManager().peek(UserFishRarityKey.of(userId, fish).toString());
+                        }
+                        fs = pdm.getFishStatsDataManager().peek(FishRarityKey.of(fish).toString());
+                    } catch (Throwable ignored) {
+                    }
+                }
+                if (ufs != null && ufs.getQuantity() > 0) {
+                    discovered++;
+                    lines.add("\u00A7a+ " + fName);
+                    lines.add("\u00A77  Caught: \u00A7f" + ufs.getQuantity() + "x \u00A77| Best: \u00A7b"
+                            + BedrockTextUtil.formatNumber(ufs.getLongestLength()) + "cm \u00A77(Min "
+                            + BedrockTextUtil.formatNumber(ufs.getShortestLength()) + "cm)");
+                    if (fs != null && fs.getLongestLength() > 0f) {
+                        String topFisher = fs.getLongestFisherName() != null ? BedrockTextUtil.cleanText(fs.getLongestFisherName()) : "Unknown";
+                        lines.add("\u00A78  Server best: " + BedrockTextUtil.formatNumber(fs.getLongestLength()) + "cm by " + topFisher);
+                    }
+                    lines.add("");
+                } else {
+                    lines.add("\u00A78- " + fName + " (Undiscovered)");
+                }
             }
         }
 
+        int total = list != null ? list.size() : 0;
+        String body = "\u00A7b- Discovered: \u00A7a" + discovered + "/" + total + "\n\n" + String.join("\n", lines).trim();
+
         SimpleForm.Builder form = SimpleForm.builder()
-                .title(rName)
-                .content(String.join("\n", lines))
-                .button("\u00A71\u00A7l< Back to Rarities", FormImage.Type.PATH, "textures/items/arrow")
+                .title(BedrockTextUtil.subTitle("\u00A73", rName + " Journal"))
+                .content(body)
+                .button(BedrockTextUtil.backBtn("Journal"), FormImage.Type.PATH, "textures/items/arrow")
                 .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                     if (player.isOnline()) {
                         openRaritiesForm(player);

@@ -250,14 +250,14 @@ items:
       - '[console] tellraw %player_name% ["",{"text":"2D Map » ","color":"aqua","bold":true},{"text":"csmp.shares.zrok.io","color":"white","underlined":true,"click_event":{"action":"open_url","url":"https://csmp.shares.zrok.io"}},{"text":"  "},{"text":"[Copy]","color":"green","click_event":{"action":"copy_to_clipboard","value":"https://csmp.shares.zrok.io"}}]'
       - '[message] &8(&f/map link &7for your exact spot &8• &f/map hide &8/ &f/map show&8)'
 
-  # Row 6: Navigation
-  back_to_menu_bedrock:
-    material: ARROW
+  # Row 6: Navigation (Bedrock puts Guide before < Back so < Back sits beside Close)
+  topic_guide_bedrock:
+    material: BOOK
     slot: 45
     priority: 1
-    display_name: '&1&l< Back'
+    display_name: '&3&lTravel Guide'
     lore:
-      - '&8Return to Hub'
+      - '&8Homes, /wtp, pins & map'
     view_requirement:
       requirements:
         is_bedrock:
@@ -266,7 +266,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[openguimenu] main_menu<delay=2>'
+      - '[player] bguide nav travel<delay=2>'
 
   back_to_menu:
     material: ARROW
@@ -275,6 +275,12 @@ items:
     display_name: '&e&l← Back'
     lore:
       - '&7Return to the main hub.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     click_commands:
       - '[openguimenu] main_menu'
 
@@ -293,13 +299,13 @@ items:
     click_commands:
       - '[close]'
 
-  topic_guide_bedrock:
-    material: BOOK
+  back_to_menu_bedrock:
+    material: ARROW
     slot: 53
     priority: 1
-    display_name: '&3&lTravel Guide'
+    display_name: '&1&l< Back'
     lore:
-      - '&8Homes, /wtp, pins & map'
+      - '&8Return to Hub'
     view_requirement:
       requirements:
         is_bedrock:
@@ -308,13 +314,19 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] bguide nav travel<delay=2>'
+      - '[openguimenu] main_menu<delay=2>'
 
   topic_guide:
     material: BOOK
     slot: 53
     priority: 2
     display_name: '&b&lTravel Guide'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     lore:
       - '&a▪ Personal Homes &8(&7/sethome, /home&8)'
       - '  &7Save up to 8 homes (15 for &a[VIP]&7). Warps'
