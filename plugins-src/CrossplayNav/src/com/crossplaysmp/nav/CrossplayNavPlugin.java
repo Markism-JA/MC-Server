@@ -1,5 +1,6 @@
 package com.crossplaysmp.nav;
 
+import com.earth2me.essentials.Essentials;
 import me.jWaypoints.JWaypoints;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
@@ -99,7 +100,11 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             }
         }
 
-        this.bedrockCommandEnhancer = new BedrockCommandEnhancer(this, pinStore);
+        Essentials essentials = (getServer().getPluginManager().isPluginEnabled("Essentials")
+                && getServer().getPluginManager().getPlugin("Essentials") instanceof Essentials ess)
+                ? ess : null;
+
+        this.bedrockCommandEnhancer = new BedrockCommandEnhancer(this, jwp, pinStore, essentials);
         getServer().getPluginManager().registerEvents(bedrockCommandEnhancer, this);
         pinStore.setOnChange(() -> {
             if (squaremapIntegration != null) {
@@ -109,6 +114,9 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 bedrockCommandEnhancer.refreshBedrockPlayers();
             }
         });
+
+        BedrockCommandForms bedrockCommandForms = new BedrockCommandForms(this, pinStore, essentials);
+        getServer().getPluginManager().registerEvents(bedrockCommandForms, this);
 
         boolean bedrockArrowHooked = false;
         if (getServer().getPluginManager().isPluginEnabled("floodgate")) {
@@ -139,7 +147,8 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 + (mapHooked ? " + Squaremap layers" : "")
                 + (bedrockArrowHooked ? " + Bedrock nav arrow" : "")
                 + (shopCacheHooked ? " + Shop Bedrock cache sync" : "")
-                + (bedrockCommandEnhancer.isPacketHookActive() ? " + Bedrock command completions" : " + Command declutter") + ")");
+                + (bedrockCommandEnhancer.isPacketHookActive() ? " + Bedrock command completions" : " + Command declutter")
+                + (bedrockCommandForms.isActive() ? " + Bedrock command forms" : "") + ")");
     }
 
     @Override

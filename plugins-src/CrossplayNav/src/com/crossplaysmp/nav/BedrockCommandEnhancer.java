@@ -1,5 +1,7 @@
 package com.crossplaysmp.nav;
 
+import com.earth2me.essentials.Essentials;
+import com.earth2me.essentials.User;
 import com.github.retrooper.packetevents.PacketEvents;
 import com.github.retrooper.packetevents.event.PacketListenerAbstract;
 import com.github.retrooper.packetevents.event.PacketListenerCommon;
@@ -9,12 +11,18 @@ import com.github.retrooper.packetevents.protocol.chat.Node;
 import com.github.retrooper.packetevents.protocol.chat.Parsers;
 import com.github.retrooper.packetevents.protocol.packettype.PacketType;
 import com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerDeclareCommands;
+import me.jWaypoints.JWaypoints;
 import org.bukkit.Bukkit;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerCommandSendEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.geysermc.floodgate.api.FloodgateApi;
 
 import java.util.ArrayList;
@@ -23,8 +31,10 @@ import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 
 /**
@@ -62,14 +72,27 @@ public final class BedrockCommandEnhancer implements Listener {
     );
 
     private final CrossplayNavPlugin plugin;
+    private final JWaypoints jwp;
     private final PublicPinStore pinStore;
+    private final Essentials essentials;
     private final boolean floodgatePresent;
+    private final ConcurrentHashMap<UUID, List<String>> playerHomes = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<UUID, List<String>> playerWaypoints = new ConcurrentHashMap<>();
+    private volatile List<String> serverWarps = Collections.emptyList();
     private PacketListenerCommon packetListener;
 
-    public BedrockCommandEnhancer(CrossplayNavPlugin plugin, PublicPinStore pinStore) {
+    public BedrockCommandEnhancer(
+            CrossplayNavPlugin plugin,
+            JWaypoints jwp,
+            PublicPinStore pinStore,
+            Essentials essentials
+    ) {
         this.plugin = plugin;
+        this.jwp = jwp;
         this.pinStore = pinStore;
+        this.essentials = essentials;
         this.floodgatePresent = plugin.getServer().getPluginManager().isPluginEnabled("floodgate");
+        refreshServerWarps();
         registerPacketListener();
     }
 
@@ -123,12 +146,135 @@ public final class BedrockCommandEnhancer implements Listener {
             return;
         }
         Bukkit.getScheduler().runTask(plugin, () -> {
+            refreshServerWarps();
             for (Player player : Bukkit.getOnlinePlayers()) {
                 if (isFloodgatePlayer(player.getUniqueId())) {
+                    updatePlayerCaches(player);
                     player.updateCommands();
                 }
             }
         });
+    }
+
+    public void refreshServerWarps() {
+        if (essentials == null) {
+            return;
+        }
+        try {
+            Collection<String> raw = essentials.getWarps().getList();
+            serverWarps = sanitizeNames(raw, MAX_DYNAMIC_PINS);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private boolean updatePlayerCaches(Player player) {
+        UUID uuid = player.getUniqueId();
+        boolean changed = false;
+
+        if (essentials != null) {
+            try {
+                User user = essentials.getUser(player);
+                List<String> newHomes = (user != null)
+                        ? sanitizeNames(user.getHomes(), MAX_DYNAMIC_PINS)
+                        : Collections.emptyList();
+                List<String> prevHomes = playerHomes.put(uuid, newHomes);
+                if (!newHomes.equals(prevHomes)) {
+                    changed = true;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
+        if (jwp != null) {
+            try {
+                Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
+                List<String> newWps = (wps != null)
+                        ? sanitizeNames(wps.keySet(), MAX_DYNAMIC_PINS)
+                        : Collections.emptyList();
+                List<String> prevWps = playerWaypoints.put(uuid, newWps);
+                if (!newWps.equals(prevWps)) {
+                    changed = true;
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
+        return changed;
+    }
+
+    private void scheduleCacheRefreshIfChanged(Player player, long delayTicks) {
+        if (!isFloodgatePlayer(player.getUniqueId())) {
+            return;
+        }
+        UUID uuid = player.getUniqueId();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            Player online = Bukkit.getPlayer(uuid);
+            if (online != null && online.isOnline() && isFloodgatePlayer(uuid)) {
+                if (updatePlayerCaches(online)) {
+                    online.updateCommands();
+                }
+            }
+        }, delayTicks);
+    }
+
+    @EventHandler
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
+        if (!isFloodgatePlayer(player.getUniqueId())) {
+            return;
+        }
+        UUID uuid = player.getUniqueId();
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            Player online = Bukkit.getPlayer(uuid);
+            if (online != null && online.isOnline() && isFloodgatePlayer(uuid)) {
+                refreshServerWarps();
+                boolean changed = updatePlayerCaches(online);
+                List<String> homes = playerHomes.getOrDefault(uuid, Collections.emptyList());
+                List<String> wps = playerWaypoints.getOrDefault(uuid, Collections.emptyList());
+                if (changed || !homes.isEmpty() || !wps.isEmpty() || !serverWarps.isEmpty()) {
+                    online.updateCommands();
+                }
+            }
+        }, 2L);
+    }
+
+    @EventHandler
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        UUID uuid = event.getPlayer().getUniqueId();
+        playerHomes.remove(uuid);
+        playerWaypoints.remove(uuid);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onCommandPreprocess(PlayerCommandPreprocessEvent event) {
+        Player player = event.getPlayer();
+        if (!isFloodgatePlayer(player.getUniqueId())) {
+            return;
+        }
+        String raw = event.getMessage().trim();
+        if (!raw.startsWith("/")) {
+            return;
+        }
+        String[] parts = raw.substring(1).trim().split("\\s+");
+        if (parts.length == 0 || parts[0].isEmpty()) {
+            return;
+        }
+        String cmd = parts[0].toLowerCase(Locale.ROOT);
+        int colon = cmd.indexOf(':');
+        if (colon >= 0) {
+            cmd = cmd.substring(colon + 1);
+        }
+        if (cmd.equals("sethome") || cmd.equals("delhome")
+                || (cmd.equals("wp") && parts.length > 1)) {
+            scheduleCacheRefreshIfChanged(player, 10L);
+        }
+    }
+
+    @EventHandler
+    public void onInventoryClose(InventoryCloseEvent event) {
+        if (event.getPlayer() instanceof Player player) {
+            scheduleCacheRefreshIfChanged(player, 5L);
+        }
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -170,7 +316,11 @@ public final class BedrockCommandEnhancer implements Listener {
             return;
         }
 
+        UUID uuid = event.getUser().getUUID();
         List<String> pinNames = getSafePinNames();
+        List<String> homeNames = playerHomes.getOrDefault(uuid, Collections.emptyList());
+        List<String> wpNames = playerWaypoints.getOrDefault(uuid, Collections.emptyList());
+        List<String> warpNames = serverWarps;
         boolean changed = false;
 
         for (int childIndex : rootChildren) {
@@ -183,7 +333,7 @@ public final class BedrockCommandEnhancer implements Listener {
                 continue;
             }
             String lower = name.toLowerCase(Locale.ROOT);
-            List<Integer> newChildren = buildCommandChildren(nodes, lower, pinNames);
+            List<Integer> newChildren = buildCommandChildren(nodes, lower, pinNames, homeNames, wpNames, warpNames);
             if (newChildren == null) {
                 continue;
             }
@@ -215,7 +365,14 @@ public final class BedrockCommandEnhancer implements Listener {
         };
     }
 
-    private List<Integer> buildCommandChildren(List<Node> nodes, String cmd, List<String> pinNames) {
+    private List<Integer> buildCommandChildren(
+            List<Node> nodes,
+            String cmd,
+            List<String> pinNames,
+            List<String> homeNames,
+            List<String> wpNames,
+            List<String> warpNames
+    ) {
         return switch (cmd) {
             case "tpa", "trade", "trust", "untrust", "accesstrust", "containertrust" ->
                     List.of(addArg(nodes, "player", Parsers.GAME_PROFILE, null, true, Collections.emptyList()));
@@ -253,9 +410,15 @@ public final class BedrockCommandEnhancer implements Listener {
             }
 
             case "wtp" -> {
+                Set<String> merged = new LinkedHashSet<>();
+                merged.addAll(pinNames);
+                merged.addAll(wpNames);
                 List<Integer> children = new ArrayList<>();
-                for (String pin : pinNames) {
-                    children.add(addLiteral(nodes, pin, true, Collections.emptyList()));
+                for (String dest : merged) {
+                    children.add(addLiteral(nodes, dest, true, Collections.emptyList()));
+                    if (children.size() >= MAX_DYNAMIC_PINS * 2) {
+                        break;
+                    }
                 }
                 children.add(addArg(nodes, "waypoint", Parsers.BRIGADIER_STRING, List.of(0), true, Collections.emptyList()));
                 yield children;
@@ -275,8 +438,31 @@ public final class BedrockCommandEnhancer implements Listener {
                 yield children;
             }
 
-            case "home", "sethome", "delhome", "kit", "warp" ->
+            case "home", "delhome" -> {
+                List<Integer> children = new ArrayList<>();
+                for (String home : homeNames) {
+                    children.add(addLiteral(nodes, home, true, Collections.emptyList()));
+                }
+                children.add(addArg(nodes, "name", Parsers.BRIGADIER_STRING, List.of(0), true, Collections.emptyList()));
+                yield children;
+            }
+
+            case "sethome" ->
                     List.of(addArg(nodes, "name", Parsers.BRIGADIER_STRING, List.of(0), true, Collections.emptyList()));
+
+            case "kit" -> List.of(
+                    addLiteral(nodes, "guide", true, Collections.emptyList()),
+                    addArg(nodes, "name", Parsers.BRIGADIER_STRING, List.of(0), true, Collections.emptyList())
+            );
+
+            case "warp" -> {
+                List<Integer> children = new ArrayList<>();
+                for (String warp : warpNames) {
+                    children.add(addLiteral(nodes, warp, true, Collections.emptyList()));
+                }
+                children.add(addArg(nodes, "name", Parsers.BRIGADIER_STRING, List.of(0), true, Collections.emptyList()));
+                yield children;
+            }
 
             case "ah" -> {
                 int amount = addArg(nodes, "amount", Parsers.BRIGADIER_INTEGER, List.of((byte) 0), true, Collections.emptyList());
@@ -349,11 +535,15 @@ public final class BedrockCommandEnhancer implements Listener {
 
             case "wp" -> {
                 int addName = addArg(nodes, "name", Parsers.BRIGADIER_STRING, List.of(0), true, Collections.emptyList());
-                int removeName = addArg(nodes, "name", Parsers.BRIGADIER_STRING, List.of(0), true, Collections.emptyList());
+                List<Integer> removeChildren = new ArrayList<>();
+                for (String wp : wpNames) {
+                    removeChildren.add(addLiteral(nodes, wp, true, Collections.emptyList()));
+                }
+                removeChildren.add(addArg(nodes, "name", Parsers.BRIGADIER_STRING, List.of(0), true, Collections.emptyList()));
                 yield List.of(
                         addLiteral(nodes, "list", true, Collections.emptyList()),
                         addLiteral(nodes, "add", false, List.of(addName)),
-                        addLiteral(nodes, "remove", false, List.of(removeName))
+                        addLiteral(nodes, "remove", false, removeChildren)
                 );
             }
 
@@ -386,17 +576,29 @@ public final class BedrockCommandEnhancer implements Listener {
     }
 
     private List<String> getSafePinNames() {
-        Set<String> names = new LinkedHashSet<>();
+        List<String> raw = new ArrayList<>();
         for (PublicPinStore.PublicPin pin : pinStore.getAllPins()) {
-            String raw = pin.name();
-            if (raw != null && SAFE_LITERAL.matcher(raw).matches()) {
-                names.add(raw);
-                if (names.size() >= MAX_DYNAMIC_PINS) {
+            raw.add(pin.name());
+        }
+        return sanitizeNames(raw, MAX_DYNAMIC_PINS);
+    }
+
+    private static List<String> sanitizeNames(Collection<String> raw, int limit) {
+        if (raw == null || raw.isEmpty()) {
+            return Collections.emptyList();
+        }
+        Set<String> names = new LinkedHashSet<>();
+        for (String name : raw) {
+            if (name != null && SAFE_LITERAL.matcher(name).matches()) {
+                names.add(name);
+                if (names.size() >= limit) {
                     break;
                 }
             }
         }
-        return new ArrayList<>(names);
+        List<String> sorted = new ArrayList<>(names);
+        sorted.sort(String.CASE_INSENSITIVE_ORDER);
+        return Collections.unmodifiableList(sorted);
     }
 
     private boolean isFloodgatePlayer(UUID uuid) {
