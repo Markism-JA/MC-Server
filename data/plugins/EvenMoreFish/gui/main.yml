@@ -1,0 +1,90 @@
+# Configuration for the Main Menu GUI, shown when /emf gui is used.
+
+title: <aqua><bold>Crossplay SMP</bold></aqua> <dark_gray>• <aqua>Fishing
+layout:
+- '126515621'
+- 23     32
+- 4 t s h 4
+- 4  j b  4
+- 23     32
+- '126kx5621'
+# This should be the most used filler item.
+filler: gray_stained_glass_pane
+
+fish-toggle:
+  item:
+    material: tropical_fish
+    displayname: '<aqua><bold>Toggle Custom Fish'
+    lore:
+    - ''
+    - '<gray>Switch between custom and vanilla fish.'
+    - ''
+    - '<gray>Current: <yellow>{toggle-status}'
+  character: t
+  click-action: fish-toggle
+
+open-shop:
+  item:
+    material: gold_ingot
+    displayname: '<gold><bold>Fish Shop'
+    lore:
+    - ''
+    - '<gray>Sell caught fish for extra cash.'
+    - ''
+  character: s
+  click-action: open-shop
+
+help-button:
+  item:
+    material: COMPASS
+    displayname: '<yellow><bold>Fishing Commands'
+    lore:
+    - ''
+    - '<gray>View available fishing commands & tips.'
+    - ''
+  character: h
+  click-action: show-command-help
+
+open-baits:
+  item:
+    material: nautilus_shell
+    displayname: '<aqua><bold>Fishing Baits'
+    lore:
+    - ''
+    - '<gray>Browse special baits for rarer catches.'
+    - ''
+  character: b
+  click-action: open-baits-menu
+
+open-journal:
+  item:
+    material: writable_book
+    displayname: '<green><bold>Fish Journal'
+    lore:
+    - ''
+    - '<gray>Track every fish you have caught.'
+    - ''
+  character: j
+  click-action: open-journal-menu
+
+back:
+  item:
+    material: arrow
+    displayname: '<yellow><bold>← Back'
+    lore:
+    - '<gray>Return to Progress'
+  character: k
+  click-action: none
+
+exit:
+  item:
+    material: barrier
+    displayname: '<red><bold>Close'
+    lore:
+    - '<gray>Close this menu.'
+  character: x
+  click-action: full-exit
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

@@ -1,7 +1,7 @@
 # Language configuration for GriefPreventionEasyGUI
 # To switch languages, change "language" in config.yml (e.g. "bg" for Bulgarian)
 gui:
-  title: §6§lGriefPrevention
+  title: §b§lCrossplay SMP §8• §6Claims
   back: §7← Back
   previous_page: §7← Previous Page
   next_page: §7Next Page →
@@ -11,7 +11,7 @@ gui:
     - §7Choose a claim size
     - '§eYour blocks: §f%blocks%'
   autoclaim_gui:
-    title: §6§lClaim Size
+    title: §b§lCrossplay SMP §8• §6Claim Size
     small_name: §a§lSmall Claim
     medium_name: §e§lMedium Claim
     large_name: §6§lLarge Claim
@@ -36,22 +36,22 @@ gui:
     lore:
     - §7Info on this claim
   claimlist:
-    title: §6§lMy Claims
+    title: §b§lCrossplay SMP §8• §6My Claims
     empty: §7You have no claims.
   claiminfo:
-    title: §6§lClaim Info
+    title: §b§lCrossplay SMP §8• §6Claim Info
     info_name: §e§lClaim Info
     trusted_name: §b§lTrusted Players
     teleport_name: §d§lTeleport
     resize_name: §6§lResize Claim
     abandon_name: §c§lAbandon Claim
   trust:
-    title: §6§lTrusted Players
+    title: §b§lCrossplay SMP §8• §6Trusted Players
     add_name: §a§lAdd Player
     add_prompt: '§eType the name of the player you want to trust:'
     add_error: §cInvalid name! Try again.
   trustlevel:
-    title: §6§lTrust Level for %player%
+    title: §b§lCrossplay SMP §8• §6Trust: %player%
     container_name: §6§lContainer Access
     container_label: container access
     build_name: §e§lBuild Access
@@ -59,8 +59,8 @@ gui:
     full_name: §c§lFull Access
     full_label: full access
   resize:
-    title_direction: §6§lChoose Direction
-    title_resize: §6§lResize - %dir%
+    title_direction: §b§lCrossplay SMP §8• §6Resize Direction
+    title_resize: §b§lCrossplay SMP §8• §6Resize (%dir%)
     north: §b§lNorth
     south: §b§lSouth
     east: §b§lEast
@@ -87,7 +87,7 @@ gui:
     error_not_owner: §cThis claim is not yours!
   messages:
     players_only: §cThis command can only be used by players!
-    reloaded: §aGriefPreventionEasyGUI configuration reloaded!
+    reloaded: §aClaims menu configuration reloaded!
     not_enough_blocks: '§cYou need at least 100 blocks for auto claim (10x10). You
       have: %blocks%'
     not_enough_blocks_size: '§cNot enough claim blocks for this size! Needed: %needed%,
@@ -141,7 +141,7 @@ gui:
     - §7§obreaking blocks or opening your chests.
     - §8§m--------------------------------
   confirm:
-    title: §cConfirm Deletion?
+    title: §b§lCrossplay SMP §8• §cDelete Claim?
     warning_name: §e§lAre you sure?
     warning_lore:
     - §7You will delete this claim.

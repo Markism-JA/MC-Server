@@ -90,11 +90,9 @@ items:
     priority: 2
     display_name: '&6&lBackpack'
     lore:
-      - '&7Portable storage kept on death!'
-      - '&8Members: 18 slots • [VIP]: 36 slots'
-      - '&8Auto-sorts on close (/sort toggle)'
+      - '&7Portable storage kept on death (18 / 36 VIP slots).'
       - ''
-      - '&8/bp &8• &e▸ Click to open'
+      - '&8[&7/bp&8] &e▸ Click to open'
     click_commands:
       - '[player] bp'
 
@@ -121,10 +119,9 @@ items:
     priority: 2
     display_name: '&c&lGraves'
     lore:
-      - '&7View coords & timers for your active'
-      - '&730-minute death graves.'
+      - '&7View coordinates & timers for active death graves.'
       - ''
-      - '&8/axgraves list &8• &e▸ Click to view'
+      - '&8[&7/axgraves list&8] &e▸ Click to view'
     click_commands:
       - '[close]'
       - '[player] axgraves list'
@@ -153,11 +150,9 @@ items:
     priority: 2
     display_name: '&b&lMenu Item'
     lore:
-      - '&7Keep a locked quick-access star in'
-      - '&7hotbar slot 9 to open /menu anytime.'
-      - '&7Status: %crossplay_menuitem%'
+      - '&7Toggle the locked hotbar Menu Star (%crossplay_menuitem%&7).'
       - ''
-      - '&8/menuitem &8• &e▸ Click to toggle'
+      - '&8[&7/menuitem&8] &e▸ Click to toggle'
     click_commands:
       - '[player] menuitem'
       - '[refresh]'
@@ -183,12 +178,11 @@ items:
     material: COMPASS
     slot: 32
     priority: 2
-    display_name: '&3&lToggle HUD &7(/sb)'
+    display_name: '&3&lToggle HUD'
     lore:
-      - '&7Show or hide your live sidebar with'
-      - '&7XYZ, biome, balance, quests & more.'
+      - '&7Show or hide your live sidebar HUD.'
       - ''
-      - '&8/sb &8• &e▸ Click to toggle'
+      - '&8[&7/sb&8] &e▸ Click to toggle'
     click_commands:
       - '[close]'
       - '[player] sb'
@@ -259,9 +253,11 @@ items:
     priority: 2
     display_name: '&b&lTools Guide'
     lore:
-      - '&7Covers /bp, graves, /menuitem, /sort, elevators & more.'
+      - '&8▪ &fBackpack &7(/bp): 18/36 VIP slots, kept on death'
+      - '&8▪ &fDeath Graves &7(/axgraves list): saved 30 mins'
+      - '&8▪ &fMenu Star &7(/menuitem): hotbar slot 9 shortcut'
+      - '&8▪ &fAuto-Sort &7(/sort): sorts chests on close'
+      - '&8▪ &fMining & Chop &7crouch ores & chop base log'
+      - '&8▪ &fExtras &7in-hand shulkers, Iron elevators, /sit'
       - ''
-      - '&8/guide qol &8• &e▸ Click to read'
-    click_commands:
-      - '[close]'
-      - '[player] guide qol'
+      - '&8Hover to read'

@@ -138,6 +138,13 @@ data/plugins/SimpleBackpack/*
 !data/plugins/EvenMoreFish/
 data/plugins/EvenMoreFish/*
 !data/plugins/EvenMoreFish/config.yml
+!data/plugins/EvenMoreFish/gui-fillers.yml
+!data/plugins/EvenMoreFish/messages.yml
+!data/plugins/EvenMoreFish/gui/
+data/plugins/EvenMoreFish/gui/*
+!data/plugins/EvenMoreFish/gui/main.yml
+!data/plugins/EvenMoreFish/gui/baits.yml
+!data/plugins/EvenMoreFish/gui/applybaits.yml
 !data/plugins/EvenMoreFish/competitions/
 data/plugins/EvenMoreFish/competitions/*
 !data/plugins/EvenMoreFish/competitions/main.yml
@@ -161,6 +168,10 @@ data/plugins/BedrockMenus/*
 
 !data/plugins/EconomyShopGUI/
 data/plugins/EconomyShopGUI/*
+!data/plugins/EconomyShopGUI/config.yml
+!data/plugins/EconomyShopGUI/LanguageFiles/
+data/plugins/EconomyShopGUI/LanguageFiles/*
+!data/plugins/EconomyShopGUI/LanguageFiles/lang-en.yml
 !data/plugins/EconomyShopGUI/shops/
 !data/plugins/EconomyShopGUI/shops/**
 
@@ -183,6 +194,9 @@ data/plugins/GriefPreventionEasyGUI/*
 !data/plugins/HomeGUI/
 data/plugins/HomeGUI/*
 !data/plugins/HomeGUI/config.yml
+!data/plugins/HomeGUI/menu/
+data/plugins/HomeGUI/menu/*
+!data/plugins/HomeGUI/menu/home-list.yml
 !data/plugins/HomeGUI/languages/
 data/plugins/HomeGUI/languages/*
 !data/plugins/HomeGUI/languages/en_US.yml
@@ -198,6 +212,21 @@ data/plugins/squaremap/locale/*
 data/plugins/JWaypoints/*
 !data/plugins/JWaypoints/config.yml
 !data/plugins/JWaypoints/designs.yml
+
+!data/plugins/AuraSkills/
+data/plugins/AuraSkills/*
+!data/plugins/AuraSkills/menus/
+data/plugins/AuraSkills/menus/*
+!data/plugins/AuraSkills/menus/skills.yml
+!data/plugins/AuraSkills/menus/stats.yml
+!data/plugins/AuraSkills/messages/
+data/plugins/AuraSkills/messages/*
+!data/plugins/AuraSkills/messages/messages_en.yml
+
+!data/plugins/CrazyEnchantments/
+data/plugins/CrazyEnchantments/*
+!data/plugins/CrazyEnchantments/config.yml
+!data/plugins/CrazyEnchantments/Tinker.yml
 
 .idea/
 .vscode/

@@ -17,8 +17,6 @@ aliases:
   - economyshopgui:sellall $1-
   shop:
   - economyshopgui:shop $1-
-  guide:
-  - essentials:info $1-
   ce:
   - crazyenchantments:crazyenchantments $1-
   enchanter:

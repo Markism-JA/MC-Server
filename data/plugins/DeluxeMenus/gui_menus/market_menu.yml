@@ -90,9 +90,9 @@ items:
     priority: 2
     display_name: '&a&lShop'
     lore:
-      - '&7Buy and sell items across all categories.'
+      - '&7Buy and sell items across every category.'
       - ''
-      - '&8/shop &8• &e▸ Click to open'
+      - '&8[&7/shop&8] &e▸ Click to open'
     click_commands:
       - '[player] economyshopgui:shop'
 
@@ -117,12 +117,11 @@ items:
     material: HOPPER
     slot: 23
     priority: 2
-    display_name: '&6&lSell GUI'
+    display_name: '&6&lSell Items'
     lore:
-      - '&7Drop items in to sell safely at /shop prices.'
-      - '&8Safer than /sellall when carrying shulkers!'
+      - '&7Drop items in to sell safely at shop prices.'
       - ''
-      - '&8/sellgui &8• &e▸ Click to open'
+      - '&8[&7/sellgui&8] &e▸ Click to open'
     click_commands:
       - '[player] sellgui'
 
@@ -149,10 +148,9 @@ items:
     priority: 2
     display_name: '&e&lAuctions'
     lore:
-      - '&7Browse player-listed items & buy orders.'
-      - '&8Hold an item & run /ah sell <price> [amount]'
+      - '&7Browse player listings or sell with /ah sell.'
       - ''
-      - '&8/ah &8• &e▸ Click to open'
+      - '&8[&7/ah&8] &e▸ Click to open'
     click_commands:
       - '[player] ah'
 
@@ -179,9 +177,9 @@ items:
     priority: 2
     display_name: '&6&lRichest'
     lore:
-      - '&7View the server balance leaderboard.'
+      - '&7Check the richest players on the server.'
       - ''
-      - '&8/baltop &8• &e▸ Click to view'
+      - '&8[&7/baltop&8] &e▸ Click to view'
     click_commands:
       - '[close]'
       - '[player] baltop'
@@ -252,9 +250,12 @@ items:
     priority: 2
     display_name: '&b&lMarket Guide'
     lore:
-      - '&7Learn about /shop, /sellgui, /ah, chest shops & trade.'
+      - '&8▪ &fServer Shop &7(/shop): buy & sell items'
+      - '&8▪ &fSell Items &7(/sellgui): safest way to sell'
+      - '&8▪ &fQuick Sell &7(/sell hand, /sellall)'
+      - '&8▪ &fAuctions &7(/ah, /ah sell <price>)'
+      - '&8▪ &fChest Shops &7(Shift + Left-Click a chest)'
+      - '&8▪ &fSafe Trade &7(/trade <player> or Shift+R-Click)'
+      - '&8▪ &fBalances &7(/balance, /pay, /baltop)'
       - ''
-      - '&8/guide economy &8• &e▸ Click to read'
-    click_commands:
-      - '[close]'
-      - '[player] guide economy'
+      - '&8Hover to read'

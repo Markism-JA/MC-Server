@@ -145,32 +145,85 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         List<PublicPinStore.PublicPin> pins = new ArrayList<>(pinStore.getAllPins());
         pins.sort(Comparator.comparing(PublicPinStore.PublicPin::name, String.CASE_INSENSITIVE_ORDER));
 
+        boolean bedrock = isBedrockPlayer(player);
+        Component title = bedrock
+                ? Component.text("Waypoints & Public Pins")
+                : CrossplayNavPlugin.MM.deserialize("<aqua><bold>Crossplay SMP</bold></aqua> <dark_gray>\u2022 <aqua>Waypoint TP");
+
+        WtpMenuHolder holder = new WtpMenuHolder();
+        Inventory inv = Bukkit.createInventory(holder, 54, title);
+        holder.inventory = inv;
+
+        // Hub-consistent 54-slot frame
+        ItemStack blackPane = createFiller(Material.BLACK_STAINED_GLASS_PANE);
+        ItemStack bluePane = createFiller(Material.LIGHT_BLUE_STAINED_GLASS_PANE);
+        ItemStack grayPane = createFiller(Material.GRAY_STAINED_GLASS_PANE);
+        int[] blackSlots = {0, 1, 2, 6, 7, 8, 9, 17, 18, 26, 27, 35, 36, 44, 45, 46, 52, 53};
+        int[] blueSlots = {3, 4, 5, 47, 51};
+        for (int s : blackSlots) inv.setItem(s, blackPane);
+        for (int s : blueSlots) inv.setItem(s, bluePane);
+        int[] innerSlots = {
+                10, 11, 12, 13, 14, 15, 16,
+                19, 20, 21, 22, 23, 24, 25,
+                28, 29, 30, 31, 32, 33, 34,
+                37, 38, 39, 40, 41, 42, 43
+        };
+        for (int s : innerSlots) inv.setItem(s, grayPane);
+
+        // Native Back & Close buttons
+        ItemStack back = new ItemStack(Material.ARROW);
+        ItemMeta backMeta = back.getItemMeta();
+        if (backMeta != null) {
+            backMeta.displayName(CrossplayNavPlugin.MM
+                    .deserialize(bedrock ? "<yellow><bold>< Back</bold></yellow>" : "<yellow><bold>\u2190 Back</bold></yellow>")
+                    .decoration(TextDecoration.ITALIC, false));
+            backMeta.lore(List.of(CrossplayNavPlugin.MM
+                    .deserialize("<gray>Return to Travel</gray>")
+                    .decoration(TextDecoration.ITALIC, false)));
+            backMeta.getPersistentDataContainer().set(wtpKindKey, PersistentDataType.STRING, "back");
+            back.setItemMeta(backMeta);
+        }
+        inv.setItem(48, back);
+
+        ItemStack close = new ItemStack(Material.BARRIER);
+        ItemMeta closeMeta = close.getItemMeta();
+        if (closeMeta != null) {
+            closeMeta.displayName(CrossplayNavPlugin.MM
+                    .deserialize("<red><bold>Close</bold></red>")
+                    .decoration(TextDecoration.ITALIC, false));
+            closeMeta.lore(List.of(CrossplayNavPlugin.MM
+                    .deserialize("<gray>Close this menu.</gray>")
+                    .decoration(TextDecoration.ITALIC, false)));
+            closeMeta.getPersistentDataContainer().set(wtpKindKey, PersistentDataType.STRING, "close");
+            close.setItemMeta(closeMeta);
+        }
+        inv.setItem(49, close);
+        inv.setItem(50, blackPane);
+
         if (wpNames.isEmpty() && pins.isEmpty()) {
-            player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                    "<#E8D72D>You have no waypoints or public pins yet! <gray>Save one with <white>/wp set <name></white> or <white>/pin <name></white>."
-            ));
+            ItemStack empty = new ItemStack(Material.COMPASS);
+            ItemMeta emptyMeta = empty.getItemMeta();
+            if (emptyMeta != null) {
+                emptyMeta.displayName(CrossplayNavPlugin.MM
+                        .deserialize("<yellow><bold>No Waypoints Yet</bold></yellow>")
+                        .decoration(TextDecoration.ITALIC, false));
+                emptyMeta.lore(List.of(
+                        CrossplayNavPlugin.MM.deserialize("<gray>Save one with <white>/wp set <name></white></gray>").decoration(TextDecoration.ITALIC, false),
+                        CrossplayNavPlugin.MM.deserialize("<gray>or add a public pin with <white>/pin <name></white>.</gray>").decoration(TextDecoration.ITALIC, false)
+                ));
+                empty.setItemMeta(emptyMeta);
+            }
+            inv.setItem(22, empty);
+            player.openInventory(inv);
             return;
         }
 
-        int wpCount = Math.min(wpNames.size(), 54);
-        int pinStart = wpCount;
-        if (wpCount > 0 && !pins.isEmpty()) {
-            int wpRows = (wpCount + 8) / 9;
-            if (wpRows * 9 + pins.size() <= 54) {
-                pinStart = wpRows * 9;
-            }
-        }
-        int pinCount = Math.max(0, Math.min(pins.size(), 54 - pinStart));
-        int totalSlotsUsed = pinCount > 0 ? pinStart + pinCount : wpCount;
-        int size = Math.min(54, Math.max(9, ((totalSlotsUsed + 8) / 9) * 9));
-
-        WtpMenuHolder holder = new WtpMenuHolder();
-        Inventory inv = Bukkit.createInventory(holder, size, Component.text("Waypoints & Public Pins"));
-        holder.inventory = inv;
-
         boolean free = isFree(player);
-        for (int i = 0; i < wpCount; i++) {
-            String name = wpNames.get(i);
+        int idx = 0;
+        for (String name : wpNames) {
+            if (idx >= innerSlots.length) {
+                break;
+            }
             Location loc = wps.get(name);
             if (loc == null || loc.getWorld() == null) {
                 continue;
@@ -204,7 +257,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                             .decoration(TextDecoration.ITALIC, false));
                 }
                 lore.add(CrossplayNavPlugin.MM
-                        .deserialize("<green>▸ Click to teleport")
+                        .deserialize(bedrock ? "<green>> Click to teleport" : "<green>\u25B8 Click to teleport")
                         .decoration(TextDecoration.ITALIC, false));
 
                 meta.lore(lore);
@@ -212,16 +265,26 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                 meta.getPersistentDataContainer().set(wtpKindKey, PersistentDataType.STRING, "wp");
                 item.setItemMeta(meta);
             }
-            inv.setItem(i, item);
+            inv.setItem(innerSlots[idx++], item);
         }
 
-        for (int i = 0; i < pinCount; i++) {
-            PublicPinStore.PublicPin pin = pins.get(i);
+        // Start public pins on a new row if space allows
+        if (idx > 0 && !pins.isEmpty()) {
+            int rem = idx % 7;
+            if (rem != 0 && (idx + (7 - rem)) < innerSlots.length) {
+                idx += (7 - rem);
+            }
+        }
+
+        for (PublicPinStore.PublicPin pin : pins) {
+            if (idx >= innerSlots.length) {
+                break;
+            }
             ItemStack item = new ItemStack(Material.LODESTONE);
             ItemMeta meta = item.getItemMeta();
             if (meta != null) {
                 meta.displayName(CrossplayNavPlugin.MM
-                        .deserialize("<gold>★ " + CrossplayNavPlugin.escapeMiniMessage(pin.name()))
+                        .deserialize((bedrock ? "<gold>* " : "<gold>\u2605 ") + CrossplayNavPlugin.escapeMiniMessage(pin.name()))
                         .decoration(TextDecoration.ITALIC, false));
 
                 List<Component> lore = new ArrayList<>();
@@ -244,7 +307,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                             .decoration(TextDecoration.ITALIC, false));
                 }
                 lore.add(CrossplayNavPlugin.MM
-                        .deserialize("<green>▸ Click to teleport")
+                        .deserialize(bedrock ? "<green>> Click to teleport" : "<green>\u25B8 Click to teleport")
                         .decoration(TextDecoration.ITALIC, false));
 
                 meta.lore(lore);
@@ -252,10 +315,31 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                 meta.getPersistentDataContainer().set(wtpKindKey, PersistentDataType.STRING, "pin");
                 item.setItemMeta(meta);
             }
-            inv.setItem(pinStart + i, item);
+            inv.setItem(innerSlots[idx++], item);
         }
 
         player.openInventory(inv);
+    }
+
+    private static ItemStack createFiller(Material mat) {
+        ItemStack pane = new ItemStack(mat);
+        ItemMeta meta = pane.getItemMeta();
+        if (meta != null) {
+            meta.displayName(Component.text(" "));
+            pane.setItemMeta(meta);
+        }
+        return pane;
+    }
+
+    private static boolean isBedrockPlayer(Player player) {
+        try {
+            org.geysermc.floodgate.api.FloodgateApi api = org.geysermc.floodgate.api.FloodgateApi.getInstance();
+            if (api != null && api.isFloodgatePlayer(player.getUniqueId())) {
+                return true;
+            }
+        } catch (Throwable ignored) {
+        }
+        return player.getName().startsWith(".");
     }
 
     public void startTeleport(Player player, String inputName) {
@@ -503,11 +587,24 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         if (clicked == null || !clicked.hasItemMeta()) {
             return;
         }
+        String kind = clicked.getItemMeta().getPersistentDataContainer().get(wtpKindKey, PersistentDataType.STRING);
+        if ("back".equals(kind)) {
+            player.closeInventory();
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (player.isOnline()) {
+                    Bukkit.dispatchCommand(player, "travel");
+                }
+            });
+            return;
+        }
+        if ("close".equals(kind)) {
+            player.closeInventory();
+            return;
+        }
         String name = clicked.getItemMeta().getPersistentDataContainer().get(wtpKey, PersistentDataType.STRING);
         if (name == null || name.isEmpty()) {
             return;
         }
-        String kind = clicked.getItemMeta().getPersistentDataContainer().get(wtpKindKey, PersistentDataType.STRING);
         player.closeInventory();
         startTeleport(player, name, kind);
     }

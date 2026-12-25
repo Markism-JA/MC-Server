@@ -1,0 +1,24 @@
+# Configuration for the Main Menu GUI, shown when /emf applybaits is used.
+
+title: <aqua><bold>Crossplay SMP</bold></aqua> <dark_gray>• <aqua>Apply Baits
+layout:
+- bbbbbbbbb
+- bbbbbbbbb
+- bbbbbbbbb
+- '    x    '
+filler: black_stained_glass_pane
+# The character to use for the bait slots.
+bait-character: b
+
+exit:
+  item:
+    material: barrier
+    displayname: <red><bold>Close
+    lore:
+    - <gray>Close this menu.
+  character: x
+  click-action: full-exit
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

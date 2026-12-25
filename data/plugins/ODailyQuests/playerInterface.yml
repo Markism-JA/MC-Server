@@ -7,7 +7,7 @@
 # ======================================================
 player_interface:
   size: 45
-  inventory_name: "#0057ff &l        %period% Quests"
+  inventory_name: "&b&lCrossplay SMP &8• &bDaily Quests"
   # disable the status of the quest if you want to handle it manually by placeholders
   disable_status: false
   # the 3 following lines will not be used if disable_status is set to true
@@ -66,12 +66,23 @@ player_interface:
         - 34
   items:
     0:
+      type: PLAYER_COMMAND
+      commands:
+        - "progress"
+      item:
+        material: ARROW
+        name: "&e&l← Back"
+        lore:
+          - "&7Return to Progress"
+        slot: 40
+    5:
       type: CLOSE
       item:
         material: BARRIER
-        name: "&cClose"
-        lore: [ ]
-        slot: 37
+        name: "&c&lClose"
+        lore:
+          - "&7Close this menu."
+        slot: 41
     1:
       type: PLAYER_COMMAND
       item:
@@ -107,36 +118,46 @@ player_interface:
     3:
       type: FILL
       item:
-        material: BLUE_STAINED_GLASS_PANE
+        material: BLACK_STAINED_GLASS_PANE
         slot:
           - 2
           - 3
-          - 4
-          - 6
-          - 7
-          - 8
           - 10
           - 18
           - 19
           - 27
           - 28
           - 36
+          - 37
           - 38
-          - 39
-          - 40
-          - 41
-          - 42
-          - 43
           - 44
           - 45
+          - 7
+          - 8
     4:
       type: FILL
       item:
-        material: CYAN_STAINED_GLASS_PANE
+        material: LIGHT_BLUE_STAINED_GLASS_PANE
+        slot:
+          - 4
+          - 6
+          - 39
+          - 42
+          - 43
+    6:
+      type: FILL
+      item:
+        material: GRAY_STAINED_GLASS_PANE
         slot:
           - 11
+          - 13
+          - 15
           - 17
           - 20
+          - 22
+          - 24
           - 26
           - 29
+          - 31
+          - 33
           - 35

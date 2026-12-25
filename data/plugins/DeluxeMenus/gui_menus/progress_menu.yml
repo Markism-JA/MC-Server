@@ -90,10 +90,9 @@ items:
     priority: 2
     display_name: '&d&lSkills'
     lore:
-      - '&7Level Mining, Farming, Combat & more'
-      - '&7for permanent stat boosts & passive perks.'
+      - '&7Level skills for permanent stats & passive perks.'
       - ''
-      - '&8/skills &8• &e▸ Click to open'
+      - '&8[&7/skills&8] &e▸ Click to open'
     click_commands:
       - '[player] skills'
 
@@ -120,10 +119,9 @@ items:
     priority: 2
     display_name: '&5&lEnchants'
     lore:
-      - '&780+ custom enchantments: Blast 3x3,'
-      - '&7Telepathy, AutoSmelt, Lifesteal & more.'
+      - '&7Unlock 80+ custom enchantments, dust & scrolls.'
       - ''
-      - '&8/ce &8• &e▸ Click to open'
+      - '&8[&7/ce&8] &e▸ Click to open'
     click_commands:
       - '[player] crazyenchantments'
 
@@ -150,10 +148,9 @@ items:
     priority: 2
     display_name: '&b&lQuests'
     lore:
-      - '&7Complete 9 daily tasks for cash & bonuses!'
-      - '&83 rerolls/day (resets at midnight)'
+      - '&7Complete 9 daily tasks with 3 midnight rerolls.'
       - ''
-      - '&8/dq &8• &e▸ Click to open'
+      - '&8[&7/dq&8] &e▸ Click to open'
     click_commands:
       - '[player] dq'
 
@@ -180,10 +177,9 @@ items:
     priority: 2
     display_name: '&b&lFishing'
     lore:
-      - '&7Rare custom fish, baits & cash contests.'
-      - '&8Sell in /emf shop • /emf toggle fishing for vanilla'
+      - '&7Catch rare fish, apply baits & join contests.'
       - ''
-      - '&8/emf &8• &e▸ Click to open'
+      - '&8[&7/emf&8] &e▸ Click to open'
     click_commands:
       - '[player] emf gui'
 
@@ -253,9 +249,11 @@ items:
     priority: 2
     display_name: '&b&lProgress Guide'
     lore:
-      - '&7Covers AuraSkills, AuraMobs, quests, enchants & worlds.'
+      - '&8▪ &fSkills &7(/skills, /stats): passive stats & perks'
+      - '&8▪ &fDaily Quests &7(/dq): 9 tasks & 3 rerolls/day'
+      - '&8▪ &fEnchants &7(/ce): 80+ books, dust & scrolls'
+      - '&8▪ &fSalvage & Merge &7(/tinker, /blacksmith)'
+      - '&8▪ &fFishing &7(/emf, /emf shop, /emf toggle fishing)'
+      - '&8▪ &fLeveled Mobs &7scale HP & loot in custom worlds'
       - ''
-      - '&8/guide rpg &8• &e▸ Click to read'
-    click_commands:
-      - '[close]'
-      - '[player] guide rpg'
+      - '&8Hover to read'

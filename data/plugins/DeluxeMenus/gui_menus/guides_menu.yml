@@ -88,9 +88,9 @@ items:
     priority: 2
     display_name: '&b&lHandbook'
     lore:
-      - '&7Get a written guide book to keep.'
+      - '&7Claim the multi-page Server Handbook.'
       - ''
-      - '&8/kit guide &8• &a▸ Click to claim'
+      - '&8[&7/kit guide&8] &a▸ Click to claim'
     click_commands:
       - '[close]'
       - '[player] kit guide'
@@ -119,12 +119,15 @@ items:
     priority: 2
     display_name: '&e&lMarket'
     lore:
-      - '&7Covers /shop, /sellgui, /ah, chest shops & trade.'
+      - '&8▪ &fServer Shop &7(/shop): buy & sell items'
+      - '&8▪ &fSell Items &7(/sellgui): drop items in safely'
+      - '&8▪ &fQuick Sell &7(/sell hand, /sellall)'
+      - '&8▪ &fAuctions &7(/ah, /ah sell <price>)'
+      - '&8▪ &fChest Shops &7(Shift + Left-Click a chest)'
+      - '&8▪ &fSafe Trade &7(/trade <player> or Shift+R-Click)'
+      - '&8▪ &fBalances &7(/balance, /pay, /baltop)'
       - ''
-      - '&8/guide economy &8• &e▸ Click to read'
-    click_commands:
-      - '[close]'
-      - '[player] guide economy'
+      - '&8Hover to read'
 
   guide_nav_bedrock:
     material: MAP
@@ -149,12 +152,14 @@ items:
     priority: 2
     display_name: '&a&lTravel'
     lore:
-      - '&7Covers /home, /wp, /wtp, /pin, /map & /sb.'
+      - '&8▪ &fHomes &7(/sethome, /home): 8 (15 VIP), $100/TP'
+      - '&8▪ &fWaypoints &7(/wp gui, /wp designs): 3D GPS'
+      - '&8▪ &fWaypoint TP &7(/wtp): $200 (Free VIP), 5s warmup'
+      - '&8▪ &fPins & Nav &7(/pin, /unpin, /nav <pin|x z>)'
+      - '&8▪ &fWeb Map &7(/map, /map link, /map hide|show)'
+      - '&8▪ &fBasics &7(/spawn free, /tpa, /back, /sb)'
       - ''
-      - '&8/guide nav &8• &e▸ Click to read'
-    click_commands:
-      - '[close]'
-      - '[player] guide nav'
+      - '&8Hover to read'
 
   guide_claims_bedrock:
     material: GOLDEN_SHOVEL
@@ -179,12 +184,14 @@ items:
     priority: 2
     display_name: '&6&lClaims'
     lore:
-      - '&7Covers Golden Shovel claims, /trust & /lock.'
+      - '&8▪ &fClaim Land &7Golden Shovel: R-click 2 corners'
+      - '&8▪ &fBlocks &7start 150 (+120/hr) or /buyclaimblocks'
+      - '&8▪ &fMenu &7(/claims): resize, borders & info'
+      - '&8▪ &fTrust &7(/trust <name>, /untrust <name>)'
+      - '&8▪ &fManage &7(/claimslist, /abandonclaim)'
+      - '&8▪ &fSingle Locks &7(/lock, /unlock chests/doors)'
       - ''
-      - '&8/guide claims &8• &e▸ Click to read'
-    click_commands:
-      - '[close]'
-      - '[player] guide claims'
+      - '&8Hover to read'
 
   guide_rpg_bedrock:
     material: DIAMOND_SWORD
@@ -209,12 +216,14 @@ items:
     priority: 2
     display_name: '&d&lProgress'
     lore:
-      - '&7Covers AuraSkills, /dq, /ce, /emf, AuraMobs & worlds.'
+      - '&8▪ &fSkills &7(/skills, /stats): passive stats & perks'
+      - '&8▪ &fDaily Quests &7(/dq): 9 tasks & 3 rerolls/day'
+      - '&8▪ &fEnchants &7(/ce): 80+ books, dust & scrolls'
+      - '&8▪ &fSalvage & Merge &7(/tinker, /blacksmith)'
+      - '&8▪ &fFishing &7(/emf, /emf shop, /emf toggle fishing)'
+      - '&8▪ &fLeveled Mobs &7scale HP & loot in custom worlds'
       - ''
-      - '&8/guide rpg &8• &e▸ Click to read'
-    click_commands:
-      - '[close]'
-      - '[player] guide rpg'
+      - '&8Hover to read'
 
   guide_qol_bedrock:
     material: IRON_PICKAXE
@@ -239,12 +248,14 @@ items:
     priority: 2
     display_name: '&f&lTools & Extras'
     lore:
-      - '&7Covers /bp, graves, /menuitem, /sort, elevators & more.'
+      - '&8▪ &fBackpack &7(/bp): 18/36 VIP slots, kept on death'
+      - '&8▪ &fDeath Graves &7(/axgraves list): saved 30 mins'
+      - '&8▪ &fMenu Star &7(/menuitem): hotbar slot 9 shortcut'
+      - '&8▪ &fAuto-Sort &7(/sort): sorts chests on close'
+      - '&8▪ &fMining & Chop &7crouch ores & chop base log'
+      - '&8▪ &fExtras &7in-hand shulkers, Iron elevators, /sit'
       - ''
-      - '&8/guide qol &8• &e▸ Click to read'
-    click_commands:
-      - '[close]'
-      - '[player] guide qol'
+      - '&8Hover to read'
 
   guide_vip_bedrock:
     material: EXPERIENCE_BOTTLE
@@ -269,12 +280,15 @@ items:
     priority: 2
     display_name: '&a&lVIP Rank'
     lore:
-      - '&7See all perks unlocked with permanent [VIP].'
+      - '&8▪ &fPrice: &a$25,000 &7in-game cash (permanent)'
+      - '&8▪ &f15 Homes &7(vs 8) & 36-slot Backpack (vs 18)'
+      - '&8▪ &f6-row Ender Chest &7(54 slots)'
+      - '&8▪ &fFree &b/home&7, &b/tpa &7& &b/wtp &7teleports'
+      - '&8▪ &fPortable &b/workbench &7& &b/hat &7commands'
+      - '&8▪ &f10 &b/ah &7listings & 2% tax rate'
+      - '&8▪ &fGreen &a[VIP] &7tag in chat & tab'
       - ''
-      - '&8/guide vip &8• &e▸ Click to read'
-    click_commands:
-      - '[close]'
-      - '[player] guide vip'
+      - '&8Hover to read'
 
   guide_mobile_bedrock:
     material: SPYGLASS
@@ -299,12 +313,14 @@ items:
     priority: 2
     display_name: '&b&lMobile'
     lore:
-      - '&7Covers Bedrock tips, Classic UI & /linkaccount.'
+      - '&8▪ &fTouch Forms &7for core Bedrock menus'
+      - '&8▪ &fBest Setting &7Video → UI Profile → Classic UI'
+      - '&8▪ &fLink Java + Bedrock:'
+      - '&7  1) Java: &f/linkaccount <BedrockName>'
+      - '&7  2) Bedrock: &f/linkaccount <JavaName> <code>'
+      - '&7  Undo: &f/unlinkaccount'
       - ''
-      - '&8/guide mobile &8• &e▸ Click to read'
-    click_commands:
-      - '[close]'
-      - '[player] guide mobile'
+      - '&8Hover to read'
 
   # Row 6: Navigation
   back_to_menu_bedrock:
@@ -372,9 +388,14 @@ items:
     priority: 2
     display_name: '&c&lRules'
     lore:
-      - '&7Read the server rules in chat.'
+      - '&e1. &fBe respectful &8- &7no harassment or toxicity'
+      - '&e2. &fNo griefing, stealing, or raiding claimed bases'
+      - '&e3. &fNo cheating, x-ray, duping, or exploits'
+      - '&e4. &fPvP is mutual only &8- &7no spawn killing/trapping'
+      - '&e5. &fKeep farms reasonable to avoid server lag'
+      - '&e6. &fKeep your &b/login &fpassword private'
       - ''
-      - '&8/rules &8• &e▸ Click to view'
+      - '&8[&7/rules&8] &e▸ Click to print'
     click_commands:
       - '[close]'
       - '[player] rules'

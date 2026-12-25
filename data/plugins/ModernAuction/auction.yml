@@ -306,7 +306,7 @@ gui:
     disabled-bedrock: '§8Preview: Containers only (Right / Sneak+Left)'
   
   main:
-    title: Auction House • %page%/%max_pages%
+    title: §b§lCrossplay SMP §8• §eAuctions §7(%page%/%max_pages%)
     
     no-listings:
       title: §eNo Listings
@@ -407,7 +407,7 @@ gui:
       - §6▶ Click to Open Collection Bin
   
   confirm-purchase:
-    title: Confirm Purchase
+    title: §b§lCrossplay SMP §8• §aConfirm Purchase
     confirm-button:
       name: §a§lCONFIRM PURCHASE
       lore:
@@ -423,7 +423,7 @@ gui:
       - §c▶ Click to Cancel
   
   my-items:
-    title: 'Auction: My Listings'
+    title: §b§lCrossplay SMP §8• §eMy Listings
     
     summary:
       name: §eMy Listings

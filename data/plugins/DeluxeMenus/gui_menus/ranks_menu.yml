@@ -89,7 +89,7 @@ items:
       - '&8▪ &f10 &b/ah &flistings & 2% tax'
       - '&8▪ &fGreen &a[VIP] &ftag in chat & tab'
       - ''
-      - '&e▸ Click to open /workbench'
+      - '&8[&7/workbench&8] &e▸ Click to open'
     view_requirement:
       requirements:
         is_vip:
@@ -117,7 +117,7 @@ items:
       - '&8▪ &f10 &b/ah &flistings & 2% tax'
       - '&8▪ &fGreen &a[VIP] &ftag in chat & tab'
       - ''
-      - '&e▸ Click to purchase [VIP]'
+      - '&8[&7$25,000&8] &a▸ Click to unlock'
     click_requirement:
       requirements:
         has_cash:
@@ -143,7 +143,7 @@ items:
     lore:
       - '&7Open a portable crafting table anywhere.'
       - ''
-      - '&8/workbench &8• &e▸ Click to open'
+      - '&8[&7/workbench&8] &e▸ Click to open'
     view_requirement:
       requirements:
         is_vip:
@@ -161,7 +161,7 @@ items:
     lore:
       - '&7Wear the item in your hand as a hat.'
       - ''
-      - '&8/hat &8• &e▸ Click to equip'
+      - '&8[&7/hat&8] &e▸ Click to equip'
     view_requirement:
       requirements:
         is_vip:
@@ -195,9 +195,12 @@ items:
     slot: 50
     display_name: '&b&lVIP Guide'
     lore:
-      - '&7Read the full [VIP] perks summary in chat.'
+      - '&8▪ &fPrice: &a$25,000 &7in-game cash (permanent)'
+      - '&8▪ &f15 Homes &7(vs 8) & 36-slot Backpack (vs 18)'
+      - '&8▪ &f6-row Ender Chest &7(54 slots)'
+      - '&8▪ &fFree &b/home&7, &b/tpa &7& &b/wtp &7teleports'
+      - '&8▪ &fPortable &b/workbench &7& &b/hat &7commands'
+      - '&8▪ &f10 &b/ah &7listings & 2% tax rate'
+      - '&8▪ &fGreen &a[VIP] &7tag in chat & tab'
       - ''
-      - '&8/guide vip &8• &e▸ Click to read'
-    click_commands:
-      - '[close]'
-      - '[player] guide vip'
+      - '&8Hover to read'

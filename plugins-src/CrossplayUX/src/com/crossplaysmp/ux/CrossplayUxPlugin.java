@@ -38,7 +38,9 @@ public final class CrossplayUxPlugin extends JavaPlugin {
             rerollHooked = true;
         }
 
-        getLogger().info("CrossplayUX enabled (/menuitem"
+        pm.registerEvents(new GuiBackBridgeListener(this), this);
+
+        getLogger().info("CrossplayUX enabled (/menuitem + Java GuiBackBridge"
                 + (papiHooked ? " + PAPI %crossplay_*%" : "")
                 + (rerollHooked ? " + Java /dq right-click reroll" : "")
                 + ").");

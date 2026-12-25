@@ -124,9 +124,9 @@ items:
     priority: 2
     display_name: '&a&lMarket'
     lore:
-      - '&7Shop, quick sell GUI, auctions & top balances.'
+      - '&7Browse shops, sell items, and trade with other players.'
       - ''
-      - '&8/market &8• &e▸ Click to open'
+      - '&8[&7/market&8] &e▸ Click to open'
     click_commands:
       - '[openguimenu] market_menu'
 
@@ -153,9 +153,9 @@ items:
     priority: 2
     display_name: '&d&lProgress'
     lore:
-      - '&7Skills, custom enchants, quests & fishing.'
+      - '&7Track your character progression, quests, and upgrades.'
       - ''
-      - '&8/progress &8• &e▸ Click to open'
+      - '&8[&7/progress&8] &e▸ Click to open'
     click_commands:
       - '[openguimenu] progress_menu'
 
@@ -182,9 +182,9 @@ items:
     priority: 2
     display_name: '&b&lTravel'
     lore:
-      - '&7Homes, waypoints, 2D web map & land claims.'
+      - '&7Manage saved locations, navigation, and land protection.'
       - ''
-      - '&8/travel &8• &e▸ Click to open'
+      - '&8[&7/travel&8] &e▸ Click to open'
     click_commands:
       - '[openguimenu] travel_menu'
 
@@ -211,9 +211,9 @@ items:
     priority: 2
     display_name: '&6&lTools'
     lore:
-      - '&7Backpack, death graves, /menuitem & /sb HUD.'
+      - '&7Access portable storage, recovery tools, and HUD settings.'
       - ''
-      - '&8/tools &8• &e▸ Click to open'
+      - '&8[&7/tools&8] &e▸ Click to open'
     click_commands:
       - '[openguimenu] tools_menu'
 
@@ -240,13 +240,9 @@ items:
     priority: 2
     display_name: '&a&l[VIP] Rank'
     lore:
-      - '&7Permanent upgrade bought with in-game cash:'
-      - '&8▪ &a&l[VIP] &8(&f$25,000&8)'
-      - '&7  15 homes, 36-slot bag, 6-row EC,'
-      - '&7  free /home, /tpa & /wtp, /workbench, /hat,'
-      - '&7  10 /ah listings & 2% tax.'
+      - '&7View and unlock permanent server perks with in-game cash.'
       - ''
-      - '&8/ranks &8• &e▸ Click to open'
+      - '&8[&7/ranks&8] &e▸ Click to open'
     click_commands:
       - '[openguimenu] ranks_menu'
 
@@ -274,9 +270,9 @@ items:
     priority: 2
     display_name: '&b&lGuide'
     lore:
-      - '&7Starter handbook and server guides.'
+      - '&7Claim the starter handbook and read quick in-menu guides.'
       - ''
-      - '&8/tutorials &8• &e▸ Click to open'
+      - '&8[&7/tutorials&8] &e▸ Click to open'
     click_commands:
       - '[openguimenu] guides_menu'
 
@@ -318,9 +314,14 @@ items:
     priority: 2
     display_name: '&c&lRules'
     lore:
-      - '&7Read the server rules in chat.'
+      - '&e1. &fBe respectful &8- &7no harassment or toxicity'
+      - '&e2. &fNo griefing, stealing, or raiding claimed bases'
+      - '&e3. &fNo cheating, x-ray, duping, or exploits'
+      - '&e4. &fPvP is mutual only &8- &7no spawn killing/trapping'
+      - '&e5. &fKeep farms reasonable to avoid server lag'
+      - '&e6. &fKeep your &b/login &fpassword private'
       - ''
-      - '&8/rules &8• &e▸ Click to view'
+      - '&8[&7/rules&8] &e▸ Click to print'
     click_commands:
       - '[close]'
       - '[player] rules'
