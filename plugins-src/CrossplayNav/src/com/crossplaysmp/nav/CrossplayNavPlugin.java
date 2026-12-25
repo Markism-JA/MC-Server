@@ -109,11 +109,25 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             }
         }
 
+        boolean shopCacheHooked = false;
+        if (getServer().getPluginManager().isPluginEnabled("EconomyShopGUI")
+                && getServer().getPluginManager().isPluginEnabled("floodgate")) {
+            org.bukkit.plugin.Plugin esgui = getServer().getPluginManager().getPlugin("EconomyShopGUI");
+            if (esgui != null) {
+                ShopBedrockCacheListener shopCacheListener = new ShopBedrockCacheListener(this, esgui);
+                if (shopCacheListener.isHooked()) {
+                    getServer().getPluginManager().registerEvents(shopCacheListener, this);
+                    shopCacheHooked = true;
+                }
+            }
+        }
+
         getLogger().info("CrossplayNav 1.0.0 enabled (JWaypoints + Vault"
                 + (essHooked ? " + Essentials countdown sync" : "")
                 + (bpSortHooked ? " + Backpack sort" : "")
                 + (mapHooked ? " + Squaremap layers" : "")
-                + (bedrockArrowHooked ? " + Bedrock nav arrow" : "") + ")");
+                + (bedrockArrowHooked ? " + Bedrock nav arrow" : "")
+                + (shopCacheHooked ? " + Shop Bedrock cache sync" : "") + ")");
     }
 
     @Override
