@@ -138,6 +138,7 @@ final class GeyserCommandTelemetry {
             List<String> detailParts = new ArrayList<>();
             List<String> watchedDescs = new ArrayList<>();
             List<String> blankDescs = new ArrayList<>();
+            List<String> zeroOvCmds = new ArrayList<>();
             Set<Object> distinctHardEnums = new HashSet<>();
             Set<Object> distinctSoftEnums = new HashSet<>();
             Set<String> allEnumVals = new HashSet<>();
@@ -177,6 +178,9 @@ final class GeyserCommandTelemetry {
                 Object[] overloads = (Object[]) paramDataM.invoke(info);
                 if (overloads == null) {
                     overloads = new Object[0];
+                }
+                if (overloads.length == 0) {
+                    zeroOvCmds.add(cmdName);
                 }
 
                 boolean isWatched = watched.containsKey(cmdName);
@@ -287,6 +291,7 @@ final class GeyserCommandTelemetry {
                     + (upperEnumVals.isEmpty() ? "" : "(" + upperEnumVals.stream().limit(5).toList() + ")")
                     + ", underHard=" + underscoreEnumVals.size()
                     + (underscoreEnumVals.isEmpty() ? "" : "(" + underscoreEnumVals.stream().limit(5).toList() + ")")
+                    + ", zeroOvs=" + zeroOvCmds
                     + " | " + tail);
             if (!detailParts.isEmpty()) {
                 plugin.getLogger().info("Geyser EnumDetails #" + seq + " for " + playerName

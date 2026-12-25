@@ -146,21 +146,89 @@ public final class BedrockCommandEnhancer implements Listener {
         try {
             CommandMap commandMap = Bukkit.getServer().getCommandMap();
             int patched = 0;
+            int metaPatched = 0;
+
+            // Paper's BukkitBrigForwardingMap.get(name) wraps non-Bukkit Brigadier nodes into
+            // fresh throwaway PluginVanillaCommandWrapper instances on every lookup using
+            // CommandNode.apiCommandMeta. Patching apiCommandMeta directly persists descriptions
+            // for Geyser's SpigotCommandRegistry.description() and /help.
+            RootCommandNode<?> paperRoot = null;
+            Field metaField = null;
+            Method metaPluginMeta = null;
+            Method metaAliases = null;
+            Method metaNamespace = null;
+            java.lang.reflect.Constructor<?> metaCtor = null;
+            try {
+                Class<?> pcClass = Class.forName("io.papermc.paper.command.brigadier.PaperCommands");
+                Object pc = pcClass.getField("INSTANCE").get(null);
+                Object dispatcher = pcClass.getMethod("getDispatcherInternal").invoke(pc);
+                if (dispatcher != null) {
+                    Object rootObj = dispatcher.getClass().getMethod("getRoot").invoke(dispatcher);
+                    if (rootObj instanceof RootCommandNode<?> rn) {
+                        paperRoot = rn;
+                        metaField = CommandNode.class.getField("apiCommandMeta");
+                        Class<?> metaClass = metaField.getType();
+                        metaPluginMeta = metaClass.getMethod("pluginMeta");
+                        metaAliases = metaClass.getMethod("aliases");
+                        metaNamespace = metaClass.getMethod("helpCommandNamespace");
+                        metaCtor = metaClass.getConstructor(
+                                metaPluginMeta.getReturnType(),
+                                String.class,
+                                List.class,
+                                String.class
+                        );
+                    }
+                }
+            } catch (Throwable ignored) {
+                paperRoot = null;
+            }
+
             List<String> missing = new ArrayList<>();
             List<String> mismatched = new ArrayList<>();
             for (Map.Entry<String, String> entry : commandDescriptions.entrySet()) {
-                org.bukkit.command.Command cmd = commandMap.getCommand(entry.getKey());
+                String key = entry.getKey();
+                String desc = entry.getValue();
+                boolean handled = false;
+
+                org.bukkit.command.Command cmd = commandMap.getCommand(key);
                 if (cmd != null) {
-                    cmd.setDescription(entry.getValue());
+                    cmd.setDescription(desc);
+                    handled = true;
+                }
+
+                if (paperRoot != null && metaField != null && metaCtor != null) {
+                    CommandNode<?> node = paperRoot.getChild(key);
+                    if (node != null) {
+                        Object meta = metaField.get(node);
+                        if (meta != null) {
+                            Object newMeta = metaCtor.newInstance(
+                                    metaPluginMeta.invoke(meta),
+                                    desc,
+                                    metaAliases.invoke(meta),
+                                    metaNamespace.invoke(meta)
+                            );
+                            metaField.set(node, newMeta);
+                            metaPatched++;
+                            handled = true;
+                        }
+                    }
+                }
+
+                if (handled) {
                     patched++;
-                    if (config.isBedrockCommandDebugTelemetry() && !entry.getValue().equals(cmd.getDescription())) {
-                        mismatched.add(entry.getKey() + "=\"" + cmd.getDescription() + "\"");
+                    if (config.isBedrockCommandDebugTelemetry()) {
+                        org.bukkit.command.Command fresh = commandMap.getCommand(key);
+                        String actual = fresh != null ? fresh.getDescription() : "<null>";
+                        if (!desc.equals(actual)) {
+                            mismatched.add(key + "=\"" + actual + "\"");
+                        }
                     }
                 } else if (config.isBedrockCommandDebugTelemetry()) {
-                    missing.add(entry.getKey());
+                    missing.add(key);
                 }
             }
-            plugin.getLogger().info("Patched " + patched + " command descriptions");
+            plugin.getLogger().info("Patched " + patched + " command descriptions"
+                    + (metaPatched > 0 ? " (" + metaPatched + " Paper apiCommandMeta)" : ""));
             if (config.isBedrockCommandDebugTelemetry() && (!missing.isEmpty() || !mismatched.isEmpty())) {
                 plugin.getLogger().info("DescAudit CommandMap: missing=" + missing + " mismatched=" + mismatched);
             }
@@ -370,14 +438,10 @@ public final class BedrockCommandEnhancer implements Listener {
             Player online = Bukkit.getPlayer(uuid);
             if (online != null && online.isOnline() && isFloodgatePlayer(uuid)) {
                 refreshServerWarps();
-                boolean changed = updatePlayerCaches(online);
-                List<String> homes = playerHomes.getOrDefault(uuid, Collections.emptyList());
-                List<String> wps = playerWaypoints.getOrDefault(uuid, Collections.emptyList());
-                if (changed || !homes.isEmpty() || !wps.isEmpty() || !serverWarps.isEmpty()) {
-                    online.updateCommands();
-                }
+                updatePlayerCaches(online);
+                online.updateCommands();
             }
-        }, 2L);
+        }, 40L);
     }
 
     @EventHandler
@@ -562,6 +626,9 @@ public final class BedrockCommandEnhancer implements Listener {
 
         RootCommandNode root = event.getCommandNode();
         UUID uuid = player.getUniqueId();
+        if (!playerWaypoints.containsKey(uuid)) {
+            updatePlayerCaches(player);
+        }
         List<String> pinNames = getSafePinNames();
         List<String> homeNames = playerHomes.getOrDefault(uuid, Collections.emptyList());
         List<String> wpNames = playerWaypoints.getOrDefault(uuid, Collections.emptyList());
@@ -572,6 +639,7 @@ public final class BedrockCommandEnhancer implements Listener {
         List<String> presentNames = new ArrayList<>();
         Set<String> reservedEnumNames = new HashSet<>(curatedCommands);
         boolean sawMap = false;
+        boolean sawBp = false;
         for (Object obj : root.getChildren()) {
             CommandNode<?> child = (CommandNode<?>) obj;
             String name = child.getName();
@@ -579,6 +647,8 @@ public final class BedrockCommandEnhancer implements Listener {
             reservedEnumNames.add(lower);
             if (lower.equals("map")) {
                 sawMap = true;
+            } else if (lower.equals("bp")) {
+                sawBp = true;
             }
             if (treeBuilder.isEnrichedCommand(lower)) {
                 presentNames.add(name);
@@ -591,6 +661,9 @@ public final class BedrockCommandEnhancer implements Listener {
         List<String> toBuild = new ArrayList<>(presentNames);
         if (!sawMap) {
             toBuild.add("map");
+        }
+        if (!sawBp) {
+            toBuild.add("bp");
         }
         toBuild.sort((a, b) -> Integer.compare(treeBuilder.buildPriority(a), treeBuilder.buildPriority(b)));
 
@@ -621,6 +694,7 @@ public final class BedrockCommandEnhancer implements Listener {
                 String summary = "Bedrock command tree #" + sendNum + " for " + player.getName()
                         + ": " + totalRoot + " commands (" + enrichedRoots.size() + " enriched"
                         + ", /map=" + (sawMap ? "native" : "injected")
+                        + ", /bp=" + (sawBp ? "native" : "injected")
                         + ", wpCount=" + wpNames.size()
                         + ", monotonicViolations=" + audit.monotonicViolations
                         + ", enumCollisions=" + audit.enumCollisions

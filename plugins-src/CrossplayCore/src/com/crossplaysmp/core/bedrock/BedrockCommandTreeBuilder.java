@@ -82,7 +82,7 @@ public final class BedrockCommandTreeBuilder {
     public int buildPriority(String name) {
         return switch (name.toLowerCase(Locale.ROOT)) {
             // Single-literal roots first so their exact name is reserved cleanly
-            case "emf", "map", "kit", "sethome" -> 1;
+            case "emf", "bp", "map", "kit", "sethome" -> 1;
             // Fixed subcommand trees next
             case "pin", "wp", "ah", "qs", "bolt", "trade", "dq", "neatsort",
                  "veinminer", "graves", "skills", "ce", "sell", "worth",
@@ -100,7 +100,7 @@ public final class BedrockCommandTreeBuilder {
             case "tpa", "trust", "untrust", "accesstrust", "containertrust",
                  "tpaccept", "tpdeny", "trade", "pay", "msg", "r", "linkaccount",
                  "nav", "wtp", "pin", "unpin", "home", "delhome", "sethome",
-                 "kit", "warp", "wp", "ah", "emf", "map", "bolt", "qs",
+                 "kit", "warp", "wp", "ah", "emf", "bp", "map", "bolt", "qs",
                  "skills", "shop", "market", "guide", "ce", "sell", "dq",
                  "neatsort", "veinminer", "graves", "recipe", "worth",
                  "baltop", "help", "buyclaimblocks", "sellclaimblocks" -> true;
@@ -245,6 +245,8 @@ public final class BedrockCommandTreeBuilder {
                 addLiteralGroup(enums, root, List.of("toggle"), true,
                         node -> addLiteralGroup(enums, node, List.of("fishing"), true, null));
             }
+
+            case "bp" -> root.executes(DUMMY_EXEC).then(arg("args", messageType(), true));
 
             case "map" -> addLiteralGroup(enums, root, List.of("link", "hide", "show"), true, null);
 
