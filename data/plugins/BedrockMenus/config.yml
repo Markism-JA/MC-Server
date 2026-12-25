@@ -21,7 +21,7 @@ menu:
     - HomeGUI
     - JWaypoints
     - GriefPreventionEasyGUI
-    - CrossplayNav
+    - CrossplayCore
 
   # Exclude specific sub-GUIs inside otherwise-converted plugins (e.g. EvenMoreFish & CrazyEnchantments)
   # that require putting real items into slots, plus deposit/storage titles as defense-in-depth.

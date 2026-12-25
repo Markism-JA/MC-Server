@@ -110,7 +110,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] crossplayux:openec<delay=2>'
+      - '[player] crossplaycore:openec<delay=2>'
 
   enderchest_shortcut:
     material: ENDER_CHEST
@@ -122,7 +122,7 @@ items:
       - ''
       - '&8/openec &e▸ Click to open'
     click_commands:
-      - '[player] crossplayux:openec'
+      - '[player] crossplaycore:openec'
 
   stats_card_bedrock:
     material: head-%player_name%

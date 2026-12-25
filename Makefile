@@ -1,8 +1,7 @@
-.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build build-plugins papi flat-panes sky-spawn pregen map-render test validate
+.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build papi flat-panes sky-spawn pregen map-render test validate
 
 SHELL := /usr/bin/env bash
 RADIUS ?= 3000
-PLUGIN ?=
 
 help: ## Show available targets
 	@awk 'BEGIN {FS = ":.*## "}; /^[a-zA-Z_-]+:.*## / {printf "  \033[36m%-10s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -55,8 +54,8 @@ datapacks: ## Download missing 26.3 structure datapacks into data/world/datapack
 floodgate-db: ## Download Floodgate SQLite database extension for opt-in account linking
 	./scripts/setup-floodgate-db.sh
 
-build: ## Build custom plugins in plugins-src/ (filter with PLUGIN=Name)
-	./scripts/build-plugins.sh $(PLUGIN)
+build: ## Build CrossplayCore plugin JAR into data/plugins/
+	./scripts/build-plugins.sh
 
 papi: ## Download required PlaceholderAPI expansions and reload
 	@for exp in Player Server Essentials Vault GriefPrevention; do \

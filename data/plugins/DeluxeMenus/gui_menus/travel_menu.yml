@@ -122,7 +122,7 @@ items:
       - '&8/wp gui &e▸ Click to open'
     click_commands:
       - '[close]'
-      - '[player] crossplaynav:wpgui<delay=2>'
+      - '[player] crossplaycore:wpgui<delay=2>'
 
   waypoint_tp_bedrock:
     material: ENDER_PEARL
@@ -216,7 +216,7 @@ items:
       - '&8/claims &e▸ Click to open'
     click_commands:
       - '[close]'
-      - '[player] crossplayux:openclaims<delay=2>'
+      - '[player] crossplaycore:openclaims<delay=2>'
 
   web_map_bedrock:
     material: FILLED_MAP
