@@ -1,4 +1,4 @@
-.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build build-plugins papi flat-panes pregen map-render test validate
+.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build build-plugins papi flat-panes sky-spawn pregen map-render test validate
 
 SHELL := /usr/bin/env bash
 RADIUS ?= 3000
@@ -67,6 +67,9 @@ papi: ## Download required PlaceholderAPI expansions and reload
 
 flat-panes: ## Regenerate Bedrock flat 2D glass panes resource pack and Geyser mappings
 	python3 scripts/build-bedrock-flat-panes.py
+
+sky-spawn: ## Build AuthMe sky login barrier platform above spawn and write spawn.yml
+	./scripts/setup-sky-spawn.sh
 
 pregen: ## Pre-generate overworld chunks via Chunky (override with RADIUS=5000)
 	./scripts/pregen.sh world $(RADIUS)

@@ -74,6 +74,7 @@ data/plugins/floodgate/*
 !data/plugins/AuthMe/
 data/plugins/AuthMe/*
 !data/plugins/AuthMe/config.yml
+!data/plugins/AuthMe/commands.yml
 
 !data/plugins/MiniMOTD/
 data/plugins/MiniMOTD/*

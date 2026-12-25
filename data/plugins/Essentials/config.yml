@@ -735,7 +735,7 @@ allow-selling-named-items: false
 # The delay, in milliseconds, for displaying the MOTD to players on join.
 # This has no effect if the MOTD command or permission is disabled.
 # Set to -1 to disable the join MOTD entirely.
-delay-motd: 0
+delay-motd: -1
 
 # A list of commands that should have their complementary confirm commands enabled by default.
 # This is empty by default. For the latest list of valid commands, refer to the latest source 'config.yml'.

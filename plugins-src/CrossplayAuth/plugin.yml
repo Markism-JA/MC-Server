@@ -1,0 +1,7 @@
+name: CrossplayAuth
+version: 1.0.0
+main: com.crossplaysmp.auth.CrossplayAuthPlugin
+api-version: '1.21'
+author: CrossplaySMP
+description: Hides unauthenticated players on the AuthMe sky login platform and lands newly registered players safely on ground spawn.
+softdepend: [AuthMe]
