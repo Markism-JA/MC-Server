@@ -216,7 +216,7 @@ settings:
         DenyTabCompleteBeforeLogin: false
         # Should we display all other accounts from a player when he joins?
         # permission: /authme.admin.accounts
-        displayOtherAccounts: true
+        displayOtherAccounts: false
         # Spawn priority; values: authme, essentials, cmi, multiverse, default, server
         # Use "server" to apply the world's spawnRadius gamerule (players land at a random position
         # within the configured radius around the world spawn).
