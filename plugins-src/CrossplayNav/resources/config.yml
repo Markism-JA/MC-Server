@@ -1,0 +1,187 @@
+# CrossplayNav configuration
+# All settings previously hardcoded in Java are now configurable here.
+
+map:
+  host: "csmp.shares.zrok.io"
+
+wtp:
+  cost: 200.0
+  warmup-seconds: 5
+  cooldown-seconds: 30
+
+pins:
+  max-per-player: 10
+
+squaremap:
+  # Debounce delay (in server ticks; 20 ticks = 1s) after a claim/shop/pin event
+  debounce-ticks: 40
+  # Low-frequency safety refresh interval in seconds
+  fallback-refresh-seconds: 120
+
+bedrock:
+  nav-arrow:
+    # Interval between 3D GPS particle/ActionBar updates (4 ticks = 5/sec)
+    interval-ticks: 4
+  commands:
+    # Enable verbose command tree audit & Geyser ServerDefineCommandsEvent telemetry
+    debug-telemetry: false
+    curated:
+      # Core / Hub / Info
+      - menu
+      - help
+      - rules
+      - guide
+      - motd
+      - list
+      - ping
+      - afk
+      - map
+      - sb
+      - linkaccount
+      - unlinkaccount
+      # Economy / Shops / Trading
+      - shop
+      - market
+      - sellgui
+      - sell
+      - worth
+      - bal
+      - baltop
+      - pay
+      - ah
+      - trade
+      - qs
+      # Travel / Homes / Nav
+      - spawn
+      - home
+      - sethome
+      - delhome
+      - back
+      - tpa
+      - tpaccept
+      - tpdeny
+      - wp
+      - wtp
+      - nav
+      - pin
+      - unpin
+      # Progression / QoL
+      - dq
+      - skills
+      - ce
+      - tinker
+      - blacksmith
+      - emf
+      - bp
+      - kit
+      - sit
+      - lay
+      - crawl
+      - hat
+      - workbench
+      - recipe
+      - graves
+      # Claims / Locks / Tools
+      - claim
+      - trust
+      - untrust
+      - accesstrust
+      - containertrust
+      - abandonclaim
+      - trapped
+      - buyclaimblocks
+      - sellclaimblocks
+      - lock
+      - unlock
+      - bolt
+      - neatsort
+      - veinminer
+      # Chat
+      - msg
+      - r
+    java-only:
+      - login
+      - l
+      - register
+      - reg
+      - logout
+      - changepassword
+      - changepass
+      - unregister
+    descriptions:
+      menu: "Open the Server Hub menu"
+      shop: "Open the Server Shop"
+      market: "Open the Server Shop (alias for /shop)"
+      sellgui: "Drop items in a box to sell safely"
+      sell: "Sell held item or inventory to shop"
+      worth: "Check item sell value"
+      bal: "Check your cash balance"
+      baltop: "View richest players leaderboard"
+      pay: "Send money to another player"
+      ah: "Open Auction House or list items"
+      trade: "Safely trade items with a player"
+      qs: "Manage QuickShop chest shops"
+      dq: "View or reroll Daily Quests"
+      skills: "View RPG Skills & level progress"
+      ce: "Open Custom Enchants menu"
+      tinker: "Recycle enchanted gear for XP dust"
+      blacksmith: "Combine & upgrade custom enchants"
+      emf: "Fishing shop, journal & contests"
+      bp: "Open your portable Backpack"
+      spawn: "Teleport to world spawn"
+      home: "Open Homes GUI or teleport home"
+      sethome: "Save a home at your location"
+      delhome: "Delete one of your saved homes"
+      back: "Return to your previous location"
+      warp: "Teleport to a server warp"
+      tpa: "Request to teleport to a player"
+      tpaccept: "Accept a teleport request"
+      tpdeny: "Decline a teleport request"
+      wp: "Manage personal 3D GPS waypoints"
+      wtp: "Teleport to a waypoint or public pin"
+      nav: "3D GPS navigation to pins or coords"
+      pin: "Create, list, or remove public map pins"
+      unpin: "Remove one of your public map pins"
+      map: "Get 2D live web map link or hide"
+      sb: "Toggle the sidebar stats HUD"
+      claim: "Open Land Claims & borders menu"
+      trust: "Give a player full claim access"
+      untrust: "Revoke a player's claim access"
+      accesstrust: "Allow player to use claim buttons/doors"
+      containertrust: "Allow player to use claim chests/crops"
+      abandonclaim: "Delete the claim you're standing in"
+      trapped: "Escape if stuck inside a claim"
+      buyclaimblocks: "Buy extra claim blocks with cash"
+      sellclaimblocks: "Sell unused claim blocks for cash"
+      lock: "Lock a chest, door, or block"
+      unlock: "Unlock one of your locked blocks"
+      bolt: "Manage chest/door locks & trust"
+      neatsort: "Toggle automatic chest/backpack sort"
+      veinminer: "Toggle VeinMiner ore mining"
+      graves: "List your active death graves"
+      kit: "Claim starter guide book or kits"
+      recipe: "Show crafting recipe for an item"
+      workbench: "[VIP] Open portable crafting table"
+      hat: "[VIP] Wear held item on your head"
+      sit: "Sit down on the block below you"
+      lay: "Lie down on the ground"
+      crawl: "Crawl on the ground"
+      msg: "Send a private message to a player"
+      r: "Reply to your last private message"
+      guide: "Read Server Guide chapters"
+      rules: "Read the server rules"
+      help: "List available commands"
+      list: "See all online players"
+      ping: "Check your connection latency"
+      afk: "Toggle away-from-keyboard status"
+      motd: "Show the server welcome message"
+      linkaccount: "Link Java & Bedrock accounts"
+      unlinkaccount: "Unlink your Java/Bedrock account"
+      login: "Log in to your server account"
+      l: "Log in to your server account"
+      register: "Register your server account"
+      reg: "Register your server account"
+      logout: "Log out of your server account"
+      changepassword: "Change your login password"
+      changepass: "Change your login password"
+      unregister: "Unregister your server account"

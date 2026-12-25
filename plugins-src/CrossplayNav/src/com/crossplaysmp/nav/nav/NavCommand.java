@@ -1,5 +1,7 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.nav.nav;
 
+import com.crossplaysmp.nav.CrossplayNavPlugin;
+import com.crossplaysmp.nav.pins.PublicPinStore;
 import me.jWaypoints.JWaypoints;
 import org.bukkit.Location;
 import org.bukkit.World;

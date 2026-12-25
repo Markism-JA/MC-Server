@@ -1,5 +1,6 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.nav.compat;
 
+import com.crossplaysmp.nav.CrossplayNavPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;

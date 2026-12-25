@@ -1,5 +1,8 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.nav.nav;
 
+import com.crossplaysmp.nav.CrossplayNavConfig;
+import com.crossplaysmp.nav.CrossplayNavPlugin;
+import com.crossplaysmp.nav.pins.PublicPinStore;
 import me.jWaypoints.JWaypoints;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
@@ -46,9 +49,6 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class WaypointTpManager implements CommandExecutor, TabCompleter, Listener {
-    public static final double COST = 200.0;
-    public static final int WARMUP_SECONDS = 5;
-    public static final int COOLDOWN_SECONDS = 30;
     public static final String FREE_PERM = "essentials.nocommandcost.wtp";
     public static final String BYPASS_TIMER_PERM = "essentials.teleport.timer.bypass";
     public static final String BYPASS_COOLDOWN_PERM = "essentials.teleport.cooldown.bypass";
@@ -63,6 +63,9 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
     private final JWaypoints jwp;
     private final Economy economy;
     private final PublicPinStore pinStore;
+    private final double cost;
+    private final int warmupSeconds;
+    private final int cooldownSeconds;
     private final NamespacedKey wtpKey;
     private final NamespacedKey wtpKindKey;
 
@@ -70,21 +73,32 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
     private final Map<UUID, Long> cooldownUntil = new ConcurrentHashMap<>();
     private final Set<UUID> executingOwnTeleport = ConcurrentHashMap.newKeySet();
 
-    public WaypointTpManager(CrossplayNavPlugin plugin, JWaypoints jwp, Economy economy, PublicPinStore pinStore) {
+    public WaypointTpManager(
+            CrossplayNavPlugin plugin,
+            CrossplayNavConfig config,
+            JWaypoints jwp,
+            Economy economy,
+            PublicPinStore pinStore
+    ) {
         this.plugin = plugin;
         this.jwp = jwp;
         this.economy = economy;
         this.pinStore = pinStore;
+        this.cost = config.getWtpCost();
+        this.warmupSeconds = config.getWtpWarmupSeconds();
+        this.cooldownSeconds = config.getWtpCooldownSeconds();
         this.wtpKey = new NamespacedKey(plugin, "wtp_name");
         this.wtpKindKey = new NamespacedKey(plugin, "wtp_kind");
     }
 
     private boolean isFree(Player player) {
-        return player.hasPermission(FREE_PERM);
+        return cost <= 0.0 || player.hasPermission(FREE_PERM);
     }
 
     private boolean bypassesCooldown(Player player) {
-        return player.hasPermission(BYPASS_COOLDOWN_PERM) || player.hasPermission(BYPASS_COOLDOWN_ALT_PERM);
+        return cooldownSeconds <= 0
+                || player.hasPermission(BYPASS_COOLDOWN_PERM)
+                || player.hasPermission(BYPASS_COOLDOWN_ALT_PERM);
     }
 
     @Override
@@ -194,15 +208,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                 lore.add(CrossplayNavPlugin.MM
                         .deserialize("<gray>Coords: <white>" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ())
                         .decoration(TextDecoration.ITALIC, false));
-                if (free) {
-                    lore.add(CrossplayNavPlugin.MM
-                            .deserialize("<gray>Cost: <green>FREE [VIP]")
-                            .decoration(TextDecoration.ITALIC, false));
-                } else {
-                    lore.add(CrossplayNavPlugin.MM
-                            .deserialize("<gray>Cost: <yellow>$" + (int) COST + " <dark_gray>(Free for [VIP])")
-                            .decoration(TextDecoration.ITALIC, false));
-                }
+                lore.add(costLore(free));
                 lore.add(CrossplayNavPlugin.MM
                         .deserialize("<green>▸ Click to teleport")
                         .decoration(TextDecoration.ITALIC, false));
@@ -234,15 +240,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                 lore.add(CrossplayNavPlugin.MM
                         .deserialize("<gray>Coords: <white>" + pin.x() + ", " + pin.y() + ", " + pin.z())
                         .decoration(TextDecoration.ITALIC, false));
-                if (free) {
-                    lore.add(CrossplayNavPlugin.MM
-                            .deserialize("<gray>Cost: <green>FREE [VIP]")
-                            .decoration(TextDecoration.ITALIC, false));
-                } else {
-                    lore.add(CrossplayNavPlugin.MM
-                            .deserialize("<gray>Cost: <yellow>$" + (int) COST + " <dark_gray>(Free for [VIP])")
-                            .decoration(TextDecoration.ITALIC, false));
-                }
+                lore.add(costLore(free));
                 lore.add(CrossplayNavPlugin.MM
                         .deserialize("<green>▸ Click to teleport")
                         .decoration(TextDecoration.ITALIC, false));
@@ -256,6 +254,18 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         }
 
         player.openInventory(inv);
+    }
+
+    private Component costLore(boolean free) {
+        if (free) {
+            String label = cost <= 0.0 ? "<green>FREE" : "<green>FREE [VIP]";
+            return CrossplayNavPlugin.MM
+                    .deserialize("<gray>Cost: " + label)
+                    .decoration(TextDecoration.ITALIC, false);
+        }
+        return CrossplayNavPlugin.MM
+                .deserialize("<gray>Cost: <yellow>$" + (int) cost + " <dark_gray>(Free for [VIP])")
+                .decoration(TextDecoration.ITALIC, false);
     }
 
     public void startTeleport(Player player, String inputName) {
@@ -327,16 +337,16 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
             }
         }
 
-        if (!isFree(player) && !economy.has(player, COST)) {
+        if (!isFree(player) && !economy.has(player, cost)) {
             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                    "<red>You need <yellow>$" + (int) COST + "</yellow> to teleport to a waypoint! <gray>(Free for <green>[VIP]</green>)"
+                    "<red>You need <yellow>$" + (int) cost + "</yellow> to teleport to a waypoint! <gray>(Free for <green>[VIP]</green>)"
             ));
             return;
         }
 
         cancelWarmup(player.getUniqueId(), null, false);
 
-        if (player.hasPermission(BYPASS_TIMER_PERM)) {
+        if (warmupSeconds <= 0 || player.hasPermission(BYPASS_TIMER_PERM)) {
             executeTeleport(player, matchedName, targetLoc);
             return;
         }
@@ -348,7 +358,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
 
         PendingTp pending = new PendingTp(startLoc);
         BukkitTask task = new BukkitRunnable() {
-            int remaining = WARMUP_SECONDS;
+            int remaining = warmupSeconds;
 
             @Override
             public void run() {
@@ -382,10 +392,10 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
             return;
         }
         boolean free = isFree(player);
-        if (!free && !economy.has(player, COST)) {
-            CrossplayNavPlugin.sendCancelled(player, "Teleport cancelled: you need $" + (int) COST + "!");
+        if (!free && !economy.has(player, cost)) {
+            CrossplayNavPlugin.sendCancelled(player, "Teleport cancelled: you need $" + (int) cost + "!");
             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                    "<red>Teleport cancelled: you need <yellow>$" + (int) COST + "</yellow>!"
+                    "<red>Teleport cancelled: you need <yellow>$" + (int) cost + "</yellow>!"
             ));
             return;
         }
@@ -417,10 +427,10 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                     }
 
                     if (!isFree(player)) {
-                        EconomyResponse resp = economy.withdrawPlayer(player, COST);
+                        EconomyResponse resp = economy.withdrawPlayer(player, cost);
                         if (resp.transactionSuccess()) {
                             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                                    "<gray>Paid <yellow>$" + (int) COST + "</yellow> to teleport to <aqua>"
+                                    "<gray>Paid <yellow>$" + (int) cost + "</yellow> to teleport to <aqua>"
                                             + CrossplayNavPlugin.escapeMiniMessage(wpName)
                                             + "</aqua>. <dark_gray>(Free for <green>[VIP]</green>)"
                             ));
@@ -436,7 +446,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
                     }
 
                     if (!bypassesCooldown(player)) {
-                        cooldownUntil.put(uuid, System.currentTimeMillis() + COOLDOWN_SECONDS * 1000L);
+                        cooldownUntil.put(uuid, System.currentTimeMillis() + cooldownSeconds * 1000L);
                     }
                     CrossplayNavPlugin.sendComplete(player);
                 })
@@ -546,7 +556,11 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onPlayerQuit(PlayerQuitEvent event) {
-        cancelWarmup(event.getPlayer().getUniqueId(), null, false);
+        UUID uuid = event.getPlayer().getUniqueId();
+        cancelWarmup(uuid, null, false);
+        long now = System.currentTimeMillis();
+        // Only evict expired cooldowns so players cannot relog to bypass an active cooldown.
+        cooldownUntil.computeIfPresent(uuid, (k, until) -> until <= now ? null : until);
     }
 
     @EventHandler(priority = EventPriority.MONITOR)

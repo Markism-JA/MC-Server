@@ -3,6 +3,7 @@
 
 import argparse
 import json
+from pathlib import Path
 import re
 import socket
 import struct
@@ -224,6 +225,41 @@ def test_squaremap(host: str, port: int, timeout: float, map_url: str | None = N
     return all_ok
 
 
+def check_startup_hooks(log_path: str) -> bool:
+    print(f"[Hooks]       Checking CrossplayNav startup hooks in {log_path}...")
+    path = Path(log_path)
+    if not path.is_file():
+        print(f"[Hooks]       FAIL: Log file not found: {log_path}")
+        return False
+
+    lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+    boot_start = 0
+    for idx, line in enumerate(lines):
+        if "Loading server plugin CrossplayNav" in line or "Starting minecraft server" in line:
+            boot_start = idx
+    boot_lines = lines[boot_start:]
+
+    enabled_ok = any("CrossplayNav 1.0.0 enabled" in line for line in boot_lines)
+    patched_re = re.compile(r"Patched \d+ command descriptions")
+    patched_ok = any(patched_re.search(line) for line in boot_lines)
+    bad_re = re.compile(
+        r"Could not reflect|Could not hook|Could not initialize|Could not patch|Could not unwrap|Failed to|Exception|\bERROR\b|\bWARN\b"
+    )
+    bad_lines = [line for line in boot_lines if "CrossplayNav" in line and bad_re.search(line)]
+
+    ok = enabled_ok and patched_ok and not bad_lines
+    if ok:
+        print("[Hooks]       OK | CrossplayNav enabled, descriptions patched, 0 hook warnings/errors")
+    else:
+        if not enabled_ok:
+            print("[Hooks]       FAIL: Missing 'CrossplayNav 1.0.0 enabled' in latest boot")
+        if not patched_ok:
+            print("[Hooks]       FAIL: Missing 'Patched <N> command descriptions' in latest boot")
+        for line in bad_lines[:10]:
+            print(f"[Hooks]       FAIL: {line}")
+    return ok
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Test Minecraft Java (TCP/PROXY), Bedrock (NXS/RakNet/NetherNet), and Squaremap."
@@ -241,6 +277,15 @@ def main() -> int:
     parser.add_argument("--squaremap-port", type=int, default=8080, help="Squaremap HTTP port (default: 8080)")
     parser.add_argument("--map-url", default=None, help="Optional public Squaremap URL (e.g. https://csmp.shares.zrok.io)")
     parser.add_argument("--skip-squaremap", action="store_true", help="Skip the Squaremap HTTP check")
+    parser.add_argument(
+        "--check-hooks",
+        nargs="?",
+        const="data/logs/latest.log",
+        default=None,
+        metavar="LOG_PATH",
+        help="Assert CrossplayNav startup reflection hooks in latest.log (default: data/logs/latest.log)",
+    )
+    parser.add_argument("--hooks-only", action="store_true", help="Only run the CrossplayNav startup hook check")
     parser.add_argument("--timeout", type=float, default=3.0, help="Socket/HTTP timeout in seconds (default: 3.0)")
 
     proxy_group = parser.add_mutually_exclusive_group()
@@ -252,6 +297,12 @@ def main() -> int:
     mode_group.add_argument("--bedrock-only", action="store_true", help="Only test Bedrock Edition endpoint")
     args = parser.parse_args()
 
+    results = []
+    if args.hooks_only:
+        log_path = args.check_hooks or "data/logs/latest.log"
+        results.append(check_startup_hooks(log_path))
+        return 0 if all(results) else 1
+
     if args.proxy_protocol:
         use_proxy = True
     elif args.no_proxy_protocol:
@@ -259,7 +310,6 @@ def main() -> int:
     else:
         use_proxy = args.host in ("127.0.0.1", "localhost")
 
-    results = []
     if not args.bedrock_only:
         results.append(test_java(args.host, args.java_port, args.timeout, use_proxy))
     if not args.java_only:
@@ -271,6 +321,8 @@ def main() -> int:
             results.append(test_bedrock_nethernet_tcp(args.host, args.bedrock_port, args.timeout))
     if not args.java_only and not args.bedrock_only and not args.skip_squaremap:
         results.append(test_squaremap(args.host, args.squaremap_port, args.timeout, args.map_url))
+    if args.check_hooks:
+        results.append(check_startup_hooks(args.check_hooks))
 
     return 0 if all(results) else 1
 

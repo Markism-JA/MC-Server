@@ -1,5 +1,6 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.nav.compat;
 
+import com.crossplaysmp.nav.CrossplayNavPlugin;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -7,6 +8,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.plugin.Plugin;
@@ -18,7 +20,7 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class BackpackSortListener implements Listener {
-    private static final String BACKPACK_HOLDER_CLASS = "org.vwtfafa.backpack.BackpackInventoryHolder";
+    public static final String BACKPACK_HOLDER_CLASS = "org.vwtfafa.backpack.BackpackInventoryHolder";
     private static final long HOTKEY_COOLDOWN_MS = 300L;
 
     private final CrossplayNavPlugin plugin;
@@ -221,5 +223,10 @@ public final class BackpackSortListener implements Listener {
         lastHotkey.put(uuid, now);
         event.setCancelled(true);
         runSort(player, top);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        lastHotkey.remove(event.getPlayer().getUniqueId());
     }
 }

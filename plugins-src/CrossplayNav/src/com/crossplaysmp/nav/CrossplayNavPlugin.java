@@ -1,5 +1,15 @@
 package com.crossplaysmp.nav;
 
+import com.crossplaysmp.nav.bedrock.BedrockCommandEnhancer;
+import com.crossplaysmp.nav.bedrock.BedrockCommandForms;
+import com.crossplaysmp.nav.compat.BackpackSortListener;
+import com.crossplaysmp.nav.compat.ShopBedrockCacheListener;
+import com.crossplaysmp.nav.compat.TeleportFeedbackListener;
+import com.crossplaysmp.nav.map.SquaremapIntegration;
+import com.crossplaysmp.nav.nav.BedrockNavRenderer;
+import com.crossplaysmp.nav.nav.NavCommand;
+import com.crossplaysmp.nav.nav.WaypointTpManager;
+import com.crossplaysmp.nav.pins.PublicPinStore;
 import com.earth2me.essentials.Essentials;
 import me.jWaypoints.JWaypoints;
 import net.kyori.adventure.text.Component;
@@ -9,16 +19,21 @@ import org.bukkit.Particle;
 import org.bukkit.Sound;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.plugin.RegisteredServiceProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
-public final class CrossplayNavPlugin extends JavaPlugin {
+public final class CrossplayNavPlugin extends JavaPlugin implements Listener {
     public static final MiniMessage MM = MiniMessage.miniMessage();
     private static final ConcurrentHashMap<UUID, Long> PRIORITY_ACTIONBAR_UNTIL = new ConcurrentHashMap<>();
 
+    private PublicPinStore pinStore;
     private WaypointTpManager waypointTpManager;
     private TeleportFeedbackListener teleportFeedbackListener;
     private SquaremapIntegration squaremapIntegration;
@@ -27,6 +42,9 @@ public final class CrossplayNavPlugin extends JavaPlugin {
 
     @Override
     public void onEnable() {
+        saveDefaultConfig();
+        CrossplayNavConfig config = CrossplayNavConfig.fromYaml(getConfig());
+
         JWaypoints jwp = (JWaypoints) getServer().getPluginManager().getPlugin("JWaypoints");
         if (jwp == null) {
             getLogger().severe("JWaypoints plugin not found! Disabling CrossplayNav.");
@@ -41,9 +59,11 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             return;
         }
 
+        getServer().getPluginManager().registerEvents(this, this);
+
         Economy economy = rsp.getProvider();
-        PublicPinStore pinStore = new PublicPinStore(this);
-        this.waypointTpManager = new WaypointTpManager(this, jwp, economy, pinStore);
+        this.pinStore = new PublicPinStore(this, config);
+        this.waypointTpManager = new WaypointTpManager(this, config, jwp, economy, pinStore);
 
         PluginCommand wtpCmd = getCommand("wtp");
         if (wtpCmd != null) {
@@ -93,7 +113,7 @@ public final class CrossplayNavPlugin extends JavaPlugin {
         boolean mapHooked = false;
         if (getServer().getPluginManager().isPluginEnabled("squaremap")) {
             try {
-                this.squaremapIntegration = new SquaremapIntegration(this, pinStore);
+                this.squaremapIntegration = new SquaremapIntegration(this, config, pinStore);
                 mapHooked = true;
             } catch (Throwable ex) {
                 getLogger().warning("Could not initialize Squaremap integration: " + ex.getMessage());
@@ -104,7 +124,7 @@ public final class CrossplayNavPlugin extends JavaPlugin {
                 && getServer().getPluginManager().getPlugin("Essentials") instanceof Essentials ess)
                 ? ess : null;
 
-        this.bedrockCommandEnhancer = new BedrockCommandEnhancer(this, jwp, pinStore, essentials);
+        this.bedrockCommandEnhancer = new BedrockCommandEnhancer(this, config, jwp, pinStore, essentials);
         getServer().getPluginManager().registerEvents(bedrockCommandEnhancer, this);
         pinStore.setOnChange(() -> {
             if (squaremapIntegration != null) {
@@ -115,13 +135,15 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             }
         });
 
-        BedrockCommandForms bedrockCommandForms = new BedrockCommandForms(this, pinStore, essentials, bedrockCommandEnhancer);
+        BedrockCommandForms bedrockCommandForms = new BedrockCommandForms(
+                this, config, pinStore, essentials, bedrockCommandEnhancer
+        );
         getServer().getPluginManager().registerEvents(bedrockCommandForms, this);
 
         boolean bedrockArrowHooked = false;
         if (getServer().getPluginManager().isPluginEnabled("floodgate")) {
             try {
-                this.bedrockNavRenderer = new BedrockNavRenderer(this, jwp);
+                this.bedrockNavRenderer = new BedrockNavRenderer(this, config, jwp);
                 bedrockArrowHooked = true;
             } catch (Throwable ex) {
                 getLogger().warning("Could not initialize Bedrock nav arrow renderer: " + ex.getMessage());
@@ -168,6 +190,15 @@ public final class CrossplayNavPlugin extends JavaPlugin {
         if (bedrockNavRenderer != null) {
             bedrockNavRenderer.shutdown();
         }
+        if (pinStore != null) {
+            pinStore.shutdown();
+        }
+        PRIORITY_ACTIONBAR_UNTIL.clear();
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        PRIORITY_ACTIONBAR_UNTIL.remove(event.getPlayer().getUniqueId());
     }
 
     public static void markPriorityActionBar(Player player, long durationMs) {

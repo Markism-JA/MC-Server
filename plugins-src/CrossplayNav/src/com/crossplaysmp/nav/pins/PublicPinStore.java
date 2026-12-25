@@ -1,5 +1,7 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.nav.pins;
 
+import com.crossplaysmp.nav.CrossplayNavConfig;
+import com.crossplaysmp.nav.CrossplayNavPlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -13,6 +15,11 @@ import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -24,10 +31,11 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Pattern;
 
 public final class PublicPinStore implements CommandExecutor, TabCompleter {
-    public static final int MAX_PINS_PER_PLAYER = 10;
     public static final String ADMIN_PERM = "crossplaynav.pin.admin";
     public static final Set<String> RESERVED_NAMES = Set.of(
             "list", "off", "stop", "clear", "help",
@@ -36,12 +44,18 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
     private static final Pattern NAME_PATTERN = Pattern.compile("^[A-Za-z0-9_-]{1,24}$");
 
     private final CrossplayNavPlugin plugin;
+    private final int maxPinsPerPlayer;
     private final File file;
     private final Map<String, PublicPin> pins = new ConcurrentHashMap<>();
+    private final Object saveLock = new Object();
+    private final AtomicBoolean dirty = new AtomicBoolean(false);
+    private final AtomicLong saveVersion = new AtomicLong(0L);
+    private volatile String pendingYaml;
     private volatile Runnable onChange;
 
-    public PublicPinStore(CrossplayNavPlugin plugin) {
+    public PublicPinStore(CrossplayNavPlugin plugin, CrossplayNavConfig config) {
         this.plugin = plugin;
+        this.maxPinsPerPlayer = config.getMaxPinsPerPlayer();
         if (!plugin.getDataFolder().exists() && !plugin.getDataFolder().mkdirs()) {
             plugin.getLogger().warning("Could not create plugin data folder: " + plugin.getDataFolder());
         }
@@ -99,7 +113,7 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
         }
     }
 
-    private void save() {
+    private void saveAsync() {
         YamlConfiguration cfg = new YamlConfiguration();
         for (Map.Entry<String, PublicPin> entry : pins.entrySet()) {
             PublicPin pin = entry.getValue();
@@ -113,10 +127,43 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
             cfg.set(path + "z", pin.z());
             cfg.set(path + "createdAt", pin.createdAt());
         }
-        try {
-            cfg.save(file);
-        } catch (IOException ex) {
-            plugin.getLogger().warning("Failed to save pins.yml: " + ex.getMessage());
+        pendingYaml = cfg.saveToString();
+        saveVersion.incrementAndGet();
+        dirty.set(true);
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, this::flushPendingYaml);
+    }
+
+    private void flushPendingYaml() {
+        synchronized (saveLock) {
+            if (!dirty.get()) {
+                return;
+            }
+            long versionSnapshot = saveVersion.get();
+            String data = pendingYaml;
+            if (data == null) {
+                return;
+            }
+            Path target = file.toPath();
+            Path tmp = file.toPath().resolveSibling("pins.yml.tmp");
+            try {
+                Files.writeString(tmp, data, StandardCharsets.UTF_8);
+                try {
+                    Files.move(tmp, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+                } catch (AtomicMoveNotSupportedException ex) {
+                    Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);
+                }
+                if (saveVersion.get() == versionSnapshot) {
+                    dirty.set(false);
+                }
+            } catch (IOException ex) {
+                plugin.getLogger().warning("Failed to save pins.yml: " + ex.getMessage());
+            }
+        }
+    }
+
+    public void shutdown() {
+        if (dirty.get()) {
+            flushPendingYaml();
         }
     }
 
@@ -225,9 +272,9 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
             long count = pins.values().stream()
                     .filter(p -> p.ownerId().equals(player.getUniqueId()))
                     .count();
-            if (count >= MAX_PINS_PER_PLAYER) {
+            if (count >= maxPinsPerPlayer) {
                 player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                        "<red>You reached the limit of <white>" + MAX_PINS_PER_PLAYER
+                        "<red>You reached the limit of <white>" + maxPinsPerPlayer
                                 + "</white> public pins. Remove one with <white>/unpin <name></white>."
                 ));
                 return;
@@ -251,7 +298,7 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
                 System.currentTimeMillis()
         );
         pins.put(key, pin);
-        save();
+        saveAsync();
         notifyChange();
 
         String portalHint = linkedPortalHint(world, pin.x(), pin.z());
@@ -294,7 +341,7 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
         }
 
         pins.remove(key);
-        save();
+        saveAsync();
         notifyChange();
         sender.sendMessage(CrossplayNavPlugin.MM.deserialize(
                 "<gray>Removed public pin <white>" + CrossplayNavPlugin.escapeMiniMessage(existing.name())

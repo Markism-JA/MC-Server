@@ -1,5 +1,8 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.nav.bedrock;
 
+import com.crossplaysmp.nav.CrossplayNavConfig;
+import com.crossplaysmp.nav.CrossplayNavPlugin;
+import com.crossplaysmp.nav.pins.PublicPinStore;
 import com.earth2me.essentials.Essentials;
 import com.earth2me.essentials.User;
 import net.kyori.adventure.text.Component;
@@ -30,11 +33,11 @@ import java.util.regex.Pattern;
  *     don't have to thumb-type player names, amounts, coordinates, or home/pin names.
  */
 public final class BedrockCommandForms implements Listener {
-    private static final String MAP_HOST = "csmp.shares.zrok.io";
-    private static final String MAP_URL = "https://" + MAP_HOST;
     private static final Pattern SAFE_NAME = Pattern.compile("[a-zA-Z0-9_-]{1,32}");
 
     private final CrossplayNavPlugin plugin;
+    private final String mapHost;
+    private final String mapUrl;
     private final PublicPinStore pinStore;
     private final Essentials essentials;
     private final BedrockCommandEnhancer enhancer;
@@ -42,11 +45,14 @@ public final class BedrockCommandForms implements Listener {
 
     public BedrockCommandForms(
             CrossplayNavPlugin plugin,
+            CrossplayNavConfig config,
             PublicPinStore pinStore,
             Essentials essentials,
             BedrockCommandEnhancer enhancer
     ) {
         this.plugin = plugin;
+        this.mapHost = config.getMapHost();
+        this.mapUrl = config.getMapUrl();
         this.pinStore = pinStore;
         this.essentials = essentials;
         this.enhancer = enhancer;
@@ -183,7 +189,7 @@ public final class BedrockCommandForms implements Listener {
     private void sendMapShortcut(Player player, boolean isBedrock) {
         if (isBedrock) {
             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                    "<aqua><bold>2D Map</bold></aqua> <dark_gray>»</dark_gray> <white>" + MAP_HOST + "</white>"
+                    "<aqua><bold>2D Map</bold></aqua> <dark_gray>»</dark_gray> <white>" + mapHost + "</white>"
             ));
             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
                     "<gray>Type in your browser & bookmark it!</gray> <dark_gray>(<white>/map hide</white> / <white>/map show</white>)</dark_gray>"
@@ -191,8 +197,8 @@ public final class BedrockCommandForms implements Listener {
         } else {
             Component msg = CrossplayNavPlugin.MM.deserialize(
                     "<aqua><bold>2D Map » </bold></aqua>"
-                            + "<click:open_url:'" + MAP_URL + "'><white><underlined>" + MAP_HOST + "</underlined></white></click>"
-                            + "  <click:copy_to_clipboard:'" + MAP_URL + "'><green>[Copy]</green></click>"
+                            + "<click:open_url:'" + mapUrl + "'><white><underlined>" + mapHost + "</underlined></white></click>"
+                            + "  <click:copy_to_clipboard:'" + mapUrl + "'><green>[Copy]</green></click>"
             );
             player.sendMessage(msg);
             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
@@ -207,17 +213,15 @@ public final class BedrockCommandForms implements Listener {
             player.sendMessage(CrossplayNavPlugin.MM.deserialize("<gray>No other players are online right now.</gray>"));
             return;
         }
-        String title = "/" + cmd;
         CustomForm form = CustomForm.builder()
-                .title(title)
+                .title("/" + cmd)
                 .dropdown("Select Player", targets)
                 .validResultHandler(response -> {
                     int idx = response.asDropdown();
                     if (idx < 0 || idx >= targets.size()) {
                         return;
                     }
-                    String target = targets.get(idx);
-                    runCommandSync(player, cmd + " " + target);
+                    runCommandSync(player, cmd + " " + targets.get(idx));
                 })
                 .build();
         sendForm(player, form);
@@ -239,13 +243,11 @@ public final class BedrockCommandForms implements Listener {
                     if (idx < 0 || idx >= targets.size()) {
                         return;
                     }
-                    double amount = parsePositiveDouble(amountRaw);
-                    if (amount <= 0) {
+                    if (parsePositiveDouble(amountRaw) <= 0) {
                         sendMessageSync(player, "<red>Please enter a valid positive amount.</red>");
                         return;
                     }
-                    String target = targets.get(idx);
-                    runCommandSync(player, "pay " + target + " " + amountRaw);
+                    runCommandSync(player, "pay " + targets.get(idx) + " " + amountRaw);
                 })
                 .build();
         sendForm(player, form);
@@ -267,8 +269,7 @@ public final class BedrockCommandForms implements Listener {
                     if (idx < 0 || idx >= targets.size() || message.isEmpty()) {
                         return;
                     }
-                    String target = targets.get(idx);
-                    runCommandSync(player, "msg " + target + " " + message);
+                    runCommandSync(player, "msg " + targets.get(idx) + " " + message);
                 })
                 .build();
         sendForm(player, form);
@@ -280,10 +281,9 @@ public final class BedrockCommandForms implements Listener {
                 .input("Reply Message", "Type your reply...")
                 .validResultHandler(response -> {
                     String message = response.asInput().trim();
-                    if (message.isEmpty()) {
-                        return;
+                    if (!message.isEmpty()) {
+                        runCommandSync(player, "r " + message);
                     }
-                    runCommandSync(player, "r " + message);
                 })
                 .build();
         sendForm(player, form);
@@ -319,10 +319,9 @@ public final class BedrockCommandForms implements Listener {
         }
         builder.validResultHandler(response -> {
             int idx = response.clickedButtonId();
-            if (idx < 0 || idx >= homes.size()) {
-                return;
+            if (idx >= 0 && idx < homes.size()) {
+                runCommandSync(player, "delhome " + homes.get(idx));
             }
-            runCommandSync(player, "delhome " + homes.get(idx));
         });
         sendForm(player, builder.build());
     }
@@ -452,10 +451,9 @@ public final class BedrockCommandForms implements Listener {
         }
         builder.validResultHandler(response -> {
             int idx = response.clickedButtonId();
-            if (idx < 0 || idx >= removable.size()) {
-                return;
+            if (idx >= 0 && idx < removable.size()) {
+                runCommandSync(player, "unpin " + removable.get(idx).name());
             }
-            runCommandSync(player, "unpin " + removable.get(idx).name());
         });
         sendForm(player, builder.build());
     }
@@ -481,8 +479,7 @@ public final class BedrockCommandForms implements Listener {
         builder.validResultHandler(response -> {
             response.includeLabels(false);
             String priceRaw = response.asInput().trim();
-            double price = parsePositiveDouble(priceRaw);
-            if (price <= 0) {
+            if (parsePositiveDouble(priceRaw) <= 0) {
                 sendMessageSync(player, "<red>Please enter a valid positive price.</red>");
                 return;
             }
@@ -640,10 +637,9 @@ public final class BedrockCommandForms implements Listener {
                     .input("Item Name", "e.g. diamond")
                     .validResultHandler(response -> {
                         String item = response.asInput().trim();
-                        if (item.isEmpty()) {
-                            return;
+                        if (!item.isEmpty()) {
+                            runCommandSync(player, "qs find " + item);
                         }
-                        runCommandSync(player, "qs find " + item);
                     })
                     .build();
             sendForm(player, form);

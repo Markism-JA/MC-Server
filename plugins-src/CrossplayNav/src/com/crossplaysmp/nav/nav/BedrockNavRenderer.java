@@ -1,5 +1,7 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.nav.nav;
 
+import com.crossplaysmp.nav.CrossplayNavConfig;
+import com.crossplaysmp.nav.CrossplayNavPlugin;
 import me.jWaypoints.JWaypoints;
 import me.jWaypoints.managers.NavigationManager;
 import org.bukkit.Bukkit;
@@ -28,7 +30,7 @@ public final class BedrockNavRenderer {
     private final Field activeNamesField;
     private BukkitTask task;
 
-    public BedrockNavRenderer(CrossplayNavPlugin plugin, JWaypoints jwp) {
+    public BedrockNavRenderer(CrossplayNavPlugin plugin, CrossplayNavConfig config, JWaypoints jwp) {
         this.plugin = plugin;
         this.jwp = jwp;
 
@@ -41,7 +43,8 @@ public final class BedrockNavRenderer {
         }
         this.activeNamesField = namesField;
 
-        this.task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 10L, 4L);
+        long intervalTicks = config.getBedrockNavIntervalTicks();
+        this.task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 10L, intervalTicks);
     }
 
     private void tick() {
