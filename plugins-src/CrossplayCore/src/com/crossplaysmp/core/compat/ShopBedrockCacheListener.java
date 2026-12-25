@@ -1,5 +1,6 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.core.compat;
 
+import com.crossplaysmp.core.CrossplayCorePlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -16,10 +17,10 @@ import java.lang.reflect.Method;
  * changing devices (EconomyShopGUI does not evict USER_CACHE on quit).
  */
 public final class ShopBedrockCacheListener implements Listener {
-    private final CrossplayNavPlugin plugin;
+    private final CrossplayCorePlugin plugin;
     private final Method loadUserMethod;
 
-    public ShopBedrockCacheListener(CrossplayNavPlugin plugin, Plugin esguiPlugin) {
+    public ShopBedrockCacheListener(CrossplayCorePlugin plugin, Plugin esguiPlugin) {
         this.plugin = plugin;
         Method resolved = null;
         try {

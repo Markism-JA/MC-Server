@@ -27,9 +27,9 @@ settings:
         enabled: true
         interval-seconds: 10
     commands:
-        main-command-label: squaremap
+        main-command-label: map
         main-command-aliases:
-        - map
+        - squaremap
 world-settings:
     default:
         map:

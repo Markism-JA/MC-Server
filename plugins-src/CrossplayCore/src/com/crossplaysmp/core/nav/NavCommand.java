@@ -1,5 +1,7 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.core.nav;
 
+import com.crossplaysmp.core.CrossplayCorePlugin;
+import com.crossplaysmp.core.pins.PublicPinStore;
 import me.jWaypoints.JWaypoints;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -34,42 +36,42 @@ public final class NavCommand implements CommandExecutor, TabCompleter {
             String sub = args[0].toLowerCase(Locale.ROOT);
             if (sub.equals("off") || sub.equals("stop") || sub.equals("clear")) {
                 jwp.getNavigationManager().removeActiveWaypoint(player);
-                player.sendMessage(CrossplayNavPlugin.MM.deserialize("<gray>Navigation stopped.</gray>"));
+                player.sendMessage(CrossplayCorePlugin.MM.deserialize("<gray>Navigation stopped.</gray>"));
                 return true;
             }
             PublicPinStore.PublicPin pin = pinStore.getPin(args[0]);
             if (pin == null) {
-                player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                        "<red>Public pin '<white>" + CrossplayNavPlugin.escapeMiniMessage(args[0])
+                player.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                        "<red>Public pin '<white>" + CrossplayCorePlugin.escapeMiniMessage(args[0])
                                 + "</white>' not found. Run <white>/pin list</white> or <white>/nav <x> [y] <z></white>."
                 ));
                 return true;
             }
             Location target = pin.toLocation();
             if (target == null || target.getWorld() == null) {
-                player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                        "<red>The world for pin '<white>" + CrossplayNavPlugin.escapeMiniMessage(pin.name())
+                player.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                        "<red>The world for pin '<white>" + CrossplayCorePlugin.escapeMiniMessage(pin.name())
                                 + "</white>' is not loaded."
                 ));
                 return true;
             }
             if (!target.getWorld().equals(player.getWorld())) {
                 String portalHint = PublicPinStore.linkedPortalHint(target.getWorld(), pin.x(), pin.z());
-                player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                        "<#E8D72D>Public pin <white>" + CrossplayNavPlugin.escapeMiniMessage(pin.name())
+                player.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                        "<#E8D72D>Public pin <white>" + CrossplayCorePlugin.escapeMiniMessage(pin.name())
                                 + "</white> is in <white>" + PublicPinStore.formatWorldName(pin.worldName())
                                 + "</white> (" + pin.x() + ", " + pin.y() + ", " + pin.z() + ")"
                                 + (portalHint.isEmpty() ? "" : " <dark_gray>• " + portalHint + "</dark_gray>")
-                                + ". <gray>Use <white>/wtp " + CrossplayNavPlugin.escapeMiniMessage(pin.name())
+                                + ". <gray>Use <white>/wtp " + CrossplayCorePlugin.escapeMiniMessage(pin.name())
                                 + "</white> to teleport directly.</gray>"
                 ));
                 return true;
             }
             jwp.getNavigationManager().activateWaypoint(player, "Pin: " + pin.name(), target);
-            player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                    "<green>Navigating to public pin <gold>" + CrossplayNavPlugin.escapeMiniMessage(pin.name())
+            player.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                    "<green>Navigating to public pin <gold>" + CrossplayCorePlugin.escapeMiniMessage(pin.name())
                             + "</gold> <gray>(" + pin.x() + ", " + pin.y() + ", " + pin.z()
-                            + ") by " + CrossplayNavPlugin.escapeMiniMessage(pin.ownerName()) + ".</gray>"
+                            + ") by " + CrossplayCorePlugin.escapeMiniMessage(pin.ownerName()) + ".</gray>"
             ));
             return true;
         }
@@ -101,7 +103,7 @@ public final class NavCommand implements CommandExecutor, TabCompleter {
                 return true;
             }
         } catch (NumberFormatException ex) {
-            player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+            player.sendMessage(CrossplayCorePlugin.MM.deserialize(
                     "<red>Coordinates must be valid numbers (or <white>~</white> / <white>~offset</white>)."
             ));
             return true;
@@ -110,7 +112,7 @@ public final class NavCommand implements CommandExecutor, TabCompleter {
         if (!jwp.getWaypointManager().isValidCoordinate(x, y, z)
                 || y < world.getMinHeight()
                 || y > world.getMaxHeight()) {
-            player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+            player.sendMessage(CrossplayCorePlugin.MM.deserialize(
                     "<red>Those coordinates are outside the valid bounds of this world."
             ));
             return true;
@@ -164,7 +166,7 @@ public final class NavCommand implements CommandExecutor, TabCompleter {
     }
 
     private static void sendUsage(Player player) {
-        player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+        player.sendMessage(CrossplayCorePlugin.MM.deserialize(
                 "<gray>Usage: <white>/nav <pin></white> <dark_gray>|</dark_gray> "
                         + "<white>/nav <x> <y> <z></white> <dark_gray>|</dark_gray> "
                         + "<white>/nav <x> <z></white> <dark_gray>|</dark_gray> "

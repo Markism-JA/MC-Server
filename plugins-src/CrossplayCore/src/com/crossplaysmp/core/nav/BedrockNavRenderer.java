@@ -1,5 +1,7 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.core.nav;
 
+import com.crossplaysmp.core.CrossplayCoreConfig;
+import com.crossplaysmp.core.CrossplayCorePlugin;
 import me.jWaypoints.JWaypoints;
 import me.jWaypoints.managers.NavigationManager;
 import org.bukkit.Bukkit;
@@ -23,12 +25,12 @@ public final class BedrockNavRenderer {
     private static final Particle.DustOptions SHAFT_DUST = new Particle.DustOptions(Color.fromRGB(0x4ADE80), 1.3f);
     private static final Particle.DustOptions HEAD_DUST = new Particle.DustOptions(Color.fromRGB(0xFACC15), 1.5f);
 
-    private final CrossplayNavPlugin plugin;
+    private final CrossplayCorePlugin plugin;
     private final JWaypoints jwp;
     private final Field activeNamesField;
     private BukkitTask task;
 
-    public BedrockNavRenderer(CrossplayNavPlugin plugin, JWaypoints jwp) {
+    public BedrockNavRenderer(CrossplayCorePlugin plugin, CrossplayCoreConfig config, JWaypoints jwp) {
         this.plugin = plugin;
         this.jwp = jwp;
 
@@ -41,7 +43,8 @@ public final class BedrockNavRenderer {
         }
         this.activeNamesField = namesField;
 
-        this.task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 10L, 4L);
+        long intervalTicks = config.getBedrockNavIntervalTicks();
+        this.task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 10L, intervalTicks);
     }
 
     private void tick() {
@@ -115,7 +118,7 @@ public final class BedrockNavRenderer {
         spawnWingPair(player, origin, dir, right, 0.12, 0.40);
 
         // 2. Live turning ActionBar directional arrow (yields to TP countdown / sort messages)
-        if (CrossplayNavPlugin.hasPriorityActionBar(player.getUniqueId())) {
+        if (CrossplayCorePlugin.hasPriorityActionBar(player.getUniqueId())) {
             return;
         }
 
@@ -160,9 +163,9 @@ public final class BedrockNavRenderer {
         }
 
         String name = getActiveName(player.getUniqueId());
-        player.sendActionBar(CrossplayNavPlugin.MM.deserialize(
+        player.sendActionBar(CrossplayCorePlugin.MM.deserialize(
                 "<" + color + "><bold>" + arrow + "</bold></" + color + "> "
-                        + "<aqua>" + CrossplayNavPlugin.escapeMiniMessage(name) + "</aqua> "
+                        + "<aqua>" + CrossplayCorePlugin.escapeMiniMessage(name) + "</aqua> "
                         + "<dark_gray>•</dark_gray> <white>" + dist + "m</white>" + elev
         ));
     }

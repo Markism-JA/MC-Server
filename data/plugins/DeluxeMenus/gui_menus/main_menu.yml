@@ -414,43 +414,19 @@ items:
       - '[close]'
       - '[player] guide vip'
 
-  web_map_bedrock:
+  web_map:
     material: FILLED_MAP
     slot: 42
-    priority: 1
     display_name: '&b&lLive 2D Web Map &7(/map)'
     lore:
       - '&7View Overworld, Nether & End'
       - '&7with live Claims, Shops & Pins!'
       - '&fcsmp.shares.zrok.io'
       - ''
-      - '&e▶ Click to show link in chat'
-    view_requirement:
-      requirements:
-        is_bedrock:
-          type: regex matches
-          input: '%player_name%'
-          regex: '^\..*'
+      - '&e▶ Click for map link'
     left_click_commands:
       - '[close]'
-      - '[message] &b&l2D Map &8» &fcsmp.shares.zrok.io'
-      - '[message] &7Type in your browser & bookmark it! &8(&f/map hide &8/ &f/map show&8)'
-
-  web_map_java:
-    material: FILLED_MAP
-    slot: 42
-    priority: 2
-    display_name: '&b&lLive 2D Web Map &7(/map)'
-    lore:
-      - '&7View Overworld, Nether & End'
-      - '&7with live Claims, Shops & Pins!'
-      - '&fcsmp.shares.zrok.io'
-      - ''
-      - '&e▶ Click for link & [Copy] button'
-    left_click_commands:
-      - '[close]'
-      - '[console] tellraw %player_name% ["",{"text":"2D Map » ","color":"aqua","bold":true},{"text":"csmp.shares.zrok.io","color":"white","underlined":true,"click_event":{"action":"open_url","url":"https://csmp.shares.zrok.io"}},{"text":"  "},{"text":"[Copy]","color":"green","click_event":{"action":"copy_to_clipboard","value":"https://csmp.shares.zrok.io"}}]'
-      - '[message] &8(&f/map link &7for your exact spot &8| &f/map hide &8/ &f/map show&8)'
+      - '[player] map'
 
   # Row 6: Close
   close_menu:

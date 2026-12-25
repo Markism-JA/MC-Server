@@ -1,4 +1,4 @@
-.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build build-plugins pregen map-render test validate
+.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build build-plugins test-plugins check-hooks pregen map-render test validate
 
 SHELL := /usr/bin/env bash
 RADIUS ?= 3000
@@ -57,6 +57,12 @@ floodgate-db: ## Download Floodgate SQLite database extension for opt-in account
 
 build: ## Build custom plugins in plugins-src/ (filter with PLUGIN=Name)
 	./scripts/build-plugins.sh $(PLUGIN)
+
+test-plugins: ## Build and run offline tests for custom plugins (filter with PLUGIN=Name)
+	./scripts/build-plugins.sh --test $(PLUGIN)
+
+check-hooks: ## Verify CrossplayCore startup reflection hooks in latest.log
+	python3 test_server.py --hooks-only --check-hooks data/logs/latest.log
 
 pregen: ## Pre-generate overworld chunks via Chunky (override with RADIUS=5000)
 	./scripts/pregen.sh world $(RADIUS)

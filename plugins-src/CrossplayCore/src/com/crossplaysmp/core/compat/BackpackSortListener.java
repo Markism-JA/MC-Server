@@ -1,5 +1,6 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.core.compat;
 
+import com.crossplaysmp.core.CrossplayCorePlugin;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -7,6 +8,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.ClickType;
 import org.bukkit.event.inventory.InventoryClickEvent;
 import org.bukkit.event.inventory.InventoryCloseEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.plugin.Plugin;
@@ -18,10 +20,10 @@ import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class BackpackSortListener implements Listener {
-    private static final String BACKPACK_HOLDER_CLASS = "org.vwtfafa.backpack.BackpackInventoryHolder";
+    public static final String BACKPACK_HOLDER_CLASS = "org.vwtfafa.backpack.BackpackInventoryHolder";
     private static final long HOTKEY_COOLDOWN_MS = 300L;
 
-    private final CrossplayNavPlugin plugin;
+    private final CrossplayCorePlugin plugin;
     private final Plugin neatSort;
     private final Method sortMethod;
     private final Field prefsField;
@@ -37,7 +39,7 @@ public final class BackpackSortListener implements Listener {
     private volatile Method holderGetTypeMethod;
     private volatile Method holderIsPreviewMethod;
 
-    public BackpackSortListener(CrossplayNavPlugin plugin, Plugin neatSort) {
+    public BackpackSortListener(CrossplayCorePlugin plugin, Plugin neatSort) {
         this.plugin = plugin;
         this.neatSort = neatSort;
 
@@ -169,12 +171,12 @@ public final class BackpackSortListener implements Listener {
                 return;
             }
             if (result == 1) {
-                CrossplayNavPlugin.markPriorityActionBar(player, 1500L);
-                player.sendActionBar(CrossplayNavPlugin.MM.deserialize("<gray>Backpack sorted.</gray>"));
+                CrossplayCorePlugin.markPriorityActionBar(player, 1500L);
+                player.sendActionBar(CrossplayCorePlugin.MM.deserialize("<gray>Backpack sorted.</gray>"));
             } else if (result == 2) {
-                CrossplayNavPlugin.markPriorityActionBar(player, 1500L);
+                CrossplayCorePlugin.markPriorityActionBar(player, 1500L);
                 plugin.getLogger().warning("NeatSort aborted backpack sort for " + player.getName() + "; contents unchanged.");
-                player.sendActionBar(CrossplayNavPlugin.MM.deserialize("<red>Sort aborted; contents unchanged.</red>"));
+                player.sendActionBar(CrossplayCorePlugin.MM.deserialize("<red>Sort aborted; contents unchanged.</red>"));
             }
         } catch (ReflectiveOperationException | RuntimeException ex) {
             plugin.getLogger().warning("Failed to sort backpack for " + player.getName() + ": " + ex.getMessage());
@@ -221,5 +223,10 @@ public final class BackpackSortListener implements Listener {
         lastHotkey.put(uuid, now);
         event.setCancelled(true);
         runSort(player, top);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void onPlayerQuit(PlayerQuitEvent event) {
+        lastHotkey.remove(event.getPlayer().getUniqueId());
     }
 }

@@ -1,5 +1,7 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.core.pins;
 
+import com.crossplaysmp.core.CrossplayCoreConfig;
+import com.crossplaysmp.core.CrossplayCorePlugin;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.World;
@@ -13,29 +15,47 @@ import org.bukkit.entity.Player;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.AtomicMoveNotSupportedException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.regex.Pattern;
 
 public final class PublicPinStore implements CommandExecutor, TabCompleter {
-    public static final int MAX_PINS_PER_PLAYER = 10;
-    public static final String ADMIN_PERM = "crossplaynav.pin.admin";
+    public static final String ADMIN_PERM = "crossplaycore.pin.admin";
+    public static final Set<String> RESERVED_NAMES = Set.of(
+            "list", "off", "stop", "clear", "help",
+            "remove", "delete", "del", "set", "add", "create"
+    );
     private static final Pattern NAME_PATTERN = Pattern.compile("^[A-Za-z0-9_-]{1,24}$");
 
-    private final CrossplayNavPlugin plugin;
+    private final CrossplayCorePlugin plugin;
+    private final int maxPinsPerPlayer;
     private final File file;
     private final Map<String, PublicPin> pins = new ConcurrentHashMap<>();
+    private final Object saveLock = new Object();
+    private final AtomicBoolean dirty = new AtomicBoolean(false);
+    private final AtomicLong saveVersion = new AtomicLong(0L);
+    private volatile String pendingYaml;
     private volatile Runnable onChange;
 
-    public PublicPinStore(CrossplayNavPlugin plugin) {
+    public PublicPinStore(CrossplayCorePlugin plugin, CrossplayCoreConfig config) {
         this.plugin = plugin;
+        this.maxPinsPerPlayer = config.getMaxPinsPerPlayer();
         if (!plugin.getDataFolder().exists() && !plugin.getDataFolder().mkdirs()) {
             plugin.getLogger().warning("Could not create plugin data folder: " + plugin.getDataFolder());
         }
@@ -93,7 +113,7 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
         }
     }
 
-    private void save() {
+    private void saveAsync() {
         YamlConfiguration cfg = new YamlConfiguration();
         for (Map.Entry<String, PublicPin> entry : pins.entrySet()) {
             PublicPin pin = entry.getValue();
@@ -107,10 +127,43 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
             cfg.set(path + "z", pin.z());
             cfg.set(path + "createdAt", pin.createdAt());
         }
-        try {
-            cfg.save(file);
-        } catch (IOException ex) {
-            plugin.getLogger().warning("Failed to save pins.yml: " + ex.getMessage());
+        pendingYaml = cfg.saveToString();
+        saveVersion.incrementAndGet();
+        dirty.set(true);
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, this::flushPendingYaml);
+    }
+
+    private void flushPendingYaml() {
+        synchronized (saveLock) {
+            if (!dirty.get()) {
+                return;
+            }
+            long versionSnapshot = saveVersion.get();
+            String data = pendingYaml;
+            if (data == null) {
+                return;
+            }
+            Path target = file.toPath();
+            Path tmp = file.toPath().resolveSibling("pins.yml.tmp");
+            try {
+                Files.writeString(tmp, data, StandardCharsets.UTF_8);
+                try {
+                    Files.move(tmp, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+                } catch (AtomicMoveNotSupportedException ex) {
+                    Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);
+                }
+                if (saveVersion.get() == versionSnapshot) {
+                    dirty.set(false);
+                }
+            } catch (IOException ex) {
+                plugin.getLogger().warning("Failed to save pins.yml: " + ex.getMessage());
+            }
+        }
+    }
+
+    public void shutdown() {
+        if (dirty.get()) {
+            flushPendingYaml();
         }
     }
 
@@ -132,32 +185,54 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
             handleList(sender);
             return true;
         }
+        String sub = args[0].toLowerCase(Locale.ROOT);
+        if (sub.equals("help")) {
+            sender.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                    "<aqua><bold>Public Map Pins</bold></aqua>\n"
+                            + " <dark_gray>•</dark_gray> <white>/pin <name></white> <gray>— pin your current spot on the map</gray>\n"
+                            + " <dark_gray>•</dark_gray> <white>/pin list</white> <gray>— list all public pins</gray>\n"
+                            + " <dark_gray>•</dark_gray> <white>/pin remove <name></white> <gray>or</gray> <white>/unpin <name></white> <gray>— delete a pin</gray>"
+            ));
+            return true;
+        }
+        if (sub.equals("remove") || sub.equals("delete") || sub.equals("del")) {
+            handleUnpin(sender, Arrays.copyOfRange(args, 1, args.length));
+            return true;
+        }
+        if (sub.equals("set") || sub.equals("add") || sub.equals("create")) {
+            if (args.length < 2) {
+                sender.sendMessage(CrossplayCorePlugin.MM.deserialize("<gray>Usage: <white>/pin <name></white>"));
+                return true;
+            }
+            handlePin(sender, args[1]);
+            return true;
+        }
         handlePin(sender, args[0]);
         return true;
     }
 
     private void handleList(CommandSender sender) {
         if (pins.isEmpty()) {
-            sender.sendMessage(CrossplayNavPlugin.MM.deserialize(
+            sender.sendMessage(CrossplayCorePlugin.MM.deserialize(
                     "<gray>No public map pins yet. Create one with <white>/pin <name></white>."
             ));
             return;
         }
         List<PublicPin> sorted = new ArrayList<>(pins.values());
         sorted.sort(Comparator.comparing(PublicPin::name, String.CASE_INSENSITIVE_ORDER));
-        sender.sendMessage(CrossplayNavPlugin.MM.deserialize(
+        sender.sendMessage(CrossplayCorePlugin.MM.deserialize(
                 "<aqua><bold>Public Map Pins</bold></aqua> <dark_gray>(" + sorted.size() + ")</dark_gray>"
         ));
         for (PublicPin pin : sorted) {
             String dim = formatWorldName(pin.worldName());
-            sender.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                    " <dark_gray>•</dark_gray> <white>" + CrossplayNavPlugin.escapeMiniMessage(pin.name())
-                            + "</white> <gray>— " + CrossplayNavPlugin.escapeMiniMessage(dim)
+            sender.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                    " <dark_gray>•</dark_gray> <white>" + CrossplayCorePlugin.escapeMiniMessage(pin.name())
+                            + "</white> <gray>— " + CrossplayCorePlugin.escapeMiniMessage(dim)
                             + " (" + pin.x() + ", " + pin.y() + ", " + pin.z() + ")"
-                            + " <dark_gray>by " + CrossplayNavPlugin.escapeMiniMessage(pin.ownerName()) + "</dark_gray>"
+                            + " <dark_gray>by " + CrossplayCorePlugin.escapeMiniMessage(pin.ownerName()) + "</dark_gray>"
             ));
         }
-        sender.sendMessage(CrossplayNavPlugin.MM.deserialize(
+        sender.sendMessage(CrossplayCorePlugin.MM.deserialize(
                 "<gray>Use <white>/wtp <name></white> to teleport or <white>/nav <name></white> for 3D GPS.</gray>"
         ));
     }
@@ -168,15 +243,15 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
             return;
         }
         if (!NAME_PATTERN.matcher(rawName).matches()) {
-            player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+            player.sendMessage(CrossplayCorePlugin.MM.deserialize(
                     "<red>Pin name must be 1–24 characters (letters, numbers, _ or -)."
             ));
             return;
         }
 
         String key = rawName.toLowerCase(Locale.ROOT);
-        if (key.equals("list") || key.equals("off") || key.equals("stop") || key.equals("clear")) {
-            player.sendMessage(CrossplayNavPlugin.MM.deserialize(
+        if (RESERVED_NAMES.contains(key)) {
+            player.sendMessage(CrossplayCorePlugin.MM.deserialize(
                     "<red>That pin name is reserved. Please pick a different name."
             ));
             return;
@@ -185,10 +260,10 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
         boolean isAdmin = player.hasPermission(ADMIN_PERM);
 
         if (existing != null && !existing.ownerId().equals(player.getUniqueId()) && !isAdmin) {
-            player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                    "<red>Pin '<white>" + CrossplayNavPlugin.escapeMiniMessage(existing.name())
+            player.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                    "<red>Pin '<white>" + CrossplayCorePlugin.escapeMiniMessage(existing.name())
                             + "</white>' is already owned by <white>"
-                            + CrossplayNavPlugin.escapeMiniMessage(existing.ownerName()) + "</white>."
+                            + CrossplayCorePlugin.escapeMiniMessage(existing.ownerName()) + "</white>."
             ));
             return;
         }
@@ -197,9 +272,9 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
             long count = pins.values().stream()
                     .filter(p -> p.ownerId().equals(player.getUniqueId()))
                     .count();
-            if (count >= MAX_PINS_PER_PLAYER) {
-                player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                        "<red>You reached the limit of <white>" + MAX_PINS_PER_PLAYER
+            if (count >= maxPinsPerPlayer) {
+                player.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                        "<red>You reached the limit of <white>" + maxPinsPerPlayer
                                 + "</white> public pins. Remove one with <white>/unpin <name></white>."
                 ));
                 return;
@@ -223,30 +298,32 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
                 System.currentTimeMillis()
         );
         pins.put(key, pin);
-        save();
+        saveAsync();
         notifyChange();
 
         String portalHint = linkedPortalHint(world, pin.x(), pin.z());
-        player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                "<green>Pinned <white>" + CrossplayNavPlugin.escapeMiniMessage(pin.name())
+        player.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                "<green>Pinned <white>" + CrossplayCorePlugin.escapeMiniMessage(pin.name())
                         + "</white> on the map at <gray>" + formatWorldName(world.getName())
                         + " (" + pin.x() + ", " + pin.y() + ", " + pin.z() + ")</gray>"
                         + (portalHint.isEmpty() ? "" : " <dark_gray>• " + portalHint + "</dark_gray>")
-                        + " <gray>• Use <white>/wtp " + CrossplayNavPlugin.escapeMiniMessage(pin.name())
-                        + "</white> or <white>/nav " + CrossplayNavPlugin.escapeMiniMessage(pin.name()) + "</white></gray>"
+                        + " <gray>• Use <white>/wtp " + CrossplayCorePlugin.escapeMiniMessage(pin.name())
+                        + "</white> or <white>/nav " + CrossplayCorePlugin.escapeMiniMessage(pin.name()) + "</white></gray>"
         ));
     }
 
     private void handleUnpin(CommandSender sender, String[] args) {
         if (args.length < 1) {
-            sender.sendMessage(CrossplayNavPlugin.MM.deserialize("<gray>Usage: <white>/unpin <name></white>"));
+            sender.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                    "<gray>Usage: <white>/pin remove <name></white> <gray>or</gray> <white>/unpin <name></white>"
+            ));
             return;
         }
         String key = args[0].toLowerCase(Locale.ROOT);
         PublicPin existing = pins.get(key);
         if (existing == null) {
-            sender.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                    "<red>Public pin '<white>" + CrossplayNavPlugin.escapeMiniMessage(args[0])
+            sender.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                    "<red>Public pin '<white>" + CrossplayCorePlugin.escapeMiniMessage(args[0])
                             + "</white>' not found. Run <white>/pin list</white>."
             ));
             return;
@@ -255,8 +332,8 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
         if (sender instanceof Player player) {
             boolean isAdmin = player.hasPermission(ADMIN_PERM);
             if (!existing.ownerId().equals(player.getUniqueId()) && !isAdmin) {
-                player.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                        "<red>Only <white>" + CrossplayNavPlugin.escapeMiniMessage(existing.ownerName())
+                player.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                        "<red>Only <white>" + CrossplayCorePlugin.escapeMiniMessage(existing.ownerName())
                                 + "</white> (or an admin) can remove this pin."
                 ));
                 return;
@@ -264,29 +341,46 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
         }
 
         pins.remove(key);
-        save();
+        saveAsync();
         notifyChange();
-        sender.sendMessage(CrossplayNavPlugin.MM.deserialize(
-                "<gray>Removed public pin <white>" + CrossplayNavPlugin.escapeMiniMessage(existing.name())
+        sender.sendMessage(CrossplayCorePlugin.MM.deserialize(
+                "<gray>Removed public pin <white>" + CrossplayCorePlugin.escapeMiniMessage(existing.name())
                         + "</white> from the map."
         ));
     }
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        String cmdName = command.getName().toLowerCase(Locale.ROOT);
+        if (cmdName.equals("pin")) {
+            if (args.length == 1) {
+                String prefix = args[0].toLowerCase(Locale.ROOT);
+                List<String> out = new ArrayList<>();
+                for (String sub : List.of("list", "remove", "set", "help")) {
+                    if (sub.startsWith(prefix)) {
+                        out.add(sub);
+                    }
+                }
+                return out;
+            }
+            if (args.length == 2) {
+                String sub = args[0].toLowerCase(Locale.ROOT);
+                if (sub.equals("remove") || sub.equals("delete") || sub.equals("del")) {
+                    return removablePinNames(sender, args[1]);
+                }
+            }
+            return Collections.emptyList();
+        }
+        // /unpin
         if (args.length != 1) {
             return Collections.emptyList();
         }
-        String prefix = args[0].toLowerCase(Locale.ROOT);
-        String cmdName = command.getName().toLowerCase(Locale.ROOT);
+        return removablePinNames(sender, args[0]);
+    }
+
+    private List<String> removablePinNames(CommandSender sender, String rawPrefix) {
+        String prefix = rawPrefix.toLowerCase(Locale.ROOT);
         List<String> out = new ArrayList<>();
-        if (cmdName.equals("pin")) {
-            if ("list".startsWith(prefix)) {
-                out.add("list");
-            }
-            return out;
-        }
-        // /unpin
         boolean isConsoleOrAdmin = !(sender instanceof Player p) || p.hasPermission(ADMIN_PERM);
         UUID playerId = (sender instanceof Player p) ? p.getUniqueId() : null;
         for (PublicPin pin : pins.values()) {

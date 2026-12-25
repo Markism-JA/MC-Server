@@ -1,5 +1,6 @@
-package com.crossplaysmp.nav;
+package com.crossplaysmp.core.compat;
 
+import com.crossplaysmp.core.CrossplayCorePlugin;
 import com.earth2me.essentials.AsyncTeleport;
 import net.ess3.api.IUser;
 import net.ess3.api.events.teleport.TeleportWarmupEvent;
@@ -24,11 +25,11 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class TeleportFeedbackListener implements Listener {
     private static final String BYPASS_TIMER_PERM = "essentials.teleport.timer.bypass";
 
-    private final CrossplayNavPlugin plugin;
+    private final CrossplayCorePlugin plugin;
     private final Field timedTeleportField;
     private final Map<UUID, BukkitTask> activeTasks = new ConcurrentHashMap<>();
 
-    public TeleportFeedbackListener(CrossplayNavPlugin plugin) {
+    public TeleportFeedbackListener(CrossplayCorePlugin plugin) {
         this.plugin = plugin;
         Field field = null;
         try {
@@ -59,9 +60,13 @@ public final class TeleportFeedbackListener implements Listener {
     }
 
     public void shutdown() {
-        for (UUID uuid : new ArrayList<>(activeTasks.keySet())) {
+        for (UUID uuid : new ArrayList<>(activeWarmupsKeys())) {
             cancelTask(uuid);
         }
+    }
+
+    private ArrayList<UUID> activeWarmupsKeys() {
+        return new ArrayList<>(activeTasks.keySet());
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
@@ -95,7 +100,7 @@ public final class TeleportFeedbackListener implements Listener {
                         cancelTask(uuid);
                         return;
                     }
-                    CrossplayNavPlugin.sendCountdownTick(player, null, remaining);
+                    CrossplayCorePlugin.sendCountdownTick(player, null, remaining);
                     remaining--;
                 }
             }.runTaskTimer(plugin, 0L, 20L);
@@ -114,7 +119,7 @@ public final class TeleportFeedbackListener implements Listener {
             removed.cancel();
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (player.isOnline()) {
-                    CrossplayNavPlugin.sendCancelled(player, "Teleport cancelled.");
+                    CrossplayCorePlugin.sendCancelled(player, "Teleport cancelled.");
                 }
             });
         }
@@ -126,7 +131,7 @@ public final class TeleportFeedbackListener implements Listener {
         BukkitTask removed = activeTasks.remove(player.getUniqueId());
         if (removed != null) {
             removed.cancel();
-            CrossplayNavPlugin.sendComplete(player);
+            CrossplayCorePlugin.sendComplete(player);
         }
     }
 

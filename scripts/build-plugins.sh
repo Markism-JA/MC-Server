@@ -10,6 +10,15 @@ PLUGIN_BUILD_IMAGE="${PLUGIN_BUILD_IMAGE:-eclipse-temurin:25-jdk}"
 USE_DOCKER="${USE_DOCKER:-auto}"
 MIN_JAVA_VERSION="${MIN_JAVA_VERSION:-25}"
 
+RUN_TESTS=0
+REQUESTED_PLUGINS=()
+for arg in "$@"; do
+  case "${arg}" in
+    --test) RUN_TESTS=1 ;;
+    *) REQUESTED_PLUGINS+=("${arg}") ;;
+  esac
+done
+
 parse_javac_major() {
   local javac_path="$1"
   local ver_out major
@@ -122,8 +131,8 @@ list_available_plugins() {
 }
 
 PLUGINS=()
-if [[ "$#" -gt 0 ]]; then
-  for name in "$@"; do
+if [[ "${#REQUESTED_PLUGINS[@]}" -gt 0 ]]; then
+  for name in "${REQUESTED_PLUGINS[@]}"; do
     target="${PLUGINS_SRC_DIR}/${name}"
     if [[ ! -d "${target}" ]]; then
       echo "ERROR: Plugin '${name}' not found in ${PLUGINS_SRC_DIR}." >&2
@@ -257,7 +266,8 @@ build_generic_plugin() {
 
   for lib_dir in \
     "${REPO_ROOT}/data/libraries/com/google/guava/guava" \
-    "${REPO_ROOT}/data/libraries/net/md-5/bungeecord-chat"; do
+    "${REPO_ROOT}/data/libraries/net/md-5/bungeecord-chat" \
+    "${REPO_ROOT}/data/libraries/com/mojang/brigadier"; do
     if [[ -d "${lib_dir}" ]]; then
       jar="$(find "${lib_dir}" -name '*.jar' | sort -V | tail -n 1)"
       if [[ -n "${jar}" ]]; then
@@ -329,7 +339,11 @@ build_one_plugin() {
     if grep -q 'data/libraries' "${plugin_dir}/build.sh"; then
       check_purpur_libs || return 1
     fi
-    bash "${plugin_dir}/build.sh"
+    if [[ "${RUN_TESTS}" -eq 1 ]]; then
+      bash "${plugin_dir}/build.sh" --test
+    else
+      bash "${plugin_dir}/build.sh"
+    fi
     return $?
   fi
 
