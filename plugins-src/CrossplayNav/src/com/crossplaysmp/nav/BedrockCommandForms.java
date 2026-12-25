@@ -37,12 +37,19 @@ public final class BedrockCommandForms implements Listener {
     private final CrossplayNavPlugin plugin;
     private final PublicPinStore pinStore;
     private final Essentials essentials;
+    private final BedrockCommandEnhancer enhancer;
     private final boolean floodgatePresent;
 
-    public BedrockCommandForms(CrossplayNavPlugin plugin, PublicPinStore pinStore, Essentials essentials) {
+    public BedrockCommandForms(
+            CrossplayNavPlugin plugin,
+            PublicPinStore pinStore,
+            Essentials essentials,
+            BedrockCommandEnhancer enhancer
+    ) {
         this.plugin = plugin;
         this.pinStore = pinStore;
         this.essentials = essentials;
+        this.enhancer = enhancer;
         this.floodgatePresent = plugin.getServer().getPluginManager().isPluginEnabled("floodgate");
     }
 
@@ -89,6 +96,28 @@ public final class BedrockCommandForms implements Listener {
             return;
         }
 
+        // /pin remove|delete|del (no pin name) -> removable pin picker form
+        if (cmd.equals("pin") && argCount == 1) {
+            String sub = parts[1].toLowerCase(Locale.ROOT);
+            if (sub.equals("remove") || sub.equals("delete") || sub.equals("del")) {
+                event.setCancelled(true);
+                openUnpinForm(player);
+                return;
+            }
+            if (sub.equals("set") || sub.equals("add") || sub.equals("create")) {
+                event.setCancelled(true);
+                openCreatePinForm(player);
+                return;
+            }
+        }
+
+        // /wp set (no name) -> waypoint name input form
+        if (cmd.equals("wp") && argCount == 1 && parts[1].equalsIgnoreCase("set")) {
+            event.setCancelled(true);
+            openWpSetForm(player);
+            return;
+        }
+
         if (argCount != 0) {
             return;
         }
@@ -129,6 +158,22 @@ public final class BedrockCommandForms implements Listener {
             case "unpin" -> {
                 event.setCancelled(true);
                 openUnpinForm(player);
+            }
+            case "qs" -> {
+                event.setCancelled(true);
+                openQuickShopForm(player);
+            }
+            case "buyclaimblocks", "sellclaimblocks" -> {
+                event.setCancelled(true);
+                openClaimBlocksForm(player, cmd);
+            }
+            case "linkaccount" -> {
+                event.setCancelled(true);
+                openLinkAccountForm(player);
+            }
+            case "guide" -> {
+                event.setCancelled(true);
+                openGuideForm(player);
             }
             default -> {
             }
@@ -449,6 +494,160 @@ public final class BedrockCommandForms implements Listener {
             }
         });
         sendForm(player, builder.build());
+    }
+
+    private void openWpSetForm(Player player) {
+        CustomForm form = CustomForm.builder()
+                .title("Create Waypoint (/wp set)")
+                .input("Waypoint Name", "e.g. home_cave")
+                .validResultHandler(response -> {
+                    String name = response.asInput().trim();
+                    if (!SAFE_NAME.matcher(name).matches()) {
+                        sendMessageSync(player, "<red>Use letters, numbers, '-' or '_' only (no spaces).</red>");
+                        return;
+                    }
+                    runCommandSync(player, "wp set " + name);
+                })
+                .build();
+        sendForm(player, form);
+    }
+
+    private void openClaimBlocksForm(Player player, String cmd) {
+        boolean buying = cmd.equals("buyclaimblocks");
+        CustomForm form = CustomForm.builder()
+                .title(buying ? "Buy Claim Blocks" : "Sell Claim Blocks")
+                .input("Amount of Claim Blocks", "e.g. 500")
+                .validResultHandler(response -> {
+                    String raw = response.asInput().trim();
+                    try {
+                        int amt = Integer.parseInt(raw);
+                        if (amt <= 0) {
+                            throw new NumberFormatException();
+                        }
+                        runCommandSync(player, cmd + " " + amt);
+                    } catch (NumberFormatException ex) {
+                        sendMessageSync(player, "<red>Please enter a positive whole number.</red>");
+                    }
+                })
+                .build();
+        sendForm(player, form);
+    }
+
+    private void openLinkAccountForm(Player player) {
+        CustomForm form = CustomForm.builder()
+                .title("Link Java Account")
+                .input("Java Username", "e.g. markyy")
+                .input("4-Digit Code (from Java /linkaccount)", "Optional")
+                .validResultHandler(response -> {
+                    String user = response.asInput().trim();
+                    String code = response.asInput().trim();
+                    if (!SAFE_NAME.matcher(user).matches()) {
+                        sendMessageSync(player, "<red>Enter a valid Java username.</red>");
+                        return;
+                    }
+                    if (code.isEmpty()) {
+                        runCommandSync(player, "linkaccount " + user);
+                    } else if (code.matches("\\d{1,8}")) {
+                        runCommandSync(player, "linkaccount " + user + " " + code);
+                    } else {
+                        sendMessageSync(player, "<red>Verification code must be digits only.</red>");
+                    }
+                })
+                .build();
+        sendForm(player, form);
+    }
+
+    private void openGuideForm(Player player) {
+        List<String> chapters = (enhancer != null) ? enhancer.getGuideChapters() : Collections.emptyList();
+        SimpleForm.Builder builder = SimpleForm.builder()
+                .title("Crossplay SMP Guide")
+                .content("Pick a topic to read in chat:")
+                .button("Main Overview");
+        for (String ch : chapters) {
+            String label = Character.toUpperCase(ch.charAt(0)) + ch.substring(1);
+            builder.button(label);
+        }
+        builder.validResultHandler(response -> {
+            int idx = response.clickedButtonId();
+            if (idx == 0) {
+                runCommandSync(player, "essentials:info");
+            } else {
+                int chIdx = idx - 1;
+                if (chIdx >= 0 && chIdx < chapters.size()) {
+                    runCommandSync(player, "guide " + chapters.get(chIdx));
+                }
+            }
+        });
+        sendForm(player, builder.build());
+    }
+
+    private void openQuickShopForm(Player player) {
+        SimpleForm form = SimpleForm.builder()
+                .title("QuickShop Chest Shops (/qs)")
+                .content("Look at a chest shop first for edit actions:")
+                .button("Create Shop (look at chest)")
+                .button("Change Shop Price")
+                .button("Find Item in Shops")
+                .button("Switch to Buy Shop")
+                .button("Switch to Sell Shop")
+                .button("Shop Info")
+                .button("Remove Shop")
+                .validResultHandler(response -> {
+                    switch (response.clickedButtonId()) {
+                        case 0 -> openQuickShopPriceForm(player, "Create Chest Shop", "qs create");
+                        case 1 -> openQuickShopPriceForm(player, "Change Shop Price", "qs price");
+                        case 2 -> openQuickShopFindForm(player);
+                        case 3 -> runCommandSync(player, "qs buy");
+                        case 4 -> runCommandSync(player, "qs sell");
+                        case 5 -> runCommandSync(player, "qs info");
+                        case 6 -> runCommandSync(player, "qs remove");
+                        default -> {
+                        }
+                    }
+                })
+                .build();
+        sendForm(player, form);
+    }
+
+    private void openQuickShopPriceForm(Player player, String title, String commandPrefix) {
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!player.isOnline()) {
+                return;
+            }
+            CustomForm form = CustomForm.builder()
+                    .title(title)
+                    .input("Price ($)", "e.g. 100")
+                    .validResultHandler(response -> {
+                        String raw = response.asInput().trim();
+                        if (parsePositiveDouble(raw) <= 0) {
+                            sendMessageSync(player, "<red>Please enter a valid positive price.</red>");
+                            return;
+                        }
+                        runCommandSync(player, commandPrefix + " " + raw);
+                    })
+                    .build();
+            sendForm(player, form);
+        });
+    }
+
+    private void openQuickShopFindForm(Player player) {
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (!player.isOnline()) {
+                return;
+            }
+            CustomForm form = CustomForm.builder()
+                    .title("Find Item in Shops")
+                    .input("Item Name", "e.g. diamond")
+                    .validResultHandler(response -> {
+                        String item = response.asInput().trim();
+                        if (item.isEmpty()) {
+                            return;
+                        }
+                        runCommandSync(player, "qs find " + item);
+                    })
+                    .build();
+            sendForm(player, form);
+        });
     }
 
     private List<String> getVisibleOtherPlayers(Player viewer) {

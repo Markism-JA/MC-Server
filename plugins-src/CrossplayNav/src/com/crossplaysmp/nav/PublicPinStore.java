@@ -14,12 +14,14 @@ import org.bukkit.entity.Player;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
@@ -27,6 +29,10 @@ import java.util.regex.Pattern;
 public final class PublicPinStore implements CommandExecutor, TabCompleter {
     public static final int MAX_PINS_PER_PLAYER = 10;
     public static final String ADMIN_PERM = "crossplaynav.pin.admin";
+    public static final Set<String> RESERVED_NAMES = Set.of(
+            "list", "off", "stop", "clear", "help",
+            "remove", "delete", "del", "set", "add", "create"
+    );
     private static final Pattern NAME_PATTERN = Pattern.compile("^[A-Za-z0-9_-]{1,24}$");
 
     private final CrossplayNavPlugin plugin;
@@ -132,6 +138,28 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
             handleList(sender);
             return true;
         }
+        String sub = args[0].toLowerCase(Locale.ROOT);
+        if (sub.equals("help")) {
+            sender.sendMessage(CrossplayNavPlugin.MM.deserialize(
+                    "<aqua><bold>Public Map Pins</bold></aqua>\n"
+                            + " <dark_gray>•</dark_gray> <white>/pin <name></white> <gray>— pin your current spot on the map</gray>\n"
+                            + " <dark_gray>•</dark_gray> <white>/pin list</white> <gray>— list all public pins</gray>\n"
+                            + " <dark_gray>•</dark_gray> <white>/pin remove <name></white> <gray>or</gray> <white>/unpin <name></white> <gray>— delete a pin</gray>"
+            ));
+            return true;
+        }
+        if (sub.equals("remove") || sub.equals("delete") || sub.equals("del")) {
+            handleUnpin(sender, Arrays.copyOfRange(args, 1, args.length));
+            return true;
+        }
+        if (sub.equals("set") || sub.equals("add") || sub.equals("create")) {
+            if (args.length < 2) {
+                sender.sendMessage(CrossplayNavPlugin.MM.deserialize("<gray>Usage: <white>/pin <name></white>"));
+                return true;
+            }
+            handlePin(sender, args[1]);
+            return true;
+        }
         handlePin(sender, args[0]);
         return true;
     }
@@ -175,7 +203,7 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
         }
 
         String key = rawName.toLowerCase(Locale.ROOT);
-        if (key.equals("list") || key.equals("off") || key.equals("stop") || key.equals("clear")) {
+        if (RESERVED_NAMES.contains(key)) {
             player.sendMessage(CrossplayNavPlugin.MM.deserialize(
                     "<red>That pin name is reserved. Please pick a different name."
             ));
@@ -239,7 +267,9 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
 
     private void handleUnpin(CommandSender sender, String[] args) {
         if (args.length < 1) {
-            sender.sendMessage(CrossplayNavPlugin.MM.deserialize("<gray>Usage: <white>/unpin <name></white>"));
+            sender.sendMessage(CrossplayNavPlugin.MM.deserialize(
+                    "<gray>Usage: <white>/pin remove <name></white> <gray>or</gray> <white>/unpin <name></white>"
+            ));
             return;
         }
         String key = args[0].toLowerCase(Locale.ROOT);
@@ -274,19 +304,36 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
 
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        String cmdName = command.getName().toLowerCase(Locale.ROOT);
+        if (cmdName.equals("pin")) {
+            if (args.length == 1) {
+                String prefix = args[0].toLowerCase(Locale.ROOT);
+                List<String> out = new ArrayList<>();
+                for (String sub : List.of("list", "remove", "set", "help")) {
+                    if (sub.startsWith(prefix)) {
+                        out.add(sub);
+                    }
+                }
+                return out;
+            }
+            if (args.length == 2) {
+                String sub = args[0].toLowerCase(Locale.ROOT);
+                if (sub.equals("remove") || sub.equals("delete") || sub.equals("del")) {
+                    return removablePinNames(sender, args[1]);
+                }
+            }
+            return Collections.emptyList();
+        }
+        // /unpin
         if (args.length != 1) {
             return Collections.emptyList();
         }
-        String prefix = args[0].toLowerCase(Locale.ROOT);
-        String cmdName = command.getName().toLowerCase(Locale.ROOT);
+        return removablePinNames(sender, args[0]);
+    }
+
+    private List<String> removablePinNames(CommandSender sender, String rawPrefix) {
+        String prefix = rawPrefix.toLowerCase(Locale.ROOT);
         List<String> out = new ArrayList<>();
-        if (cmdName.equals("pin")) {
-            if ("list".startsWith(prefix)) {
-                out.add("list");
-            }
-            return out;
-        }
-        // /unpin
         boolean isConsoleOrAdmin = !(sender instanceof Player p) || p.hasPermission(ADMIN_PERM);
         UUID playerId = (sender instanceof Player p) ? p.getUniqueId() : null;
         for (PublicPin pin : pins.values()) {

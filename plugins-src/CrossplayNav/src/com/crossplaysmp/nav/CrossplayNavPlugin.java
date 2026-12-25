@@ -115,7 +115,7 @@ public final class CrossplayNavPlugin extends JavaPlugin {
             }
         });
 
-        BedrockCommandForms bedrockCommandForms = new BedrockCommandForms(this, pinStore, essentials);
+        BedrockCommandForms bedrockCommandForms = new BedrockCommandForms(this, pinStore, essentials, bedrockCommandEnhancer);
         getServer().getPluginManager().registerEvents(bedrockCommandForms, this);
 
         boolean bedrockArrowHooked = false;
