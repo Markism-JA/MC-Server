@@ -1,0 +1,380 @@
+menu_title: '&b&lCrossplay SMP &8| &fGuide'
+open_command:
+  - tutorials
+  - tutorial
+  - guides
+register_command: true
+size: 54
+items:
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 45
+      - 46
+      - 52
+      - 53
+    display_name: ' '
+
+  border_accent:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
+
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    display_name: ' '
+
+  # Row 2: Starter Handbook
+  guide_book_bedrock:
+    material: ENCHANTED_BOOK
+    slot: 13
+    priority: 1
+    display_name: '&3&lHandbook'
+    lore:
+      - '&8Claim guide book'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] kit guide'
+
+  guide_book:
+    material: ENCHANTED_BOOK
+    slot: 13
+    priority: 2
+    display_name: '&b&lHandbook'
+    lore:
+      - '&7Get a written guide book to keep.'
+      - ''
+      - '&8/kit guide &8- &a> Click to claim'
+    click_commands:
+      - '[close]'
+      - '[player] kit guide'
+
+  # Row 4: 7 Topic Guides
+  guide_economy_bedrock:
+    material: CHEST
+    slot: 28
+    priority: 1
+    display_name: '&2&lMarket'
+    lore:
+      - '&8Shop, /sellgui & /ah'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide economy tutorials<delay=2>'
+
+  guide_economy:
+    material: CHEST
+    slot: 28
+    priority: 2
+    display_name: '&e&lMarket'
+    lore:
+      - '&7Covers /shop, /sellgui, /ah, chest shops & trade.'
+      - ''
+      - '&8/guide economy &8- &e> Click to read'
+    click_commands:
+      - '[close]'
+      - '[player] guide economy'
+
+  guide_nav_bedrock:
+    material: MAP
+    slot: 29
+    priority: 1
+    display_name: '&9&lTravel'
+    lore:
+      - '&8Homes, GPS, pins & map'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide nav tutorials<delay=2>'
+
+  guide_nav:
+    material: MAP
+    slot: 29
+    priority: 2
+    display_name: '&a&lTravel'
+    lore:
+      - '&7Covers /home, /wp, /wtp, /pin, /map & /sb.'
+      - ''
+      - '&8/guide nav &8- &e> Click to read'
+    click_commands:
+      - '[close]'
+      - '[player] guide nav'
+
+  guide_claims_bedrock:
+    material: GOLDEN_SHOVEL
+    slot: 30
+    priority: 1
+    display_name: '&6&lClaims'
+    lore:
+      - '&8Protect land & chests'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide claims tutorials<delay=2>'
+
+  guide_claims:
+    material: GOLDEN_SHOVEL
+    slot: 30
+    priority: 2
+    display_name: '&6&lClaims'
+    lore:
+      - '&7Covers Golden Shovel claims, /trust & /lock.'
+      - ''
+      - '&8/guide claims &8- &e> Click to read'
+    click_commands:
+      - '[close]'
+      - '[player] guide claims'
+
+  guide_rpg_bedrock:
+    material: DIAMOND_SWORD
+    slot: 31
+    priority: 1
+    display_name: '&5&lProgress'
+    lore:
+      - '&8Skills, quests & AuraMobs'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide rpg tutorials<delay=2>'
+
+  guide_rpg:
+    material: DIAMOND_SWORD
+    slot: 31
+    priority: 2
+    display_name: '&d&lProgress'
+    lore:
+      - '&7Covers AuraSkills, /dq, /ce, /emf, AuraMobs & worlds.'
+      - ''
+      - '&8/guide rpg &8- &e> Click to read'
+    click_commands:
+      - '[close]'
+      - '[player] guide rpg'
+
+  guide_qol_bedrock:
+    material: IRON_PICKAXE
+    slot: 32
+    priority: 1
+    display_name: '&3&lTools & Extras'
+    lore:
+      - '&8Backpack, graves & QoL'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide qol tutorials<delay=2>'
+
+  guide_qol:
+    material: IRON_PICKAXE
+    slot: 32
+    priority: 2
+    display_name: '&f&lTools & Extras'
+    lore:
+      - '&7Covers /bp, graves, /menuitem, /sort, elevators & more.'
+      - ''
+      - '&8/guide qol &8- &e> Click to read'
+    click_commands:
+      - '[close]'
+      - '[player] guide qol'
+
+  guide_vip_bedrock:
+    material: EXPERIENCE_BOTTLE
+    slot: 33
+    priority: 1
+    display_name: '&2&lVIP Rank'
+    lore:
+      - '&8$25,000 permanent perks'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide vip tutorials<delay=2>'
+
+  guide_vip:
+    material: EXPERIENCE_BOTTLE
+    slot: 33
+    priority: 2
+    display_name: '&a&lVIP Rank'
+    lore:
+      - '&7See all perks unlocked with permanent [VIP].'
+      - ''
+      - '&8/guide vip &8- &e> Click to read'
+    click_commands:
+      - '[close]'
+      - '[player] guide vip'
+
+  guide_mobile_bedrock:
+    material: SPYGLASS
+    slot: 34
+    priority: 1
+    display_name: '&9&lMobile'
+    lore:
+      - '&8Forms, Classic UI & link'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide mobile tutorials<delay=2>'
+
+  guide_mobile:
+    material: SPYGLASS
+    slot: 34
+    priority: 2
+    display_name: '&b&lMobile'
+    lore:
+      - '&7Covers Bedrock tips, Classic UI & /linkaccount.'
+      - ''
+      - '&8/guide mobile &8- &e> Click to read'
+    click_commands:
+      - '[close]'
+      - '[player] guide mobile'
+
+  # Row 6: Navigation
+  back_to_menu_bedrock:
+    material: ARROW
+    slot: 48
+    priority: 1
+    display_name: '&1&l< Back'
+    lore:
+      - '&8Return to Hub'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] main_menu<delay=2>'
+
+  back_to_menu:
+    material: ARROW
+    slot: 48
+    priority: 2
+    display_name: '&e&l< Back'
+    lore:
+      - '&7Return to the main hub.'
+    click_commands:
+      - '[openguimenu] main_menu'
+
+  close_menu:
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lClose'
+    lore:
+      - '&7Close this menu.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    click_commands:
+      - '[close]'
+
+  rules_bedrock:
+    material: PAPER
+    slot: 50
+    priority: 1
+    display_name: '&4&lRules'
+    lore:
+      - '&8Read server rules'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] rules'
+
+  rules:
+    material: PAPER
+    slot: 50
+    priority: 2
+    display_name: '&c&lRules'
+    lore:
+      - '&7Read the server rules in chat.'
+      - ''
+      - '&8/rules &8- &e> Click to view'
+    click_commands:
+      - '[close]'
+      - '[player] rules'

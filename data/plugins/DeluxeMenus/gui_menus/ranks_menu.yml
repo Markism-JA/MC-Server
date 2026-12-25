@@ -1,0 +1,203 @@
+menu_title: '&b&lCrossplay SMP &8| &a[VIP] Rank'
+open_command:
+  - ranks
+  - rank
+  - vip
+register_command: true
+size: 54
+items:
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 45
+      - 46
+      - 52
+      - 53
+    display_name: ' '
+
+  border_accent:
+    material: LIME_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
+
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 23
+      - 24
+      - 25
+      - 28
+      - 29
+      - 30
+      - 31
+      - 32
+      - 33
+      - 34
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    display_name: ' '
+
+  # Center [VIP] Rank Card (Slot 22)
+  vip_owned:
+    material: DIAMOND
+    slot: 22
+    priority: 1
+    display_name: '&a&l[VIP] Rank Active!'
+    lore:
+      - '&8Status: &aUnlocked (Permanent)'
+      - ''
+      - '&a&lYour Active Perks:'
+      - '&8- &f15 Homes &7(vs 8)'
+      - '&8- &f36-slot Backpack &7(vs 18, kept on death)'
+      - '&8- &f6-row Ender Chest &7(54 slots)'
+      - '&8- &fFree &b/home&f, &b/tpa &f& &b/wtp'
+      - '&8- &fPortable &b/workbench &f& &b/hat'
+      - '&8- &f10 &b/ah &flistings & 2% tax'
+      - '&8- &fGreen &a[VIP] &ftag in chat & tab'
+      - ''
+      - '&e> Click to open /workbench'
+    view_requirement:
+      requirements:
+        is_vip:
+          type: has permission
+          permission: 'group.vip'
+    click_commands:
+      - '[close]'
+      - '[player] workbench'
+
+  vip_buy:
+    material: EMERALD_BLOCK
+    slot: 22
+    priority: 2
+    display_name: '&a&lUnlock [VIP] Rank &7($25,000)'
+    lore:
+      - '&8Price: &a$25,000 &8(Permanent, in-game cash)'
+      - '&8Your Balance: &a$%vault_eco_balance_formatted%'
+      - ''
+      - '&a&lPerks Included:'
+      - '&8- &f15 Homes &7(vs 8)'
+      - '&8- &f36-slot Backpack &7(vs 18, kept on death)'
+      - '&8- &f6-row Ender Chest &7(54 slots)'
+      - '&8- &fFree &b/home&f, &b/tpa &f& &b/wtp'
+      - '&8- &fPortable &b/workbench &f& &b/hat'
+      - '&8- &f10 &b/ah &flistings & 2% tax'
+      - '&8- &fGreen &a[VIP] &ftag in chat & tab'
+      - ''
+      - '&e> Click to purchase [VIP]'
+    click_requirement:
+      requirements:
+        has_cash:
+          type: has money
+          amount: 25000
+      deny_commands:
+        - '[close]'
+        - '[message] &cYou need &e$25,000 &cto unlock &a[VIP]&c! (Balance: &e$%vault_eco_balance_formatted%&c)'
+    click_commands:
+      - '[close]'
+      - '[takemoney] 25000'
+      - '[console] lp user %player_uuid% parent add vip'
+      - '[sound] ENTITY_PLAYER_LEVELUP 1 1.1'
+      - '[message] &aCongrats! You unlocked &a[VIP]&a permanently!'
+      - '[broadcast] &b&lCrossplay SMP &8> &f%player_name% unlocked &a&l[VIP]&f rank!'
+
+  # Quick Perks Row for [VIP] Owners
+  perk_workbench:
+    material: CRAFTING_TABLE
+    slot: 30
+    priority: 1
+    display_name: '&a&lOpen Workbench'
+    lore:
+      - '&7Open a portable crafting table anywhere.'
+      - ''
+      - '&8/workbench &8- &e> Click to open'
+    view_requirement:
+      requirements:
+        is_vip:
+          type: has permission
+          permission: 'group.vip'
+    click_commands:
+      - '[close]'
+      - '[player] workbench'
+
+  perk_hat:
+    material: IRON_HELMET
+    slot: 32
+    priority: 1
+    display_name: '&6&lWear Hat'
+    lore:
+      - '&7Wear the item in your hand as a hat.'
+      - ''
+      - '&8/hat &8- &e> Click to equip'
+    view_requirement:
+      requirements:
+        is_vip:
+          type: has permission
+          permission: 'group.vip'
+    click_commands:
+      - '[close]'
+      - '[player] hat'
+
+  # Row 6: Navigation
+  back_to_menu:
+    material: ARROW
+    slot: 48
+    display_name: '&e&l< Back'
+    lore:
+      - '&7Return to the main hub.'
+    click_commands:
+      - '[openguimenu] main_menu'
+
+  close_menu:
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lClose'
+    lore:
+      - '&7Close this menu.'
+    click_commands:
+      - '[close]'
+
+  vip_guide:
+    material: BOOK
+    slot: 50
+    display_name: '&b&lVIP Guide'
+    lore:
+      - '&7Read the full [VIP] perks summary in chat.'
+      - ''
+      - '&8/guide vip &8- &e> Click to read'
+    click_commands:
+      - '[close]'
+      - '[player] guide vip'

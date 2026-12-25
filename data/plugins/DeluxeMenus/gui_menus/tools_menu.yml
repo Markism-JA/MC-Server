@@ -1,0 +1,267 @@
+menu_title: '&b&lCrossplay SMP &8| &6Tools'
+open_command:
+  - tools
+register_command: true
+size: 54
+items:
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 45
+      - 46
+      - 52
+      - 53
+    display_name: ' '
+
+  border_accent:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
+
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 22
+      - 24
+      - 25
+      - 28
+      - 29
+      - 31
+      - 33
+      - 34
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    display_name: ' '
+
+  # Centered 2-over-2 Layout (Rows 3 & 4)
+  backpack_bedrock:
+    material: CHEST
+    slot: 21
+    priority: 1
+    display_name: '&6&lBackpack'
+    lore:
+      - '&818 slots (36 VIP) | Safe'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bp<delay=2>'
+
+  backpack:
+    material: CHEST
+    slot: 21
+    priority: 2
+    display_name: '&6&lBackpack'
+    lore:
+      - '&7Portable storage kept on death!'
+      - '&8Members: 18 slots | [VIP]: 36 slots'
+      - '&8Auto-sorts on close (/sort toggle)'
+      - ''
+      - '&8/bp &8- &e> Click to open'
+    click_commands:
+      - '[player] bp'
+
+  graves_bedrock:
+    material: SKELETON_SKULL
+    slot: 23
+    priority: 1
+    display_name: '&4&lGraves'
+    lore:
+      - '&8Active death graves'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] axgraves list'
+
+  graves:
+    material: SKELETON_SKULL
+    slot: 23
+    priority: 2
+    display_name: '&c&lGraves'
+    lore:
+      - '&7View coords & timers for your active'
+      - '&730-minute death graves.'
+      - ''
+      - '&8/axgraves list &8- &e> Click to view'
+    click_commands:
+      - '[close]'
+      - '[player] axgraves list'
+
+  menu_item_bedrock:
+    material: NETHER_STAR
+    slot: 30
+    priority: 1
+    display_name: '&3&lMenu Item'
+    lore:
+      - '&8Hotbar /menu: %crossplay_menuitem%'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] menuitem'
+      - '[openguimenu] tools_menu<delay=2>'
+
+  menu_item:
+    material: NETHER_STAR
+    slot: 30
+    priority: 2
+    display_name: '&b&lMenu Item'
+    lore:
+      - '&7Keep a locked quick-access star in'
+      - '&7hotbar slot 9 to open /menu anytime.'
+      - '&7Status: %crossplay_menuitem%'
+      - ''
+      - '&8/menuitem &8- &e> Click to toggle'
+    click_commands:
+      - '[player] menuitem'
+      - '[refresh]'
+
+  hud_toggle_bedrock:
+    material: COMPASS
+    slot: 32
+    priority: 1
+    display_name: '&3&lToggle HUD'
+    lore:
+      - '&8Show/hide sidebar HUD'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] sb'
+
+  hud_toggle:
+    material: COMPASS
+    slot: 32
+    priority: 2
+    display_name: '&3&lToggle HUD &7(/sb)'
+    lore:
+      - '&7Show or hide your live sidebar with'
+      - '&7XYZ, biome, balance, quests & more.'
+      - ''
+      - '&8/sb &8- &e> Click to toggle'
+    click_commands:
+      - '[close]'
+      - '[player] sb'
+
+  # Row 6: Navigation
+  back_to_menu_bedrock:
+    material: ARROW
+    slot: 48
+    priority: 1
+    display_name: '&1&l< Back'
+    lore:
+      - '&8Return to Hub'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] main_menu<delay=2>'
+
+  back_to_menu:
+    material: ARROW
+    slot: 48
+    priority: 2
+    display_name: '&e&l< Back'
+    lore:
+      - '&7Return to the main hub.'
+    click_commands:
+      - '[openguimenu] main_menu'
+
+  close_menu:
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lClose'
+    lore:
+      - '&7Close this menu.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    click_commands:
+      - '[close]'
+
+  topic_guide_bedrock:
+    material: BOOK
+    slot: 50
+    priority: 1
+    display_name: '&3&lTools Guide'
+    lore:
+      - '&8QoL tools & survival perks'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide qol tools<delay=2>'
+
+  topic_guide:
+    material: BOOK
+    slot: 50
+    priority: 2
+    display_name: '&b&lTools Guide'
+    lore:
+      - '&7Covers /bp, graves, /menuitem, /sort, elevators & more.'
+      - ''
+      - '&8/guide qol &8- &e> Click to read'
+    click_commands:
+      - '[close]'
+      - '[player] guide qol'

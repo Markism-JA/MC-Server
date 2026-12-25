@@ -1,125 +1,278 @@
 #Guide
 &1&lCrossplay SMP
-&8&m------------------
-&0Welcome to Enhanced
-&0Vanilla+ Crossplay!
+&8&m-------------
+&0Welcome! This
+&0handbook walks
+&0you through
+&0every feature
+&0on the server.
 
-&0Type &2/menu &0for the
-&0clickable hub menu.
+&0Turn pages for
+&0guides and tips!
 
-&0Type &2/guide &0for
-&0topic commands.
+&1&lGetting Started
+&8&m-------------
+&2/menu
+&0Open the main
+&0server hub.
 
-&0Need a new book?
-&2/kit guide
+&2/guide
+&0Chat tutorials.
 
-&1&lEconomy & Gear
-&8&m------------------
-&2/shop &0- Server shop
-&2/sellgui &0- Drop & sell
-&2/dq &0- Daily quests
-&2/ce &0- 80+ enchants
-&2/emf shop &0- Rare fish
-&0(/emf toggle fishing
-&0for vanilla /dq fish)
+&2/rules &8- Rules
+&8Lost? &2/kit guide
 
-&0Auction House:
-&2/ah &0- Browse items
+&2&lServer Shop
+&8&m-------------
+&0Buy and sell
+&0items directly
+&0with the server
+&0shop!
+
+&2/shop
+&0Browse all items
+&0by category.
+
+&2&lSelling Items
+&8&m-------------
+&2/sellgui
+&0Drop items in to
+&0sell safely at
+&0/shop prices.
+
+&2/sellall &8/
+&2/sell hand
+&0Quick-sell items
+&0from inventory.
+
+&2&lAuction House
+&8&m-------------
+&0Buy & sell gear
+&0with players and
+&0buy orders.
+
+&2/ah
+&0Browse auctions.
 &2/ah sell <price>
+&0List held item.
 
-&0Chest Shops:
-&0Shift + Left-click chest
-&0with item, type price.
+&2&lPlayer Trade
+&8&m-------------
+&0Trade safely
+&0with any nearby
+&0player!
+
 &2/trade <player>
+&8Or Shift + Right-
+&8click a player.
 
-&1&lNavigation
-&8&m------------------
-&2/sb &0- Coords HUD
-&0Hold a &2Compass &0for
-&0direction bar.
+&2&lChest Shops
+&8&m-------------
+&01. Hold an item
+&02. Shift + Left-
+&0   click a chest
+&03. Type price
 
-&0TP Costs (5s warmup):
-&2/spawn &0- Free
-&2/home &0- $100
-&2/tpa &0- $150
-&2/wtp &0- $200
-&2/back &0- $300
+&2/quickshop &8(/qs)
+&2/baltop
 
-&0Homes (8 slots):
+&1&lHomes & Travel
+&8&m-------------
+&08 homes (15 VIP)
+&0$100 / TP
+&0(Free for VIP)
+
 &2/sethome <name>
-&2/home <name> &0(or &2/home&0)
+&2/home
+&2/spawn &8(Free)
 
-&0Waypoints (3D GPS):
-&2/wp gui &0| &2/wp set
-&2/wp activate <name>
-&2/wtp [name] &0- WP TP
-&2/nav <x> [y] <z>
-&2/nav off &0- Stop GPS
+&1&lWaypoints & GPS
+&8&m-------------
+&0Save spots & get
+&0a 3D GPS arrow!
 
-&0VIP Perks ($25k):
-&0Unlock in &2/menu&0!
-&0- 36-Slot &2/bp
-&0- Free &2/home&0/&2/tpa&0/&2/wtp
-&0- 15 Homes & 6-Row EC
-&0- &2/workbench &0& &2/hat
-&0- 2% &2/ah &0tax
+&2/wp gui
+&0Saved waypoints
+&0& arrow designs.
 
-&1&lClaims & Locks
-&8&m------------------
-&0Claim land with a
-&6Golden Shovel&0:
-&0Right-click 2 corners.
+&2/wtp [name]
+&0$200 (Free VIP)
+&0+ Public Pins!
 
-&0Start: 150 blocks
-&0(+120/hr played)
+&1&lCoords & Map
+&8&m-------------
+&2/nav <pin|x z>
+&0Temporary GPS.
+
+&2/pin <name>
+&0Public map pin.
+&2/unpin <name>
+
+&2/map
+&02D Web Map:
+&9csmp.shares.
+&9zrok.io
+
+&1&lHUD & Sidebar
+&8&m-------------
+&2/sidebar &8(/sb)
+&0Toggle live XYZ,
+&0biome, balance,
+&0quests & rerolls.
+
+&0Hold a Compass
+&0for top direction
+&0bar.
+
+&6&lLand Claims
+&8&m-------------
+&0Protect builds
+&0from grief!
+
+&0Golden Shovel:
+&0right-click two
+&0opposite corners.
+
+&0Start: 150 blks
+&0Earn: +120/hr
+&2/claims
+
+&6&lClaim Commands
+&8&m-------------
+&2/buyclaimblocks
+&0($5 per block)
 
 &2/trust <player>
-&2/claimlist
+&2/untrust <name>
+&2/claimslist
 &2/abandonclaim
-&2/buyclaimblocks <amt>
 
-&0Lock single chest:
-&2/lock &0| &2/unlock
+&2/lock &8/ &2/unlock
+&0Single chests.
 
-&1&lRPG & Worlds
-&8&m------------------
-&2/skills &0- AuraSkills
-&2/ce &0- Custom Enchants
-&2/emf &0- Fishing contests
+&5&lRPG Skills
+&8&m-------------
+&0Level Mining,
+&0Farming, Combat
+&0& more for stats
+&0and passives.
 
-&0AuraMobs scales mobs
-&0with skill levels.
+&2/skills
+&2/stats
 
-&0New Dimensions:
-&0- &cIncendium &0(Nether)
-&0- &5Nullscape &0(End)
-&0- &5True Ending &0Dragon
-&0- &2Explorify &0ruins!
+&5&lDaily Quests
+&8&m-------------
+&09 fresh quests
+&0every day for
+&0cash & bonuses!
 
-&1&lQoL & Graves
-&8&m------------------
-&2/bp &0- Backpack
-&0(18 slots | 36 VIP)
+&03 rerolls/day
+&0(midnight reset)
+&0Right-click in
+&2/dq &0to reroll!
 
-&0Iron Block Elevators:
-&0Stack 2 Iron Blocks;
-&0Jump=Up, Crouch=Down.
+&5&lCustom Enchants
+&8&m-------------
+&080+ enchants for
+&0tools & armor!
 
-&0Grindstone + Book =
-&0extract enchants!
+&2/ce &8(/enchants)
+&2/tinker
+&0Salvage books.
+&2/blacksmith
+&0Merge books.
 
-&08 Frames + Phantom
-&0Membrane = Invisible.
+&3&lCustom Fishing
+&8&m-------------
+&0Rare fish, baits
+&0& cash contests!
 
-&0Totem on pet =
-&0Undying Pet!
+&2/emf &8(/fish)
+&2/emf shop
+&0Need vanilla fish
+&0for /dq?
+&2/emf toggle fishing
 
-&0Auto-Sort on close:
-&2/neatsort toggle
-&0(works on Android!)
+&5&lAuraMobs & World
+&8&m-------------
+&0Mobs scale in
+&0level with extra
+&0loot & HP.
 
-&0Sneak+mine VeinMiner,
-&0chop bottom log = tree.
+&0Explore custom
+&0Overworld ruins,
+&0Nether castles &
+&0alien End!
 
-&0Graves: &c30m &0(75% XP)
+&6&lTools & Bag
+&8&m-------------
+&2/bp &8(Backpack)
+&018 slots (36 VIP)
+&0Kept on death!
+&0Auto-sorts (/sort)
+
 &2/axgraves list
+&030-min graves
+&0on death.
+
+&6&lMenu Star & QoL
+&8&m-------------
+&2/menuitem
+&0Toggle locked
+&0hotbar /menu star
+&0(OFF by default).
+
+&0Crouch-mine ores
+&0(VeinMiner) &
+&0chop base log
+&0(Timber)!
+
+&6&lMore Extras
+&8&m-------------
+&0- Shulkers open
+&0  right in hand
+&0- 2 Iron Blocks
+&0  = Elevator
+&0- Grindstone +
+&0  Book extracts
+&0- Pet Totems
+&0- /sit /lay /crawl
+
+&2&l[VIP] Rank
+&8&m-------------
+&0Permanent $25k
+&0in-game cash!
+&2/ranks
+
+&0- 15 Homes
+&0- 36-slot Bag
+&0- 6-row E-Chest
+&0- Free /home,
+&0  /tpa & /wtp
+&0- /workbench & /hat
+&0- 10 /ah & 2% tax
+
+&9&lMobile & Console
+&8&m-------------
+&0Core menus open
+&0as native touch
+&0Forms!
+
+&0Best Setting:
+&0Settings > Video
+&0> UI Profile
+&0> Classic UI
+
+&9&lAccount Linking
+&8&m-------------
+&0Play Java account
+&0on mobile!
+
+&01) On Java:
+&2/linkaccount <BE>
+&02) On Bedrock:
+&2/linkaccount <JE> <code>
+&0Undo:
+&2/unlinkaccount
+
+&8Need help? /menu

@@ -1,111 +1,82 @@
-&b&l=== Crossplay SMP Quick Guide ===
-&7One command for everything clickable: &f/menu
-&7Starter Handbook item: &f/kit guide
-&7Server rules: &f/rules &7| Return to spawn: &f/spawn
-
-&eChoose a topic:
-  &f/guide economy &7- Shops, /sellgui, /ah, /ce, /emf & /trade
-  &f/guide nav     &7- /sb HUD, compass, homes, waypoints & map
-  &f/guide claims  &7- Golden Shovel land claims & /lock chests
-  &f/guide rpg     &7- /skills, /dq, AuraMobs, Nether/End & Bosses
-  &f/guide qol     &7- /bp, Elevators, VeinMiner, Frames & Graves
-  &f/guide vip     &7- $25,000 in-game VIP unlock & perks
-  &f/guide mobile  &7- Android/Bedrock UI tips & Classic UI setup
-
+&r
+&b&lCrossplay SMP &8> &fServer Guide
+&7Pick a topic with &f/guide <topic> &7or browse &f/tutorials&7:
+&e> &f/guide economy &8- &7Shop, /sellgui, /ah, chest shops & trade
+&e> &f/guide nav     &8- &7Homes, waypoints, /wtp, pins, /map & HUD
+&e> &f/guide claims  &8- &7Land claims, trust & container locks
+&e> &f/guide rpg     &8- &7Skills, daily quests, enchants, fishing & AuraMobs
+&e> &f/guide qol     &8- &7Backpack, graves, /menuitem, /sort & extras
+&e> &f/guide vip     &8- &7Permanent [VIP] rank perks ($25,000)
+&e> &f/guide mobile  &8- &7Bedrock tips, Classic UI & /linkaccount
+&8Open /menu for the full hub, or /kit guide for a handbook.
 #economy
-&b&l=== Economy, Shops & Trading ===
-&eBalances: &f/bal &7• &f/baltop &7• &f/pay <player> <amount>
-&eDaily Quests: &f/dq &7(cash & item rewards every day)
-&eServer Shop: &f/shop &7(buy & sell across 27 categories)
-&eSell Items: &f/sellgui &7(safest) • &f/sellall hand &7• &f/sellall
-&7  Note: Server pays 25% of /shop buy price.
-&eCustom Enchants: &f/ce &7(80+ enchants, Tinkerer, Scrolls)
-&eFishing Hub: &f/emf &7• &f/emf shop &7• &f/emf top &7(rare fish & $ cash contests)
-&7  Need vanilla fish for /dq? Toggle with &f/emf toggle fishing
-&eAuction House: &f/ah &7(browse, search & buy orders)
-&7  List an item: hold it in main hand, run &f/ah sell <price> [amt]
-&7  5% upfront listing fee • Max 5 active listings (10 for VIP)
-&eChest Shops: &7Shift + Left-click a chest while holding an item, then type price in chat.
-&7  Manage: &f/qs price <price> &7• &f/qs buy &7• &f/qs sell &7• &f/qs remove
-&eSafe Trade: &f/trade <player> &7(or Shift + Right-click a player)
-
+&r
+&b&lTutorial &8> &aMarket & Trading
+&e> Server Shop: &7Browse and buy/sell items across all categories with &f/shop&7.
+&e> Quick Sell GUI: &7Open &f/sellgui &7to drop items in and sell safely at /shop prices (safer than /sellall with shulkers).
+&e> Fast Sell: &7Use &f/sell hand &7or &f/sellall &7for instant inventory selling.
+&e> Auction House: &7Browse player listings & buy orders with &f/ah &8(/ah sell <price> [amount])&7.
+&e> Chest Shops: &7Hold an item, &fShift + Left-Click &7a chest, and type a price to open an offline shop &8(/quickshop)&7.
+&e> Safe Trading & Top: &7Trade items/cash safely with &f/trade <player>&7, or check &f/baltop&7.
+&8Open /market for one-click access to all market tools.
 #nav
-&b&l=== Navigation & Travel ===
-&eCoords HUD: &f/sb &7(live X/Y/Z, direction, biome, cash & ping)
-&eCompass Bar: &7Hold a &fCompass &7for a top-screen direction bar
-&eTeleport Costs (5s stand-still warmup, 30s cooldown):
-&7  &f/spawn &7Free • &f/home &7$100 (&afree for VIP&7) • &f/tpa &7$150 (&afree for VIP&7)
-&7  &f/wtp &7$200 (&afree for VIP&7) • &f/back &7$300
-&eHomes: &f/home &7(clickable Homes GUI) • &f/sethome <name> &7• &f/delhome <name> &7(8 default, 15 VIP)
-&eWaypoints & 3D GPS: &f/wp gui &7• &f/wp set <name> [x y z] &7• &f/wp activate <name> &7• &f/wp deactivate
-&7  Direct TP: &f/wtp [name] &7(GUI or name) • One-shot GPS: &f/nav <x> [y] <z> &7(&f/nav off&7)
-&7  Up to 20 free spots, 3D arrow + distance bar, portal coords & &f/wp share <name> <player>&7!
-&eLive 2D Web Map: &fcsmp.shares.zrok.io &7(Overworld, Nether & End!)
-&7  Layers: Land Claims, Player Shops & Public Pins (&f/pin <name>&7, &f/unpin&7)
-&7  Map cmds: &f/map &7(clickable link to your spot) • &f/map hide &7/ &f/map show
-
+&r
+&b&lTutorial &8> &bTravel, Waypoints & Map
+&e> Homes: &7Save &f8 homes &8(15 for [VIP]) &7with &f/sethome <name> &7and teleport via &f/home &8($100 | Free VIP)&7.
+&e> Waypoints & 3D GPS: &7Save personal spots & pick custom 3D arrow designs with &f/wp gui &8(/waypoints)&7.
+&e> Waypoint TP: &7Teleport straight to saved waypoints & Public Pins with &f/wtp [name] &8($200, 30s CD | Free VIP)&7.
+&e> Coord GPS & Pins: &7Point your 3D arrow to coords or pins with &f/nav <pin|x [y] z> &7(&f/nav off&7); share landmarks with &f/pin <name> &7/ &f/unpin&7.
+&e> Live 2D Web Map: &fcsmp.shares.zrok.io &8(/map, /map link, /map hide, /map show)&7 - Overworld, Nether & End with claims, shops & pins.
+&e> HUD & Compass: &7Toggle the sidebar with &f/sidebar &8(/sb)&7, or hold a Compass for a direction bar.
+&8All teleports have a 5s stand-still warmup. Open /travel for quick access.
 #claims
-&b&l=== Land Claims & Chest Locks ===
-&eClaims GUI & Visual Borders: &f/claim &7(or &f/claimhelp&7, &f/menu&7) — toggle particle borders,
-&7  view size, resize, trust & grab a Golden Shovel!
-&eClaim Land (GriefPrevention):
-&7  Hold a &6Golden Shovel &7and right-click two opposite corners.
-&7  Starts with 150 claim blocks (+120 per hour played).
-&eClaim Commands: &f/trust <player> &7• &f/untrust <player> &7• &f/claimlist
-&7  &f/abandonclaim &7• &f/trapped
-&eClaim Block Market: &f/buyclaimblocks <amt> &7($5 ea) • &f/sellclaimblocks <amt> &7($2.50 ea)
-&eIndividual Locks (Bolt): &f/lock &7then hit a chest, door or furnace.
-&7  &f/unlock &7• &f/bolt trust <player> &7• &f/bolt info
-
+&r
+&b&lTutorial &8> &6Land Claims & Chest Locks
+&e> How to Claim: &7Hold a &6Golden Shovel &7and right-click two opposite corners around your build to protect it.
+&e> Claims Menu: &7Open &f/claims &7to toggle glowing claim borders, resize land, manage friends, or grab a free shovel.
+&e> Claim Blocks: &7You start with &f150 blocks &7and earn &f+120/hr &7played. Buy more with &f/buyclaimblocks <amount> &8($5 each)&7.
+&e> Managing Claims: &7Share access with &f/trust <player> &7or &f/untrust&7; view or remove claims with &f/claimslist &7& &f/abandonclaim&7.
+&e> Chest & Door Locks: &7Run &f/lock &7(or &f/unlock&7) then hit a chest, door, or furnace to protect individual containers.
+&8Your claimed land blocks griefing, stealing, and explosions automatically.
 #rpg
-&b&l=== RPG Skills, Bosses & Dimensions ===
-&eAuraSkills: &f/skills &7— level Mining, Farming, Fighting, Archery & more.
-&7  Unlocks permanent stat boosts and active mana abilities!
-&eDaily Quests: &f/dq &7— complete daily objectives for cash & rewards.
-&eAuraMobs: &7Mobs scale gently with nearby players' skill levels and grant bonus XP.
-&eCustom Enchants: &f/ce &7— Blast 3x3, Telepathy, AutoSmelt, Lifesteal, Glowing & more.
-&eOverworld Exploration: &7Dungeons and Taverns + Structory + &fExplorify&7 ruins/towers.
-&eNether Overhaul (&fIncendium&e): &7New biomes, castles, custom mini-bosses & weapons.
-&eEnd Overhaul (&fNullscape &7+ &fTrue Ending&e): &7Alien terrain + multi-phase Ender Dragon!
-
+&r
+&b&lTutorial &8> &dProgress & Expanded Worlds
+&e> RPG Skills: &7Mining, farming, fighting & more level up in &f/skills&7, unlocking permanent stat boosts and passive abilities.
+&e> Daily Quests: &7Complete 9 fresh tasks every day in &f/dq &8(/dailyquests)&7. You get &f3 rerolls/day &7(refreshes at midnight).
+&e> Custom Enchants: &7Open &f/ce &8(/enchants)&7 for 80+ custom gear enchants; use &f/tinker &7to salvage and &f/blacksmith &7to merge.
+&e> Custom Fishing: &7Catch rare custom fish and compete in cash contests with &f/emf &8(/fish, /emf shop; toggle vanilla with /emf toggle fishing)&7.
+&e> AuraMobs: &7Mobs scale dynamically in level with higher HP and bonus loot as you explore.
+&e> Expanded Worlds: &7Discover new Overworld dungeons & ruins, Nether castles & mini-bosses, alien End terrain & a multi-phase Dragon.
 #qol
-&b&l=== Gathering, QoL & Death Graves ===
-&eBackpack: &f/bp &7(portable storage kept on death: 18 slots Members, 36 slots VIP).
-&eIron Block Elevators: &7Stack 2 Iron Blocks vertically — &fJump &7= Up, &fCrouch &7= Down.
-&eGrindstone Extraction: &7Put enchanted gear + blank Book in a Grindstone to salvage!
-&eInvisible Item Frames: &7Craft 8 frames around 1 Phantom Membrane.
-&eUndying Pets: &7Give your pet a &fTotem of Undying &7to save it from death.
-&eVeinMiner: &7Crouch while mining an ore to break the entire vein (&f/veinminer toggle&7).
-&eBetterTimber: &7Chop the bottom log with an axe to fell the whole tree + fast leaf decay.
-&eAxShulkers: &7Right-click a Shulker Box in your hand to open it without placing.
-&eAuto-Sort (NeatSort): &7Chests, barrels, shulkers & &f/bp &7backpacks auto-sort on close!
-&7  &f/neatsort toggle &7(chests & /bp) • &f/neatsort inv toggle &7(inventory) • middle-click (Java)
-&eSitting & Poses: &f/sit &7(or right-click stairs/slabs) • &f/lay &7• &f/crawl
-&ePurpur Tweaks: &7Silk Touch spawners (diamond/netherite), no anvil cap, 30% sleep rule.
-&eDeath Graves: &7Saves items + 75% XP for 30 min. Check coords with &f/axgraves list
-
+&r
+&b&lTutorial &8> &6Tools & Survival Perks
+&e> Personal Backpack: &7Open &f/bp &7for portable storage &8(18 slots | 36 for [VIP], kept on death)&7. Auto-sorts on close &8(/sort toggle)&7.
+&e> Death Graves: &7When you die, a grave holds your items and XP for 30 minutes &8(check coords with /axgraves list)&7.
+&e> Quick Menu Star: &7Toggle a locked hotbar slot-9 Server Menu item with &f/menuitem [on|off] &8(OFF by default)&7.
+&e> Fast Gathering: &7Crouch while mining an ore to break the whole vein &8(/veinminer toggle)&7; chop the bottom log with an axe to fell whole trees.
+&e> Smart Storage: &7Chests, barrels & &f/bp &7backpacks auto-sort &8(/sort toggle)&7; right-click a Shulker Box in your hand to open it anywhere.
+&e> Elevators & Utility: &7Stack 2 Iron Blocks to build an elevator &8(Jump = Up, Crouch = Down)&7; put gear + Book in a Grindstone to extract enchants.
+&e> Fun Extras: &7Give a pet a Totem of Undying to save it from death, craft invisible item frames, or relax with &f/sit&7, &f/lay &7& &f/crawl&7.
 #vip
-&a&l=== [VIP] Rank & Perks ===
-&eHow to Unlock: &7Open &f/menu &7and click &aUnlock [VIP] Rank &7for &a$25,000&7!
-&ePermanent Perks:
-&7  • &f36-Slot Backpack &7(/bp, vs. 18 for Members)
-&7  • &aFree &f/home&7, &f/tpa &7& &f/wtp &7teleports
-&7  • &f15 Homes &7(vs. 8) & &f6-Row Ender Chest &7(54 slots)
-&7  • &f/workbench &7anywhere & &f/hat
-&7  • &f10 /ah listings &7(vs. 5) & &f2% /ah tax &7(vs. 5%)
-&7  • Green &a[VIP] &7prefix in chat & tab list
-
+&r
+&b&lTutorial &8> &a[VIP] Rank (/ranks)
+&7Unlock permanent &a[VIP] &7for &a$25,000 &7in-game cash via &f/ranks &7(pure QoL, storage & convenience!):
+&e> &f15 Homes &7(vs 8)
+&e> &f36-slot Backpack &7(vs 18, kept on death)
+&e> &f6-row Ender Chest &7(54 slots)
+&e> &fFree &b/home&f, &b/tpa &f& &b/wtp
+&e> &fPortable &b/workbench &f& &b/hat &7anywhere
+&e> &f10 &b/ah &flistings & 2% tax
+&e> &fGreen &a[VIP] &ftag in chat & tab
 #mobile
-&b&l=== Android / Bedrock UI Tips ===
-&eNative Mobile Menus: &7/menu, /home, /wp gui, /wtp & /claim
-&7  automatically open as touch-friendly Bedrock Forms with item names & icons!
-&ePopup Prompts: &7Incoming &f/tpa &7and &f/trade &7requests pop up as Accept/Deny buttons.
-&e3D GPS on Mobile: &7/wp &7and &f/nav &7show a glowing particle arrow + live ActionBar pointer!
-&eBest Setting for Lore/Storage GUIs (/dq, /skills, /ah, /ce, /emf, /sellgui, /bp, /trade):
-&7  Go to Minecraft &fSettings → Video → UI Profile → Classic&7.
-&7  (Fixes hidden tooltips & squashed chests on phones!)
-&eQuick Selling on Mobile: &7Hold an item and run &f/sellall hand &7(or &f/sellall&7).
-&eCross-Platform Progress Linking (Optional): &7Play your Java account on mobile!
+&r
+&b&lTutorial &8> &bMobile & Console Tips
+&e> Native Touch Menus: &7Core menus &8(/menu, /shop, /sellgui, /ah, /dq, /skills, /ce, /emf, /home, /wp, /claims, /ranks) &7open as clean touch Forms.
+&e> Easy Popups: &7Incoming &f/tpa &7teleport requests and &f/trade &7offers appear as quick Accept / Deny popups on screen.
+&e> 3D GPS on Mobile: &f/wp &7and &f/nav &7show a particle arrow matching your chosen &f/wp designs &7+ live ActionBar pointer!
+&e> Best Video Setting: &7Go to Minecraft &fSettings > Video > UI Profile > Classic &7for any remaining chest menus.
+&e> Cross-Platform Progress Linking (Optional): &7Play your Java account on mobile!
 &7  1) On Java (after /login): &f/linkaccount <BedrockName> &7(gives a 4-digit code)
 &7  2) On Bedrock: &f/linkaccount <JavaName> <code> &7(&f/unlinkaccount &7to undo)
-&7  Note: Stash any Bedrock items in a chest first — linking switches mobile to your Java profile.
+&7  Note: Stash any Bedrock items in a chest first - linking switches mobile to your Java profile.
+&8Need help anytime? Tap /menu or claim a handbook with /kit guide.

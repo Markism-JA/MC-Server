@@ -82,6 +82,7 @@ data/plugins/MiniMOTD/*
 !data/plugins/AxGraves/
 data/plugins/AxGraves/*
 !data/plugins/AxGraves/config.yml
+!data/plugins/AxGraves/messages.yml
 
 !data/plugins/GriefPreventionData/
 data/plugins/GriefPreventionData/*
@@ -95,6 +96,9 @@ data/plugins/Essentials/*
 !data/plugins/Essentials/info.txt
 !data/plugins/Essentials/rules.txt
 !data/plugins/Essentials/motd.txt
+!data/plugins/Essentials/messages/
+data/plugins/Essentials/messages/*
+!data/plugins/Essentials/messages/messages_en.properties
 
 !data/plugins/DeluxeMenus/
 data/plugins/DeluxeMenus/*
@@ -102,6 +106,12 @@ data/plugins/DeluxeMenus/*
 !data/plugins/DeluxeMenus/gui_menus/
 data/plugins/DeluxeMenus/gui_menus/*
 !data/plugins/DeluxeMenus/gui_menus/main_menu.yml
+!data/plugins/DeluxeMenus/gui_menus/guides_menu.yml
+!data/plugins/DeluxeMenus/gui_menus/market_menu.yml
+!data/plugins/DeluxeMenus/gui_menus/progress_menu.yml
+!data/plugins/DeluxeMenus/gui_menus/travel_menu.yml
+!data/plugins/DeluxeMenus/gui_menus/tools_menu.yml
+!data/plugins/DeluxeMenus/gui_menus/ranks_menu.yml
 
 !data/plugins/FloodPass/
 data/plugins/FloodPass/*
@@ -146,6 +156,7 @@ data/plugins/ODailyQuests/*
 !data/plugins/BedrockMenus/
 data/plugins/BedrockMenus/*
 !data/plugins/BedrockMenus/config.yml
+!data/plugins/BedrockMenus/messages_en.properties
 
 !data/plugins/EconomyShopGUI/
 data/plugins/EconomyShopGUI/*
@@ -166,6 +177,7 @@ data/plugins/QuickShop-Hikari/*
 !data/plugins/GriefPreventionEasyGUI/
 data/plugins/GriefPreventionEasyGUI/*
 !data/plugins/GriefPreventionEasyGUI/config.yml
+!data/plugins/GriefPreventionEasyGUI/lang.yml
 
 !data/plugins/HomeGUI/
 data/plugins/HomeGUI/*

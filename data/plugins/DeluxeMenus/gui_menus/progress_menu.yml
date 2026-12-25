@@ -1,0 +1,261 @@
+menu_title: '&b&lCrossplay SMP &8| &dProgress'
+open_command:
+  - progress
+register_command: true
+size: 54
+items:
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 45
+      - 46
+      - 52
+      - 53
+    display_name: ' '
+
+  border_accent:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
+
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 22
+      - 24
+      - 25
+      - 28
+      - 29
+      - 31
+      - 33
+      - 34
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    display_name: ' '
+
+  # Centered 2-over-2 Layout (Rows 3 & 4)
+  skills_bedrock:
+    material: NETHER_STAR
+    slot: 21
+    priority: 1
+    display_name: '&5&lSkills'
+    lore:
+      - '&8RPG stats & abilities'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bskills<delay=2>'
+
+  skills:
+    material: NETHER_STAR
+    slot: 21
+    priority: 2
+    display_name: '&d&lSkills'
+    lore:
+      - '&7Level Mining, Farming, Combat & more'
+      - '&7for permanent stat boosts & passive perks.'
+      - ''
+      - '&8/skills &8- &e> Click to open'
+    click_commands:
+      - '[player] skills'
+
+  enchants_bedrock:
+    material: ENCHANTING_TABLE
+    slot: 23
+    priority: 1
+    display_name: '&5&lEnchants'
+    lore:
+      - '&880+ custom enchants'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bce<delay=2>'
+
+  enchants:
+    material: ENCHANTING_TABLE
+    slot: 23
+    priority: 2
+    display_name: '&5&lEnchants'
+    lore:
+      - '&780+ custom enchantments: Blast 3x3,'
+      - '&7Telepathy, AutoSmelt, Lifesteal & more.'
+      - ''
+      - '&8/ce &8- &e> Click to open'
+    click_commands:
+      - '[player] crazyenchantments'
+
+  quests_bedrock:
+    material: WRITABLE_BOOK
+    slot: 30
+    priority: 1
+    display_name: '&6&lQuests'
+    lore:
+      - '&89 daily tasks | 3 rerolls'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bquests<delay=2>'
+
+  quests:
+    material: WRITABLE_BOOK
+    slot: 30
+    priority: 2
+    display_name: '&b&lQuests'
+    lore:
+      - '&7Complete 9 daily tasks for cash & bonuses!'
+      - '&83 rerolls/day (resets at midnight)'
+      - ''
+      - '&8/dq &8- &e> Click to open'
+    click_commands:
+      - '[player] dq'
+
+  fishing_bedrock:
+    material: TROPICAL_FISH
+    slot: 32
+    priority: 1
+    display_name: '&3&lFishing'
+    lore:
+      - '&8Custom fish & contests'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bfish<delay=2>'
+
+  fishing:
+    material: TROPICAL_FISH
+    slot: 32
+    priority: 2
+    display_name: '&b&lFishing'
+    lore:
+      - '&7Rare custom fish, baits & cash contests.'
+      - '&8Sell in /emf shop | /emf toggle fishing for vanilla'
+      - ''
+      - '&8/emf &8- &e> Click to open'
+    click_commands:
+      - '[player] emf gui'
+
+  # Row 6: Navigation
+  back_to_menu_bedrock:
+    material: ARROW
+    slot: 48
+    priority: 1
+    display_name: '&1&l< Back'
+    lore:
+      - '&8Return to Hub'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] main_menu<delay=2>'
+
+  back_to_menu:
+    material: ARROW
+    slot: 48
+    priority: 2
+    display_name: '&e&l< Back'
+    lore:
+      - '&7Return to the main hub.'
+    click_commands:
+      - '[openguimenu] main_menu'
+
+  close_menu:
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lClose'
+    lore:
+      - '&7Close this menu.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    click_commands:
+      - '[close]'
+
+  topic_guide_bedrock:
+    material: BOOK
+    slot: 50
+    priority: 1
+    display_name: '&3&lProgress Guide'
+    lore:
+      - '&8Skills, AuraMobs & worlds'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide rpg progress<delay=2>'
+
+  topic_guide:
+    material: BOOK
+    slot: 50
+    priority: 2
+    display_name: '&b&lProgress Guide'
+    lore:
+      - '&7Covers AuraSkills, AuraMobs, quests, enchants & worlds.'
+      - ''
+      - '&8/guide rpg &8- &e> Click to read'
+    click_commands:
+      - '[close]'
+      - '[player] guide rpg'
