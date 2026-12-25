@@ -35,7 +35,7 @@ player-link:
   # -> This can work in addition to global linking.
   # Note that you have to install a linking database implementation before enabling this, because
   # it'll cause errors otherwise.
-  enable-own-linking: false
+  enable-own-linking: true
 
   # The following three options only apply when 'enable-own-linking' is set to 'true'
 
@@ -56,7 +56,7 @@ player-link:
   # -> Your server-specific linking database will have priority over global linking.
   # Global Linking should normally only be disabled when you don't have internet access or when
   # you have limited internet access.
-  enable-global-linking: true
+  enable-global-linking: false
 
 metrics:
   enabled: false

@@ -105,3 +105,7 @@
 &7  Go to Minecraft &fSettings → Video → UI Profile → Classic&7.
 &7  (Fixes hidden tooltips & squashed chests on phones!)
 &eQuick Selling on Mobile: &7Hold an item and run &f/sellall hand &7(or &f/sellall&7).
+&eCross-Platform Progress Linking (Optional): &7Play your Java account on mobile!
+&7  1) On Java (after /login): &f/linkaccount <BedrockName> &7(gives a 4-digit code)
+&7  2) On Bedrock: &f/linkaccount <JavaName> <code> &7(&f/unlinkaccount &7to undo)
+&7  Note: Stash any Bedrock items in a chest first — linking switches mobile to your Java profile.

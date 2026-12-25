@@ -36,6 +36,7 @@ A production-ready **Purpur `26.3`** Minecraft server running in Docker Compose 
 make init        # create .env from .env.example with random RCON_PASSWORD
 # set PLAYIT_SECRET_KEY and ZROK_ENABLE_TOKEN in .env (and create data/plugins/Geyser-Spigot/nxs.token, chmod 600, for Bedrock NetherNet)
 make datapacks   # download missing 26.3 structure datapacks (idempotent)
+make floodgate-db # download Floodgate SQLite extension for opt-in account linking (idempotent)
 make build       # build all custom plugins in plugins-src/ (or PLUGIN=CrossplayNav)
 make up          # start mc-server, mc-backup, playit-agent, mc-map-tunnel
 make status      # check container health and ports
@@ -57,7 +58,7 @@ docker compose exec mc-server rcon-cli "lp user <YourUsername> parent set admin"
 ## Player Quick Reference
 
 - **Onboarding & Hub:** `/menu` (clickable server hub — also `/hub`), `/guide [topic]` (command reference), `/kit guide` (written handbook, auto-given to new players)
-- **Authentication:** Java `/register <pw> <pw>` then `/login <pw>` • Bedrock auto-signs in via FloodPass (`.` prefix)
+- **Authentication:** Java `/register <pw> <pw>` then `/login <pw>` • Bedrock auto-signs in via FloodPass (`.` prefix) • Optional cross-platform linking: `/linkaccount <BedrockName>` on Java (after `/login`), then `/linkaccount <JavaName> <code>` on Bedrock (`/unlinkaccount` to undo)
 - **Economy & Market:** `/bal`, `/pay`, `/shop`, `/sellgui`, `/sell hand`, `/sell all`, `/worth`, `/ah`, `/ah sell <price>`, `/ce` (80+ custom enchants), `/emf` & `/emf shop` (rare fish & `$` cash competitions; `/emf toggle fishing` for vanilla fish), hit a chest with an item for QuickShop (`/qs remove` to delete), `/trade <player>`
 - **Quests & Skills:** `/dq` (daily quests, pure `$` cash rewards), `/skills` (AuraSkills RPG progression)
 - **Navigation:** `/map` (clickable live 2D web map link; `/map hide` / `/map show`), `/sb` (toggle coords/biome/balance HUD), `/compass` (or hold a compass), `/wp gui` / `/wp set <name> [x y z]` / `/wp activate <name>` / `/wp share` (unified 3D GPS waypoints, 20 free spots + friend sharing), `/wtp [name]` (direct waypoint TP GUI/command, `$200`, free for VIP), `/nav <x> [y] <z>` / `/nav off` (temporary 3D GPS), `/home` (clickable Homes GUI, `$100`, free for VIP; `/sethome <name>`, 8 default / 15 VIP), `/tpa <player>` (`$150`, free for VIP), `/back` (`$300`), `/spawn` (free) — unified 5s countdown warmup & 30s cooldown

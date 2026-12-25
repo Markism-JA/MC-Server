@@ -1,0 +1,89 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Idempotently downloads the official Floodgate SQLite database extension
+# into data/plugins/floodgate/floodgate-sqlite-database.jar for opt-in
+# local Java <-> Bedrock account linking.
+#
+# Usage: ./scripts/setup-floodgate-db.sh [--force]
+
+DEST_DIR="data/plugins/floodgate"
+DEST_JAR="${DEST_DIR}/floodgate-sqlite-database.jar"
+FORCE="0"
+
+if [ "${1:-}" = "--force" ]; then
+  FORCE="1"
+fi
+
+if [ -f "${DEST_JAR}" ] && [ "${FORCE}" != "1" ]; then
+  echo "[skip] ${DEST_JAR} already present (pass --force to re-download)."
+  exit 0
+fi
+
+mkdir -p "${DEST_DIR}"
+
+echo "[fetch] Querying GeyserMC API for latest floodgatedb SQLite extension..."
+python3 - "${DEST_JAR}" <<'PY'
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import urllib.request
+
+dest_jar = sys.argv[1]
+headers = {"User-Agent": "mc-server-setup/1.0"}
+
+
+def get_json(url: str) -> dict:
+    req = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(req, timeout=30) as resp:
+        return json.load(resp)
+
+
+project = get_json("https://download.geysermc.org/v2/projects/floodgatedb")
+versions = project.get("versions") or []
+if not versions:
+    raise SystemExit("No versions returned by GeyserMC floodgatedb API.")
+latest_version = versions[-1]
+
+builds_data = get_json(f"https://download.geysermc.org/v2/projects/floodgatedb/versions/{latest_version}/builds")
+builds = builds_data.get("builds") or []
+chosen = None
+for b in reversed(builds):
+    sqlite_info = (b.get("downloads") or {}).get("sqlite")
+    if sqlite_info:
+        chosen = (b["build"], sqlite_info)
+        break
+
+if not chosen:
+    raise SystemExit(f"No sqlite download found for floodgatedb {latest_version}.")
+
+build_num, sqlite_info = chosen
+expected_sha = (sqlite_info.get("sha256") or "").lower()
+dl_url = f"https://download.geysermc.org/v2/projects/floodgatedb/versions/{latest_version}/builds/{build_num}/downloads/sqlite"
+print(f"[fetch] Downloading floodgatedb {latest_version} build {build_num} (sqlite)...")
+
+dest_dir = os.path.dirname(dest_jar) or "."
+fd, tmp_path = tempfile.mkstemp(dir=dest_dir, suffix=".jar.tmp")
+hasher = hashlib.sha256()
+try:
+    req = urllib.request.Request(dl_url, headers=headers)
+    with urllib.request.urlopen(req, timeout=60) as resp, os.fdopen(fd, "wb") as out:
+        while True:
+            chunk = resp.read(65536)
+            if not chunk:
+                break
+            out.write(chunk)
+            hasher.update(chunk)
+    actual_sha = hasher.hexdigest().lower()
+    if expected_sha and actual_sha != expected_sha:
+        raise SystemExit(f"SHA-256 mismatch! expected={expected_sha} actual={actual_sha}")
+    os.chmod(tmp_path, 0o644)
+    os.replace(tmp_path, dest_jar)
+    print(f"[ok] Saved {dest_jar} (sha256={actual_sha[:12]}...)")
+except Exception:
+    if os.path.exists(tmp_path):
+        os.unlink(tmp_path)
+    raise
+PY

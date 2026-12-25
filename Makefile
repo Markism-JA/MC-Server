@@ -1,4 +1,4 @@
-.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks build build-plugins pregen map-render test validate
+.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build build-plugins pregen map-render test validate
 
 SHELL := /usr/bin/env bash
 RADIUS ?= 3000
@@ -51,6 +51,9 @@ ranks: ## Configure LuckPerms ranks, permissions, and SMP gamerules
 
 datapacks: ## Download missing 26.3 structure datapacks into data/world/datapacks
 	./scripts/setup-datapacks.sh
+
+floodgate-db: ## Download Floodgate SQLite database extension for opt-in account linking
+	./scripts/setup-floodgate-db.sh
 
 build: ## Build custom plugins in plugins-src/ (filter with PLUGIN=Name)
 	./scripts/build-plugins.sh $(PLUGIN)

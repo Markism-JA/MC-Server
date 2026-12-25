@@ -118,6 +118,9 @@ DEFAULT_PERMS=(
   squaremap.command.link
   squaremap.command.hide
   squaremap.command.show
+  # Floodgate opt-in cross-platform account linking (/linkaccount, /unlinkaccount)
+  floodgate.command.linkaccount
+  floodgate.command.unlinkaccount
   # Gathering & Inventory QoL
   veinminer.use
   veinminer.toggle
