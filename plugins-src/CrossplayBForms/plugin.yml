@@ -1,0 +1,102 @@
+name: CrossplayBForms
+version: 1.0.0
+main: com.crossplaysmp.bforms.CrossplayBFormsPlugin
+api-version: '1.21'
+author: CrossplaySMP
+description: Bedrock-native Cumulus form UI wrappers for Crossplay SMP.
+softdepend: [floodgate, Vault, Essentials, HomeGUI, GriefPrevention, JWaypoints, PlaceholderAPI, EconomyShopGUI, ModernAuction, ODailyQuests, AuraSkills, EvenMoreFish, CrazyEnchantments]
+
+commands:
+  bguide:
+    description: Open a Bedrock-native tutorial guide form with a single Back button
+    usage: /bguide <topic> [returnMenu]
+    permission: crossplaybforms.bguide
+  bshop:
+    description: Open the Bedrock-native server shop form
+    usage: /bshop [section] [page]
+    permission: crossplaybforms.bshop
+  bsellgui:
+    description: Open the Bedrock-native quick-sell form
+    usage: /bsellgui
+    permission: crossplaybforms.bsellgui
+  bah:
+    description: Open the Bedrock-native Auction House form
+    usage: /bah
+    permission: crossplaybforms.bah
+  bquests:
+    description: Open the Bedrock-native Daily Quests form
+    usage: /bquests
+    permission: crossplaybforms.bquests
+  bskills:
+    description: Open the Bedrock-native RPG Skills form
+    usage: /bskills
+    permission: crossplaybforms.bskills
+  bstats:
+    description: Open the Bedrock-native RPG Stats form
+    usage: /bstats
+    permission: crossplaybforms.bstats
+  bfish:
+    description: Open the Bedrock-native Custom Fishing form
+    usage: /bfish
+    permission: crossplaybforms.bfish
+  bce:
+    description: Open the Bedrock-native Custom Enchantments form
+    usage: /bce
+    permission: crossplaybforms.bce
+  bhomes:
+    description: Open the Bedrock-native Homes form
+    usage: /bhomes
+    permission: crossplaybforms.bhomes
+  bwp:
+    description: Open the Bedrock-native Waypoints and Public Pins form
+    usage: /bwp
+    permission: crossplaybforms.bwp
+  bclaims:
+    description: Open the Bedrock-native Land Claims form
+    usage: /bclaims
+    permission: crossplaybforms.bclaims
+  branks:
+    description: Open the Bedrock-native VIP Rank form
+    usage: /branks
+    permission: crossplaybforms.branks
+
+permissions:
+  crossplaybforms.bguide:
+    description: Allow viewing Bedrock tutorial guide forms
+    default: true
+  crossplaybforms.bshop:
+    description: Allow using the Bedrock-native server shop form
+    default: true
+  crossplaybforms.bsellgui:
+    description: Allow using the Bedrock-native quick-sell form
+    default: true
+  crossplaybforms.bah:
+    description: Allow using the Bedrock-native Auction House form
+    default: true
+  crossplaybforms.bquests:
+    description: Allow using the Bedrock-native Daily Quests form
+    default: true
+  crossplaybforms.bskills:
+    description: Allow using the Bedrock-native RPG Skills form
+    default: true
+  crossplaybforms.bstats:
+    description: Allow using the Bedrock-native RPG Stats form
+    default: true
+  crossplaybforms.bfish:
+    description: Allow using the Bedrock-native Custom Fishing form
+    default: true
+  crossplaybforms.bce:
+    description: Allow using the Bedrock-native Custom Enchantments form
+    default: true
+  crossplaybforms.bhomes:
+    description: Allow using the Bedrock-native Homes form
+    default: true
+  crossplaybforms.bwp:
+    description: Allow using the Bedrock-native Waypoints form
+    default: true
+  crossplaybforms.bclaims:
+    description: Allow using the Bedrock-native Land Claims form
+    default: true
+  crossplaybforms.branks:
+    description: Allow using the Bedrock-native VIP Rank form
+    default: true
