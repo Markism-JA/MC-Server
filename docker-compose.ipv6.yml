@@ -1,0 +1,13 @@
+# Optional IPv6 fallback overlay — auto-selected by scripts/compose-up.sh (make up)
+# only when IPv4 to plugin/CDN hosts fails or times out while IPv6 is reachable.
+networks:
+  mc-net:
+    enable_ipv6: true
+
+services:
+  mc-server:
+    environment:
+      MC_IMAGE_HELPER_OPTS: "-Djava.net.preferIPv6Addresses=true"
+      JVM_DD_OPTS: "java.net.preferIPv6Addresses=true"
+    healthcheck:
+      start_period: 300s

@@ -27,18 +27,32 @@ python3 - "${DEST_JAR}" <<'PY'
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import tempfile
-import urllib.request
 
 dest_jar = sys.argv[1]
-headers = {"User-Agent": "mc-server-setup/1.0"}
+USER_AGENT = "mc-server-setup/1.0"
 
 
 def get_json(url: str) -> dict:
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.load(resp)
+    raw = subprocess.check_output(
+        [
+            "curl",
+            "-fsSL",
+            "--retry",
+            "2",
+            "--connect-timeout",
+            "15",
+            "--max-time",
+            "30",
+            "-A",
+            USER_AGENT,
+            url,
+        ],
+        text=True,
+    )
+    return json.loads(raw)
 
 
 project = get_json("https://download.geysermc.org/v2/projects/floodgatedb")
@@ -66,15 +80,29 @@ print(f"[fetch] Downloading floodgatedb {latest_version} build {build_num} (sqli
 
 dest_dir = os.path.dirname(dest_jar) or "."
 fd, tmp_path = tempfile.mkstemp(dir=dest_dir, suffix=".jar.tmp")
+os.close(fd)
 hasher = hashlib.sha256()
 try:
-    req = urllib.request.Request(dl_url, headers=headers)
-    with urllib.request.urlopen(req, timeout=60) as resp, os.fdopen(fd, "wb") as out:
-        while True:
-            chunk = resp.read(65536)
-            if not chunk:
-                break
-            out.write(chunk)
+    subprocess.run(
+        [
+            "curl",
+            "-fsSL",
+            "--retry",
+            "2",
+            "--connect-timeout",
+            "15",
+            "--max-time",
+            "120",
+            "-A",
+            USER_AGENT,
+            "-o",
+            tmp_path,
+            dl_url,
+        ],
+        check=True,
+    )
+    with open(tmp_path, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
             hasher.update(chunk)
     actual_sha = hasher.hexdigest().lower()
     if expected_sha and actual_sha != expected_sha:
