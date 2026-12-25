@@ -39,9 +39,12 @@ services:
       RCON_PASSWORD: "${RCON_PASSWORD:?Set RCON_PASSWORD in .env}"
       USES_PROXY_PROTOCOL: "TRUE"
       SYNC_GEYSER_KEY: "TRUE"
+      # Pin Geyser to 2.12.2-b1352 (native Java 26.3, matching Purpur 26.3) and Floodgate to 2.2.5-b143.
+      # Geyser 2.13.0 switched to Java 26.4.1, and its TOOLTIP_DISPLAY hasher omits `split_lines`,
+      # causing ViaVersion 26.3->26.4 HashedStack mismatches and floating Bedrock cursor items.
       PLUGINS: |
-        https://download.geysermc.org/v2/projects/geyser/versions/latest/builds/latest/downloads/spigot
-        https://download.geysermc.org/v2/projects/floodgate/versions/latest/builds/latest/downloads/spigot
+        https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1352/downloads/spigot
+        https://download.geysermc.org/v2/projects/floodgate/versions/2.2.5/builds/143/downloads/spigot
         https://cdn.modrinth.com/data/hXiIvTyT/versions/nY6VN1XH/EssentialsX-2.22.0.jar
         https://cdn.modrinth.com/data/2qgyQbO1/versions/2k7YvKOk/EssentialsXChat-2.22.0.jar
         https://cdn.modrinth.com/data/sYpvDxGJ/versions/lc5JHiNJ/EssentialsXSpawn-2.22.0.jar
