@@ -37,7 +37,7 @@ make init        # create .env from .env.example with random RCON_PASSWORD
 # set PLAYIT_SECRET_KEY and ZROK_ENABLE_TOKEN in .env (and create data/plugins/Geyser-Spigot/nxs.token, chmod 600, for Bedrock NetherNet)
 make datapacks   # download missing 26.3 structure datapacks (idempotent)
 make floodgate-db # download Floodgate SQLite extension for opt-in account linking (idempotent)
-make build       # build CrossplayCore plugin JAR into data/plugins/
+make build       # build all custom plugins in plugins-src/ (or PLUGIN=CrossplayCore)
 make up          # start mc-server, mc-backup, playit-agent, mc-map-tunnel
 make status      # check container health and ports
 make ranks       # configure LuckPerms ranks, permissions, and gamerules
