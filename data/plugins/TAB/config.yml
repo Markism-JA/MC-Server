@@ -88,7 +88,7 @@ scoreboard:
         - " &7Claims||&6%griefprevention_remainingclaims% &7blocks"
         - " &7Skill Total||&dLv. %auraskills_power%"
         - " &7Quests||&e%odailyquests_achieved%&7/9"
-        - " &8Press TAB or /dq for quests"
+        - " &8Press TAB or /quests for quests"
         - ""
         - "<#38bdf8>&lLocation</#34d399>"
         - " &7XYZ||&f%player_x% %player_y% %player_z%"
@@ -137,8 +137,8 @@ layout:
         - '32|%odailyquests_status_8%%odailyquests_desc_8_4% &8(&e%odailyquests_progress_8%&7/%odailyquests_requiredamount_8%&8)'
         - '33|%odailyquests_status_9%%odailyquests_desc_9_4% &8(&e%odailyquests_progress_9%&7/%odailyquests_requiredamount_9%&8)'
         - '35|&7Resets in: &e%odailyquests_drawin%'
-        - '36|&7Rerolls: &e%crossplay_rerolls_left%&7/%crossplay_rerolls_max% &8(/dq)'
-        - '37|&8Right-click a quest in /dq to reroll'
+        - '36|&7Rerolls: &e%crossplay_rerolls_left%&7/%crossplay_rerolls_max% &8(/quests)'
+        - '37|&8Use /quests reroll or click in /quests'
       groups:
         players:
           slots:

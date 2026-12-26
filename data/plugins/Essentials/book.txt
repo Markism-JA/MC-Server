@@ -18,7 +18,7 @@
 &0p5  Market
 &0p9  Travel & Map
 &0p14 Claims & Locks
-&0p17 RPG & Quests
+&0p17 Skills & Quests
 &0p24 Tools & Extras
 &0p27 [VIP] Rank
 &0p29 Bedrock & Link
@@ -80,8 +80,8 @@
 &2&lMarket: Players
 &8&m--------------
 &0Auction House:
-&2/ah &0- Browse
-&2/ah sell <price>
+&2/auction &0- Browse
+&2/auction sell <price>
 &0List held item.
 &0(10 slots for VIP,
 &0lower 2% tax.)
@@ -101,7 +101,7 @@
 &03. Type a price
 
 &0Find & manage:
-&2/qs &0& &2/baltop
+&2/chestshop &0& &2/balancetop
 &2/balance &2/pay
 &1&lTravel: Homes
 &8&m--------------
@@ -136,20 +136,20 @@
 &0get a floating
 &03D GPS arrow!
 
-&2/wp gui
+&2/waypoints
 &0Manage waypoints
 &0and pick from 15
 &0arrow designs.
 
-&2/wp set <name>
-&2/wp designs
+&2/waypoints set <name>
+&2/waypoints designs
 &1&lWaypoint TP
 &8&m--------------
 &0Fast-travel to
 &0saved waypoints
 &0and public pins!
 
-&2/wtp [name]
+&2/waypointtp [name]
 &0Cost: &1$200
 &0[VIP]: &2FREE
 &05s warmup, 30s CD
@@ -159,7 +159,7 @@
 &1&lCoords & 2D Map
 &8&m--------------
 &0Temp GPS arrow:
-&2/nav <pin|x z>
+&2/navigate <pin|x z>
 
 &0Live 2D Web Map:
 &2/map
@@ -209,7 +209,7 @@
 &0Remove a lock.
 
 &8Share w/ friends!
-&5&lRPG Skills
+&5&lSkills & Stats
 &8&m--------------
 &0Level Mining,
 &0Farming, Combat,
@@ -232,9 +232,9 @@
 
 &03 rerolls/day
 &0(midnight reset).
-&0Use &2/dq reroll
+&0Use &2/quests reroll
 &0to swap quests in
-&0&2/dq&0!
+&0&2/quests&0!
 &5&lCustom Enchants
 &8&m--------------
 &080+ custom book
@@ -246,7 +246,7 @@
 &0Rare, Legendary,
 &0and Mythical.
 
-&2/ce &0(/enchants)
+&2/enchants &0(/ce)
 &0Browse & buy.
 &5&lEnchant Tools
 &8&m--------------
@@ -263,7 +263,7 @@
 &0removes enchants
 &5&lMerge & Salvage
 &8&m--------------
-&2/tinker
+&2/tinkerer
 &0Recycle unwanted
 &0enchant books
 &0and gear for XP!
@@ -281,12 +281,12 @@
 &0and win fishing
 &0competitions!
 
-&2/emf &0(/fish)
+&2/fish &0(/emf)
 &0Open fishing hub.
-&2/emf shop
+&2/fish shop
 &0Sell caught fish.
 &0Vanilla fish:
-&2/emf toggle
+&2/fish toggle
 &5&lMobs & Worlds
 &8&m--------------
 &0Mobs scale in
@@ -302,13 +302,13 @@
 &0  with rare loot!
 &6&lBag & Graves
 &8&m--------------
-&2/bp &0(Backpack)
+&2/backpack &0(/bp)
 &0Portable storage
 &0kept on death!
 &018 slots default
 &036 slots [VIP].
 
-&2/axgraves list
+&2/graves list
 &030-min death
 &0graves save your
 &0items & XP with
@@ -361,10 +361,10 @@
 &0- 6-row E-Chest
 &0  (54 slots)
 &0- Free /home,
-&0  /tpa & /wtp
+&0  /tpa & /waypointtp
 &0- /workbench
 &0- /hat command
-&0- 10 /ah slots
+&0- 10 /auction slots
 &0  & 2% tax
 &9&lBedrock Players
 &8&m--------------

@@ -2,8 +2,8 @@
 &b&lCrossplay SMP &8> &fWelcome back, &b{PLAYER}&f!
 &7Enhanced Vanilla+ for &aJava &7& &aBedrock &7players.
 &r
-&eQuick Start: &f/menu &8(Hub) &8| &f/tutorials &8(Guides) &8| &f/rules
-&eDaily Quests: &7Check today's tasks & 3 rerolls with &f/dq &8(/dailyquests)
-&eShortcuts: &f/shop &8| &f/ah &8| &f/home &8| &f/claims &8| &f/bp &8| &f/map &8| &f/sb
-&8Mobile tip: Use Classic UI in Video settings (/tutorials)
+&eQuick Start: &f/menu &8(Hub) &8| &f/guides &8(/help) &8| &f/rules
+&eDaily Quests: &7Check today's tasks & 3 rerolls with &f/quests
+&eShortcuts: &f/shop &8| &f/auction &8| &f/home &8| &f/claims &8| &f/backpack &8| &f/map &8| &f/sidebar
+&8Mobile tip: Use Classic UI in Video settings (/guides)
 &r

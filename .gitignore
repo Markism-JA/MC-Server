@@ -145,6 +145,14 @@ data/plugins/EvenMoreFish/gui/*
 !data/plugins/EvenMoreFish/gui/main.yml
 !data/plugins/EvenMoreFish/gui/baits.yml
 !data/plugins/EvenMoreFish/gui/applybaits.yml
+!data/plugins/EvenMoreFish/gui/journal/
+data/plugins/EvenMoreFish/gui/journal/*
+!data/plugins/EvenMoreFish/gui/journal/fish.yml
+!data/plugins/EvenMoreFish/gui/journal/rarities.yml
+!data/plugins/EvenMoreFish/gui/sell/
+data/plugins/EvenMoreFish/gui/sell/*
+!data/plugins/EvenMoreFish/gui/sell/normal.yml
+!data/plugins/EvenMoreFish/gui/sell/confirm.yml
 !data/plugins/EvenMoreFish/competitions/
 data/plugins/EvenMoreFish/competitions/*
 !data/plugins/EvenMoreFish/competitions/main.yml
@@ -222,6 +230,7 @@ data/plugins/AuraSkills/menus/*
 !data/plugins/AuraSkills/messages/
 data/plugins/AuraSkills/messages/*
 !data/plugins/AuraSkills/messages/messages_en.yml
+!data/plugins/AuraSkills/messages/global.yml
 
 !data/plugins/CrazyEnchantments/
 data/plugins/CrazyEnchantments/*
