@@ -28,6 +28,18 @@ bedrock:
     curated:
       # Core / Hub / Info
       - menu
+      - market
+      - travel
+      - progress
+      - tools
+      - guides
+      - ranks
+      - leaderboards
+      - lb
+      - handbook
+      - hb
+      - menuitem
+      - mi
       - help
       - rules
       - guide
@@ -36,19 +48,26 @@ bedrock:
       - ping
       - afk
       - map
+      - sidebar
       - sb
       - linkaccount
       - unlinkaccount
       # Economy / Shops / Trading
       - shop
       - sellgui
+      - sg
       - sell
       - worth
+      - balance
       - bal
+      - balancetop
       - baltop
+      - richest
       - pay
+      - auction
       - ah
       - trade
+      - chestshop
       - qs
       # Travel / Homes / Nav
       - spawn
@@ -59,29 +78,46 @@ bedrock:
       - tpa
       - tpaccept
       - tpdeny
+      - waypoints
       - wp
+      - waypointtp
       - wtp
+      - navigate
       - nav
       - pin
       - unpin
       # Progression / QoL
+      - quests
       - dq
       - skills
+      - sk
+      - stats
+      - st
+      - enchants
       - ce
+      - tinkerer
       - tinker
       - blacksmith
+      - bs
+      - fish
       - emf
+      - backpack
       - bp
+      - enderchest
+      - ec
       - kit
       - sit
       - lay
       - crawl
       - hat
       - workbench
+      - wb
       - recipe
       - graves
+      - gr
       # Claims / Locks / Tools
-      - claim
+      - claims
+      - cl
       - trust
       - untrust
       - accesstrust
@@ -93,10 +129,15 @@ bedrock:
       - lock
       - unlock
       - bolt
+      - sort
       - neatsort
+      - nsort
       - veinminer
+      - vm
       # Chat
+      - message
       - msg
+      - reply
       - r
     java-only:
       - login
@@ -109,23 +150,52 @@ bedrock:
       - unregister
     descriptions:
       menu: "Open the Server Hub menu"
+      market: "Open the Market & Economy hub"
+      travel: "Open the Travel & Waypoints hub"
+      progress: "Open the Skills & Progress hub"
+      tools: "Open the Tools & QoL hub"
+      guides: "Open the Server Guides menu"
+      ranks: "View VIP rank perks & unlock progress"
+      leaderboards: "View Top 10 server leaderboards"
+      lb: "View Top 10 server leaderboards"
+      handbook: "Claim the starter guide book"
+      hb: "Claim the starter guide book"
+      menuitem: "Toggle the hotbar Server Menu item"
+      mi: "Toggle the hotbar Server Menu item"
       shop: "Open the Server Shop"
       sellgui: "Drop items in a box to sell safely"
+      sg: "Drop items in a box to sell safely"
       sell: "Sell held item or inventory to shop"
       worth: "Check item sell value"
+      balance: "Check your cash balance"
       bal: "Check your cash balance"
+      balancetop: "View richest players leaderboard"
       baltop: "View richest players leaderboard"
+      richest: "View richest players leaderboard"
       pay: "Send money to another player"
+      auction: "Open Auction House or list items"
       ah: "Open Auction House or list items"
       trade: "Safely trade items with a player"
-      qs: "Manage QuickShop chest shops"
+      chestshop: "Manage chest shops"
+      qs: "Manage chest shops"
+      quests: "View or reroll Daily Quests"
       dq: "View or reroll Daily Quests"
-      skills: "View RPG Skills & level progress"
+      skills: "View Skills & level progress"
+      sk: "View Skills & level progress"
+      stats: "View your character stats & bonuses"
+      st: "View your character stats & bonuses"
+      enchants: "Open Custom Enchants menu"
       ce: "Open Custom Enchants menu"
+      tinkerer: "Recycle enchanted gear for XP dust"
       tinker: "Recycle enchanted gear for XP dust"
       blacksmith: "Combine & upgrade custom enchants"
+      bs: "Combine & upgrade custom enchants"
+      fish: "Fishing shop, journal & contests"
       emf: "Fishing shop, journal & contests"
+      backpack: "Open your portable Backpack"
       bp: "Open your portable Backpack"
+      enderchest: "Open your personal Ender Chest"
+      ec: "Open your personal Ender Chest"
       spawn: "Teleport to world spawn"
       home: "Open Homes GUI or teleport home"
       sethome: "Save a home at your location"
@@ -135,14 +205,20 @@ bedrock:
       tpa: "Request to teleport to a player"
       tpaccept: "Accept a teleport request"
       tpdeny: "Decline a teleport request"
+      waypoints: "Manage personal 3D GPS waypoints"
       wp: "Manage personal 3D GPS waypoints"
+      waypointtp: "Teleport to a waypoint or public pin"
       wtp: "Teleport to a waypoint or public pin"
+      navigate: "3D GPS navigation to pins or coords"
       nav: "3D GPS navigation to pins or coords"
       pin: "Create, list, or remove public map pins"
       unpin: "Remove one of your public map pins"
       map: "Get 2D live web map link or hide"
+      sidebar: "Toggle the sidebar stats HUD"
       sb: "Toggle the sidebar stats HUD"
       claim: "Open Land Claims & borders menu"
+      claims: "Open Land Claims & borders menu"
+      cl: "Open Land Claims & borders menu"
       trust: "Give a player full claim access"
       untrust: "Revoke a player's claim access"
       accesstrust: "Allow player to use claim buttons/doors"
@@ -154,21 +230,28 @@ bedrock:
       lock: "Lock a chest, door, or block"
       unlock: "Unlock one of your locked blocks"
       bolt: "Manage chest/door locks & trust"
+      sort: "Toggle automatic chest/backpack sort"
       neatsort: "Toggle automatic chest/backpack sort"
+      nsort: "Toggle automatic chest/backpack sort"
       veinminer: "Toggle VeinMiner ore mining"
+      vm: "Toggle VeinMiner ore mining"
       graves: "List your active death graves"
+      gr: "List your active death graves"
       kit: "Claim starter guide book or kits"
       recipe: "Show crafting recipe for an item"
       workbench: "[VIP] Open portable crafting table"
+      wb: "[VIP] Open portable crafting table"
       hat: "[VIP] Wear held item on your head"
       sit: "Sit down on the block below you"
       lay: "Lie down on the ground"
       crawl: "Crawl on the ground"
+      message: "Send a private message to a player"
       msg: "Send a private message to a player"
+      reply: "Reply to your last private message"
       r: "Reply to your last private message"
       guide: "Read Server Guide chapters"
       rules: "Read the server rules"
-      help: "List available commands"
+      help: "Read Server Guide chapters"
       list: "See all online players"
       ping: "Check your connection latency"
       afk: "Toggle away-from-keyboard status"

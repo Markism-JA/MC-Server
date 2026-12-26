@@ -17,15 +17,45 @@ aliases:
   - economyshopgui:sellall $1-
   shop:
   - economyshopgui:shop $1-
-  guide:
-  - essentials:info $1-
   ce:
   - crazyenchantments:crazyenchantments $1-
   enchanter:
   - crazyenchantments:crazyenchantments $1-
+  enchants:
+  - crazyenchantments:crazyenchantments $1-
+  enchantments:
+  - crazyenchantments:crazyenchantments $1-
   tinker:
   - crazyenchantments:tinkerer $1-
+  fish:
+  - evenmorefish:emf $1-
+  quest:
+  - odailyquests:dquests $1-
+  waypoints:
+  - jwaypoints:waypoint $1-
+  sidebar:
+  - sb $1-
+  hud:
+  - sb $1-
+  sort:
+  - neatsort:neatsort $1-
   claim:
   - griefpreventioneasygui:claimhelp $1-
   claims:
   - griefpreventioneasygui:claimhelp $1-
+  cl:
+  - griefpreventioneasygui:claimhelp $1-
+  gr:
+  - axgraves $1-
+  st:
+  - auraskills:stats $1-
+  sg:
+  - economyshopgui:sellgui $1-
+  vm:
+  - veinminer $1-
+  message:
+  - essentials:msg $1-
+  richest:
+  - essentials:baltop $1-
+  help:
+  - crossplaycore:bguide $1-

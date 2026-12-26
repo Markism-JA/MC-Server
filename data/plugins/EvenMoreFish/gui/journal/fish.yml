@@ -1,0 +1,147 @@
+# Configuration for the Journal GUI, shown after clicking the journal button in /emf gui, after selecting a rarity.
+
+title: '<#006F86><bold>Fish Journal'
+layout:
+- '2323a3232'
+- '3fffffff3'
+- '2fffffff2'
+- '3fffffff3'
+- '2fffffff2'
+- 'k3p2x2n32'
+filler: gray_stained_glass_pane
+# The character to use for fish items
+fish-character: f
+
+# How to sort the fish. Valid options are: alphabetical, weight, index. (Default: alphabetical)
+sort-type: alphabetical
+
+# Whether to show the undiscovered-fish config below when a fish has not been caught by the player.
+hide-undiscovered-fish: false
+
+# The message to display when a fish has no data.
+# This does not support formatting.
+unknown-message: Unknown
+
+# How undiscovered fish should look
+undiscovered-fish:
+  item:
+    material: iron_bars
+    displayname: '<dark_gray><bold>Undiscovered Fish'
+    lore:
+    - '<gray>Catch this fish to'
+    - '<gray>unlock it here.'
+
+# How caught fish should look. Changing the material will not work, as it always uses the fish item as a base
+fish-item:
+  item:
+    displayname: '<white><bold>{fishname}'
+    lore:
+    - '<gray>Caught: <white>{times-caught}x'
+    - '<gray>Largest Size: <aqua>{largest-size}cm'
+    - '<gray>Smallest Size: <aqua>{smallest-size}cm'
+    - '<gray>Found: <white>{discover-date}'
+    - ''
+    - '<gray>Discovered by: <white>{discoverer}'
+    - '<gray>Server Largest: <gold>{server-largest}cm'
+    - '<gray>Server Smallest: <gold>{server-smallest}cm'
+    - '<gray>Server Caught: <white>{server-caught}x'
+
+rarity-item:
+  item:
+    displayname: '<white><bold>{rarityname}'
+
+info:
+  item:
+    material: book
+    displayname: '<aqua><bold>Journal Info'
+    lore:
+    - '<gray>This page shows all the {rarity}'
+    - '<gray>fish you have caught.'
+  character: a
+
+back:
+  item:
+    material: arrow
+    displayname: '<yellow><bold>← Back'
+    lore:
+    - '<gray>Return to Rarities'
+  character: k
+  click-action: open-journal-menu
+
+exit:
+  item:
+    material: barrier
+    displayname: '<red><bold>Close'
+    lore:
+    - '<gray>Close this menu.'
+  character: x
+  click-action: full-exit
+
+# Page Buttons
+next-page:
+  item:
+    material: paper
+    displayname: '<aqua><bold>Next Page →'
+    lore:
+    - '<gray>Go to the next page.'
+    - ''
+    - '<yellow>▸ Click to continue'
+  fallback-item:
+    material: barrier
+    displayname: '<gray><bold>Next Page →'
+    lore:
+    - '<gray>You are on the last page.'
+  character: n
+  page-action: next
+
+last-page:
+  item:
+    material: arrow
+    displayname: '<aqua><bold>Last Page'
+    lore:
+    - '<gray>Jump to the last page.'
+    - ''
+    - '<yellow>▸ Click to jump'
+  fallback-item:
+    material: barrier
+    displayname: '<gray><bold>Last Page'
+    lore:
+    - '<gray>You are on the last page.'
+  character: l
+  page-action: last
+
+previous-page:
+  item:
+    material: paper
+    displayname: '<aqua><bold>← Previous Page'
+    lore:
+    - '<gray>Go to the previous page.'
+    - ''
+    - '<yellow>▸ Click to go back'
+  fallback-item:
+    material: barrier
+    displayname: '<gray><bold>← Previous Page'
+    lore:
+    - '<gray>You are on the first page.'
+  character: p
+  page-action: previous
+
+first-page:
+  item:
+    material: arrow
+    displayname: '<aqua><bold>First Page'
+    lore:
+    - '<gray>Jump to the first page.'
+    - ''
+    - '<yellow>▸ Click to jump'
+  fallback-item:
+    material: barrier
+    displayname: '<gray><bold>First Page'
+    lore:
+    - '<gray>You are on the first page.'
+  character: f
+  page-action: first
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

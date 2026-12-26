@@ -1,0 +1,65 @@
+# Configuration for the normal Sell GUI, shown when /emf shop is used, before clicking a sell button.
+
+title: '<#006F86><bold>Sell Fish'
+layout:
+- iiiiiiiii
+- iiiiiiiii
+- iiiiiiiii
+- 'k  s a  x'
+filler: light_blue_stained_glass_pane
+# The character to use for the slots where players can place fish.
+deposit-character: i
+
+back:
+  item:
+    material: arrow
+    displayname: '<yellow><bold>← Back'
+    lore:
+    - '<gray>Return to Fishing'
+  character: k
+  click-action: open-main-menu
+
+exit:
+  item:
+    material: barrier
+    displayname: '<red><bold>Close'
+    lore:
+    - '<gray>Close this menu.'
+  character: x
+  click-action: full-exit
+
+sell-item:
+  item:
+    material: GOLD_INGOT
+    displayname: '<gold><bold>Sell'
+    lore:
+    - '<gray>Total Value: <yellow>{sell-price}'
+    - '<gray>Sell all fish placed inside'
+    - '<gray>this shop menu.'
+    - ''
+    - '<yellow>▸ Select to sell'
+    - '<gray>▸ Alt-select to cancel'
+  character: s
+  click-action:
+    left: sell-shop
+    right: full-exit
+
+sell-all-item:
+  item:
+    material: COD_BUCKET
+    displayname: '<gold><bold>Sell All'
+    lore:
+    - '<gray>Total Value: <yellow>{sell-all-price}'
+    - '<gray>Sell all fish currently in'
+    - '<gray>your inventory.'
+    - ''
+    - '<yellow>▸ Select to sell'
+    - '<gray>▸ Alt-select to cancel'
+  character: a
+  click-action:
+    left: sell-inventory
+    right: full-exit
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

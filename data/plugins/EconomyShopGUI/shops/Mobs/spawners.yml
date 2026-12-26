@@ -4,141 +4,169 @@ pages:
       allay_spawner:
         material: SPAWNER
         spawnertype: ALLAY
+        displayname: '&b&lAllay Spawner'
         buy: 225000
         sell: -1
       axolotl_spawner:
         material: SPAWNER
         spawnertype: AXOLOTL
+        displayname: '&b&lAxolotl Spawner'
         buy: 150000
         sell: -1
       bat_spawner:
         material: SPAWNER
         spawnertype: BAT
+        displayname: '&b&lBat Spawner'
         buy: 10000
         sell: -1
       blaze_spawner:
         material: SPAWNER
         spawnertype: BLAZE
+        displayname: '&b&lBlaze Spawner'
         buy: 125000
         sell: -1
       bogged_spawner:
         material: SPAWNER
         spawnertype: BOGGED
+        displayname: '&b&lBogged Spawner'
         buy: 100000
         sell: -1
       breeze_spawner:
         material: SPAWNER
         spawnertype: BREEZE
+        displayname: '&b&lBreeze Spawner'
         buy: 100000
         sell: -1
       camel_spawner:
         material: SPAWNER
         spawnertype: CAMEL
+        displayname: '&b&lCamel Spawner'
         buy: 50000
         sell: -1
       cat_spawner:
         material: SPAWNER
         spawnertype: CAT
+        displayname: '&b&lCat Spawner'
         buy: 25000
         sell: -1
       cave_spider_spawner:
         material: SPAWNER
         spawnertype: CAVE_SPIDER
+        displayname: '&b&lCave Spider Spawner'
         buy: 50000
         sell: -1
       chicken_spawner:
         material: SPAWNER
         spawnertype: CHICKEN
+        displayname: '&b&lChicken Spawner'
         buy: 15000
         sell: -1
       cod_spawner:
         material: SPAWNER
         spawnertype: COD
+        displayname: '&b&lCod Spawner'
         buy: 10000
         sell: -1
       cow_spawner:
         material: SPAWNER
         spawnertype: COW
+        displayname: '&b&lCow Spawner'
         buy: 100000
         sell: -1
       creeper_spawner:
         material: SPAWNER
         spawnertype: CREEPER
+        displayname: '&b&lCreeper Spawner'
         buy: 150000
         sell: -1
       enderman_spawner:
         material: SPAWNER
         spawnertype: ENDERMAN
+        displayname: '&b&lEnderman Spawner'
         buy: 175000
         sell: -1
       frog_spawner:
         material: SPAWNER
         spawnertype: FROG
+        displayname: '&b&lFrog Spawner'
         buy: 395000
         sell: -1
       glow_squid_spawner:
         material: SPAWNER
         spawnertype: GLOW_SQUID
+        displayname: '&b&lGlow Squid Spawner'
         buy: 100000
         sell: -1
       goat_spawner:
         material: SPAWNER
         spawnertype: GOAT
+        displayname: '&b&lGoat Spawner'
         buy: 120000
         sell: -1
       horse_spawner:
         material: SPAWNER
         spawnertype: HORSE
+        displayname: '&b&lHorse Spawner'
         buy: 65000
         sell: -1
       husk_spawner:
         material: SPAWNER
         spawnertype: HUSK
+        displayname: '&b&lHusk Spawner'
         buy: 125000
         sell: -1
       iron_golem_spawner:
         material: SPAWNER
         spawnertype: IRON_GOLEM
+        displayname: '&b&lIron Golem Spawner'
         buy: 1000000
         sell: -1
       magma_cube_spawner:
         material: SPAWNER
         spawnertype: MAGMA_CUBE
+        displayname: '&b&lMagma Cube Spawner'
         buy: 500000
         sell: -1
       mushroom_cow_spawner:
         material: SPAWNER
         spawnertype: MUSHROOM_COW
+        displayname: '&b&lMooshroom Spawner'
         buy: 125000
         sell: -1
       panda_spawner:
         material: SPAWNER
         spawnertype: PANDA
+        displayname: '&b&lPanda Spawner'
         buy: 50000
         sell: -1
       parrot_spawner:
         material: SPAWNER
         spawnertype: PARROT
+        displayname: '&b&lParrot Spawner'
         buy: 30000
         sell: -1
       phantom_spawner:
         material: SPAWNER
         spawnertype: PHANTOM
+        displayname: '&b&lPhantom Spawner'
         buy: 250000
         sell: -1
       piglin_brute_spawner:
         material: SPAWNER
         spawnertype: PIGLIN_BRUTE
+        displayname: '&b&lPiglin Brute Spawner'
         buy: 2000000
         sell: -1
       rabbit_spawner:
         material: SPAWNER
         spawnertype: RABBIT
+        displayname: '&b&lRabbit Spawner'
         buy: 45000
         sell: -1
       sheep_spawner:
         material: SPAWNER
         spawnertype: SHEEP
+        displayname: '&b&lSheep Spawner'
         buy: 45000
         sell: -1
   page2:
@@ -146,55 +174,66 @@ pages:
       shulker_spawner:
         material: SPAWNER
         spawnertype: SHULKER
+        displayname: '&b&lShulker Spawner'
         buy: 500000
         sell: -1
       skeleton_spawner:
         material: SPAWNER
         spawnertype: SKELETON
+        displayname: '&b&lSkeleton Spawner'
         buy: 125000
         sell: -1
       slime_spawner:
         material: SPAWNER
         spawnertype: SLIME
+        displayname: '&b&lSlime Spawner'
         buy: 550000
         sell: -1
       sniffer_spawner:
         material: SPAWNER
         spawnertype: SNIFFER
+        displayname: '&b&lSniffer Spawner'
         buy: 45000
         sell: -1
       spider_spawner:
         material: SPAWNER
         spawnertype: SPIDER
+        displayname: '&b&lSpider Spawner'
         buy: 45000
         sell: -1
       squid_spawner:
         material: SPAWNER
         spawnertype: SQUID
+        displayname: '&b&lSquid Spawner'
         buy: 100000
         sell: -1
       strider_spawner:
         material: SPAWNER
         spawnertype: STRIDER
+        displayname: '&b&lStrider Spawner'
         buy: 45000
         sell: -1
       witch_spawner:
         material: SPAWNER
         spawnertype: WITCH
+        displayname: '&b&lWitch Spawner'
         buy: 500000
         sell: -1
       wolf_spawner:
         material: SPAWNER
         spawnertype: WOLF
+        displayname: '&b&lWolf Spawner'
         buy: 250000
         sell: -1
       zombie_spawner:
         material: SPAWNER
         spawnertype: ZOMBIE
+        displayname: '&b&lZombie Spawner'
         buy: 120000
         sell: -1
       zombified_piglin_spawner:
         material: SPAWNER
         spawnertype: ZOMBIFIED_PIGLIN
+        displayname: '&b&lZombified Piglin Spawner'
         buy: 120000
         sell: -1

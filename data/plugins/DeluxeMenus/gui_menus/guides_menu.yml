@@ -1,0 +1,469 @@
+menu_title: '&b&lCrossplay SMP &8%crossplay_sym_dot% &fGuide'
+open_command:
+  - tutorials
+  - tutorial
+  - guides
+register_command: true
+size: 54
+items:
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 46
+      - 48
+      - 50
+      - 52
+    display_name: ' '
+
+  border_accent:
+    material: WHITE_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
+
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    display_name: ' '
+
+  # Row 2: Starter Handbook
+  guide_book_bedrock:
+    material: ENCHANTED_BOOK
+    slot: 13
+    priority: 1
+    display_name: '&3&lHandbook'
+    lore:
+      - '&8Claim guide book'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] handbook'
+
+  guide_book:
+    material: ENCHANTED_BOOK
+    slot: 13
+    priority: 2
+    display_name: '&b&lHandbook'
+    lore:
+      - '&7Claim the Crossplay SMP handbook to read'
+      - '&7full tips and commands anytime you play.'
+      - ''
+      - '&8/handbook &a▸ Click to claim'
+    click_commands:
+      - '[close]'
+      - '[player] handbook'
+
+  # Row 4: 7 Topic Guides
+  guide_economy_bedrock:
+    material: CHEST
+    slot: 28
+    priority: 1
+    display_name: '&2&lMarket'
+    lore:
+      - '&8Shop, /sellgui & /auction'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide economy tutorials<delay=2>'
+
+  guide_economy:
+    material: CHEST
+    slot: 28
+    priority: 2
+    display_name: '&e&lMarket'
+    lore:
+      - '&e▪ Server Shop &8(&7/shop&8)'
+      - '  &7Browse categories to buy supplies or sell extra'
+      - '  &7items directly with the server economy.'
+      - ''
+      - '&6▪ Sell Safely &8(&7/sellgui&8)'
+      - '  &7Drop loot inside and close the menu to sell'
+      - '  &7everything valid. Unsellable items come back.'
+      - ''
+      - '&a▪ Player Auctions &8(&7/auction&8)'
+      - '  &7Buy gear from other players or run &f/auction sell'
+      - '  &7to list your held item. &a[VIP] &7gets 10 slots.'
+      - ''
+      - '&b▪ Chest Shops & Trading &8(&7/chestshop, /trade&8)'
+      - '  &7Sneak + hit a chest holding an item to sell'
+      - '  &7offline, or sneak + interact to trade safely.'
+
+  guide_nav_bedrock:
+    material: MAP
+    slot: 29
+    priority: 1
+    display_name: '&9&lTravel'
+    lore:
+      - '&8Homes, GPS, pins & map'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide nav tutorials<delay=2>'
+
+  guide_nav:
+    material: MAP
+    slot: 29
+    priority: 2
+    display_name: '&a&lTravel'
+    lore:
+      - '&a▪ Personal Homes &8(&7/sethome, /home&8)'
+      - '  &7Save up to 8 homes (15 for &a[VIP]&7). Warps'
+      - '  &7cost $100 per teleport, or free with &a[VIP]&7.'
+      - ''
+      - '&b▪ 3D Waypoints & GPS &8(&7/waypoints&8)'
+      - '  &7Pin favorite locations and follow a floating'
+      - '  &73D arrow with 15 styles, sounds, and effects.'
+      - ''
+      - '&3▪ Waypoint TP & Pins &8(&7/waypointtp, /pin&8)'
+      - '  &7Fast-travel to your saved waypoints or shared'
+      - '  &7public landmarks for $200 (free for &a[VIP]&7).'
+      - ''
+      - '&e▪ Live 2D Web Map &8(&7/map&8)'
+      - '  &7Explore worlds, claims, shops, and public pins'
+      - '  &7in your browser. Toggle with &f/map hide&7.'
+
+  guide_claims_bedrock:
+    material: GOLDEN_SHOVEL
+    item_flags:
+      - HIDE_ATTRIBUTES
+    slot: 30
+    priority: 1
+    display_name: '&6&lClaims'
+    lore:
+      - '&8Protect land & chests'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide claims tutorials<delay=2>'
+
+  guide_claims:
+    material: GOLDEN_SHOVEL
+    item_flags:
+      - HIDE_ATTRIBUTES
+    slot: 30
+    priority: 2
+    display_name: '&6&lClaims'
+    lore:
+      - '&6▪ Protect Your Land'
+      - '  &7Hold a Golden Shovel and use it on two opposite'
+      - '  &7corners to guard your builds and containers.'
+      - ''
+      - '&a▪ Claim Blocks &8(&7/buyclaimblocks&8)'
+      - '  &7Start with 150 claim blocks and earn +120 every'
+      - '  &7hour played, or buy extra blocks for $5 each.'
+      - ''
+      - '&b▪ Manage & Trust &8(&7/claims, /trust&8)'
+      - '  &7Resize claims, toggle borders, teleport to them,'
+      - '  &7or share access safely with friends.'
+      - ''
+      - '&e▪ Single Container Locks &8(&7/lock, /unlock&8)'
+      - '  &7Protect individual chests, barrels, hoppers, or'
+      - '  &7doors anywhere, even outside a land claim.'
+
+  guide_rpg_bedrock:
+    material: DIAMOND_SWORD
+    item_flags:
+      - HIDE_ATTRIBUTES
+    slot: 31
+    priority: 1
+    display_name: '&5&lProgress'
+    lore:
+      - '&8Skills, quests & scaled mobs'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide skills tutorials<delay=2>'
+
+  guide_rpg:
+    material: DIAMOND_SWORD
+    item_flags:
+      - HIDE_ATTRIBUTES
+    slot: 31
+    priority: 2
+    display_name: '&d&lProgress'
+    lore:
+      - '&d▪ Skills & Stats &8(&7/skills, /stats&8)'
+      - '  &7Level Mining, Farming, Combat, Fishing, and more'
+      - '  &7to unlock permanent stats and passive abilities.'
+      - ''
+      - '&b▪ Daily Quests &8(&7/quests&8)'
+      - '  &7Complete 9 fresh daily tasks for cash & bonuses,'
+      - '  &7with 3 rerolls refreshing every midnight.'
+      - ''
+      - '&5▪ Custom Enchants &8(&7/enchants&8)'
+      - '  &7Collect 80+ books across 4 tiers. Use &f/tinkerer'
+      - '  &7to salvage for XP and &f/blacksmith &7to merge.'
+      - ''
+      - '&3▪ Fishing & Scaled Mobs &8(&7/fish&8)'
+      - '  &7Catch rare fish with baits in timed contests and'
+      - '  &7battle stronger leveled mobs for better loot.'
+
+  guide_qol_bedrock:
+    material: IRON_PICKAXE
+    item_flags:
+      - HIDE_ATTRIBUTES
+    slot: 32
+    priority: 1
+    display_name: '&3&lTools & Extras'
+    lore:
+      - '&8Backpack, graves & QoL'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide qol tutorials<delay=2>'
+
+  guide_qol:
+    material: IRON_PICKAXE
+    item_flags:
+      - HIDE_ATTRIBUTES
+    slot: 32
+    priority: 2
+    display_name: '&f&lTools & Extras'
+    lore:
+      - '&6▪ Backpack & Graves &8(&7/backpack, /graves list&8)'
+      - '  &7Carry a death-safe portable bag (18 slots, 36'
+      - '  &7for &a[VIP]&7) plus 30-minute loot graves on death.'
+      - ''
+      - '&b▪ Menu Star & Sorting &8(&7/menuitem, /sort&8)'
+      - '  &7Toggle the optional slot-9 Menu Star (OFF by'
+      - '  &7default) and neatly auto-sort containers.'
+      - ''
+      - '&e▪ Vein Mining & Tree Felling'
+      - '  &7Hold crouch while mining ores to break whole'
+      - '  &7veins, or chop the bottom log to fell trees.'
+      - ''
+      - '&a▪ Survival Extras &8(&7/sit, /lay, /crawl&8)'
+      - '  &7Open shulkers in hand, build Iron Block'
+      - '  &7elevators, and protect pets with Pet Totems.'
+
+  guide_vip_bedrock:
+    material: EXPERIENCE_BOTTLE
+    slot: 33
+    priority: 1
+    display_name: '&2&lVIP Rank'
+    lore:
+      - '&8$25,000 permanent perks'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide vip tutorials<delay=2>'
+
+  guide_vip:
+    material: EXPERIENCE_BOTTLE
+    slot: 33
+    priority: 2
+    display_name: '&a&lVIP Rank'
+    lore:
+      - '&a▪ One-Time Unlock &8(&a$25,000 cash&8)'
+      - '  &7A permanent rank earned purely with in-game'
+      - '  &7money through &f/ranks&7. No real-money paywall.'
+      - ''
+      - '&e▪ Extra Storage & Homes'
+      - '  &7Unlock 15 homes, a 36-slot death-safe Backpack,'
+      - '  &7and a full 6-row (54-slot) Ender Chest.'
+      - ''
+      - '&b▪ Free Travel & Handy Commands'
+      - '  &7Free &f/home&7, &f/tpa&7, &f/waypointtp&7 warps plus'
+      - '  &7portable &f/workbench &7and &f/hat &7anywhere.'
+      - ''
+      - '&6▪ Market & Chat Perks'
+      - '  &7Post up to 10 &f/auction &7listings with lower 2%'
+      - '  &7tax and wear a green &a[VIP] &7tag in chat.'
+
+  guide_mobile_bedrock:
+    material: SPYGLASS
+    slot: 34
+    priority: 1
+    display_name: '&9&lMobile'
+    lore:
+      - '&8Forms, Classic UI & link'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide mobile tutorials<delay=2>'
+
+  guide_mobile:
+    material: SPYGLASS
+    slot: 34
+    priority: 2
+    display_name: '&b&lMobile'
+    lore:
+      - '&b▪ Native Touch Forms'
+      - '  &7Bedrock players get clean native form menus'
+      - '  &7for shops, claims, homes, quests, and guides.'
+      - ''
+      - '&e▪ Best Mobile Display Setting'
+      - '  &7Open Settings → Video → UI Profile and choose'
+      - '  &7Classic UI for the cleanest menu layouts.'
+      - ''
+      - '&a▪ Link Java & Bedrock Accounts'
+      - '  &7On Java: &f/linkaccount <BedrockName>'
+      - '  &7On Bedrock: &f/linkaccount <JavaName> <code>'
+
+  # Row 6: Navigation (Bedrock puts Rules before < Back so < Back sits beside Close)
+  rules_bedrock:
+    material: PAPER
+    slot: 45
+    priority: 1
+    display_name: '&4&lRules'
+    lore:
+      - '&8Read server rules'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide rules tutorials<delay=2>'
+
+  back_to_menu:
+    material: ARROW
+    slot: 45
+    priority: 2
+    display_name: '&e&l← Back'
+    lore:
+      - '&7Return to the main hub.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    click_commands:
+      - '[openguimenu] main_menu'
+
+  close_menu:
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lClose'
+    lore:
+      - '&7Close this menu.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    click_commands:
+      - '[close]'
+
+  back_to_menu_bedrock:
+    material: ARROW
+    slot: 53
+    priority: 1
+    display_name: '&1&l< Back'
+    lore:
+      - '&8Return to Hub'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] main_menu<delay=2>'
+
+  rules:
+    material: PAPER
+    slot: 53
+    priority: 2
+    display_name: '&c&lRules'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    lore:
+      - '&e1. &fBe respectful &8- &7no harassment or toxicity'
+      - '&e2. &fNo griefing, stealing, or raiding claimed bases'
+      - '&e3. &fNo cheating, x-ray, duping, or exploits'
+      - '&e4. &fPvP is mutual only &8- &7no spawn killing/trapping'
+      - '&e5. &fKeep farms reasonable to avoid server lag'
+      - '&e6. &fKeep your &b/login &fpassword private'
+      - ''
+      - '&8/rules &e▸ Click to print'
+    click_commands:
+      - '[close]'
+      - '[player] rules'

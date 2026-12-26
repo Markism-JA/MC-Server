@@ -60,6 +60,17 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
             plugin.getLogger().warning("Could not create plugin data folder: " + plugin.getDataFolder());
         }
         this.file = new File(plugin.getDataFolder(), "pins.yml");
+        if (!this.file.exists()) {
+            File legacyFile = new File(plugin.getServer().getPluginsFolder(), "CrossplayNav/pins.yml");
+            if (legacyFile.isFile()) {
+                try {
+                    Files.copy(legacyFile.toPath(), this.file.toPath());
+                    plugin.getLogger().info("Migrated legacy pins.yml from CrossplayNav to CrossplayCore.");
+                } catch (IOException ex) {
+                    plugin.getLogger().warning("Failed to migrate legacy pins.yml from CrossplayNav: " + ex.getMessage());
+                }
+            }
+        }
         load();
     }
 
