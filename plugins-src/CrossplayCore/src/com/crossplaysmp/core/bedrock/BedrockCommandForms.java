@@ -89,15 +89,15 @@ public final class BedrockCommandForms implements Listener {
                 event.setCancelled(true);
                 openPayForm(player);
             }
-            case "msg" -> {
+            case "msg", "message" -> {
                 event.setCancelled(true);
                 openMsgForm(player);
             }
-            case "r" -> {
+            case "r", "reply" -> {
                 event.setCancelled(true);
                 openReplyForm(player);
             }
-            case "qs" -> {
+            case "qs", "chestshop" -> {
                 event.setCancelled(true);
                 openQuickShopForm(player);
             }
@@ -192,7 +192,7 @@ public final class BedrockCommandForms implements Listener {
             return;
         }
         CustomForm form = CustomForm.builder()
-                .title("Message Player (/msg)")
+                .title("Message Player (/message)")
                 .dropdown("Recipient", targets)
                 .input("Message", "Type your message...")
                 .validResultHandler(response -> {
@@ -209,7 +209,7 @@ public final class BedrockCommandForms implements Listener {
 
     private void openReplyForm(Player player) {
         CustomForm form = CustomForm.builder()
-                .title("Quick Reply (/r)")
+                .title("Quick Reply (/reply)")
                 .input("Reply Message", "Type your reply...")
                 .validResultHandler(response -> {
                     String message = response.asInput().trim();
@@ -312,7 +312,7 @@ public final class BedrockCommandForms implements Listener {
 
     private void openQuickShopForm(Player player) {
         SimpleForm form = SimpleForm.builder()
-                .title("QuickShop Chest Shops (/qs)")
+                .title("Chest Shops (/chestshop)")
                 .content("Look at a chest shop first for edit actions:")
                 .button("Create Shop (look at chest)")
                 .button("Change Shop Price")

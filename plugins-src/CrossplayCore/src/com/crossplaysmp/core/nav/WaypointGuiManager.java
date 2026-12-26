@@ -135,7 +135,7 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
         if (!INTERCEPTED_ROOTS.contains(root)) {
             return;
         }
-        if (root.endsWith("waypoints") && parts.length == 1) {
+        if (parts.length == 1) {
             event.setCancelled(true);
             openMain(player, 0);
             return;
@@ -225,9 +225,9 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
                 List.of(
                         "<gray>Saved: <white>" + used + "/" + limit + "</white> <dark_gray>(" + remaining + " left)</dark_gray></gray>",
                         "",
-                        "<aqua>\u25AA Save:</aqua> <white>/wp set <name></white>",
+                        "<aqua>\u25AA Save:</aqua> <white>/waypoints set <name></white>",
                         "<green>\u25AA Follow:</green> <gray>Select any waypoint for GPS.</gray>",
-                        "<gold>\u25AA Fast-travel:</gold> <white>/wtp</white> <gray>for instant warps.</gray>",
+                        "<gold>\u25AA Fast-travel:</gold> <white>/waypointtp</white> <gray>for instant warps.</gray>",
                         "<light_purple>\u25AA Customize:</light_purple> <gray>Open Settings for arrows,</gray>",
                         "  <gray>arrival sounds, and particles.</gray>"
                 ),
@@ -283,7 +283,7 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
                     "<yellow><bold>No Waypoints Yet</bold></yellow>",
                     List.of(
                             "<gray>Save your first spot with</gray>",
-                            "<white>/wp set <name></white><gray>.</gray>"
+                            "<white>/waypoints set <name></white><gray>.</gray>"
                     ),
                     "noop", null, page, false
             ));

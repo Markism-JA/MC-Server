@@ -13,6 +13,7 @@ import org.bukkit.Sound;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -21,6 +22,7 @@ import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.BookMeta;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -33,7 +35,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * color highlights on parchment-readable ink colors.
  * Accessible via /handbook and intercepts /kit guide.
  */
-public final class GuideBookCommand implements CommandExecutor, Listener {
+public final class GuideBookCommand implements CommandExecutor, TabCompleter, Listener {
     private static final long COOLDOWN_MS = 30_000L;
     private final Map<UUID, Long> lastClaimMs = new ConcurrentHashMap<>();
 
@@ -45,6 +47,11 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
         }
         giveBook(player);
         return true;
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        return Collections.emptyList();
     }
 
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
@@ -208,8 +215,8 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                 page(
                         heading("Auctions & Trade", NamedTextColor.DARK_GREEN),
                         t("Player marketplace:\n"),
-                        cmd("/ah\n"),
-                        cmd("/ah sell <price>\n"),
+                        cmd("/auction\n"),
+                        cmd("/auction sell <price>\n"),
                         t("List held item.\n"),
                         note("(VIP: 10 slots &\n2% lower tax.)\n\n"),
                         t("Safe "), hi("player trade", NamedTextColor.DARK_AQUA), t(":\n"),
@@ -224,9 +231,9 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                         em("1. ", NamedTextColor.GOLD), t("Hold an item\n"),
                         em("2. ", NamedTextColor.GOLD), t("Sneak + hit a\n   chest\n"),
                         em("3. ", NamedTextColor.GOLD), t("Type a price\n\n"),
-                        cmd("/qs "), t("manage shops\n"),
+                        cmd("/chestshop "), t("manage shops\n"),
                         cmd("/balance  /pay\n"),
-                        cmd("/baltop")
+                        cmd("/balancetop")
                 ),
 
                 // Page 9: Travel - Homes
@@ -257,17 +264,17 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                 page(
                         heading("Waypoints & GPS", NamedTextColor.DARK_AQUA),
                         t("Save favorite spots\nand follow a live\n"), hi("3D GPS arrow", NamedTextColor.DARK_AQUA), t("!\n\n"),
-                        cmd("/wp gui\n"),
+                        cmd("/waypoints\n"),
                         t("Manage waypoints\nand pick from "), hi("15\narrow designs", NamedTextColor.DARK_PURPLE), t(".\n\n"),
-                        cmd("/wp set <name>\n"),
-                        cmd("/wp designs")
+                        cmd("/waypoints set <n>\n"),
+                        cmd("/waypoints designs")
                 ),
 
                 // Page 12: Travel - Waypoint TP & Pins
                 page(
                         heading("Waypoint TP", NamedTextColor.DARK_AQUA),
                         t("Fast-travel to your\nwaypoints or shared\n"), hi("public map pins", NamedTextColor.GOLD), t("!\n\n"),
-                        cmd("/wtp [name]\n"),
+                        cmd("/waypointtp [name]\n"),
                         t("Cost: "), em("$200\n", NamedTextColor.GOLD),
                         t("[VIP]: "), em("FREE\n", NamedTextColor.DARK_GREEN),
                         note("5s warmup, 30s CD\n\n"),
@@ -279,7 +286,7 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                 page(
                         heading("Coords & 2D Map", NamedTextColor.DARK_AQUA),
                         t("Temp GPS arrow:\n"),
-                        cmd("/nav <pin|x z>\n\n"),
+                        cmd("/navigate <pin|x z>\n\n"),
                         t("Live 2D Web Map:\n"),
                         cmd("/map\n"),
                         Component.text("csmp.shares.\nzrok.io\n", NamedTextColor.BLUE)
@@ -335,8 +342,8 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                         t("9 fresh tasks every\nday across "), hi("Easy,\nMedium & Hard", NamedTextColor.GOLD), t(" tiers\nfor cash & bonuses!\n\n"),
                         em("3 rerolls ", NamedTextColor.DARK_GREEN), t("per day\n"),
                         note("(resets midnight)\n\n"),
-                        cmd("/dq\n"),
-                        t("Use "), cmd("/dq reroll"), t("\nto swap any quest\nfrom the menu!")
+                        cmd("/quests\n"),
+                        t("Use "), cmd("/quests reroll"), t("\nto swap any quest\nfrom the menu!")
                 ),
 
                 // Page 19: Progress - Custom Enchants
@@ -345,7 +352,7 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                         em("80+ ", NamedTextColor.DARK_PURPLE), t("custom book\nenchantments for\ntools, armor, bows\nand weapons!\n\n"),
                         hi("Common", NamedTextColor.DARK_GREEN), t(", "), hi("Rare", NamedTextColor.BLUE), t(",\n"),
                         hi("Legendary", NamedTextColor.DARK_RED), t(", and\n"), hi("Mythical", NamedTextColor.DARK_PURPLE), t(" tiers.\n\n"),
-                        cmd("/ce "), note("(/enchants)\n"),
+                        cmd("/enchants "), note("(/ce)\n"),
                         t("Browse & buy books.")
                 ),
 
@@ -357,7 +364,7 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                         hi("Fixing Dust", NamedTextColor.GOLD), t(": -risk\n"),
                         hi("White Scroll", NamedTextColor.DARK_AQUA), t(": safe\n"),
                         hi("Black Scroll", NamedTextColor.DARK_PURPLE), t(": pull\n\n"),
-                        cmd("/tinker\n"),
+                        cmd("/tinkerer\n"),
                         note("Salvage for XP\n"),
                         cmd("/blacksmith\n"),
                         note("Merge books/gear")
@@ -367,11 +374,11 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                 page(
                         heading("Custom Fishing", NamedTextColor.DARK_AQUA),
                         t("Catch "), hi("rare fish", NamedTextColor.DARK_AQUA), t(",\napply special baits,\nand join "), hi("fishing\ncontests", NamedTextColor.GOLD), t("!\n\n"),
-                        cmd("/emf "), note("(/fish)\n"),
-                        cmd("/emf shop\n"),
+                        cmd("/fish "), note("(/emf)\n"),
+                        cmd("/fish shop\n"),
                         t("Sell caught fish.\n\n"),
                         t("Need vanilla fish?\n"),
-                        cmd("/emf toggle")
+                        cmd("/fish toggle")
                 ),
 
                 // Page 22: Progress - Mobs & Worlds
@@ -387,10 +394,10 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                 // Page 23: Tools - Backpack & Graves
                 page(
                         heading("Bag & Graves", NamedTextColor.GOLD),
-                        cmd("/bp "), note("(Backpack)\n"),
+                        cmd("/backpack "), note("(/bp)\n"),
                         t("Portable storage\n"), hi("kept on death", NamedTextColor.DARK_GREEN), t("!\n"),
                         hi("18 slots", NamedTextColor.DARK_BLUE), t(" ("), hi("36 VIP", NamedTextColor.DARK_GREEN), t(").\n\n"),
-                        cmd("/axgraves list\n"),
+                        cmd("/graves list\n"),
                         hi("30-min ", NamedTextColor.GOLD), t("death graves\nsave your items &\nXP with exact\ncoordinates.")
                 ),
 
@@ -430,9 +437,9 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                         hi("\u25AA ", NamedTextColor.DARK_GREEN), t("15 Homes (vs 8)\n"),
                         hi("\u25AA ", NamedTextColor.DARK_GREEN), t("36-slot Backpack\n  (kept on death)\n"),
                         hi("\u25AA ", NamedTextColor.DARK_GREEN), t("6-row Ender Chest\n  (54 slots)\n"),
-                        hi("\u25AA ", NamedTextColor.DARK_GREEN), t("Free "), cmd("/home /tpa\n  /wtp"), t(" warps\n"),
+                        hi("\u25AA ", NamedTextColor.DARK_GREEN), t("Free "), cmd("/home /tpa\n  /waypointtp"), t("\n"),
                         hi("\u25AA ", NamedTextColor.DARK_GREEN), cmd("/workbench"), t(" & "), cmd("/hat\n"),
-                        hi("\u25AA ", NamedTextColor.DARK_GREEN), t("10 /ah & 2% tax")
+                        hi("\u25AA ", NamedTextColor.DARK_GREEN), t("10 /auction (2% tax)")
                 ),
 
                 // Page 28: Bedrock Players
@@ -499,19 +506,19 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                 // Page 6: Selling Items
                 b("\u00A72\u00A7lSelling Items\n\u00A78------------\n\u00A70Safest sell menu:\n\u00A72/sellgui\n\u00A70Drop items in &\nclose to sell at\nshop prices.\n\nQuick sell:\n\u00A72/sell hand\n/sellall \u00A74(careful)"),
                 // Page 7: Auctions & Trade
-                b("\u00A72\u00A7lAuctions & Trade\n\u00A78------------\n\u00A70Player market:\n\u00A72/ah\n/ah sell <price>\n\u00A78(VIP: 10, 2% tax)\n\n\u00A70Safe trade:\n\u00A72/trade <player>\n\u00A78Or sneak+interact"),
+                b("\u00A72\u00A7lAuctions & Trade\n\u00A78------------\n\u00A70Player market:\n\u00A72/auction\n/auction sell <$>\n\u00A78(VIP: 10, 2% tax)\n\n\u00A70Safe trade:\n\u00A72/trade <player>\n\u00A78Sneak+interact"),
                 // Page 8: Chest Shops
-                b("\u00A72\u00A7lChest Shops\n\u00A78------------\n\u00A70Sell offline:\n\u00A761. \u00A70Hold item\n\u00A762. \u00A70Sneak+hit chest\n\u00A763. \u00A70Type a price\n\n\u00A72/qs\u00A70 manage\n\u00A72/balance /pay\n/baltop"),
+                b("\u00A72\u00A7lChest Shops\n\u00A78------------\n\u00A70Sell offline:\n\u00A761. \u00A70Hold item\n\u00A762. \u00A70Sneak+hit chest\n\u00A763. \u00A70Type a price\n\n\u00A72/chestshop\n/balance /pay\n/balancetop"),
                 // Page 9: Homes
                 b("\u00A73\u00A7lHomes\n\u00A78------------\n\u00A70Save homes and\nwarp anytime.\n\nDefault: \u00A718\n\u00A70[VIP]:   \u00A7215\n\u00A70Cost: \u00A76$100/TP\n\u00A78(Free for [VIP])\n\n\u00A72/sethome <name>\n/home"),
                 // Page 10: Basic Travel
                 b("\u00A73\u00A7lBasic Travel\n\u00A78------------\n\u00A72/spawn\n\u00A70World spawn (free)\n\n\u00A72/tpa <player>\n\u00A70Warp to a friend.\n\n\u00A72/back\n\u00A70Previous spot."),
                 // Page 11: Waypoints & GPS
-                b("\u00A73\u00A7lWaypoints & GPS\n\u00A78------------\n\u00A70Save spots and\nfollow a 3D GPS\narrow!\n\n\u00A72/wp gui\n\u00A7015 arrow designs,\nsounds & FX.\n\n\u00A72/wp set <name>\n/wp settings"),
+                b("\u00A73\u00A7lWaypoints & GPS\n\u00A78------------\n\u00A70Save spots and\nfollow a 3D GPS\narrow!\n\n\u00A72/waypoints\n\u00A7015 arrow designs.\n\n\u00A72/waypoints set\n/waypoints designs"),
                 // Page 12: Waypoint TP
-                b("\u00A73\u00A7lWaypoint TP\n\u00A78------------\n\u00A70Fast-travel to\nwaypoints & pins.\n\n\u00A72/wtp [name]\n\u00A70Cost: \u00A76$200\n\u00A70[VIP]: \u00A72FREE\n\u00A785s warmup, 30s CD\n\n\u00A72/pin  /unpin"),
+                b("\u00A73\u00A7lWaypoint TP\n\u00A78------------\n\u00A70Fast-travel to\nwaypoints & pins.\n\n\u00A72/waypointtp\n\u00A70Cost: \u00A76$200\n\u00A70[VIP]: \u00A72FREE\n\u00A785s warmup, 30s CD\n\n\u00A72/pin  /unpin"),
                 // Page 13: Coords & 2D Map
-                b("\u00A73\u00A7lCoords & 2D Map\n\u00A78------------\n\u00A70Temp GPS:\n\u00A72/nav <pin|x z>\n\n\u00A702D Web Map:\n\u00A72/map\n\u00A71csmp.shares.\nzrok.io\n\n\u00A72/map link\n/map hide | show"),
+                b("\u00A73\u00A7lCoords & 2D Map\n\u00A78------------\n\u00A70Temp GPS:\n\u00A72/navigate <x z>\n\n\u00A702D Web Map:\n\u00A72/map\n\u00A71csmp.shares.\nzrok.io\n\n\u00A72/map link\n/map hide | show"),
                 // Page 14: Land Claims
                 b("\u00A76\u00A7lLand Claims\n\u00A78------------\n\u00A70Guard builds &\nchests from grief!\n\nUse Golden Shovel\non 2 opposite\ncorners of land.\n\nStart: \u00A71150 blks\n\u00A70Earn:  \u00A72+120/hr"),
                 // Page 15: Claim Controls
@@ -521,17 +528,17 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                 // Page 17: Skills & Stats
                 b("\u00A75\u00A7lSkills & Stats\n\u00A78------------\n\u00A70Level Mining,\nFarming, Combat,\nFishing & more!\n\nEarn lasting HP,\nSTR, Luck & perks.\n\n\u00A72/skills  /stats"),
                 // Page 18: Daily Quests
-                b("\u00A75\u00A7lDaily Quests\n\u00A78------------\n\u00A709 fresh tasks\ndaily across 3\ntiers for cash!\n\n\u00A723 rerolls/day\n\u00A78(resets midnight)\n\n\u00A72/dq\n/dq reroll"),
+                b("\u00A75\u00A7lDaily Quests\n\u00A78------------\n\u00A709 fresh tasks\ndaily across 3\ntiers for cash!\n\n\u00A723 rerolls/day\n\u00A78(resets midnight)\n\n\u00A72/quests\n/quests reroll"),
                 // Page 19: Custom Enchants
-                b("\u00A75\u00A7lCustom Enchants\n\u00A78------------\n\u00A7080+ custom books\nfor tools, armor\n& weapons!\n\n\u00A72Common\u00A70, \u00A71Rare\u00A70,\n\u00A74Legendary\u00A70,\n\u00A75Mythical\n\n\u00A72/ce\u00A70 (/enchants)"),
+                b("\u00A75\u00A7lCustom Enchants\n\u00A78------------\n\u00A7080+ custom books\nfor tools, armor\n& weapons!\n\n\u00A72Common\u00A70, \u00A71Rare\u00A70,\n\u00A74Legendary\u00A70,\n\u00A75Mythical\n\n\u00A72/enchants\u00A70 (/ce)"),
                 // Page 20: Enchant Tools
-                b("\u00A75\u00A7lEnchant Tools\n\u00A78------------\n\u00A72Angel Dust\u00A70: +OK\n\u00A76Fixing Dust\u00A70: -risk\n\u00A73White Scroll\u00A70: safe\n\u00A75Black Scroll\u00A70: pull\n\n\u00A72/tinker\u00A70 salvage\n\u00A72/blacksmith\u00A70 merge"),
+                b("\u00A75\u00A7lEnchant Tools\n\u00A78------------\n\u00A72Angel Dust\u00A70: +OK\n\u00A76Fixing Dust\u00A70: -risk\n\u00A73White Scroll\u00A70: safe\n\u00A75Black Scroll\u00A70: pull\n\n\u00A72/tinkerer\n/blacksmith"),
                 // Page 21: Custom Fishing
-                b("\u00A73\u00A7lCustom Fishing\n\u00A78------------\n\u00A70Catch rare fish,\nuse baits & join\ncontests!\n\n\u00A72/emf\u00A70 (/fish)\n\u00A72/emf shop\n\u00A70Sell caught fish.\n\n\u00A72/emf toggle"),
+                b("\u00A73\u00A7lCustom Fishing\n\u00A78------------\n\u00A70Catch rare fish,\nuse baits & join\ncontests!\n\n\u00A72/fish\u00A70 (/emf)\n\u00A72/fish shop\n\u00A70Sell caught fish.\n\n\u00A72/fish toggle"),
                 // Page 22: Mobs & Worlds
                 b("\u00A75\u00A7lMobs & Worlds\n\u00A78------------\n\u00A70Mobs scale with\nmore HP & better\nloot drops!\n\n\u00A72- \u00A70Overworld ruins\n\u00A74- \u00A70Nether castles\n\u00A75- \u00A70Expanded End\n  with rare loot"),
                 // Page 23: Bag & Graves
-                b("\u00A76\u00A7lBag & Graves\n\u00A78------------\n\u00A72/bp\u00A70 (Backpack)\nKept on death!\n18 slots (36 VIP)\n\n\u00A72/axgraves list\n\u00A7630-min\u00A70 graves\nsave loot & XP."),
+                b("\u00A76\u00A7lBag & Graves\n\u00A78------------\n\u00A72/backpack\u00A70 (/bp)\nKept on death!\n18 slots (36 VIP)\n\n\u00A72/graves list\n\u00A7630-min\u00A70 graves\nsave loot & XP."),
                 // Page 24: Mining & Chop
                 b("\u00A76\u00A7lMining & Chop\n\u00A78------------\n\u00A73Vein Mining\n\u00A70Crouch + mine ore\nfor whole vein.\n\n\u00A72Tree Felling\n\u00A70Chop base log.\n\n\u00A72/sort\u00A70 auto-sort"),
                 // Page 25: Handy Extras
@@ -539,7 +546,7 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                 // Page 26: [VIP] Rank
                 b("\u00A72\u00A7l[VIP] Rank\n\u00A78------------\n\u00A70Permanent rank\nbought with cash!\n\nPrice: \u00A72$25,000\n\n\u00A72/ranks\n\u00A70View & unlock.\n\n\u00A78No real-money\npay-to-win needed."),
                 // Page 27: [VIP] Perks
-                b("\u00A72\u00A7l[VIP] Perks\n\u00A78------------\n\u00A72- \u00A7015 Homes\n\u00A72- \u00A7036-slot Bag\n\u00A72- \u00A7054-slot E-Chest\n\u00A72- \u00A70Free /home /tpa\n  /wtp warps\n\u00A72- \u00A70/workbench /hat\n\u00A72- \u00A7010 /ah, 2% tax"),
+                b("\u00A72\u00A7l[VIP] Perks\n\u00A78------------\n\u00A72- \u00A7015 Homes\n\u00A72- \u00A7036-slot Bag\n\u00A72- \u00A7054-slot E-Chest\n\u00A72- \u00A70Free /home /tpa\n  /waypointtp\n\u00A72- \u00A70/workbench /hat\n\u00A72- \u00A7010 /auction (2%)"),
                 // Page 28: Bedrock Players
                 b("\u00A71\u00A7lBedrock Players\n\u00A78------------\n\u00A70Core menus open\nas touch forms!\n\nBest mobile UI:\n\u00A71Settings > Video\n> UI Profile\n> Classic UI\n\n\u00A72/menuitem"),
                 // Page 29: Account Linking

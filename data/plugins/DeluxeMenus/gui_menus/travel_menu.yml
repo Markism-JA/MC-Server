@@ -119,7 +119,7 @@ items:
     lore:
       - '&7Save locations and customize 3D GPS arrows.'
       - ''
-      - '&8/wp gui &e▸ Click to open'
+      - '&8/waypoints &e▸ Click to open'
     click_commands:
       - '[close]'
       - '[player] crossplaycore:wpgui<delay=2>'
@@ -149,7 +149,7 @@ items:
     lore:
       - '&7Fast-travel to saved waypoints & public pins.'
       - ''
-      - '&8/wtp &e▸ Click to open'
+      - '&8/waypointtp &e▸ Click to open'
     click_commands:
       - '[close]'
       - '[player] wtp<delay=2>'
@@ -255,7 +255,7 @@ items:
     priority: 1
     display_name: '&3&lTravel Guide'
     lore:
-      - '&8Homes, /wtp, pins & map'
+      - '&8Homes, /waypointtp, pins & map'
     view_requirement:
       requirements:
         is_bedrock:
@@ -330,11 +330,11 @@ items:
       - '  &7Save up to 8 homes (15 for &a[VIP]&7). Warps'
       - '  &7cost $100 each, or free with &a[VIP]&7.'
       - ''
-      - '&b▪ 3D Waypoints & GPS &8(&7/wp gui&8)'
+      - '&b▪ 3D Waypoints & GPS &8(&7/waypoints&8)'
       - '  &7Pin spots and follow a floating 3D arrow'
       - '  &7with 15 styles, arrival sounds & particles.'
       - ''
-      - '&3▪ Waypoint TP & Pins &8(&7/wtp, /pin&8)'
+      - '&3▪ Waypoint TP & Pins &8(&7/waypointtp, /pin&8)'
       - '  &7Fast-travel to your waypoints or shared'
       - '  &7public pins for $200 (free for &a[VIP]&7).'
       - ''

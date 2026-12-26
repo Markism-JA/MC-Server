@@ -46,7 +46,9 @@ public final class BedrockMenuForms {
 
         PluginCommand bguideCmd = plugin.getCommand("bguide");
         if (bguideCmd != null) {
-            bguideCmd.setExecutor(new BedrockGuideCommand(plugin));
+            BedrockGuideCommand guideExecutor = new BedrockGuideCommand(plugin);
+            bguideCmd.setExecutor(guideExecutor);
+            bguideCmd.setTabCompleter(guideExecutor);
             registered.add("/bguide");
         }
 

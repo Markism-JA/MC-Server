@@ -82,15 +82,16 @@ public final class BedrockCommandTreeBuilder {
     public int buildPriority(String name) {
         return switch (name.toLowerCase(Locale.ROOT)) {
             // Single-literal roots first so their exact name is reserved cleanly
-            case "emf", "bp", "map", "kit", "sethome" -> 1;
+            case "fish", "emf", "backpack", "bp", "map", "kit", "sethome" -> 1;
             // Fixed subcommand trees next
-            case "pin", "wp", "ah", "qs", "bolt", "trade", "dq", "neatsort",
-                 "veinminer", "graves", "skills", "ce", "sell", "worth",
-                 "tpa", "tpaccept", "tpdeny", "trust", "untrust", "accesstrust",
-                 "containertrust", "pay", "msg", "r", "linkaccount", "recipe",
-                 "baltop", "help", "buyclaimblocks", "sellclaimblocks" -> 2;
+            case "pin", "waypoints", "wp", "auction", "ah", "chestshop", "qs", "bolt", "trade",
+                 "quests", "dq", "sort", "neatsort", "nsort", "veinminer", "vm", "graves", "gr",
+                 "skills", "sk", "enchants", "ce", "sell", "worth", "tpa", "tpaccept", "tpdeny",
+                 "trust", "untrust", "accesstrust", "containertrust", "pay", "message", "msg",
+                 "reply", "r", "linkaccount", "recipe", "balancetop", "baltop", "richest",
+                 "buyclaimblocks", "sellclaimblocks", "leaderboards", "lb", "menuitem", "mi" -> 2;
             // Dynamic list commands last so they can freely reorder literals to avoid collisions
-            case "unpin", "home", "delhome", "warp", "shop", "guide", "nav", "wtp" -> 3;
+            case "unpin", "home", "delhome", "warp", "shop", "guide", "help", "navigate", "nav", "waypointtp", "wtp" -> 3;
             default -> 4;
         };
     }
@@ -98,12 +99,14 @@ public final class BedrockCommandTreeBuilder {
     public boolean isEnrichedCommand(String lower) {
         return switch (lower) {
             case "tpa", "trust", "untrust", "accesstrust", "containertrust",
-                 "tpaccept", "tpdeny", "trade", "pay", "msg", "r", "linkaccount",
-                 "nav", "wtp", "pin", "unpin", "home", "delhome", "sethome",
-                 "kit", "warp", "wp", "ah", "emf", "bp", "map", "bolt", "qs",
-                 "skills", "shop", "guide", "ce", "sell", "dq",
-                 "neatsort", "veinminer", "graves", "recipe", "worth",
-                 "baltop", "help", "buyclaimblocks", "sellclaimblocks" -> true;
+                 "tpaccept", "tpdeny", "trade", "pay", "message", "msg", "reply", "r", "linkaccount",
+                 "navigate", "nav", "waypointtp", "wtp", "pin", "unpin", "home", "delhome", "sethome",
+                 "kit", "warp", "waypoints", "wp", "auction", "ah", "fish", "emf", "backpack", "bp",
+                 "map", "bolt", "chestshop", "qs", "shop", "guide", "enchants", "ce", "sell",
+                 "quests", "dq", "sort", "neatsort", "nsort", "veinminer", "vm", "graves", "gr",
+                 "skills", "sk", "recipe", "worth",
+                 "balancetop", "baltop", "richest", "help", "buyclaimblocks", "sellclaimblocks",
+                 "leaderboards", "lb", "menuitem", "mi" -> true;
             default -> false;
         };
     }
@@ -138,18 +141,18 @@ public final class BedrockCommandTreeBuilder {
                     root.then(arg("player", playerProfilesType(), false)
                             .then(arg("amount", DoubleArgumentType.doubleArg(), true)));
 
-            case "msg" ->
+            case "message", "msg" ->
                     root.then(arg("player", playerProfilesType(), false)
                             .then(arg("message", messageType(), true)));
 
-            case "r" ->
+            case "reply", "r" ->
                     root.then(arg("message", messageType(), true));
 
             case "linkaccount" ->
                     root.then(arg("player", playerProfilesType(), true)
                             .then(arg("code", IntegerArgumentType.integer(), true)));
 
-            case "nav" -> {
+            case "navigate", "nav" -> {
                 List<String> targets = new ArrayList<>();
                 targets.add("off");
                 targets.addAll(pinNames);
@@ -159,7 +162,7 @@ public final class BedrockCommandTreeBuilder {
                                 .then(arg("z", IntegerArgumentType.integer(), true))));
             }
 
-            case "wtp" -> {
+            case "waypointtp", "wtp" -> {
                 Set<String> merged = new LinkedHashSet<>();
                 merged.addAll(pinNames);
                 merged.addAll(wpNames);
@@ -193,7 +196,7 @@ public final class BedrockCommandTreeBuilder {
 
             case "warp" -> addEnumOrFallback(enums, root, warpNames, "name", true, null);
 
-            case "wp" -> {
+            case "waypoints", "wp" -> {
                 addLiteralGroup(enums, root,
                         List.of("deactivate", "gui", "list", "current", "design", "sound", "distance", "silent"),
                         true, null);
@@ -221,7 +224,7 @@ public final class BedrockCommandTreeBuilder {
                 });
             }
 
-            case "ah" -> {
+            case "auction", "ah" -> {
                 addLiteralGroup(enums, root,
                         List.of("orders", "top", "watch", "history", "claimall", "help"),
                         true, null);
@@ -238,7 +241,7 @@ public final class BedrockCommandTreeBuilder {
                         node -> node.then(arg("item", itemStackType(), true)));
             }
 
-            case "emf" -> {
+            case "fish", "emf" -> {
                 addLiteralGroup(enums, root,
                         List.of("journal", "gui", "shop", "sellall", "top", "next", "applybaits", "help"),
                         true, null);
@@ -246,7 +249,7 @@ public final class BedrockCommandTreeBuilder {
                         node -> addLiteralGroup(enums, node, List.of("fishing"), true, null));
             }
 
-            case "bp" -> root.executes(DUMMY_EXEC).then(arg("args", messageType(), true));
+            case "backpack", "bp" -> root.executes(DUMMY_EXEC).then(arg("args", messageType(), true));
 
             case "map" -> addLiteralGroup(enums, root, List.of("link", "hide", "show"), true, null);
 
@@ -258,7 +261,7 @@ public final class BedrockCommandTreeBuilder {
                         node -> node.then(arg("player", playerProfilesType(), true)));
             }
 
-            case "qs" -> {
+            case "chestshop", "qs" -> {
                 addLiteralGroup(enums, root,
                         List.of("buy", "sell", "remove", "info", "staff", "toggledisplay", "help"),
                         true, null);
@@ -272,19 +275,19 @@ public final class BedrockCommandTreeBuilder {
                         node -> node.then(arg("player", playerProfilesType(), true)));
             }
 
-            case "skills" -> addLiteralGroup(enums, root,
+            case "skills", "sk" -> addLiteralGroup(enums, root,
                     List.of("rank", "top", "sources", "toggle", "claimitems", "help"),
                     true, null);
 
             case "shop" -> addEnumOrFallback(enums, root, shopSections, "section", true, null);
 
-            case "guide" -> addEnumOrFallback(enums, root, guides, "topic", true, null);
+            case "guide", "help" -> addEnumOrFallback(enums, root, guides, "topic", true, null);
 
-            case "ce" -> addLiteralGroup(enums, root, List.of("limit", "help"), true, null);
+            case "enchants", "ce" -> addLiteralGroup(enums, root, List.of("limit", "help"), true, null);
 
             case "sell" -> addLiteralGroup(enums, root, List.of("inventory", "hand"), true, null);
 
-            case "dq" -> {
+            case "quests", "dq" -> {
                 addLiteralGroup(enums, root, List.of("me"), true, null);
                 addLiteralGroup(enums, root, List.of("show"), false,
                         node -> addLiteralGroup(enums, node, List.of("easy", "medium", "hard"), true, null));
@@ -292,15 +295,17 @@ public final class BedrockCommandTreeBuilder {
                         node -> node.then(arg("slot", IntegerArgumentType.integer(), true)));
             }
 
-            case "neatsort" -> {
+            case "sort", "neatsort", "nsort" -> {
                 addLiteralGroup(enums, root, List.of("status", "toggle", "on", "off"), true, null);
                 addLiteralGroup(enums, root, List.of("inv"), true,
                         node -> addLiteralGroup(enums, node, List.of("on", "off"), true, null));
             }
 
-            case "veinminer" -> addLiteralGroup(enums, root, List.of("toggle", "help"), true, null);
+            case "veinminer", "vm" -> addLiteralGroup(enums, root, List.of("toggle", "help"), true, null);
 
-            case "graves" -> addLiteralGroup(enums, root, List.of("list", "help"), true, null);
+            case "graves", "gr" -> addLiteralGroup(enums, root, List.of("list", "help"), true, null);
+
+            case "menuitem", "mi" -> addLiteralGroup(enums, root, List.of("on", "off"), true, null);
 
             // Keep single-overload STRING arg (matches proven-working 75e3974); dual hand/item
             // overloads with optional trailing INT broke Android Bedrock 26.71 completions globally.
@@ -312,7 +317,10 @@ public final class BedrockCommandTreeBuilder {
                 root.then(arg("item", itemStackType(), true));
             }
 
-            case "baltop", "help" -> root.then(arg("page", IntegerArgumentType.integer(), true));
+            case "leaderboards", "lb" -> addLiteralGroup(enums, root,
+                    List.of("richest", "skills", "quests", "fishing", "playtime", "mobs"), true, null);
+
+            case "balancetop", "baltop", "richest" -> root.then(arg("page", IntegerArgumentType.integer(), true));
 
             case "buyclaimblocks", "sellclaimblocks" ->
                     root.then(arg("amount", IntegerArgumentType.integer(), true));

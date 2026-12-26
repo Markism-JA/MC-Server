@@ -39,7 +39,7 @@ public final class BedrockBaltopCommand implements CommandExecutor, Listener {
     private static final int PAGE_SIZE = 15;
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("MM/dd/yy h:mm a", Locale.US);
     private static final Set<String> INTERCEPTED_CMDS = Set.of(
-            "baltop", "balancetop", "ebaltop", "ebalancetop"
+            "baltop", "balancetop", "ebaltop", "ebalancetop", "richest"
     );
 
     private final CrossplayCorePlugin plugin;

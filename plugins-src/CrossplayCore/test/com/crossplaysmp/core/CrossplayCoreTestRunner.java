@@ -129,7 +129,7 @@ public final class CrossplayCoreTestRunner {
                 "building", "combat", "decoration", "farming", "magic",
                 "misc", "mobs", "music", "resources", "storage"
         );
-        List<String> guides = List.of("claims", "economy", "mobile", "nav", "qol", "rpg", "vip");
+        List<String> guides = List.of("claims", "economy", "mobile", "nav", "qol", "skills", "vip");
 
         List<String> pins = BedrockCommandTreeBuilder.sanitizeNames(rawPins, BedrockCommandTreeBuilder.MAX_DYNAMIC_ITEMS, true);
         List<String> wps = BedrockCommandTreeBuilder.sanitizeNames(rawWps, BedrockCommandTreeBuilder.MAX_DYNAMIC_ITEMS, false);
@@ -276,6 +276,9 @@ public final class CrossplayCoreTestRunner {
         assertEquals("wp set no-op",
                 null,
                 BedrockCommandEnhancer.rewriteWpWaypointCase("/wp set MyNewBase", keys));
+        assertEquals("waypoints activate lowercase",
+                "/waypoints activate CaveSpider_Spawner0",
+                BedrockCommandEnhancer.rewriteWpWaypointCase("/waypoints activate cavespider_spawner0", keys));
         assertEquals("wtp no-op",
                 null,
                 BedrockCommandEnhancer.rewriteWpWaypointCase("/wtp cavespider_spawner0", keys));

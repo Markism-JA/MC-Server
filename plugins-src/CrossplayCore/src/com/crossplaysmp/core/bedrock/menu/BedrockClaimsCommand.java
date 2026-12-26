@@ -40,7 +40,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public final class BedrockClaimsCommand implements CommandExecutor, Listener {
     private static final Set<String> INTERCEPTED_CMDS = Set.of(
-            "claim", "claims", "claimhelp", "openclaims"
+            "claim", "claims", "cl", "claimhelp", "openclaims"
     );
     private static final Set<String> TRUST_CMDS = Set.of(
             "trust", "accesstrust", "containertrust"

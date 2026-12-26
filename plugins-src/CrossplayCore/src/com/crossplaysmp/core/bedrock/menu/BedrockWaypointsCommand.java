@@ -177,7 +177,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         StringBuilder content = new StringBuilder();
         content.append("\u00A7fSaved: \u00A7e").append(count).append("/").append(limit)
                 .append(" \u00A7f| Public Pins: \u00A76").append(pins.size())
-                .append("\n\u00A7f/wtp Cost: ").append(free ? "\u00A7aFREE [VIP]" : "\u00A7e$" + WTP_COST + " \u00A77(" + WTP_COOLDOWN_SEC + "s CD)");
+                .append("\n\u00A7f/waypointtp Cost: ").append(free ? "\u00A7aFREE [VIP]" : "\u00A7e$" + WTP_COST + " \u00A77(" + WTP_COOLDOWN_SEC + "s CD)");
         if (hasActive) {
             content.append("\n\u00A7aGPS Active: \u00A7fFollowing 3D arrow");
         }
@@ -324,14 +324,14 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         String body = "\u00A77Owner: \u00A7f" + BedrockTextUtil.cleanText(pin.ownerName())
                 + "\n\u00A77World: \u00A7f" + formatWorldName(pin.worldName())
                 + "\n\u00A77Coords: \u00A7f" + pin.x() + ", " + pin.y() + ", " + pin.z()
-                + "\n\u00A77/wtp Cost: " + (free ? "\u00A7aFREE [VIP]" : "\u00A7e$" + WTP_COST + " \u00A77(" + WTP_COOLDOWN_SEC + "s CD)");
+                + "\n\u00A77/waypointtp Cost: " + (free ? "\u00A7aFREE [VIP]" : "\u00A7e$" + WTP_COST + " \u00A77(" + WTP_COOLDOWN_SEC + "s CD)");
 
         SimpleForm.Builder form = SimpleForm.builder()
                 .title("\u00A73\u00A7lPublic Pin \u00A7r\u00A78| \u00A76\u00A7l" + BedrockTextUtil.cleanText(pin.name()))
                 .content(body)
                 .button("\u00A72\u00A7lNavigate (3D GPS)\n\u00A7r\u00A78Free | follow arrow",
                         FormImage.Type.PATH, "textures/items/compass_item")
-                .button("\u00A73\u00A7lTeleport (/wtp)\n\u00A7r\u00A78" + costLabel,
+                .button("\u00A73\u00A7lTeleport (/waypointtp)\n\u00A7r\u00A78" + costLabel,
                         FormImage.Type.PATH, "textures/items/ender_pearl")
                 .button("\u00A71\u00A7l< Back to Pins",
                         FormImage.Type.PATH, "textures/items/arrow")
@@ -427,14 +427,14 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         String worldLabel = loc.getWorld() != null ? formatWorldName(loc.getWorld().getName()) : "Unknown";
         String body = "\u00A77World: \u00A7f" + worldLabel
                 + "\n\u00A77Coords: \u00A7f" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ()
-                + "\n\u00A77/wtp Cost: " + (free ? "\u00A7aFREE [VIP]" : "\u00A7e$" + WTP_COST + " \u00A77(" + WTP_COOLDOWN_SEC + "s CD)");
+                + "\n\u00A77/waypointtp Cost: " + (free ? "\u00A7aFREE [VIP]" : "\u00A7e$" + WTP_COST + " \u00A77(" + WTP_COOLDOWN_SEC + "s CD)");
 
         SimpleForm.Builder form = SimpleForm.builder()
                 .title("\u00A73\u00A7lWaypoint \u00A7r\u00A78| \u00A7f" + BedrockTextUtil.cleanText(name))
                 .content(body)
                 .button("\u00A72\u00A7lNavigate (3D GPS)\n\u00A7r\u00A78Free | follow arrow",
                         FormImage.Type.PATH, "textures/items/compass_item")
-                .button("\u00A73\u00A7lTeleport (/wtp)\n\u00A7r\u00A78" + costLabel,
+                .button("\u00A73\u00A7lTeleport (/waypointtp)\n\u00A7r\u00A78" + costLabel,
                         FormImage.Type.PATH, "textures/items/ender_pearl")
                 .button("\u00A74\u00A7lDelete Waypoint\n\u00A7r\u00A78Remove this spot",
                         FormImage.Type.PATH, "textures/blocks/barrier")

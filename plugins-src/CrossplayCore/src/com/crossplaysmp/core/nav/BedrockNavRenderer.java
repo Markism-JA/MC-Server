@@ -9,7 +9,6 @@ import me.jWaypoints.managers.NavigationManager;
 import me.jWaypoints.managers.PreferencesManager;
 import me.jWaypoints.models.ArrowDesign;
 import me.jWaypoints.models.PlayerPreferences;
-import net.kyori.adventure.bossbar.BossBar;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -75,7 +74,6 @@ public final class BedrockNavRenderer {
     private final JWaypoints jwp;
     private final Field activeNamesField;
     private final Field arrowPartsField;
-    private final Field distanceBarsField;
     private final ArrowRenderer arrowRenderer;
     private BukkitTask task;
     private int tickCounter;
@@ -101,15 +99,6 @@ public final class BedrockNavRenderer {
             plugin.getLogger().warning("Could not reflect NavigationManager.playerArrowParts: " + ex.getMessage());
         }
         this.arrowPartsField = partsField;
-
-        Field barsField = null;
-        try {
-            barsField = NavigationManager.class.getDeclaredField("distanceBars");
-            barsField.setAccessible(true);
-        } catch (ReflectiveOperationException ex) {
-            plugin.getLogger().warning("Could not reflect NavigationManager.distanceBars: " + ex.getMessage());
-        }
-        this.distanceBarsField = barsField;
 
         this.arrowRenderer = reflectArrowRenderer(jwp);
 
@@ -304,19 +293,14 @@ public final class BedrockNavRenderer {
             }
         }
 
-        // 2. Keep JWaypoints BossBar pure ASCII on Bedrock so it never forces thin Unicode font,
-        //    and send the styled turning ActionBar arrow (updates every 4 ticks).
-        if (!updateActionBar) {
+        // 2. Live turning ActionBar directional arrow (updates every 4 ticks; yields to priority messages).
+        //    Leave JWaypoints' default BossBar untouched to prevent flickering.
+        if (!updateActionBar || CrossplayCorePlugin.hasPriorityActionBar(player.getUniqueId())) {
             return;
         }
 
         int dist = (int) Math.round(player.getLocation().distance(target));
         String name = getActiveName(player.getUniqueId());
-        updateBedrockBossBar(player, name, dist);
-
-        if (CrossplayCorePlugin.hasPriorityActionBar(player.getUniqueId())) {
-            return;
-        }
 
         String arrow;
         String color;
@@ -362,43 +346,6 @@ public final class BedrockNavRenderer {
                         + "<white><bold>" + CrossplayCorePlugin.escapeMiniMessage(name) + "</bold></white>"
                         + "   <aqua>" + dist + "m</aqua>" + elev
         ));
-    }
-
-    @SuppressWarnings("unchecked")
-    private void updateBedrockBossBar(Player player, String name, int dist) {
-        if (distanceBarsField == null) {
-            return;
-        }
-        try {
-            Object raw = distanceBarsField.get(jwp.getNavigationManager());
-            if (raw instanceof Map<?, ?> map) {
-                Object entry = map.get(player.getUniqueId());
-                if (entry instanceof BossBar bar) {
-                    String safeName = sanitizeAscii(name);
-                    bar.name(CrossplayCorePlugin.MM.deserialize(
-                            "<aqua><bold>WAYPOINT</bold></aqua>  <dark_gray>|</dark_gray>  <white><bold>"
-                                    + CrossplayCorePlugin.escapeMiniMessage(safeName)
-                                    + "</bold></white>  <dark_gray>|</dark_gray>  <yellow>" + dist + "m</yellow>"
-                    ));
-                }
-            }
-        } catch (IllegalAccessException | RuntimeException ignored) {
-        }
-    }
-
-    private static String sanitizeAscii(String raw) {
-        if (raw == null || raw.isBlank()) {
-            return "Waypoint";
-        }
-        StringBuilder sb = new StringBuilder(raw.length());
-        for (int i = 0; i < raw.length(); i++) {
-            char c = raw.charAt(i);
-            if (c >= 0x20 && c <= 0x7E) {
-                sb.append(c);
-            }
-        }
-        String out = sb.toString().trim();
-        return out.isEmpty() ? "Waypoint" : out;
     }
 
     private void spawnShape(Player player, Vector origin, Vector dir, Vector right, Vector up,

@@ -34,7 +34,7 @@ import java.util.Set;
 
 public final class BedrockSellGuiCommand implements CommandExecutor, Listener {
     private static final Set<String> INTERCEPTED_CMDS = Set.of(
-            "sellgui"
+            "sellgui", "sg"
     );
 
     private record ItemSummary(int count, double worth) {}

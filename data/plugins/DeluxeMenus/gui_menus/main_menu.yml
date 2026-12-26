@@ -90,7 +90,7 @@ items:
     lore:
       - '&7Open your portable storage kept on death.'
       - ''
-      - '&8/bp &e▸ Click to open'
+      - '&8/backpack &e▸ Click to open'
     click_commands:
       - '[player] bp'
 
@@ -109,7 +109,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] crossplaycore:openec<delay=2>'
+      - '[player] crossplaycore:enderchest<delay=2>'
 
   enderchest_shortcut:
     material: ENDER_CHEST
@@ -119,9 +119,9 @@ items:
     lore:
       - '&7Access your private Ender Chest from anywhere.'
       - ''
-      - '&8/openec &e▸ Click to open'
+      - '&8/enderchest &e▸ Click to open'
     click_commands:
-      - '[player] crossplaycore:openec'
+      - '[player] crossplaycore:enderchest'
 
   stats_card_bedrock:
     material: head-%player_name%
@@ -347,10 +347,9 @@ items:
     priority: 2
     display_name: '&6&lLeaderboards'
     lore:
-      - '&7View Top 10 rankings for Richest, Skills,'
-      - '&7Daily Quests, Fishing, Playtime & Mob Kills.'
+      - '&7See the top players across server categories.'
       - ''
-      - '&8/lb &e▸ Click to open'
+      - '&8/leaderboards &e▸ Click to open'
     click_commands:
       - '[player] lb'
 
@@ -380,7 +379,7 @@ items:
     lore:
       - '&7Claim the starter handbook and read quick in-menu guides.'
       - ''
-      - '&8/tutorials &e▸ Click to open'
+      - '&8/guides &e▸ Click to open'
     click_commands:
       - '[openguimenu] guides_menu'
 

@@ -34,7 +34,7 @@ import java.util.regex.Pattern;
 
 public final class BedrockSkillsCommand implements CommandExecutor, Listener {
     private static final Set<String> SKILLS_CMDS = Set.of("skills", "skill", "sk");
-    private static final Set<String> STATS_CMDS = Set.of("stats");
+    private static final Set<String> STATS_CMDS = Set.of("stats", "st");
     private static final java.util.Map<String, Skills> DIRECT_SKILL_CMDS = java.util.Map.ofEntries(
             java.util.Map.entry("farming", Skills.FARMING),
             java.util.Map.entry("foraging", Skills.FORAGING),

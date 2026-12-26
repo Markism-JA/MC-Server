@@ -8,15 +8,15 @@ depend: [JWaypoints, Vault]
 softdepend: [AuthMe, Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, Geyser-Spigot, PlaceholderAPI, EconomyShopGUI, ModernAuction, ODailyQuests, AuraSkills, EvenMoreFish, CrazyEnchantments]
 
 commands:
-  wtp:
+  waypointtp:
     description: Teleport to a waypoint or public pin
-    aliases: [wptp, waypointtp]
-    usage: /wtp [waypoint|pin]
+    aliases: [wtp, wptp]
+    usage: /waypointtp [waypoint|pin]
     permission: crossplaycore.wtp
-  nav:
+  navigate:
     description: 3D GPS navigation to pins or coords
-    aliases: [navigate, gps]
-    usage: /nav <pin> | /nav <x> [y] <z> | /nav off
+    aliases: [nav, gps]
+    usage: /navigate <pin> | /navigate <x> [y] <z> | /navigate off
     permission: crossplaycore.nav
   pin:
     description: Create, list, or remove public map pins
@@ -34,25 +34,27 @@ commands:
     permission: crossplaycore.wpgui
   menuitem:
     description: Toggle the hotbar Server Menu item
-    aliases: [hubitem, compassitem]
+    aliases: [mi, hubitem, compassitem]
     usage: /menuitem [on|off|toggle|give]
     permission: crossplaycore.menuitem
   handbook:
     description: Claim the Crossplay SMP Guide book
+    aliases: [hb]
     usage: /handbook
     permission: crossplaycore.handbook
-  openec:
+  enderchest:
     description: Open your personal Ender Chest
-    usage: /openec
-    permission: crossplaycore.openec
+    aliases: [ec]
+    usage: /enderchest
+    permission: crossplaycore.enderchest
   openclaims:
     description: Open the Land Claims menu from the hub
     usage: /openclaims
     permission: crossplaycore.openclaims
-  lb:
+  leaderboards:
     description: View Top 10 server leaderboards
-    aliases: [leaderboards, leaderboard]
-    usage: /lb [richest|skills|quests|fishing|playtime|mobs] [returnCmd]
+    aliases: [lb, leaderboard]
+    usage: /leaderboards [richest|skills|quests|fishing|playtime|mobs] [returnCmd]
     permission: crossplaycore.lb
   blb:
     description: Open the Bedrock-native Top 10 leaderboards form
@@ -151,8 +153,8 @@ permissions:
   crossplaycore.handbook.bypass:
     description: Bypass the 30-second /handbook cooldown
     default: op
-  crossplaycore.openec:
-    description: Allow opening your personal Ender Chest from the menu
+  crossplaycore.enderchest:
+    description: Allow opening your personal Ender Chest
     default: true
   crossplaycore.openclaims:
     description: Allow opening the Land Claims menu from the hub

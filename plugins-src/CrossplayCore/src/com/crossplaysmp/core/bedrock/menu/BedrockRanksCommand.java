@@ -97,9 +97,9 @@ public final class BedrockRanksCommand implements CommandExecutor, Listener {
                 .append("\n\u00A7a+ \u00A7f15 Homes (vs 8)")
                 .append("\n\u00A7a+ \u00A7f36-slot Backpack (vs 18)")
                 .append("\n\u00A7a+ \u00A7f6-row Ender Chest (54 slots)")
-                .append("\n\u00A7a+ \u00A7fFree /home, /tpa & /wtp")
+                .append("\n\u00A7a+ \u00A7fFree /home, /tpa & /waypointtp")
                 .append("\n\u00A7a+ \u00A7f/workbench & /hat anywhere")
-                .append("\n\u00A7a+ \u00A7f10 /ah listings & 2% tax")
+                .append("\n\u00A7a+ \u00A7f10 /auction listings & 2% tax")
                 .append("\n\u00A7a+ \u00A7fGreen \u00A7a[VIP] \u00A7ftag in chat & tab");
 
         SimpleForm.Builder form = SimpleForm.builder()

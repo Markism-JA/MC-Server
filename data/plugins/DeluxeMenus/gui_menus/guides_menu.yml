@@ -103,7 +103,7 @@ items:
     priority: 1
     display_name: '&2&lMarket'
     lore:
-      - '&8Shop, /sellgui & /ah'
+      - '&8Shop, /sellgui & /auction'
     view_requirement:
       requirements:
         is_bedrock:
@@ -128,11 +128,11 @@ items:
       - '  &7Drop loot inside and close the menu to sell'
       - '  &7everything valid. Unsellable items come back.'
       - ''
-      - '&a▪ Player Auctions &8(&7/ah&8)'
-      - '  &7Buy gear from other players or run &f/ah sell'
+      - '&a▪ Player Auctions &8(&7/auction&8)'
+      - '  &7Buy gear from other players or run &f/auction sell'
       - '  &7to list your held item. &a[VIP] &7gets 10 slots.'
       - ''
-      - '&b▪ Chest Shops & Trading &8(&7/qs, /trade&8)'
+      - '&b▪ Chest Shops & Trading &8(&7/chestshop, /trade&8)'
       - '  &7Sneak + hit a chest holding an item to sell'
       - '  &7offline, or sneak + interact to trade safely.'
 
@@ -163,11 +163,11 @@ items:
       - '  &7Save up to 8 homes (15 for &a[VIP]&7). Warps'
       - '  &7cost $100 per teleport, or free with &a[VIP]&7.'
       - ''
-      - '&b▪ 3D Waypoints & GPS &8(&7/wp gui&8)'
+      - '&b▪ 3D Waypoints & GPS &8(&7/waypoints&8)'
       - '  &7Pin favorite locations and follow a floating'
       - '  &73D arrow with 15 styles, sounds, and effects.'
       - ''
-      - '&3▪ Waypoint TP & Pins &8(&7/wtp, /pin&8)'
+      - '&3▪ Waypoint TP & Pins &8(&7/waypointtp, /pin&8)'
       - '  &7Fast-travel to your saved waypoints or shared'
       - '  &7public landmarks for $200 (free for &a[VIP]&7).'
       - ''
@@ -249,15 +249,15 @@ items:
       - '  &7Level Mining, Farming, Combat, Fishing, and more'
       - '  &7to unlock permanent stats and passive abilities.'
       - ''
-      - '&b▪ Daily Quests &8(&7/dq&8)'
+      - '&b▪ Daily Quests &8(&7/quests&8)'
       - '  &7Complete 9 fresh daily tasks for cash & bonuses,'
       - '  &7with 3 rerolls refreshing every midnight.'
       - ''
-      - '&5▪ Custom Enchants &8(&7/ce&8)'
-      - '  &7Collect 80+ books across 4 tiers. Use &f/tinker'
+      - '&5▪ Custom Enchants &8(&7/enchants&8)'
+      - '  &7Collect 80+ books across 4 tiers. Use &f/tinkerer'
       - '  &7to salvage for XP and &f/blacksmith &7to merge.'
       - ''
-      - '&3▪ Fishing & Scaled Mobs &8(&7/emf&8)'
+      - '&3▪ Fishing & Scaled Mobs &8(&7/fish&8)'
       - '  &7Catch rare fish with baits in timed contests and'
       - '  &7battle stronger leveled mobs for better loot.'
 
@@ -288,7 +288,7 @@ items:
     priority: 2
     display_name: '&f&lTools & Extras'
     lore:
-      - '&6▪ Backpack & Graves &8(&7/bp, /axgraves list&8)'
+      - '&6▪ Backpack & Graves &8(&7/backpack, /graves list&8)'
       - '  &7Carry a death-safe portable bag (18 slots, 36'
       - '  &7for &a[VIP]&7) plus 30-minute loot graves on death.'
       - ''
@@ -336,11 +336,11 @@ items:
       - '  &7and a full 6-row (54-slot) Ender Chest.'
       - ''
       - '&b▪ Free Travel & Handy Commands'
-      - '  &7Free &f/home&7, &f/tpa&7, &f/wtp&7 warps plus'
+      - '  &7Free &f/home&7, &f/tpa&7, &f/waypointtp&7 warps plus'
       - '  &7portable &f/workbench &7and &f/hat &7anywhere.'
       - ''
       - '&6▪ Market & Chat Perks'
-      - '  &7Post up to 10 &f/ah &7listings with lower 2%'
+      - '  &7Post up to 10 &f/auction &7listings with lower 2%'
       - '  &7tax and wear a green &a[VIP] &7tag in chat.'
 
   guide_mobile_bedrock:

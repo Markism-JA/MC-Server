@@ -121,7 +121,7 @@ items:
     lore:
       - '&7Unlock 80+ custom enchantments, dust & scrolls.'
       - ''
-      - '&8/ce &e▸ Click to open'
+      - '&8/enchants &e▸ Click to open'
     click_commands:
       - '[player] crazyenchantments'
 
@@ -150,7 +150,7 @@ items:
     lore:
       - '&7Complete 9 daily tasks with 3 midnight rerolls.'
       - ''
-      - '&8/dq &e▸ Click to open'
+      - '&8/quests &e▸ Click to open'
     click_commands:
       - '[player] dq'
 
@@ -179,7 +179,7 @@ items:
     lore:
       - '&7Catch rare fish, apply baits & join contests.'
       - ''
-      - '&8/emf &e▸ Click to open'
+      - '&8/fish &e▸ Click to open'
     click_commands:
       - '[player] emf gui'
 
@@ -265,14 +265,14 @@ items:
       - '  &7Level up naturally through survival to earn'
       - '  &7permanent stats and helpful passive perks.'
       - ''
-      - '&b▪ Daily Quests &8(&7/dq&8)'
+      - '&b▪ Daily Quests &8(&7/quests&8)'
       - '  &7Finish 9 daily tasks for cash & category'
       - '  &7bonuses, with 3 rerolls every midnight.'
       - ''
-      - '&5▪ Custom Enchants &8(&7/ce&8)'
+      - '&5▪ Custom Enchants &8(&7/enchants&8)'
       - '  &7Unlock 80+ books, salvage unwanted gear with'
-      - '  &f/tinker&7, and combine books at &f/blacksmith&7.'
+      - '  &f/tinkerer&7, and combine books at &f/blacksmith&7.'
       - ''
-      - '&3▪ Fishing & Scaled Mobs &8(&7/emf&8)'
+      - '&3▪ Fishing & Scaled Mobs &8(&7/fish&8)'
       - '  &7Catch rare fish with baits in contests and'
       - '  &7fight leveled mobs for upgraded loot drops.'

@@ -6,6 +6,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
+import org.bukkit.command.TabCompleter;
 import org.bukkit.entity.Player;
 import org.geysermc.cumulus.form.SimpleForm;
 import org.geysermc.cumulus.util.FormImage;
@@ -18,7 +19,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-public final class BedrockGuideCommand implements CommandExecutor {
+public final class BedrockGuideCommand implements CommandExecutor, TabCompleter {
     private record GuideEntry(String title, String body) {}
 
     private static final Set<String> ALLOWED_RETURNS = Set.of(
@@ -37,16 +38,16 @@ public final class BedrockGuideCommand implements CommandExecutor {
                             "\u00A77  Sell held items, matching stacks, or all",
                             "\u00A77  sellable loot safely at shop prices.",
                             "",
-                            "\u00A7a- Player Auctions (/ah)",
+                            "\u00A7a- Player Auctions (/auction)",
                             "\u00A77  Buy gear from other players or list your",
                             "\u00A77  held item. [VIP] gets 10 slots & 2% tax.",
                             "",
-                            "\u00A7b- Chest Shops & Trade (/qs, /trade)",
+                            "\u00A7b- Chest Shops & Trade (/chestshop, /trade)",
                             "\u00A77  Sneak + hit a chest holding an item to",
                             "\u00A77  sell offline, or use /trade <player>.",
                             "",
                             "\u00A7eCommands:",
-                            "\u00A7b/shop | /sellgui | /sell hand | /ah | /baltop"
+                            "\u00A7b/shop | /sellgui | /auction | /balancetop"
                     )
             ),
             "nav", new GuideEntry(
@@ -56,11 +57,11 @@ public final class BedrockGuideCommand implements CommandExecutor {
                             "\u00A77  Save up to 8 homes (15 for [VIP]). Warps",
                             "\u00A77  cost $100 each, or free with [VIP].",
                             "",
-                            "\u00A7b- 3D Waypoints & GPS (/wp)",
+                            "\u00A7b- 3D Waypoints & GPS (/waypoints)",
                             "\u00A77  Save spots, follow a 3D GPS arrow, and",
                             "\u00A77  customize styles, sounds & particles.",
                             "",
-                            "\u00A73- Waypoint TP & Pins (/wtp, /pin)",
+                            "\u00A73- Waypoint TP & Pins (/waypointtp, /pin)",
                             "\u00A77  Fast-travel to waypoints or shared public",
                             "\u00A77  landmarks for $200 (free for [VIP]).",
                             "",
@@ -69,7 +70,7 @@ public final class BedrockGuideCommand implements CommandExecutor {
                             "\u00A7f  csmp.shares.zrok.io",
                             "",
                             "\u00A7eCommands:",
-                            "\u00A7b/home | /wp | /wtp | /nav <x> <z> | /map"
+                            "\u00A7b/home | /waypoints | /waypointtp | /navigate"
                     )
             ),
             "claims", new GuideEntry(
@@ -102,26 +103,26 @@ public final class BedrockGuideCommand implements CommandExecutor {
                             "\u00A77  Level Mining, Farming, Combat, Fishing &",
                             "\u00A77  more to gain permanent stats and perks.",
                             "",
-                            "\u00A7b- Daily Quests (/dq)",
+                            "\u00A7b- Daily Quests (/quests)",
                             "\u00A77  Finish 9 fresh tasks daily for cash and",
                             "\u00A77  bonuses, with 3 rerolls every midnight.",
                             "",
-                            "\u00A75- Custom Enchants (/ce)",
+                            "\u00A75- Custom Enchants (/enchants)",
                             "\u00A77  Collect 80+ books across 4 tiers. Use",
-                            "\u00A7f  /tinker & /blacksmith for gear upgrades.",
+                            "\u00A7f  /tinkerer & /blacksmith for upgrades.",
                             "",
-                            "\u00A73- Fishing & Scaled Mobs (/emf)",
+                            "\u00A73- Fishing & Scaled Mobs (/fish)",
                             "\u00A77  Catch rare fish with baits in contests",
                             "\u00A77  and fight leveled mobs for better loot.",
                             "",
                             "\u00A7eCommands:",
-                            "\u00A7b/skills | /dq | /ce | /emf | /tinker"
+                            "\u00A7b/skills | /quests | /enchants | /fish"
                     )
             ),
             "qol", new GuideEntry(
                     BedrockTextUtil.title("Tools Guide", "\u00A73"),
                     String.join("\n",
-                            "\u00A76- Backpack & Graves (/bp, /axgraves list)",
+                            "\u00A76- Backpack & Graves (/backpack, /graves)",
                             "\u00A77  Portable bag kept on death (18 slots, 36",
                             "\u00A77  for [VIP]) plus 30-min loot graves.",
                             "",
@@ -138,7 +139,7 @@ public final class BedrockGuideCommand implements CommandExecutor {
                             "\u00A77  Iron Block elevators & use Pet Totems.",
                             "",
                             "\u00A7eCommands:",
-                            "\u00A7b/bp | /axgraves list | /menuitem | /sort"
+                            "\u00A7b/backpack | /graves list | /menuitem | /sort"
                     )
             ),
             "vip", new GuideEntry(
@@ -153,11 +154,11 @@ public final class BedrockGuideCommand implements CommandExecutor {
                             "\u00A77  a full 6-row (54-slot) Ender Chest.",
                             "",
                             "\u00A7b- Free Travel & Handy Tools",
-                            "\u00A77  Free /home, /tpa, /wtp warps plus",
+                            "\u00A77  Free /home, /tpa, /waypointtp warps plus",
                             "\u00A77  portable /workbench and /hat anywhere.",
                             "",
                             "\u00A76- Market & Chat Perks",
-                            "\u00A77  Post up to 10 /ah listings with 2% tax",
+                            "\u00A77  Post up to 10 /auction listings (2% tax)",
                             "\u00A77  and wear a green [VIP] tag in chat.",
                             "",
                             "\u00A7eCommands:",
@@ -180,7 +181,7 @@ public final class BedrockGuideCommand implements CommandExecutor {
                             "\u00A77  Bedrock: /linkaccount <JavaName> <code>",
                             "",
                             "\u00A7eQuick Commands:",
-                            "\u00A7b/menu | /ranks | /sell hand | /sellgui | /ah"
+                            "\u00A7b/menu | /ranks | /sellgui | /auction"
                     )
             ),
             "rules", new GuideEntry(
@@ -215,6 +216,21 @@ public final class BedrockGuideCommand implements CommandExecutor {
         List<String> keys = new ArrayList<>(GUIDES.keySet());
         keys.sort(String.CASE_INSENSITIVE_ORDER);
         return Collections.unmodifiableList(keys);
+    }
+
+    @Override
+    public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
+        if (args.length == 1) {
+            String prefix = args[0].toLowerCase(Locale.ROOT);
+            List<String> matches = new ArrayList<>();
+            for (String key : getTopicKeys()) {
+                if (key.startsWith(prefix)) {
+                    matches.add(key);
+                }
+            }
+            return matches;
+        }
+        return List.of();
     }
 
     private final CrossplayCorePlugin plugin;

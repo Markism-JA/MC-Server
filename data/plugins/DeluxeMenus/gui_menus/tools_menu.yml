@@ -74,7 +74,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] axgraves list'
+      - '[player] graves list'
 
   graves:
     material: SKELETON_SKULL
@@ -84,10 +84,10 @@ items:
     lore:
       - '&7View coordinates & timers for active death graves.'
       - ''
-      - '&8/axgraves list &e▸ Click to view'
+      - '&8/graves list &e▸ Click to view'
     click_commands:
       - '[close]'
-      - '[player] axgraves list'
+      - '[player] graves list'
 
   menu_item_bedrock:
     material: NETHER_STAR
@@ -135,7 +135,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] sb'
+      - '[player] sidebar'
 
   hud_toggle:
     material: COMPASS
@@ -145,10 +145,10 @@ items:
     lore:
       - '&7Show or hide your live sidebar HUD.'
       - ''
-      - '&8/sb &e▸ Click to toggle'
+      - '&8/sidebar &e▸ Click to toggle'
     click_commands:
       - '[close]'
-      - '[player] sb'
+      - '[player] sidebar'
 
   # Bottom Row: Navigation (Bedrock puts Guide before < Back so < Back sits beside Close)
   topic_guide_bedrock:
@@ -228,7 +228,7 @@ items:
           input: '%crossplay_is_bedrock%'
           output: 'no'
     lore:
-      - '&c▪ Death Graves &8(&7/axgraves list&8)'
+      - '&c▪ Death Graves &8(&7/graves list&8)'
       - '  &7When you die, your items and XP stay safe in'
       - '  &7a grave for 30 minutes with exact coords.'
       - ''

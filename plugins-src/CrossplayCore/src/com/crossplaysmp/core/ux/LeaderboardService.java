@@ -23,6 +23,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.Statement;
+import java.util.Properties;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -333,8 +334,10 @@ public final class LeaderboardService {
         Map<UUID, Double> values = new HashMap<>();
         File dbFile = new File(plugin.getDataFolder().getParentFile(), "ODailyQuests/database.db");
         if (dbFile.isFile()) {
-            String url = "jdbc:sqlite:" + dbFile.getAbsolutePath() + "?mode=ro";
-            try (Connection con = DriverManager.getConnection(url);
+            String url = "jdbc:sqlite:" + dbFile.getAbsolutePath();
+            Properties props = new Properties();
+            props.setProperty("open_mode", "1"); // SQLITE_OPEN_READONLY
+            try (Connection con = DriverManager.getConnection(url, props);
                  Statement st = con.createStatement();
                  ResultSet rs = st.executeQuery("SELECT player_uuid, total_achieved_quests FROM odq_player")) {
                 while (rs.next()) {
@@ -358,8 +361,10 @@ public final class LeaderboardService {
         Map<UUID, Integer> wins = new HashMap<>();
         File dbFile = new File(plugin.getDataFolder().getParentFile(), "EvenMoreFish/evenmorefish.db");
         if (dbFile.isFile()) {
-            String url = "jdbc:sqlite:" + dbFile.getAbsolutePath() + "?mode=ro";
-            try (Connection con = DriverManager.getConnection(url);
+            String url = "jdbc:sqlite:" + dbFile.getAbsolutePath();
+            Properties props = new Properties();
+            props.setProperty("open_mode", "1"); // SQLITE_OPEN_READONLY
+            try (Connection con = DriverManager.getConnection(url, props);
                  Statement st = con.createStatement();
                  ResultSet rs = st.executeQuery("SELECT uuid, num_fish_caught, competitions_won FROM emf_users")) {
                 while (rs.next()) {

@@ -89,7 +89,7 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         this.pinStore = new PublicPinStore(this, config);
         this.waypointTpManager = new WaypointTpManager(this, config, jwp, economy, pinStore);
 
-        PluginCommand wtpCmd = getCommand("wtp");
+        PluginCommand wtpCmd = getCommand("waypointtp");
         if (wtpCmd != null) {
             wtpCmd.setExecutor(waypointTpManager);
             wtpCmd.setTabCompleter(waypointTpManager);
@@ -100,11 +100,12 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         PluginCommand wpGuiCmd = getCommand("wpgui");
         if (wpGuiCmd != null) {
             wpGuiCmd.setExecutor(waypointGuiManager);
+            wpGuiCmd.setTabCompleter((s, c, a, args) -> java.util.Collections.emptyList());
         }
         pm.registerEvents(waypointGuiManager, this);
 
         NavCommand navCmdExecutor = new NavCommand(jwp, pinStore);
-        PluginCommand navCmd = getCommand("nav");
+        PluginCommand navCmd = getCommand("navigate");
         if (navCmd != null) {
             navCmd.setExecutor(navCmdExecutor);
             navCmd.setTabCompleter(navCmdExecutor);
@@ -214,11 +215,15 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         PluginCommand hb = getCommand("handbook");
         if (hb != null) {
             hb.setExecutor(handbookCmd);
+            hb.setTabCompleter(handbookCmd);
         }
 
-        PluginCommand ec = getCommand("openec");
+        OpenEnderChestCommand ecCmd = new OpenEnderChestCommand();
+        pm.registerEvents(ecCmd, this);
+        PluginCommand ec = getCommand("enderchest");
         if (ec != null) {
-            ec.setExecutor(new OpenEnderChestCommand());
+            ec.setExecutor(ecCmd);
+            ec.setTabCompleter(ecCmd);
         }
 
         if (pm.isPluginEnabled("PlaceholderAPI")) {
@@ -241,12 +246,13 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         PluginCommand claimsCmd = getCommand("openclaims");
         if (claimsCmd != null) {
             claimsCmd.setExecutor(new OpenClaimsCommand(backBridge));
+            claimsCmd.setTabCompleter((s, c, a, args) -> java.util.Collections.emptyList());
         }
 
         LeaderboardService leaderboardService = new LeaderboardService(this);
         LeaderboardGuiManager leaderboardGui = new LeaderboardGuiManager(this, leaderboardService);
         pm.registerEvents(leaderboardGui, this);
-        PluginCommand lbCmd = getCommand("lb");
+        PluginCommand lbCmd = getCommand("leaderboards");
         if (lbCmd != null) {
             lbCmd.setExecutor(leaderboardGui);
             lbCmd.setTabCompleter(leaderboardGui);
