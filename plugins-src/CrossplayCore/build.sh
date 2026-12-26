@@ -119,14 +119,9 @@ if [[ -d "${SCRIPT_DIR}/resources" ]]; then
   cp -r "${SCRIPT_DIR}/resources/." "${BUILD_DIR}/classes/"
 fi
 
-# Remove stale CrossplayCore and legacy split plugin JARs so duplicates never load
+# Remove stale CrossplayCore JARs so duplicates never load
 shopt -s nullglob
-for old_jar in \
-  "${REPO_ROOT}/data/plugins/CrossplayCore-"*.jar \
-  "${REPO_ROOT}/data/plugins/CrossplayNav-"*.jar \
-  "${REPO_ROOT}/data/plugins/CrossplayUX-"*.jar \
-  "${REPO_ROOT}/data/plugins/CrossplayBForms-"*.jar \
-  "${REPO_ROOT}/data/plugins/CrossplayAuth-"*.jar; do
+for old_jar in "${REPO_ROOT}/data/plugins/CrossplayCore-"*.jar; do
   rm -f "${old_jar}"
   echo "Removed stale JAR: ${old_jar}"
 done
@@ -167,7 +162,7 @@ if [[ "${RUN_TESTS}" -eq 1 ]]; then
   for jar in "${REPO_ROOT}"/data/plugins/*.jar; do
     if [[ -f "${jar}" ]]; then
       case "$(basename "${jar}")" in
-        CrossplayCore-*.jar|CrossplayNav-*.jar|CrossplayUX-*.jar|CrossplayBForms-*.jar|CrossplayAuth-*.jar) continue ;;
+        CrossplayCore-*.jar) continue ;;
       esac
       TEST_CP_JARS+=("${jar}")
     fi
