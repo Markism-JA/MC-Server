@@ -95,10 +95,10 @@ public final class BedrockGuideCommand implements CommandExecutor {
                             "\u00A7b/claims | /buyclaimblocks | /trust | /lock"
                     )
             ),
-            "rpg", new GuideEntry(
+            "skills", new GuideEntry(
                     BedrockTextUtil.title("Progress Guide", "\u00A75"),
                     String.join("\n",
-                            "\u00A7d- RPG Skills (/skills, /stats)",
+                            "\u00A7d- Skills & Stats (/skills, /stats)",
                             "\u00A77  Level Mining, Farming, Combat, Fishing &",
                             "\u00A77  more to gain permanent stats and perks.",
                             "",
@@ -208,7 +208,7 @@ public final class BedrockGuideCommand implements CommandExecutor {
     );
 
     private static final List<String> TOPIC_ORDER = List.of(
-            "economy", "nav", "claims", "rpg", "qol", "vip", "mobile", "rules"
+            "economy", "nav", "claims", "skills", "qol", "vip", "mobile", "rules"
     );
 
     public static List<String> getTopicKeys() {
@@ -242,6 +242,9 @@ public final class BedrockGuideCommand implements CommandExecutor {
         }
 
         String topic = args[0].toLowerCase(Locale.ROOT);
+        if (topic.equals("rpg")) {
+            topic = "skills";
+        }
         GuideEntry entry = GUIDES.get(topic);
         if (entry == null) {
             if (isBedrock) {
@@ -287,7 +290,7 @@ public final class BedrockGuideCommand implements CommandExecutor {
                     case "economy" -> "Market & Economy";
                     case "nav" -> "Travel & Waypoints";
                     case "claims" -> "Claims & Locks";
-                    case "rpg" -> "RPG & Progression";
+                    case "skills" -> "Skills & Progress";
                     case "qol" -> "Tools & QoL";
                     case "vip" -> "VIP Rank Guide";
                     case "mobile" -> "Mobile & Bedrock Tips";

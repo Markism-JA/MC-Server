@@ -2,11 +2,19 @@ package com.crossplaysmp.core.ux;
 
 import com.crossplaysmp.core.CrossplayCorePlugin;
 
+import dev.aurelium.auraskills.api.AuraSkillsApi;
+import dev.aurelium.auraskills.api.AuraSkillsProvider;
+import dev.aurelium.auraskills.api.stat.Stats;
+import dev.aurelium.auraskills.api.user.SkillsUser;
 import me.clip.placeholderapi.PlaceholderAPI;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
+import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
+import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
+import org.bukkit.inventory.ItemStack;
 import org.geysermc.floodgate.api.FloodgateApi;
 
 import java.util.ArrayList;
@@ -92,6 +100,8 @@ public final class CrossplayExpansion extends PlaceholderExpansion {
                 return (menuItemManager != null && menuItemManager.isEnabled(player)) ? "&aON" : "&cOFF";
             case "menuitem_plain":
                 return (menuItemManager != null && menuItemManager.isEnabled(player)) ? "ON" : "OFF";
+            case "arm":
+                return String.valueOf(computeArmorRating(player));
             case "rerolls_left": {
                 if (!isQuestsEnabled()) {
                     return "0";
@@ -150,6 +160,49 @@ public final class CrossplayExpansion extends PlaceholderExpansion {
 
     private boolean isQuestsEnabled() {
         return plugin.getServer().getPluginManager().isPluginEnabled("ODailyQuests");
+    }
+
+    private int computeArmorRating(Player player) {
+        double baseArmor = 0.0;
+        double vanillaToughness = 0.0;
+        try {
+            AttributeInstance armorAttr = player.getAttribute(Attribute.ARMOR);
+            if (armorAttr != null) {
+                baseArmor = armorAttr.getValue();
+            }
+            AttributeInstance toughAttr = player.getAttribute(Attribute.ARMOR_TOUGHNESS);
+            if (toughAttr != null) {
+                vanillaToughness = toughAttr.getValue();
+            }
+        } catch (Throwable ignored) {
+        }
+
+        int protLevels = 0;
+        try {
+            for (ItemStack piece : player.getInventory().getArmorContents()) {
+                if (piece == null || piece.getType().isAir()) {
+                    continue;
+                }
+                protLevels += piece.getEnchantmentLevel(Enchantment.PROTECTION);
+            }
+        } catch (Throwable ignored) {
+        }
+
+        double auraToughness = 0.0;
+        if (plugin.getServer().getPluginManager().isPluginEnabled("AuraSkills")) {
+            try {
+                AuraSkillsApi api = AuraSkillsProvider.getInstance();
+                if (api != null) {
+                    SkillsUser user = api.getUser(player.getUniqueId());
+                    if (user != null && user.isLoaded()) {
+                        auraToughness = user.getStatLevel(Stats.TOUGHNESS);
+                    }
+                }
+            } catch (Throwable ignored) {
+            }
+        }
+
+        return Math.max(0, (int) Math.round(baseArmor + (vanillaToughness * 0.5) + protLevels + auraToughness));
     }
 
     private static List<String> collectUndoneQuests(Player player) {

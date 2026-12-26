@@ -49,6 +49,15 @@ commands:
     description: Open the Land Claims menu from the hub
     usage: /openclaims
     permission: crossplaycore.openclaims
+  lb:
+    description: View Top 10 server leaderboards
+    aliases: [leaderboards, leaderboard]
+    usage: /lb [richest|skills|quests|fishing|playtime|mobs] [returnCmd]
+    permission: crossplaycore.lb
+  blb:
+    description: Open the Bedrock-native Top 10 leaderboards form
+    usage: /blb [richest|skills|quests|fishing|playtime|mobs] [returnMenu]
+    permission: crossplaycore.blb
   bguide:
     description: Show a Bedrock tutorial guide form (or topic picker when omitted)
     aliases: [guide]
@@ -75,11 +84,11 @@ commands:
     usage: /bquests
     permission: crossplaycore.bquests
   bskills:
-    description: Open the Bedrock-native RPG Skills form
+    description: Open the Bedrock-native Skills form
     usage: /bskills
     permission: crossplaycore.bskills
   bstats:
-    description: Open the Bedrock-native RPG Stats form
+    description: Open the Bedrock-native Stats form
     usage: /bstats
     permission: crossplaycore.bstats
   bfish:
@@ -148,6 +157,12 @@ permissions:
   crossplaycore.openclaims:
     description: Allow opening the Land Claims menu from the hub
     default: true
+  crossplaycore.lb:
+    description: Allow viewing Top 10 server leaderboards
+    default: true
+  crossplaycore.blb:
+    description: Allow using the Bedrock-native Top 10 leaderboards form
+    default: true
   crossplaycore.bguide:
     description: Allow viewing Bedrock tutorial guide forms
     default: true
@@ -167,10 +182,10 @@ permissions:
     description: Allow using the Bedrock-native Daily Quests form
     default: true
   crossplaycore.bskills:
-    description: Allow using the Bedrock-native RPG Skills form
+    description: Allow using the Bedrock-native Skills form
     default: true
   crossplaycore.bstats:
-    description: Allow using the Bedrock-native RPG Stats form
+    description: Allow using the Bedrock-native Stats form
     default: true
   crossplaycore.bfish:
     description: Allow using the Bedrock-native Custom Fishing form

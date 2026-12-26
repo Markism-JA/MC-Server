@@ -9,6 +9,7 @@ import me.jWaypoints.managers.NavigationManager;
 import me.jWaypoints.managers.PreferencesManager;
 import me.jWaypoints.models.ArrowDesign;
 import me.jWaypoints.models.PlayerPreferences;
+import net.kyori.adventure.bossbar.BossBar;
 import org.bukkit.Bukkit;
 import org.bukkit.Color;
 import org.bukkit.Location;
@@ -74,6 +75,7 @@ public final class BedrockNavRenderer {
     private final JWaypoints jwp;
     private final Field activeNamesField;
     private final Field arrowPartsField;
+    private final Field distanceBarsField;
     private final ArrowRenderer arrowRenderer;
     private BukkitTask task;
     private int tickCounter;
@@ -99,6 +101,15 @@ public final class BedrockNavRenderer {
             plugin.getLogger().warning("Could not reflect NavigationManager.playerArrowParts: " + ex.getMessage());
         }
         this.arrowPartsField = partsField;
+
+        Field barsField = null;
+        try {
+            barsField = NavigationManager.class.getDeclaredField("distanceBars");
+            barsField.setAccessible(true);
+        } catch (ReflectiveOperationException ex) {
+            plugin.getLogger().warning("Could not reflect NavigationManager.distanceBars: " + ex.getMessage());
+        }
+        this.distanceBarsField = barsField;
 
         this.arrowRenderer = reflectArrowRenderer(jwp);
 
@@ -293,14 +304,26 @@ public final class BedrockNavRenderer {
             }
         }
 
-        // 2. Live turning ActionBar directional arrow (updates every 4 ticks; yields to priority messages)
-        if (!updateActionBar || CrossplayCorePlugin.hasPriorityActionBar(player.getUniqueId())) {
+        // 2. Keep JWaypoints BossBar pure ASCII on Bedrock so it never forces thin Unicode font,
+        //    and send the styled turning ActionBar arrow (updates every 4 ticks).
+        if (!updateActionBar) {
+            return;
+        }
+
+        int dist = (int) Math.round(player.getLocation().distance(target));
+        String name = getActiveName(player.getUniqueId());
+        updateBedrockBossBar(player, name, dist);
+
+        if (CrossplayCorePlugin.hasPriorityActionBar(player.getUniqueId())) {
             return;
         }
 
         String arrow;
         String color;
-        if (delta >= -22.5 && delta < 22.5) {
+        if (Math.abs(delta) <= 18.0) {
+            arrow = "⬆";
+            color = "#34D399";
+        } else if (delta >= -22.5 && delta < 22.5) {
             arrow = "⬆";
             color = "#34D399";
         } else if (delta >= 22.5 && delta < 67.5) {
@@ -326,21 +349,56 @@ public final class BedrockNavRenderer {
             color = "#38BDF8";
         }
 
-        int dist = (int) Math.round(player.getLocation().distance(target));
         int dyBlocks = target.getBlockY() - player.getLocation().getBlockY();
         String elev = "";
         if (dyBlocks >= 3) {
-            elev = " <dark_gray>•</dark_gray> <yellow>▲ +" + dyBlocks + "y</yellow>";
+            elev = "   <yellow>▲ " + dyBlocks + "m</yellow>";
         } else if (dyBlocks <= -3) {
-            elev = " <dark_gray>•</dark_gray> <aqua>▼ " + dyBlocks + "y</aqua>";
+            elev = "   <aqua>▼ " + Math.abs(dyBlocks) + "m</aqua>";
         }
 
-        String name = getActiveName(player.getUniqueId());
         player.sendActionBar(CrossplayCorePlugin.MM.deserialize(
-                "<" + color + "><bold>" + arrow + "</bold></" + color + "> "
-                        + "<aqua>" + CrossplayCorePlugin.escapeMiniMessage(name) + "</aqua> "
-                        + "<dark_gray>•</dark_gray> <white>" + dist + "m</white>" + elev
+                "<" + color + "><bold>" + arrow + "</bold></" + color + ">  "
+                        + "<white><bold>" + CrossplayCorePlugin.escapeMiniMessage(name) + "</bold></white>"
+                        + "   <aqua>" + dist + "m</aqua>" + elev
         ));
+    }
+
+    @SuppressWarnings("unchecked")
+    private void updateBedrockBossBar(Player player, String name, int dist) {
+        if (distanceBarsField == null) {
+            return;
+        }
+        try {
+            Object raw = distanceBarsField.get(jwp.getNavigationManager());
+            if (raw instanceof Map<?, ?> map) {
+                Object entry = map.get(player.getUniqueId());
+                if (entry instanceof BossBar bar) {
+                    String safeName = sanitizeAscii(name);
+                    bar.name(CrossplayCorePlugin.MM.deserialize(
+                            "<aqua><bold>WAYPOINT</bold></aqua>  <dark_gray>|</dark_gray>  <white><bold>"
+                                    + CrossplayCorePlugin.escapeMiniMessage(safeName)
+                                    + "</bold></white>  <dark_gray>|</dark_gray>  <yellow>" + dist + "m</yellow>"
+                    ));
+                }
+            }
+        } catch (IllegalAccessException | RuntimeException ignored) {
+        }
+    }
+
+    private static String sanitizeAscii(String raw) {
+        if (raw == null || raw.isBlank()) {
+            return "Waypoint";
+        }
+        StringBuilder sb = new StringBuilder(raw.length());
+        for (int i = 0; i < raw.length(); i++) {
+            char c = raw.charAt(i);
+            if (c >= 0x20 && c <= 0x7E) {
+                sb.append(c);
+            }
+        }
+        String out = sb.toString().trim();
+        return out.isEmpty() ? "Waypoint" : out;
     }
 
     private void spawnShape(Player player, Vector origin, Vector dir, Vector right, Vector up,

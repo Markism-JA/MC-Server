@@ -2,9 +2,6 @@ package com.crossplaysmp.core.bedrock;
 
 import com.crossplaysmp.core.CrossplayCoreConfig;
 import com.crossplaysmp.core.CrossplayCorePlugin;
-import com.crossplaysmp.core.pins.PublicPinStore;
-import com.earth2me.essentials.Essentials;
-import com.earth2me.essentials.User;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
@@ -29,8 +26,8 @@ import java.util.regex.Pattern;
  * Provides:
  *  1) Floodgate-aware bare /map output (works properly for linked Bedrock accounts
  *     whose usernames do not start with a dot prefix).
- *  2) No-arg native Bedrock Cumulus forms for multi-arg commands so mobile players
- *     don't have to thumb-type player names, amounts, coordinates, or home/pin names.
+ *  2) No-arg native Bedrock Cumulus forms for CLI commands that do not have a
+ *     dedicated menu form in com.crossplaysmp.core.bedrock.menu.
  */
 public final class BedrockCommandForms implements Listener {
     private static final Pattern SAFE_NAME = Pattern.compile("[a-zA-Z0-9_-]{1,32}");
@@ -38,24 +35,12 @@ public final class BedrockCommandForms implements Listener {
     private final CrossplayCorePlugin plugin;
     private final String mapHost;
     private final String mapUrl;
-    private final PublicPinStore pinStore;
-    private final Essentials essentials;
-    private final BedrockCommandEnhancer enhancer;
     private final boolean floodgatePresent;
 
-    public BedrockCommandForms(
-            CrossplayCorePlugin plugin,
-            CrossplayCoreConfig config,
-            PublicPinStore pinStore,
-            Essentials essentials,
-            BedrockCommandEnhancer enhancer
-    ) {
+    public BedrockCommandForms(CrossplayCorePlugin plugin, CrossplayCoreConfig config) {
         this.plugin = plugin;
         this.mapHost = config.getMapHost();
         this.mapUrl = config.getMapUrl();
-        this.pinStore = pinStore;
-        this.essentials = essentials;
-        this.enhancer = enhancer;
         this.floodgatePresent = plugin.getServer().getPluginManager().isPluginEnabled("floodgate");
     }
 
@@ -91,45 +76,12 @@ public final class BedrockCommandForms implements Listener {
         }
 
         // Everything below is Bedrock-only.
-        if (!isBedrock) {
-            return;
-        }
-
-        // /ah sell (no price) -> price + optional quantity form for held item
-        if (cmd.equals("ah") && argCount == 1 && parts[1].equalsIgnoreCase("sell")) {
-            event.setCancelled(true);
-            openAhSellForm(player);
-            return;
-        }
-
-        // /pin remove|delete|del (no pin name) -> removable pin picker form
-        if (cmd.equals("pin") && argCount == 1) {
-            String sub = parts[1].toLowerCase(Locale.ROOT);
-            if (sub.equals("remove") || sub.equals("delete") || sub.equals("del")) {
-                event.setCancelled(true);
-                openUnpinForm(player);
-                return;
-            }
-            if (sub.equals("set") || sub.equals("add") || sub.equals("create")) {
-                event.setCancelled(true);
-                openCreatePinForm(player);
-                return;
-            }
-        }
-
-        // /wp set (no name) -> waypoint name input form
-        if (cmd.equals("wp") && argCount == 1 && parts[1].equalsIgnoreCase("set")) {
-            event.setCancelled(true);
-            openWpSetForm(player);
-            return;
-        }
-
-        if (argCount != 0) {
+        if (!isBedrock || argCount != 0) {
             return;
         }
 
         switch (cmd) {
-            case "tpa", "trade", "trust", "untrust", "accesstrust", "containertrust" -> {
+            case "tpa", "trade" -> {
                 event.setCancelled(true);
                 openPlayerSelectForm(player, cmd);
             }
@@ -145,33 +97,13 @@ public final class BedrockCommandForms implements Listener {
                 event.setCancelled(true);
                 openReplyForm(player);
             }
-            case "sethome" -> {
-                event.setCancelled(true);
-                openSetHomeForm(player);
-            }
-            case "delhome" -> {
-                event.setCancelled(true);
-                openDelHomeForm(player);
-            }
-            case "nav" -> {
-                event.setCancelled(true);
-                openNavForm(player);
-            }
-            case "pin" -> {
-                event.setCancelled(true);
-                openPinForm(player);
-            }
-            case "unpin" -> {
-                event.setCancelled(true);
-                openUnpinForm(player);
-            }
             case "qs" -> {
                 event.setCancelled(true);
                 openQuickShopForm(player);
             }
-            case "buyclaimblocks", "sellclaimblocks" -> {
+            case "sellclaimblocks" -> {
                 event.setCancelled(true);
-                openClaimBlocksForm(player, cmd);
+                openSellClaimBlocksForm(player);
             }
             case "linkaccount" -> {
                 event.setCancelled(true);
@@ -289,230 +221,9 @@ public final class BedrockCommandForms implements Listener {
         sendForm(player, form);
     }
 
-    private void openSetHomeForm(Player player) {
+    private void openSellClaimBlocksForm(Player player) {
         CustomForm form = CustomForm.builder()
-                .title("Set Home (/sethome)")
-                .input("Home Name", "e.g. base")
-                .validResultHandler(response -> {
-                    String name = response.asInput().trim();
-                    if (!SAFE_NAME.matcher(name).matches()) {
-                        sendMessageSync(player, "<red>Use letters, numbers, '-' or '_' only (no spaces).</red>");
-                        return;
-                    }
-                    runCommandSync(player, "sethome " + name);
-                })
-                .build();
-        sendForm(player, form);
-    }
-
-    private void openDelHomeForm(Player player) {
-        List<String> homes = getPlayerHomes(player);
-        if (homes.isEmpty()) {
-            player.sendMessage(CrossplayCorePlugin.MM.deserialize("<gray>You don't have any saved homes to delete.</gray>"));
-            return;
-        }
-        SimpleForm.Builder builder = SimpleForm.builder()
-                .title("Delete Home")
-                .content("Tap a home to permanently delete it:");
-        for (String home : homes) {
-            builder.button(home);
-        }
-        builder.validResultHandler(response -> {
-            int idx = response.clickedButtonId();
-            if (idx >= 0 && idx < homes.size()) {
-                runCommandSync(player, "delhome " + homes.get(idx));
-            }
-        });
-        sendForm(player, builder.build());
-    }
-
-    private void openNavForm(Player player) {
-        List<PublicPinStore.PublicPin> pins = new ArrayList<>(pinStore.getAllPins());
-        SimpleForm.Builder builder = SimpleForm.builder()
-                .title("3D Navigation (/nav)")
-                .content("Choose a destination or stop active navigation:")
-                .button("Stop Active Navigation")
-                .button("Navigate to Coordinates (X Z)");
-        for (PublicPinStore.PublicPin pin : pins) {
-            builder.button(pin.name() + "\n" + PublicPinStore.formatWorldName(pin.worldName())
-                    + " (" + pin.x() + ", " + pin.z() + ")");
-        }
-        builder.validResultHandler(response -> {
-            int idx = response.clickedButtonId();
-            if (idx == 0) {
-                runCommandSync(player, "nav off");
-            } else if (idx == 1) {
-                Bukkit.getScheduler().runTask(plugin, () -> {
-                    if (player.isOnline()) {
-                        openNavCoordsForm(player);
-                    }
-                });
-            } else {
-                int pinIdx = idx - 2;
-                if (pinIdx >= 0 && pinIdx < pins.size()) {
-                    runCommandSync(player, "nav " + pins.get(pinIdx).name());
-                }
-            }
-        });
-        sendForm(player, builder.build());
-    }
-
-    private void openNavCoordsForm(Player player) {
-        CustomForm form = CustomForm.builder()
-                .title("Navigate to Coordinates")
-                .input("X Coordinate", "e.g. 120")
-                .input("Z Coordinate", "e.g. -350")
-                .input("Y Coordinate (optional)", "Leave blank for surface")
-                .validResultHandler(response -> {
-                    String xRaw = response.asInput().trim();
-                    String zRaw = response.asInput().trim();
-                    String yRaw = response.asInput().trim();
-                    try {
-                        int x = Integer.parseInt(xRaw);
-                        int z = Integer.parseInt(zRaw);
-                        if (yRaw.isEmpty()) {
-                            runCommandSync(player, "nav " + x + " " + z);
-                        } else {
-                            int y = Integer.parseInt(yRaw);
-                            runCommandSync(player, "nav " + x + " " + y + " " + z);
-                        }
-                    } catch (NumberFormatException ex) {
-                        sendMessageSync(player, "<red>Please enter valid whole-number coordinates.</red>");
-                    }
-                })
-                .build();
-        sendForm(player, form);
-    }
-
-    private void openPinForm(Player player) {
-        SimpleForm form = SimpleForm.builder()
-                .title("Public Map Pins (/pin)")
-                .content("Manage public landmarks on the 2D Squaremap:")
-                .button("Create Pin Here")
-                .button("List All Public Pins")
-                .button("Remove a Public Pin")
-                .validResultHandler(response -> {
-                    int idx = response.clickedButtonId();
-                    if (idx == 0) {
-                        Bukkit.getScheduler().runTask(plugin, () -> {
-                            if (player.isOnline()) {
-                                openCreatePinForm(player);
-                            }
-                        });
-                    } else if (idx == 1) {
-                        runCommandSync(player, "pin list");
-                    } else if (idx == 2) {
-                        Bukkit.getScheduler().runTask(plugin, () -> {
-                            if (player.isOnline()) {
-                                openUnpinForm(player);
-                            }
-                        });
-                    }
-                })
-                .build();
-        sendForm(player, form);
-    }
-
-    private void openCreatePinForm(Player player) {
-        CustomForm form = CustomForm.builder()
-                .title("Create Public Pin")
-                .input("Pin Name", "e.g. spawn_farm")
-                .validResultHandler(response -> {
-                    String name = response.asInput().trim();
-                    if (!SAFE_NAME.matcher(name).matches()) {
-                        sendMessageSync(player, "<red>Use letters, numbers, '-' or '_' only (no spaces).</red>");
-                        return;
-                    }
-                    runCommandSync(player, "pin " + name);
-                })
-                .build();
-        sendForm(player, form);
-    }
-
-    private void openUnpinForm(Player player) {
-        boolean isAdmin = player.hasPermission(PublicPinStore.ADMIN_PERM);
-        UUID uuid = player.getUniqueId();
-        List<PublicPinStore.PublicPin> removable = new ArrayList<>();
-        for (PublicPinStore.PublicPin pin : pinStore.getAllPins()) {
-            if (isAdmin || uuid.equals(pin.ownerId())) {
-                removable.add(pin);
-            }
-        }
-        if (removable.isEmpty()) {
-            player.sendMessage(CrossplayCorePlugin.MM.deserialize("<gray>You don't have any public pins to remove.</gray>"));
-            return;
-        }
-        SimpleForm.Builder builder = SimpleForm.builder()
-                .title("Remove Public Pin")
-                .content("Tap a pin to remove it from the map:");
-        for (PublicPinStore.PublicPin pin : removable) {
-            builder.button(pin.name() + "\n" + PublicPinStore.formatWorldName(pin.worldName())
-                    + " (" + pin.x() + ", " + pin.z() + ")");
-        }
-        builder.validResultHandler(response -> {
-            int idx = response.clickedButtonId();
-            if (idx >= 0 && idx < removable.size()) {
-                runCommandSync(player, "unpin " + removable.get(idx).name());
-            }
-        });
-        sendForm(player, builder.build());
-    }
-
-    private void openAhSellForm(Player player) {
-        ItemStack hand = player.getInventory().getItemInMainHand();
-        if (hand == null || hand.getType() == Material.AIR || hand.getAmount() <= 0) {
-            player.sendMessage(CrossplayCorePlugin.MM.deserialize(
-                    "<red>Hold the item you want to sell in your main hand first.</red>"
-            ));
-            return;
-        }
-        int handAmount = hand.getAmount();
-        String itemName = formatMaterialName(hand.getType());
-
-        CustomForm.Builder builder = CustomForm.builder()
-                .title("Sell Held Item (/ah sell)")
-                .label("Item: " + itemName + " (x" + handAmount + ")")
-                .input("Price ($)", "e.g. 1000");
-        if (handAmount > 1) {
-            builder.slider("Quantity", 1, handAmount, 1, handAmount);
-        }
-        builder.validResultHandler(response -> {
-            response.includeLabels(false);
-            String priceRaw = response.asInput().trim();
-            if (parsePositiveDouble(priceRaw) <= 0) {
-                sendMessageSync(player, "<red>Please enter a valid positive price.</red>");
-                return;
-            }
-            if (handAmount > 1) {
-                int qty = Math.max(1, Math.min(handAmount, Math.round(response.asSlider())));
-                runCommandSync(player, "ah sell " + priceRaw + " " + qty);
-            } else {
-                runCommandSync(player, "ah sell " + priceRaw);
-            }
-        });
-        sendForm(player, builder.build());
-    }
-
-    private void openWpSetForm(Player player) {
-        CustomForm form = CustomForm.builder()
-                .title("Create Waypoint (/wp set)")
-                .input("Waypoint Name", "e.g. home_cave")
-                .validResultHandler(response -> {
-                    String name = response.asInput().trim();
-                    if (!SAFE_NAME.matcher(name).matches()) {
-                        sendMessageSync(player, "<red>Use letters, numbers, '-' or '_' only (no spaces).</red>");
-                        return;
-                    }
-                    runCommandSync(player, "wp set " + name);
-                })
-                .build();
-        sendForm(player, form);
-    }
-
-    private void openClaimBlocksForm(Player player, String cmd) {
-        boolean buying = cmd.equals("buyclaimblocks");
-        CustomForm form = CustomForm.builder()
-                .title(buying ? "Buy Claim Blocks" : "Sell Claim Blocks")
+                .title("Sell Claim Blocks")
                 .input("Amount of Claim Blocks", "e.g. 500")
                 .validResultHandler(response -> {
                     String raw = response.asInput().trim();
@@ -521,7 +232,7 @@ public final class BedrockCommandForms implements Listener {
                         if (amt <= 0) {
                             throw new NumberFormatException();
                         }
-                        runCommandSync(player, cmd + " " + amt);
+                        runCommandSync(player, "sellclaimblocks " + amt);
                     } catch (NumberFormatException ex) {
                         sendMessageSync(player, "<red>Please enter a positive whole number.</red>");
                     }
@@ -676,24 +387,6 @@ public final class BedrockCommandForms implements Listener {
         }
         Collections.sort(names, String.CASE_INSENSITIVE_ORDER);
         return names;
-    }
-
-    private List<String> getPlayerHomes(Player player) {
-        if (essentials == null) {
-            return Collections.emptyList();
-        }
-        try {
-            User user = essentials.getUser(player);
-            if (user == null) {
-                return Collections.emptyList();
-            }
-            List<String> homes = new ArrayList<>(user.getHomes());
-            Collections.sort(homes, String.CASE_INSENSITIVE_ORDER);
-            return homes;
-        } catch (Throwable ex) {
-            plugin.getLogger().warning("Could not read homes for " + player.getName() + ": " + ex.getMessage());
-            return Collections.emptyList();
-        }
     }
 
     private void runCommandSync(Player player, String commandLine) {

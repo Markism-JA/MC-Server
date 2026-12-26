@@ -51,8 +51,7 @@ import java.util.regex.Pattern;
  */
 public final class BedrockEnchantsCommand implements CommandExecutor, Listener {
     private static final Set<String> CE_CMDS = Set.of(
-            "/ce", "/crazyenchantments", "/enchants", "/enchantments", "/enchanter",
-            "/crazyenchantments:ce", "/crazyenchantments:crazyenchantments"
+            "ce", "crazyenchantments", "enchants", "enchantments", "enchanter"
     );
     private static final Pattern CHANCE_PATTERN = Pattern.compile("\"chance\"\\s*:\\s*(\\d+)");
 
@@ -83,7 +82,7 @@ public final class BedrockEnchantsCommand implements CommandExecutor, Listener {
         if (parts.length != 1) {
             return;
         }
-        if (CE_CMDS.contains(parts[0].toLowerCase(Locale.ROOT))) {
+        if (CE_CMDS.contains(BedrockTextUtil.normalizeCommandRoot(parts[0]))) {
             event.setCancelled(true);
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (player.isOnline()) {

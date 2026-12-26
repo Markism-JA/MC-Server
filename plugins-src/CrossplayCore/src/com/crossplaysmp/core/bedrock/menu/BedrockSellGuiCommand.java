@@ -34,7 +34,7 @@ import java.util.Set;
 
 public final class BedrockSellGuiCommand implements CommandExecutor, Listener {
     private static final Set<String> INTERCEPTED_CMDS = Set.of(
-            "/sellgui", "/economyshopgui:sellgui"
+            "sellgui"
     );
 
     private record ItemSummary(int count, double worth) {}
@@ -65,7 +65,7 @@ public final class BedrockSellGuiCommand implements CommandExecutor, Listener {
             return;
         }
         String[] parts = event.getMessage().trim().split("\\s+");
-        if (parts.length == 1 && INTERCEPTED_CMDS.contains(parts[0].toLowerCase(Locale.ROOT))) {
+        if (parts.length == 1 && INTERCEPTED_CMDS.contains(BedrockTextUtil.normalizeCommandRoot(parts[0]))) {
             event.setCancelled(true);
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (player.isOnline()) {

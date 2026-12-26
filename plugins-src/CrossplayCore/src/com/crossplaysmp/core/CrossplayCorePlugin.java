@@ -16,6 +16,8 @@ import com.crossplaysmp.core.pins.PublicPinStore;
 import com.crossplaysmp.core.ux.CrossplayExpansion;
 import com.crossplaysmp.core.ux.GuiBackBridgeListener;
 import com.crossplaysmp.core.ux.GuideBookCommand;
+import com.crossplaysmp.core.ux.LeaderboardGuiManager;
+import com.crossplaysmp.core.ux.LeaderboardService;
 import com.crossplaysmp.core.ux.MenuItemManager;
 import com.crossplaysmp.core.ux.OpenClaimsCommand;
 import com.crossplaysmp.core.ux.OpenEnderChestCommand;
@@ -163,9 +165,7 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         });
         modules.add(bedrockCommandEnhancer.isBrigadierHookActive() ? "bedrock-commands" : "command-declutter");
 
-        BedrockCommandForms bedrockCommandForms = new BedrockCommandForms(
-                this, config, pinStore, essentials, bedrockCommandEnhancer
-        );
+        BedrockCommandForms bedrockCommandForms = new BedrockCommandForms(this, config);
         pm.registerEvents(bedrockCommandForms, this);
         if (bedrockCommandForms.isActive()) {
             modules.add("bedrock-cmd-forms");
@@ -242,10 +242,19 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         if (claimsCmd != null) {
             claimsCmd.setExecutor(new OpenClaimsCommand(backBridge));
         }
+
+        LeaderboardService leaderboardService = new LeaderboardService(this);
+        LeaderboardGuiManager leaderboardGui = new LeaderboardGuiManager(this, leaderboardService);
+        pm.registerEvents(leaderboardGui, this);
+        PluginCommand lbCmd = getCommand("lb");
+        if (lbCmd != null) {
+            lbCmd.setExecutor(leaderboardGui);
+            lbCmd.setTabCompleter(leaderboardGui);
+        }
         modules.add("ux");
 
         // --- Bedrock Menu Forms ---
-        List<String> menuForms = BedrockMenuForms.registerAll(this, jwp, economy, pinStore);
+        List<String> menuForms = BedrockMenuForms.registerAll(this, jwp, economy, pinStore, leaderboardService);
 
         getLogger().info("CrossplayCore 1.0.0 enabled [modules: " + String.join(", ", modules)
                 + "; menu-forms: " + String.join(", ", menuForms) + "].");

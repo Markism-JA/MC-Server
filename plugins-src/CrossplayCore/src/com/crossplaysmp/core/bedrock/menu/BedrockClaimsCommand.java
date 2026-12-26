@@ -40,7 +40,10 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public final class BedrockClaimsCommand implements CommandExecutor, Listener {
     private static final Set<String> INTERCEPTED_CMDS = Set.of(
-            "/claim", "/claims", "/claimhelp", "/griefpreventioneasygui:claimhelp"
+            "claim", "claims", "claimhelp", "openclaims"
+    );
+    private static final Set<String> TRUST_CMDS = Set.of(
+            "trust", "accesstrust", "containertrust"
     );
     private static final long SHOVEL_COOLDOWN_MS = 3600L * 1000L;
 
@@ -71,10 +74,42 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
             return;
         }
         String[] parts = event.getMessage().trim().split("\\s+");
-        if (parts.length == 1 && INTERCEPTED_CMDS.contains(parts[0].toLowerCase(Locale.ROOT))) {
+        if (parts.length != 1) {
+            return;
+        }
+        String root = BedrockTextUtil.normalizeCommandRoot(parts[0]);
+        if (INTERCEPTED_CMDS.contains(root)) {
             event.setCancelled(true);
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (player.isOnline()) {
+                    openClaimsHub(player);
+                }
+            });
+        } else if (root.equals("buyclaimblocks")) {
+            event.setCancelled(true);
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (player.isOnline()) {
+                    openBuyBlocksForm(player);
+                }
+            });
+        } else if (TRUST_CMDS.contains(root) || root.equals("untrust")) {
+            boolean isUntrust = root.equals("untrust");
+            event.setCancelled(true);
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (!player.isOnline() || !isGpReady()) {
+                    return;
+                }
+                DataStore ds = GriefPrevention.instance.dataStore;
+                Claim standing = ds.getClaimAt(player.getLocation(), false, null);
+                if (standing != null && player.getUniqueId().equals(standing.getOwnerID())) {
+                    List<Claim> mine = new ArrayList<>(ds.getPlayerData(player.getUniqueId()).getClaims());
+                    int idx = Math.max(1, mine.indexOf(standing) + 1);
+                    if (isUntrust) {
+                        openUntrustMenu(player, standing, idx);
+                    } else {
+                        openTrustForm(player, standing, idx);
+                    }
+                } else {
                     openClaimsHub(player);
                 }
             });

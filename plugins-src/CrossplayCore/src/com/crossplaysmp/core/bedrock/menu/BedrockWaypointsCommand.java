@@ -42,8 +42,13 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
     private static final int WTP_COOLDOWN_SEC = 30;
     private static final String WTP_FREE_PERM = "essentials.nocommandcost.wtp";
     private static final Set<String> INTERCEPTED_ROOTS = Set.of(
-            "/wp", "/waypoint", "/waypoints",
-            "/jwaypoints:wp", "/jwaypoints:waypoint", "/jwaypoints:waypoints"
+            "wp", "waypoint", "waypoints", "wpgui"
+    );
+    private static final Set<String> PIN_ROOTS = Set.of(
+            "pin", "mappin", "landmark", "unpin", "delpin", "removepin"
+    );
+    private static final Set<String> NAV_ROOTS = Set.of(
+            "nav", "navigate", "gps"
     );
 
     private record PinEntry(String name, String ownerName, String worldName, int x, int y, int z) {}
@@ -77,7 +82,36 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         if (parts.length == 0) {
             return;
         }
-        String root = parts[0].toLowerCase(Locale.ROOT);
+        String root = BedrockTextUtil.normalizeCommandRoot(parts[0]);
+        if (NAV_ROOTS.contains(root) && parts.length == 1) {
+            event.setCancelled(true);
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (player.isOnline()) {
+                    openNavCoordsForm(player);
+                }
+            });
+            return;
+        }
+        if (PIN_ROOTS.contains(root)) {
+            String sub = parts.length == 2 ? parts[1].toLowerCase(Locale.ROOT) : "";
+            boolean isPinCreate = (root.equals("pin") || root.equals("mappin") || root.equals("landmark"))
+                    && parts.length == 2 && (sub.equals("set") || sub.equals("add") || sub.equals("create"));
+            boolean isPinRemove = parts.length == 2 && (sub.equals("remove") || sub.equals("delete") || sub.equals("del"));
+            if (parts.length == 1 || isPinCreate || isPinRemove) {
+                event.setCancelled(true);
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (!player.isOnline()) {
+                        return;
+                    }
+                    if (isPinCreate) {
+                        openCreatePinForm(player);
+                    } else {
+                        openPublicPinsList(player);
+                    }
+                });
+            }
+            return;
+        }
         if (!INTERCEPTED_ROOTS.contains(root)) {
             return;
         }
@@ -85,7 +119,8 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         boolean openHub = parts.length == 1 || sub.equals("gui") || sub.equals("list");
         boolean openSettings = parts.length == 2 && sub.equals("settings");
         boolean openDesigns = parts.length == 2 && sub.equals("designs");
-        if (!openHub && !openSettings && !openDesigns) {
+        boolean openCreate = parts.length == 2 && sub.equals("set");
+        if (!openHub && !openSettings && !openDesigns && !openCreate) {
             return;
         }
         event.setCancelled(true);
@@ -97,6 +132,8 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                 openSettingsForm(player);
             } else if (openDesigns) {
                 openDesignsForm(player);
+            } else if (openCreate) {
+                openCreateWaypointForm(player);
             } else {
                 openWaypointsHub(player);
             }
@@ -226,6 +263,11 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                         : "\u00A7fTap a landmark to GPS-navigate or teleport.");
 
         List<Runnable> actions = new ArrayList<>();
+        if (pinStore != null) {
+            form.button(BedrockTextUtil.btnColor("\u00A72", "+ Create Pin Here", "Share this spot publicly"),
+                    FormImage.Type.PATH, "textures/items/emerald");
+            actions.add(() -> openCreatePinForm(player));
+        }
         for (PinEntry pin : pins) {
             String sub = formatWorldName(pin.worldName()) + " (" + pin.x() + ", " + pin.y() + ", " + pin.z() + ") by " + pin.ownerName();
             form.button("\u00A76\u00A7l* " + BedrockTextUtil.cleanText(pin.name()) + "\n\u00A7r\u00A78" + sub,
@@ -247,6 +289,32 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
             }
         });
 
+        FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
+    }
+
+    private void openCreatePinForm(Player player) {
+        Location loc = player.getLocation();
+        String here = formatWorldName(loc.getWorld() != null ? loc.getWorld().getName() : "world")
+                + " (" + loc.getBlockX() + ", " + loc.getBlockY() + ", " + loc.getBlockZ() + ")";
+        CustomForm.Builder form = CustomForm.builder()
+                .title(BedrockTextUtil.title("Create Public Pin", "\u00A72"))
+                .label("\u00A7fCurrent spot: \u00A7e" + here)
+                .input("Pin name (no spaces):", "e.g. spawn_farm")
+                .validResultHandler(resp -> {
+                    String raw = resp.asInput(1);
+                    Bukkit.getScheduler().runTask(plugin, () -> {
+                        if (!player.isOnline()) {
+                            return;
+                        }
+                        String name = raw != null ? raw.trim() : "";
+                        if (!name.matches("[a-zA-Z0-9_-]{1,32}")) {
+                            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                            player.sendMessage("\u00A7cUse letters, numbers, - or _ only (no spaces).");
+                        } else {
+                            player.performCommand("pin " + name);
+                        }
+                    });
+                });
         FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
     }
 

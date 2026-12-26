@@ -51,7 +51,7 @@ import java.util.Set;
 
 public final class BedrockFishingCommand implements CommandExecutor, Listener {
     private static final Set<String> INTERCEPTED_ROOTS = Set.of(
-            "/emf", "/fish", "/evenmorefish:emf"
+            "emf", "fish", "evenmorefish"
     );
 
     private final CrossplayCorePlugin plugin;
@@ -98,20 +98,45 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
             return;
         }
 
-        String cmd = parts[0].toLowerCase(Locale.ROOT);
+        String cmd = BedrockTextUtil.normalizeCommandRoot(parts[0]);
         if (!INTERCEPTED_ROOTS.contains(cmd)) {
             return;
         }
 
-        boolean openHub = (parts.length == 1)
-                || (parts.length == 2 && parts[1].equalsIgnoreCase("gui"));
-        if (openHub) {
+        if (parts.length == 1 || (parts.length == 2 && parts[1].equalsIgnoreCase("gui"))) {
             event.setCancelled(true);
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (player.isOnline()) {
                     openFishingHub(player);
                 }
             });
+            return;
+        }
+
+        if (parts.length == 2) {
+            String sub = parts[1].toLowerCase(Locale.ROOT);
+            if (sub.equals("baits") || sub.equals("bait")) {
+                event.setCancelled(true);
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (player.isOnline()) {
+                        openBaitShopForm(player);
+                    }
+                });
+            } else if (sub.equals("journal") || sub.equals("rarities")) {
+                event.setCancelled(true);
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (player.isOnline()) {
+                        openRaritiesForm(player);
+                    }
+                });
+            } else if (sub.equals("shop")) {
+                event.setCancelled(true);
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (player.isOnline()) {
+                        openFishingHub(player);
+                    }
+                });
+            }
         }
     }
 

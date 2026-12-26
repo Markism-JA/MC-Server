@@ -181,8 +181,7 @@ items:
       - ''
       - '&8/baltop &e▸ Click to view'
     click_commands:
-      - '[close]'
-      - '[player] baltop'
+      - '[player] lb richest market'
 
   # Row 6: Navigation (Bedrock puts Guide before < Back so < Back sits beside Close)
   topic_guide_bedrock:

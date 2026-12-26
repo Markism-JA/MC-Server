@@ -235,7 +235,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] bguide rpg tutorials<delay=2>'
+      - '[player] bguide skills tutorials<delay=2>'
 
   guide_rpg:
     material: DIAMOND_SWORD
@@ -245,7 +245,7 @@ items:
     priority: 2
     display_name: '&d&lProgress'
     lore:
-      - '&d▪ RPG Skills &8(&7/skills, /stats&8)'
+      - '&d▪ Skills & Stats &8(&7/skills, /stats&8)'
       - '  &7Level Mining, Farming, Combat, Fishing, and more'
       - '  &7to unlock permanent stats and passive abilities.'
       - ''

@@ -37,7 +37,7 @@ import java.util.UUID;
 public final class BedrockAuctionCommand implements CommandExecutor, Listener {
     private static final int PAGE_SIZE = 15;
     private static final Set<String> INTERCEPTED_CMDS = Set.of(
-            "/ah", "/auction", "/auctions", "/modernauction:ah", "/modernauction:auction"
+            "ah", "auction", "auctions"
     );
 
     private final CrossplayCorePlugin plugin;
@@ -92,11 +92,25 @@ public final class BedrockAuctionCommand implements CommandExecutor, Listener {
             return;
         }
         String[] parts = event.getMessage().trim().split("\\s+");
-        if (parts.length == 1 && INTERCEPTED_CMDS.contains(parts[0].toLowerCase(Locale.ROOT))) {
+        if (parts.length == 0) {
+            return;
+        }
+        String root = BedrockTextUtil.normalizeCommandRoot(parts[0]);
+        if (!INTERCEPTED_CMDS.contains(root)) {
+            return;
+        }
+        if (parts.length == 1) {
             event.setCancelled(true);
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (player.isOnline()) {
                     openAuctionHub(player);
+                }
+            });
+        } else if (parts.length == 2 && parts[1].equalsIgnoreCase("sell")) {
+            event.setCancelled(true);
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (player.isOnline()) {
+                    openSellForm(player);
                 }
             });
         }

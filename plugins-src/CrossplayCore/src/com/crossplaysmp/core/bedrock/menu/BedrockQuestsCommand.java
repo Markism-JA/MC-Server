@@ -45,9 +45,7 @@ import java.util.Set;
 
 public final class BedrockQuestsCommand implements CommandExecutor, Listener {
     private static final Set<String> INTERCEPTED_CMDS = Set.of(
-            "/dq", "/dailyquests", "/dquests", "/quests", "/quest",
-            "/odailyquests:dquests", "/odailyquests:dq",
-            "/odailyquests:dailyquests", "/odailyquests:quests"
+            "dq", "dailyquests", "dquests", "quests", "quest"
     );
 
     private final CrossplayCorePlugin plugin;
@@ -78,7 +76,7 @@ public final class BedrockQuestsCommand implements CommandExecutor, Listener {
             return;
         }
 
-        if (INTERCEPTED_CMDS.contains(parts[0].toLowerCase(Locale.ROOT))) {
+        if (INTERCEPTED_CMDS.contains(BedrockTextUtil.normalizeCommandRoot(parts[0]))) {
             event.setCancelled(true);
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (player.isOnline()) {

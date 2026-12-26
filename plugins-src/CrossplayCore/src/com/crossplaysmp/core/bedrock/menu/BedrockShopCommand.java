@@ -55,7 +55,7 @@ public final class BedrockShopCommand implements CommandExecutor, Listener {
     private static final DecimalFormat MONEY_DEC_FMT = new DecimalFormat("#,##0.00");
     private static final long MAX_AMOUNT_INPUT = 100_000L;
     private static final Set<String> INTERCEPTED_CMDS = Set.of(
-            "/shop", "/economyshopgui:shop"
+            "shop"
     );
     private static final Pattern MINI_HEX_PATTERN = Pattern.compile("<#([0-9a-fA-F]{6})>");
     private static final Pattern AMP_HEX_PATTERN = Pattern.compile("&#([0-9a-fA-F]{6})");
@@ -266,7 +266,7 @@ public final class BedrockShopCommand implements CommandExecutor, Listener {
             return;
         }
 
-        String cmd = parts[0].toLowerCase(Locale.ROOT);
+        String cmd = BedrockTextUtil.normalizeCommandRoot(parts[0]);
         if (!INTERCEPTED_CMDS.contains(cmd)) {
             return;
         }

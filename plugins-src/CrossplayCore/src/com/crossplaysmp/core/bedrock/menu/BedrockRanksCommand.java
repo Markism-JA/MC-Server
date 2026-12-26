@@ -29,7 +29,7 @@ import java.util.Set;
  */
 public final class BedrockRanksCommand implements CommandExecutor, Listener {
     private static final double VIP_PRICE = 25000.0;
-    private static final Set<String> RANKS_CMDS = Set.of("/ranks", "/rank", "/vip");
+    private static final Set<String> RANKS_CMDS = Set.of("ranks", "rank", "vip");
 
     private final CrossplayCorePlugin plugin;
     private final Economy economy;
@@ -54,7 +54,7 @@ public final class BedrockRanksCommand implements CommandExecutor, Listener {
         if (parts.length != 1) {
             return;
         }
-        if (RANKS_CMDS.contains(parts[0].toLowerCase(Locale.ROOT))) {
+        if (RANKS_CMDS.contains(BedrockTextUtil.normalizeCommandRoot(parts[0]))) {
             event.setCancelled(true);
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (player.isOnline()) {

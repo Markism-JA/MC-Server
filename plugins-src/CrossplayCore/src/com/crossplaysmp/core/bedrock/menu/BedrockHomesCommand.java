@@ -31,8 +31,10 @@ import java.util.regex.Pattern;
 public final class BedrockHomesCommand implements CommandExecutor, Listener {
     private static final Pattern HOME_NAME_PATTERN = Pattern.compile("^[a-zA-Z0-9_]{1,16}$");
     private static final Set<String> INTERCEPTED_CMDS = Set.of(
-            "/home", "/homes", "/homegui:home", "/homegui:homes",
-            "/essentials:home", "/essentials:homes"
+            "home", "homes", "ehome", "ehomes", "delhome", "edelhome", "remhome", "eremhome", "rmhome", "ermhome"
+    );
+    private static final Set<String> SETHOME_CMDS = Set.of(
+            "sethome", "esethome", "createhome", "ecreatehome"
     );
 
     private final CrossplayCorePlugin plugin;
@@ -58,11 +60,22 @@ public final class BedrockHomesCommand implements CommandExecutor, Listener {
             return;
         }
         String[] parts = event.getMessage().trim().split("\\s+");
-        if (parts.length == 1 && INTERCEPTED_CMDS.contains(parts[0].toLowerCase(Locale.ROOT))) {
+        if (parts.length != 1) {
+            return;
+        }
+        String root = BedrockTextUtil.normalizeCommandRoot(parts[0]);
+        if (INTERCEPTED_CMDS.contains(root)) {
             event.setCancelled(true);
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (player.isOnline()) {
                     openHomesMenu(player);
+                }
+            });
+        } else if (SETHOME_CMDS.contains(root)) {
+            event.setCancelled(true);
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (player.isOnline()) {
+                    openCreateHomeForm(player);
                 }
             });
         }

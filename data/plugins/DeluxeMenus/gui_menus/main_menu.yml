@@ -59,7 +59,6 @@ items:
       - 37
       - 38
       - 39
-      - 40
       - 41
       - 42
       - 43
@@ -159,18 +158,20 @@ items:
       - '  &7Claims: &6%griefprevention_remainingclaims% &7blocks'
       - '  &7Auctions: &e%ah_active_listings% &7active'
       - ''
-      - '&d▪ Skills & Stats'
-      - '  &7Power: &dLv. %auraskills_power% &8(Avg %auraskills_average_int% • #%auraskills_rank%)'
-      - '  &c❤ %auraskills_hp_max% HP &8• &6⚔ %auraskills_strength_int% STR &8• &b✦ %auraskills_mana_max_int% Mana'
-      - '  &a♣ %auraskills_luck_int% Luck &8• &3★ %auraskills_wisdom_int% Wis &8• &7⛨ %auraskills_toughness_int% Tough'
+      - '&d▪ Skills &8(&dLv. %auraskills_power% &8• &7Avg %auraskills_average_int%&8)'
+      - '  &7Gather: &aFarm %auraskills_farming% &8• &2Forage %auraskills_foraging% &8• &7Mine %auraskills_mining% &8• &bFish %auraskills_fishing% &8• &eExcav %auraskills_excavation%'
+      - '  &7Combat: &cFight %auraskills_fighting% &8• &6Arch %auraskills_archery% &8• &9Def %auraskills_defense% &8• &fAgil %auraskills_agility%'
+      - '  &7Magic:  &dAlch %auraskills_alchemy% &8• &5Ench %auraskills_enchanting%'
+      - ''
+      - '&6▪ Stats'
+      - '  &c❤ %auraskills_hp_max% HP &8• &6⚔ %auraskills_strength_int% STR &8• &a⛨ %crossplay_arm% ARM &8• &7✦ %auraskills_toughness_int% Tough'
+      - '  &e⚡ %auraskills_crit_chance_int%% Crit &8• &6✹ %auraskills_crit_damage_int%% CritDmg &8• &b✦ %auraskills_mana_max_int% MP'
+      - '  &d♥ %auraskills_regeneration_int% Regen &8• &3★ %auraskills_wisdom_int% Wis &8• &a♣ %auraskills_luck_int% Luck &8• &f» %auraskills_speed_int% Spd'
       - ''
       - '&3▪ Activities'
       - '  &7Quests: &b%odailyquests_achieved%&7/9 today &8(&f%odailyquests_total% &7total&8)'
       - '  &7Rerolls: &e%crossplay_rerolls_left%&7/%crossplay_rerolls_max% &8(%crossplay_rerolls_reset%)'
       - '  &7Fishing: &3%emf_total_fish_caught_player% caught &8(&b%emf_fish_caught_out_of_total_player% &7journal • &6%emf_total_competitions_won_player% wins&8)'
-      - ''
-      - '&6▪ Server Top'
-      - '  &7#1 Skills: &f%auraskills_lb_power_1_name% &8(&dLv. %auraskills_lb_power_1_value%&8)'
       - ''
       - '&e▸ Click to refresh'
     click_commands:
@@ -321,6 +322,37 @@ items:
       - '&8/ranks &e▸ Click to open'
     click_commands:
       - '[openguimenu] ranks_menu'
+
+  # Row 5: Top 10 Leaderboards
+  leaderboards_bedrock:
+    material: GOLD_BLOCK
+    slot: 40
+    priority: 1
+    display_name: '&6&lLeaderboards'
+    lore:
+      - '&8Top 10 across 6 categories'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] blb<delay=2>'
+
+  leaderboards:
+    material: GOLD_BLOCK
+    slot: 40
+    priority: 2
+    display_name: '&6&lLeaderboards'
+    lore:
+      - '&7View Top 10 rankings for Richest, Skills,'
+      - '&7Daily Quests, Fishing, Playtime & Mob Kills.'
+      - ''
+      - '&8/lb &e▸ Click to open'
+    click_commands:
+      - '[player] lb'
 
   # Row 6: Guide, Close & Rules
   guides_bedrock:

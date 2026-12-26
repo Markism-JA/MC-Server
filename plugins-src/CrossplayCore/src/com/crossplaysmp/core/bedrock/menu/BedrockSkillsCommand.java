@@ -33,11 +33,20 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 public final class BedrockSkillsCommand implements CommandExecutor, Listener {
-    private static final Set<String> SKILLS_CMDS = Set.of(
-            "/skills", "/skill", "/auraskills:skills", "/auraskills:skill"
-    );
-    private static final Set<String> STATS_CMDS = Set.of(
-            "/stats", "/auraskills:stats"
+    private static final Set<String> SKILLS_CMDS = Set.of("skills", "skill", "sk");
+    private static final Set<String> STATS_CMDS = Set.of("stats");
+    private static final java.util.Map<String, Skills> DIRECT_SKILL_CMDS = java.util.Map.ofEntries(
+            java.util.Map.entry("farming", Skills.FARMING),
+            java.util.Map.entry("foraging", Skills.FORAGING),
+            java.util.Map.entry("mining", Skills.MINING),
+            java.util.Map.entry("fishing", Skills.FISHING),
+            java.util.Map.entry("excavation", Skills.EXCAVATION),
+            java.util.Map.entry("archery", Skills.ARCHERY),
+            java.util.Map.entry("defense", Skills.DEFENSE),
+            java.util.Map.entry("fighting", Skills.FIGHTING),
+            java.util.Map.entry("agility", Skills.AGILITY),
+            java.util.Map.entry("alchemy", Skills.ALCHEMY),
+            java.util.Map.entry("enchanting", Skills.ENCHANTING)
     );
     private static final Pattern BRACE_PLACEHOLDER = Pattern.compile("\\{[^}]+}");
 
@@ -87,7 +96,7 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
             return;
         }
 
-        String cmd = parts[0].toLowerCase(Locale.ROOT);
+        String cmd = BedrockTextUtil.normalizeCommandRoot(parts[0]);
         if (SKILLS_CMDS.contains(cmd)) {
             event.setCancelled(true);
             Bukkit.getScheduler().runTask(plugin, () -> {
@@ -100,6 +109,21 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (player.isOnline()) {
                     openStatsMenu(player, false);
+                }
+            });
+        } else if (DIRECT_SKILL_CMDS.containsKey(cmd)) {
+            Skills directSkill = DIRECT_SKILL_CMDS.get(cmd);
+            event.setCancelled(true);
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                if (!player.isOnline() || !isAuraSkillsEnabled()) {
+                    return;
+                }
+                AuraSkillsApi api = AuraSkillsProvider.getInstance();
+                SkillsUser user = api.getUser(player.getUniqueId());
+                if (user == null || !user.isLoaded() || !directSkill.isEnabled()) {
+                    openSkillsMenu(player);
+                } else {
+                    openSkillDetail(player, api, user, directSkill);
                 }
             });
         }
@@ -132,8 +156,8 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
         SkillsUser user = api.getUser(player.getUniqueId());
         if (user == null || !user.isLoaded()) {
             SimpleForm.Builder loading = SimpleForm.builder()
-                    .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A75\u00A7lRPG Skills")
-                    .content("\u00A7fYour RPG skill data is still loading.\n\u00A7fPlease try again in a moment!")
+                    .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A75\u00A7lSkills")
+                    .content("\u00A7fYour skill data is still loading.\n\u00A7fPlease try again in a moment!")
                     .button("\u00A71\u00A7l< Back to Progress", FormImage.Type.PATH, "textures/items/arrow")
                     .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                         if (player.isOnline()) {
@@ -149,12 +173,12 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
                 + " \u00A7f| \u00A7eAvg: \u00A7f" + BedrockTextUtil.formatNumber(user.getSkillAverage());
 
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A75\u00A7lRPG Skills")
+                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A75\u00A7lSkills")
                 .content(header);
 
         List<Runnable> actions = new ArrayList<>();
 
-        form.button("\u00A76\u00A7lView All Stats\n\u00A7r\u00A78View all RPG stats",
+        form.button("\u00A76\u00A7lView All Stats\n\u00A7r\u00A78View all player stats",
                 FormImage.Type.PATH, "textures/items/nether_star");
         actions.add(() -> openStatsMenu(player, true));
 
@@ -299,8 +323,8 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
         SkillsUser user = api.getUser(player.getUniqueId());
         if (user == null || !user.isLoaded()) {
             SimpleForm.Builder loading = SimpleForm.builder()
-                    .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A76\u00A7lRPG Stats")
-                    .content("\u00A7fYour RPG stat data is still loading.\n\u00A7fPlease try again in a moment!")
+                    .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A76\u00A7lStats")
+                    .content("\u00A7fYour stat data is still loading.\n\u00A7fPlease try again in a moment!")
                     .button("\u00A71\u00A7l< Back", FormImage.Type.PATH, "textures/items/arrow")
                     .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
                         if (player.isOnline()) {
@@ -313,7 +337,7 @@ public final class BedrockSkillsCommand implements CommandExecutor, Listener {
 
         Locale locale = user.getLocale() != null ? user.getLocale() : Locale.ENGLISH;
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A76\u00A7lRPG Stats")
+                .title("\u00A73\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A76\u00A7lStats")
                 .content("\u00A7fTap any stat to view its active bonuses.");
 
         List<Runnable> actions = new ArrayList<>();

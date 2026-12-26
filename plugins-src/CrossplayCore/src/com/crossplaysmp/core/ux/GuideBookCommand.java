@@ -154,7 +154,7 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                         tocEntry("Market & Shops", 5, NamedTextColor.DARK_GREEN),
                         tocEntry("Travel & Map", 9, NamedTextColor.DARK_AQUA),
                         tocEntry("Claims & Locks", 14, NamedTextColor.GOLD),
-                        tocEntry("Progress & RPG", 17, NamedTextColor.DARK_PURPLE),
+                        tocEntry("Skills & Progress", 17, NamedTextColor.DARK_PURPLE),
                         tocEntry("Tools & Extras", 23, NamedTextColor.GOLD),
                         tocEntry("[VIP] Rank", 26, NamedTextColor.DARK_GREEN),
                         tocEntry("Bedrock & Link", 28, NamedTextColor.BLUE),
@@ -323,7 +323,7 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
 
                 // Page 17: Progress - Skills
                 page(
-                        heading("RPG Skills", NamedTextColor.DARK_PURPLE),
+                        heading("Skills & Stats", NamedTextColor.DARK_PURPLE),
                         t("Level "), hi("Mining, Farm,\nCombat, Fishing,\nAgility", NamedTextColor.DARK_AQUA), t(" & more just\nby playing survival!\n\n"),
                         t("Earn permanent\n"), hi("health, strength,\nluck", NamedTextColor.DARK_GREEN), t(" & passive\nabilities.\n\n"),
                         cmd("/skills  /stats")
@@ -489,7 +489,7 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                 // Page 1: Cover
                 b("\u00A73\u00A7lCrossplay SMP\n\u00A78Server Handbook\n------------\n\n\u00A70Welcome! Turn\npages for tips\nand commands.\n\nRun \u00A72/menu\u00A70 or\n\u00A72/tutorials\u00A70\nanytime.\n\n\u00A78Turn page ->"),
                 // Page 2: Contents
-                b("\u00A71\u00A7lContents\n\u00A78------------\n\u00A71> Start & Rules\n\u00A72> Market & Shops\n\u00A73> Travel & Map\n\u00A76> Claims & Locks\n\u00A75> Progress & RPG\n\u00A76> Tools & Extras\n\u00A72> [VIP] Rank\n\u00A71> Bedrock & Link"),
+                b("\u00A71\u00A7lContents\n\u00A78------------\n\u00A71> Start & Rules\n\u00A72> Market & Shops\n\u00A73> Travel & Map\n\u00A76> Claims & Locks\n\u00A75> Skills & Prog\n\u00A76> Tools & Extras\n\u00A72> [VIP] Rank\n\u00A71> Bedrock & Link"),
                 // Page 3: Getting Started
                 b("\u00A71\u00A7lGetting Started\n\u00A78------------\n\u00A70Hub menu:\n\u00A72/menu\u00A70 (/hub)\n\nSidebar HUD:\n\u00A72/sidebar\u00A70 (/sb)\n\nHotbar Menu Star\n(OFF by default):\n\u00A72/menuitem"),
                 // Page 4: Server Rules
@@ -518,8 +518,8 @@ public final class GuideBookCommand implements CommandExecutor, Listener {
                 b("\u00A76\u00A7lClaim Controls\n\u00A78------------\n\u00A72/claims\n\u00A70Manage & auto-claim\n\n\u00A72/buyclaimblocks\n\u00A78$5 per block\n\n\u00A72/trust <name>\n/untrust <name>\n/abandonclaim"),
                 // Page 16: Chest Locks
                 b("\u00A76\u00A7lChest Locks\n\u00A78------------\n\u00A70Lock chests,\nbarrels, hoppers\nor doors outside\nclaims!\n\n\u00A72/lock\n\u00A70Then interact.\n\n\u00A72/unlock\n\u00A70Remove lock."),
-                // Page 17: RPG Skills
-                b("\u00A75\u00A7lRPG Skills\n\u00A78------------\n\u00A70Level Mining,\nFarming, Combat,\nFishing & more!\n\nEarn lasting HP,\nSTR, Luck & perks.\n\n\u00A72/skills  /stats"),
+                // Page 17: Skills & Stats
+                b("\u00A75\u00A7lSkills & Stats\n\u00A78------------\n\u00A70Level Mining,\nFarming, Combat,\nFishing & more!\n\nEarn lasting HP,\nSTR, Luck & perks.\n\n\u00A72/skills  /stats"),
                 // Page 18: Daily Quests
                 b("\u00A75\u00A7lDaily Quests\n\u00A78------------\n\u00A709 fresh tasks\ndaily across 3\ntiers for cash!\n\n\u00A723 rerolls/day\n\u00A78(resets midnight)\n\n\u00A72/dq\n/dq reroll"),
                 // Page 19: Custom Enchants

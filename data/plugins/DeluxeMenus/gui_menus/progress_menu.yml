@@ -73,7 +73,7 @@ items:
     priority: 1
     display_name: '&5&lSkills'
     lore:
-      - '&8RPG stats & abilities'
+      - '&8Skills, stats & abilities'
     view_requirement:
       requirements:
         is_bedrock:
@@ -199,7 +199,7 @@ items:
           output: 'yes'
     click_commands:
       - '[close]'
-      - '[player] bguide rpg progress<delay=2>'
+      - '[player] bguide skills progress<delay=2>'
 
   back_to_menu:
     material: ARROW
@@ -261,7 +261,7 @@ items:
           input: '%crossplay_is_bedrock%'
           output: 'no'
     lore:
-      - '&d▪ RPG Skills &8(&7/skills, /stats&8)'
+      - '&d▪ Skills & Stats &8(&7/skills, /stats&8)'
       - '  &7Level up naturally through survival to earn'
       - '  &7permanent stats and helpful passive perks.'
       - ''

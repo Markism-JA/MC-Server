@@ -39,7 +39,7 @@ public final class BedrockBaltopCommand implements CommandExecutor, Listener {
     private static final int PAGE_SIZE = 15;
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("MM/dd/yy h:mm a", Locale.US);
     private static final Set<String> INTERCEPTED_CMDS = Set.of(
-            "/baltop", "/balancetop", "/essentials:baltop", "/essentials:balancetop"
+            "baltop", "balancetop", "ebaltop", "ebalancetop"
     );
 
     private final CrossplayCorePlugin plugin;
@@ -65,7 +65,7 @@ public final class BedrockBaltopCommand implements CommandExecutor, Listener {
             return;
         }
         String[] parts = event.getMessage().trim().split("\\s+");
-        if (parts.length == 0 || !INTERCEPTED_CMDS.contains(parts[0].toLowerCase(Locale.ROOT))) {
+        if (parts.length == 0 || !INTERCEPTED_CMDS.contains(BedrockTextUtil.normalizeCommandRoot(parts[0]))) {
             return;
         }
         if (parts.length == 1) {

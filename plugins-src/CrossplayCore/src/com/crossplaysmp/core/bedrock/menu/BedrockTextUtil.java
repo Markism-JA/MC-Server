@@ -133,6 +133,22 @@ public final class BedrockTextUtil {
         return out.trim();
     }
 
+    /** Strips leading '/' and any 'namespace:' prefix, returning the lowercase command root. */
+    public static String normalizeCommandRoot(String token) {
+        if (token == null || token.isEmpty()) {
+            return "";
+        }
+        String s = token.trim().toLowerCase(Locale.ROOT);
+        while (s.startsWith("/")) {
+            s = s.substring(1);
+        }
+        int colon = s.indexOf(':');
+        if (colon >= 0) {
+            s = s.substring(colon + 1);
+        }
+        return s;
+    }
+
     // Shared high-contrast Bedrock form helpers.
     // Titles and buttons sit on Bedrock's light-gray (#C6C6C6) chrome -> use dark text (§0/§1/§2/§4/§8).
     // Body content sits on Bedrock's dark (#1E1E1E) panel -> use bright text (§f/§e/§a/§b/§c/§d/§6).

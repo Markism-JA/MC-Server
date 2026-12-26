@@ -34,6 +34,7 @@ bedrock:
       - tools
       - guides
       - ranks
+      - lb
       - handbook
       - menuitem
       - help
@@ -120,10 +121,11 @@ bedrock:
       menu: "Open the Server Hub menu"
       market: "Open the Market & Economy hub"
       travel: "Open the Travel & Waypoints hub"
-      progress: "Open the RPG & Progression hub"
+      progress: "Open the Skills & Progress hub"
       tools: "Open the Tools & QoL hub"
       guides: "Open the Server Guides menu"
       ranks: "View VIP rank perks & unlock progress"
+      lb: "View Top 10 server leaderboards"
       handbook: "Claim the starter guide book"
       menuitem: "Toggle the hotbar Server Menu item"
       shop: "Open the Server Shop"
@@ -137,7 +139,7 @@ bedrock:
       trade: "Safely trade items with a player"
       qs: "Manage QuickShop chest shops"
       dq: "View or reroll Daily Quests"
-      skills: "View RPG Skills & level progress"
+      skills: "View Skills & level progress"
       ce: "Open Custom Enchants menu"
       tinker: "Recycle enchanted gear for XP dust"
       blacksmith: "Combine & upgrade custom enchants"

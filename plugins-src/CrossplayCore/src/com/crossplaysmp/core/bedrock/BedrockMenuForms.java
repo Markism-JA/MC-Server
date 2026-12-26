@@ -8,6 +8,7 @@ import com.crossplaysmp.core.bedrock.menu.BedrockEnchantsCommand;
 import com.crossplaysmp.core.bedrock.menu.BedrockFishingCommand;
 import com.crossplaysmp.core.bedrock.menu.BedrockGuideCommand;
 import com.crossplaysmp.core.bedrock.menu.BedrockHomesCommand;
+import com.crossplaysmp.core.bedrock.menu.BedrockLeaderboardCommand;
 import com.crossplaysmp.core.bedrock.menu.BedrockProfileCommand;
 import com.crossplaysmp.core.bedrock.menu.BedrockQuestsCommand;
 import com.crossplaysmp.core.bedrock.menu.BedrockRanksCommand;
@@ -16,6 +17,7 @@ import com.crossplaysmp.core.bedrock.menu.BedrockShopCommand;
 import com.crossplaysmp.core.bedrock.menu.BedrockSkillsCommand;
 import com.crossplaysmp.core.bedrock.menu.BedrockWaypointsCommand;
 import com.crossplaysmp.core.pins.PublicPinStore;
+import com.crossplaysmp.core.ux.LeaderboardService;
 import me.jWaypoints.JWaypoints;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.command.PluginCommand;
@@ -36,7 +38,8 @@ public final class BedrockMenuForms {
             CrossplayCorePlugin plugin,
             JWaypoints jwp,
             Economy economy,
-            PublicPinStore pinStore
+            PublicPinStore pinStore,
+            LeaderboardService leaderboardService
     ) {
         PluginManager pm = plugin.getServer().getPluginManager();
         List<String> registered = new ArrayList<>();
@@ -51,6 +54,12 @@ public final class BedrockMenuForms {
         if (bprofileCmd != null) {
             bprofileCmd.setExecutor(new BedrockProfileCommand(plugin));
             registered.add("/bprofile");
+        }
+
+        PluginCommand blbCmd = plugin.getCommand("blb");
+        if (blbCmd != null) {
+            blbCmd.setExecutor(new BedrockLeaderboardCommand(plugin, leaderboardService));
+            registered.add("/blb");
         }
 
         if (pm.isPluginEnabled("EconomyShopGUI")) {
