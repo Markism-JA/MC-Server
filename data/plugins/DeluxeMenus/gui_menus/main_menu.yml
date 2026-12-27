@@ -1,4 +1,4 @@
-menu_title: '&8&lCrossplay SMP &8» &bServer Hub'
+menu_title: '&b&lCrossplay SMP &8%crossplay_sym_dot% &fHub'
 open_command:
   - menu
   - hub
@@ -6,15 +6,12 @@ open_command:
 register_command: true
 size: 54
 items:
-  border:
-    material: GRAY_STAINED_GLASS_PANE
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
     slots:
       - 0
       - 1
       - 2
-      - 3
-      - 4
-      - 5
       - 6
       - 7
       - 8
@@ -25,415 +22,413 @@ items:
       - 27
       - 35
       - 36
-      - 37
-      - 43
       - 44
       - 45
       - 46
-      - 47
-      - 48
-      - 50
-      - 51
       - 52
       - 53
     display_name: ' '
 
-  # Row 2: Economy, Gear & Activities
-  shop:
-    material: EMERALD
-    slot: 10
-    display_name: '&a&lServer Shop &7(/shop)'
-    lore:
-      - '&7Buy & sell items across 27'
-      - '&7server shop categories.'
-      - ''
-      - '&e▶ Click to open /shop'
-    left_click_commands:
-      - '[player] economyshopgui:shop'
+  border_accent:
+    material: LIGHT_BLUE_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
 
-  sellgui:
-    material: HOPPER
-    slot: 11
-    display_name: '&6&lQuick Sell Box &7(/sellgui)'
-    lore:
-      - '&7Drop items in to sell them'
-      - '&7safely at /shop sell prices.'
-      - '&8(Safer than /sellall with shulkers!)'
-      - ''
-      - '&e▶ Click to open /sellgui'
-    left_click_commands:
-      - '[player] sellgui'
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    priority: 10
+    slots:
+      - 10
+      - 11
+      - 15
+      - 16
+      - 19
+      - 20
+      - 21
+      - 22
+      - 23
+      - 24
+      - 25
+      - 28
+      - 34
+      - 37
+      - 38
+      - 39
+      - 41
+      - 42
+      - 43
+    display_name: ' '
 
-  auction:
-    material: GOLD_INGOT
+  # Row 2: Backpack (left), Player Profile Card (center), Ender Chest (right)
+  backpack_shortcut_bedrock:
+    material: CHEST
     slot: 12
-    display_name: '&e&lAuction House &7(/ah)'
-    lore:
-      - '&7Browse player-listed items'
-      - '&7and escrowed Buy Orders.'
-      - '&7To list: hold item & run'
-      - '&f/ah sell <price> [amount]'
-      - ''
-      - '&e▶ Click to open /ah'
-    left_click_commands:
-      - '[player] ah'
-
-  quests:
-    material: WRITABLE_BOOK
-    slot: 13
-    display_name: '&b&lDaily Quests &7(/dq)'
-    lore:
-      - '&7Complete daily tasks to earn'
-      - '&7cash and item rewards!'
-      - ''
-      - '&e▶ Click to open /dq'
-    left_click_commands:
-      - '[player] dq'
-
-  skills:
-    material: NETHER_STAR
-    slot: 14
-    display_name: '&d&lRPG Skills &7(/skills)'
-    lore:
-      - '&7Level Mining, Farming, Combat'
-      - '&7& more for stats & abilities.'
-      - ''
-      - '&e▶ Click to open /skills'
-    left_click_commands:
-      - '[player] skills'
-
-  enchants:
-    material: ENCHANTING_TABLE
-    slot: 15
-    display_name: '&5&lCustom Enchants &7(/ce)'
-    lore:
-      - '&780+ custom enchantments:'
-      - '&7Blast 3x3, Telepathy, AutoSmelt,'
-      - '&7Lifesteal, Glowing, Overload & more.'
-      - ''
-      - '&e▶ Click to open /ce'
-    left_click_commands:
-      - '[player] crazyenchantments'
-
-  fishing:
-    material: TROPICAL_FISH
-    slot: 16
-    display_name: '&b&lFishing Hub &7(/emf)'
-    lore:
-      - '&7Rare custom fish, baits, and'
-      - '&7timed fishing competitions ($ cash)!'
-      - '&7Sell fish with &f/emf shop&7.'
-      - '&8Need vanilla fish for /dq?'
-      - '&8Run &f/emf toggle fishing'
-      - ''
-      - '&e▶ Click to open /emf'
-    left_click_commands:
-      - '[player] emf gui'
-
-  # Row 3: Utility, VIP & Travel
-  backpack:
-    material: BARREL
-    slot: 19
-    display_name: '&6&lPersonal Backpack &7(/bp)'
-    lore:
-      - '&7Portable storage kept on death!'
-      - '&7Members: &f18 slots &8| &aVIP: 36 slots'
-      - '&7Auto-sorts on close (&f/neatsort toggle&7)'
-      - ''
-      - '&e▶ Click to open /bp'
-    left_click_commands:
-      - '[player] bp'
-
-  hud_toggle:
-    material: COMPASS
-    slot: 20
-    display_name: '&3&lToggle Coords HUD &7(/sb)'
-    lore:
-      - '&7Show or hide your live sidebar'
-      - '&7with XYZ, direction, biome,'
-      - '&7balance, and ping.'
-      - ''
-      - '&e▶ Click to toggle /sb'
-    left_click_commands:
-      - '[close]'
-      - '[player] sb'
-
-  graves:
-    material: SKELETON_SKULL
-    slot: 21
-    display_name: '&c&lMy Death Graves &7(/axgraves)'
-    lore:
-      - '&7View coordinates & timers for'
-      - '&7your active 30-min graves.'
-      - ''
-      - '&e▶ Click to list graves'
-    left_click_commands:
-      - '[close]'
-      - '[player] axgraves list'
-
-  vip_unlocked:
-    material: DIAMOND
-    slot: 22
     priority: 1
-    display_name: '&a&l[VIP] Rank Active!'
+    display_name: '&6&lBackpack'
     lore:
-      - '&7Your active perks:'
-      - '&a✓ &f36-Slot Backpack &7(/bp)'
-      - '&a✓ &fFree &7/home&f, &7/tpa &f& &7/wtp'
-      - '&a✓ &f15 Homes & 6-Row Ender Chest'
-      - '&a✓ &f/workbench & /hat'
-      - '&a✓ &f10 /ah listings & 2% tax'
-      - ''
-      - '&e▶ Click to open /workbench'
+      - '&8Portable bag (kept on death)'
     view_requirement:
       requirements:
-        is_vip:
-          type: has permission
-          permission: 'group.vip'
-    left_click_commands:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
       - '[close]'
-      - '[player] workbench'
+      - '[player] bp<delay=2>'
 
-  vip_buy:
-    material: EMERALD_BLOCK
-    slot: 22
-    priority: 2
-    display_name: '&a&lUnlock [VIP] Rank &7($25,000)'
-    lore:
-      - '&7Permanent rank upgrade with'
-      - '&7in-game cash:'
-      - '&a+ &f36-Slot Backpack &7(/bp)'
-      - '&a+ &fFree &7/home&f, &7/tpa &f& &7/wtp'
-      - '&a+ &f15 Homes & 6-Row Ender Chest'
-      - '&a+ &f/workbench & /hat'
-      - '&a+ &f10 /ah listings & 2% tax'
-      - ''
-      - '&7Price: &a$25,000'
-      - '&a▶ Click to unlock permanently!'
-    left_click_requirement:
-      requirements:
-        enough_money:
-          type: has money
-          amount: 25000
-      deny_commands:
-        - '[close]'
-        - '[message] &cYou need &e$25,000 &cto unlock &a[VIP]&c! (Balance: &e$%vault_eco_balance_formatted%&c)'
-    left_click_commands:
-      - '[takemoney] 25000'
-      - '[console] lp user %player_uuid% parent add vip'
-      - '[close]'
-      - '[message] &a&lCongrats! &fYou unlocked the &a[VIP] &frank!'
-      - '[broadcast] &a&lVIP &8» &f%player_name% &7just unlocked &a[VIP] &7with in-game cash!'
-
-  waypoints:
-    material: RECOVERY_COMPASS
-    slot: 23
-    display_name: '&b&lWaypoints & 3D GPS &7(/wp gui)'
-    lore:
-      - '&7Toggleable 3D guiding arrow &'
-      - '&7distance bar to saved spots!'
-      - '&7Temp GPS: &f/nav <x> [y] <z>'
-      - '&7Direct TP: &f/wtp &7($200, Free VIP)'
-      - ''
-      - '&e▶ Click to open Waypoints GUI'
-    left_click_commands:
-      - '[close]'
-      - '[player] wp gui'
-
-  homes:
-    material: RED_BED
-    slot: 24
-    display_name: '&e&lMy Homes &7(/home)'
-    lore:
-      - '&7Visual clickable Homes GUI!'
-      - '&7Members: 8 homes ($100/tp)'
-      - '&aVIP: 15 homes (Free)'
-      - ''
-      - '&e▶ Click to open Homes GUI'
-    left_click_commands:
-      - '[close]'
-      - '[player] home'
-
-  spawn:
-    material: OAK_DOOR
-    slot: 25
-    display_name: '&a&lTeleport to Spawn &7(/spawn)'
-    lore:
-      - '&7Return to world spawn.'
-      - '&7(Free • 5s warmup)'
-      - ''
-      - '&e▶ Click to teleport'
-    left_click_commands:
-      - '[close]'
-      - '[player] spawn'
-
-  # Row 4: Onboarding & Topic Guides
-  guide_book:
-    material: ENCHANTED_BOOK
-    slot: 28
-    display_name: '&b&lStarter Guide Book &7(/kit guide)'
-    lore:
-      - '&7Receive a written handbook'
-      - '&7you can keep and read anytime.'
-      - ''
-      - '&a▶ Click to receive book'
-    left_click_commands:
-      - '[close]'
-      - '[player] kit guide'
-
-  guide_economy:
+  backpack_shortcut:
     material: CHEST
-    slot: 29
-    display_name: '&e&lEconomy & Shops Guide'
+    slot: 12
+    priority: 2
+    display_name: '&6&lBackpack'
     lore:
-      - '&7Covers /shop, /sellgui, /ah,'
-      - '&7/ce, /emf shop, QuickShop & /trade.'
+      - '&7Open your portable storage kept on death.'
       - ''
-      - '&e▶ Click to read in chat'
-    left_click_commands:
-      - '[close]'
-      - '[player] guide economy'
+      - '&8/backpack &e▸ Click to open'
+    click_commands:
+      - '[player] bp'
 
-  guide_nav:
-    material: MAP
-    slot: 30
-    display_name: '&a&lNavigation & Homes Guide'
+  enderchest_shortcut_bedrock:
+    material: ENDER_CHEST
+    slot: 14
+    priority: 1
+    display_name: '&5&lEnder Chest'
     lore:
-      - '&7Covers /sb HUD, Compass bar,'
-      - '&7homes, waypoints, /pin & 2D map.'
-      - ''
-      - '&e▶ Click to read in chat'
-    left_click_commands:
+      - '&8Private storage anywhere'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
       - '[close]'
-      - '[player] guide nav'
+      - '[player] crossplaycore:enderchest<delay=2>'
 
-  guide_claims:
-    material: GOLDEN_SHOVEL
-    slot: 31
-    display_name: '&6&lLand Claims & Borders &7(/claim)'
+  enderchest_shortcut:
+    material: ENDER_CHEST
+    slot: 14
+    priority: 2
+    display_name: '&5&lEnder Chest'
     lore:
-      - '&7Toggle particle borders, view claim'
-      - '&7dimensions, resize, trust & get a'
-      - '&7Golden Shovel in one click!'
+      - '&7Access your private Ender Chest from anywhere.'
       - ''
-      - '&e▶ Click to open Claims GUI'
-    left_click_commands:
-      - '[close]'
-      - '[player] claimhelp'
+      - '&8/enderchest &e▸ Click to open'
+    click_commands:
+      - '[player] crossplaycore:enderchest'
 
-  guide_qol:
-    material: IRON_PICKAXE
-    slot: 32
-    display_name: '&f&lGathering & QoL Guide'
+  stats_card_bedrock:
+    material: head-%player_name%
+    slot: 10
+    priority: 1
+    display_name: '&1&l%player_name%'
     lore:
-      - '&7Covers /bp, Elevators, Auto-Sort (/neatsort),'
-      - '&7VeinMiner, Timber, Grindstone & Frames.'
-      - ''
-      - '&e▶ Click to read in chat'
-    left_click_commands:
+      - '&8$%vault_eco_balance_formatted% | Lv. %auraskills_power% | Tap for stats'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
       - '[close]'
-      - '[player] guide qol'
-
-  guide_rpg:
-    material: DIAMOND_SWORD
-    slot: 33
-    display_name: '&d&lRPG, Bosses & Dimensions'
-    lore:
-      - '&7Covers AuraSkills, AuraMobs,'
-      - '&7Incendium, Nullscape & True Ending.'
-      - ''
-      - '&e▶ Click to read in chat'
-    left_click_commands:
-      - '[close]'
-      - '[player] guide rpg'
-
-  rules:
-    material: PAPER
-    slot: 34
-    display_name: '&c&lServer Rules &7(/rules)'
-    lore:
-      - '&7Review the Crossplay SMP rules.'
-      - ''
-      - '&e▶ Click to view /rules'
-    left_click_commands:
-      - '[close]'
-      - '[player] rules'
-
-  # Row 5: Waypoint TP, Leaderboard, Player Card & VIP Guide
-  waypoint_tp:
-    material: ENDER_PEARL
-    slot: 38
-    display_name: '&b&lWaypoint TP &7(/wtp)'
-    lore:
-      - '&7Teleport straight to any of'
-      - '&7your saved &f/wp &7waypoints!'
-      - '&7Members: &e$200 &8| &aVIP: Free'
-      - '&7(5s warmup • 30s cooldown)'
-      - ''
-      - '&e▶ Click to open Waypoint TP GUI'
-    left_click_commands:
-      - '[close]'
-      - '[player] wtp'
-
-  baltop:
-    material: SUNFLOWER
-    slot: 39
-    display_name: '&6&lBalance Top &7(/baltop)'
-    lore:
-      - '&7View the richest players.'
-      - ''
-      - '&e▶ Click to view /baltop'
-    left_click_commands:
-      - '[close]'
-      - '[player] baltop'
+      - '[player] bprofile<delay=2>'
 
   stats_card:
-    material: NAME_TAG
-    slot: 40
+    material: head-%player_name%
+    slot: 13
+    priority: 2
     display_name: '&b&l%player_name%'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
     lore:
-      - '&7Balance: &a$%vault_eco_balance_formatted%'
-      - '&7World: &f%player_world%'
-      - '&7Coords: &f%player_x% %player_y% %player_z%'
-      - '&7Ping: &f%player_ping%ms'
+      - '&b▪ Profile'
+      - '  &7Rank: %vault_prefix%'
+      - '  &7Balance: &a$%vault_eco_balance_formatted%'
+      - '  &7Claims: &6%griefprevention_remainingclaims% &7blocks'
+      - '  &7Auctions: &e%ah_active_listings% &7active'
       - ''
-      - '&8Click to refresh'
-    left_click_commands:
+      - '&d▪ Skills &8(&dLv. %auraskills_power% &8• &7Avg %auraskills_average_int%&8)'
+      - '  &7Gather: &aFarm %auraskills_farming% &8• &2Forage %auraskills_foraging% &8• &7Mine %auraskills_mining% &8• &bFish %auraskills_fishing% &8• &eExcav %auraskills_excavation%'
+      - '  &7Combat: &cFight %auraskills_fighting% &8• &6Arch %auraskills_archery% &8• &9Def %auraskills_defense% &8• &fAgil %auraskills_agility%'
+      - '  &7Magic:  &dAlch %auraskills_alchemy% &8• &5Ench %auraskills_enchanting%'
+      - ''
+      - '&6▪ Stats'
+      - '  &c❤ %auraskills_hp_max% HP &8• &6⚔ %auraskills_strength_int% STR &8• &a⛨ %crossplay_arm% ARM &8• &7✦ %auraskills_toughness_int% Tough'
+      - '  &e⚡ %auraskills_crit_chance_int%% Crit &8• &6✹ %auraskills_crit_damage_int%% CritDmg &8• &b✦ %auraskills_mana_max_int% MP'
+      - '  &d♥ %auraskills_regeneration_int% Regen &8• &3★ %auraskills_wisdom_int% Wis &8• &a♣ %auraskills_luck_int% Luck &8• &f» %auraskills_speed_int% Spd'
+      - ''
+      - '&3▪ Activities'
+      - '  &7Quests: &b%odailyquests_achieved%&7/9 today &8(&f%odailyquests_total% &7total&8)'
+      - '  &7Rerolls: &e%crossplay_rerolls_left%&7/%crossplay_rerolls_max% &8(%crossplay_rerolls_reset%)'
+      - '  &7Fishing: &3%emf_total_fish_caught_player% caught &8(&b%emf_fish_caught_out_of_total_player% &7journal • &6%emf_total_competitions_won_player% wins&8)'
+      - ''
+      - '&e▸ Click to refresh'
+    click_commands:
       - '[refresh]'
 
-  guide_vip:
+  # Row 4: 5 Core Categories
+  market_bedrock:
+    material: EMERALD
+    slot: 29
+    priority: 1
+    display_name: '&2&lMarket'
+    lore:
+      - '&8Shop, sell GUI & auctions'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] market_menu<delay=2>'
+
+  market:
+    material: EMERALD
+    slot: 29
+    priority: 2
+    display_name: '&a&lMarket'
+    lore:
+      - '&7Browse shops, sell items, and trade with other players.'
+      - ''
+      - '&8/market &e▸ Click to open'
+    click_commands:
+      - '[openguimenu] market_menu'
+
+  progress_bedrock:
     material: EXPERIENCE_BOTTLE
-    slot: 41
-    display_name: '&a&lVIP Perks Guide &7(/guide vip)'
+    slot: 30
+    priority: 1
+    display_name: '&5&lProgress'
     lore:
-      - '&7See all perks unlocked with'
-      - '&7the permanent $25,000 [VIP] rank.'
-      - ''
-      - '&e▶ Click to read in chat'
-    left_click_commands:
+      - '&8Skills, quests & fish'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
       - '[close]'
-      - '[player] guide vip'
+      - '[openguimenu] progress_menu<delay=2>'
 
-  web_map:
-    material: FILLED_MAP
-    slot: 42
-    display_name: '&b&lLive 2D Web Map &7(/map)'
+  progress:
+    material: EXPERIENCE_BOTTLE
+    slot: 30
+    priority: 2
+    display_name: '&d&lProgress'
     lore:
-      - '&7View Overworld, Nether & End'
-      - '&7with live Claims, Shops & Pins!'
-      - '&fcsmp.shares.zrok.io'
+      - '&7Track your character progression, quests, and upgrades.'
       - ''
-      - '&e▶ Click for map link'
-    left_click_commands:
-      - '[close]'
-      - '[player] map'
+      - '&8/progress &e▸ Click to open'
+    click_commands:
+      - '[openguimenu] progress_menu'
 
-  # Row 6: Close
+  travel_bedrock:
+    material: COMPASS
+    slot: 31
+    priority: 1
+    display_name: '&9&lTravel'
+    lore:
+      - '&8Homes, GPS, map & claims'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] travel_menu<delay=2>'
+
+  travel:
+    material: COMPASS
+    slot: 31
+    priority: 2
+    display_name: '&b&lTravel'
+    lore:
+      - '&7Manage saved locations, navigation, and land protection.'
+      - ''
+      - '&8/travel &e▸ Click to open'
+    click_commands:
+      - '[openguimenu] travel_menu'
+
+  tools_bedrock:
+    material: ANVIL
+    slot: 32
+    priority: 1
+    display_name: '&6&lTools'
+    lore:
+      - '&8Graves, shortcuts & HUD'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] tools_menu<delay=2>'
+
+  tools:
+    material: ANVIL
+    slot: 32
+    priority: 2
+    display_name: '&6&lTools'
+    lore:
+      - '&7Access death graves, hotbar shortcuts, and HUD settings.'
+      - ''
+      - '&8/tools &e▸ Click to open'
+    click_commands:
+      - '[openguimenu] tools_menu'
+
+  ranks_bedrock:
+    material: NETHER_STAR
+    slot: 33
+    priority: 1
+    display_name: '&2&l[VIP] Rank'
+    lore:
+      - '&8Permanent $25,000 perks'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] branks<delay=2>'
+
+  ranks:
+    material: NETHER_STAR
+    slot: 33
+    priority: 2
+    display_name: '&a&l[VIP] Rank'
+    lore:
+      - '&7View and unlock permanent server perks with in-game cash.'
+      - ''
+      - '&8/ranks &e▸ Click to open'
+    click_commands:
+      - '[openguimenu] ranks_menu'
+
+  # Row 5: Top 10 Leaderboards
+  leaderboards_bedrock:
+    material: GOLD_BLOCK
+    slot: 40
+    priority: 1
+    display_name: '&6&lLeaderboards'
+    lore:
+      - '&8Top 10 across 6 categories'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] blb<delay=2>'
+
+  leaderboards:
+    material: GOLD_BLOCK
+    slot: 40
+    priority: 2
+    display_name: '&6&lLeaderboards'
+    lore:
+      - '&7See the top players across server categories.'
+      - ''
+      - '&8/leaderboards &e▸ Click to open'
+    click_commands:
+      - '[player] lb'
+
+  # Row 6: Guide, Close & Rules
+  guides_bedrock:
+    material: ENCHANTED_BOOK
+    slot: 48
+    priority: 1
+    display_name: '&3&lGuide'
+    lore:
+      - '&8Handbook & tutorials'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] guides_menu<delay=2>'
+
+  guides:
+    material: ENCHANTED_BOOK
+    slot: 48
+    priority: 2
+    display_name: '&b&lGuide'
+    lore:
+      - '&7Claim the starter handbook and read quick in-menu guides.'
+      - ''
+      - '&8/guides &e▸ Click to open'
+    click_commands:
+      - '[openguimenu] guides_menu'
+
   close_menu:
     material: BARRIER
     slot: 49
     display_name: '&c&lClose'
     lore:
-      - '&7Exit the server hub.'
-    left_click_commands:
+      - '&7Close this menu.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    click_commands:
       - '[close]'
+
+  rules_bedrock:
+    material: PAPER
+    slot: 50
+    priority: 1
+    display_name: '&4&lRules'
+    lore:
+      - '&8Read server rules'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide rules menu<delay=2>'
+
+  rules:
+    material: PAPER
+    slot: 50
+    priority: 2
+    display_name: '&c&lRules'
+    lore:
+      - '&e1. &fBe respectful &8- &7no harassment or toxicity'
+      - '&e2. &fNo griefing, stealing, or raiding claimed bases'
+      - '&e3. &fNo cheating, x-ray, duping, or exploits'
+      - '&e4. &fPvP is mutual only &8- &7no spawn killing/trapping'
+      - '&e5. &fKeep farms reasonable to avoid server lag'
+      - '&e6. &fKeep your &b/login &fpassword private'
+      - ''
+      - '&8/rules &e▸ Click to print'
+    click_commands:
+      - '[close]'
+      - '[player] rules'

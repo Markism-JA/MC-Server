@@ -1,0 +1,343 @@
+menu_title: '&b&lCrossplay SMP &8%crossplay_sym_dot% &bTravel'
+open_command:
+  - travel
+register_command: true
+size: 54
+items:
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 46
+      - 48
+      - 50
+      - 52
+    display_name: ' '
+
+  border_accent:
+    material: CYAN_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
+
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 21
+      - 23
+      - 25
+      - 28
+      - 30
+      - 32
+      - 34
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    display_name: ' '
+
+  # Centered 3-over-3 Layout (Rows 3 & 4)
+  homes_bedrock:
+    material: RED_BED
+    slot: 20
+    priority: 1
+    display_name: '&2&lHomes'
+    lore:
+      - '&88 homes (15 VIP) | $100'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bhomes<delay=2>'
+
+  homes:
+    material: RED_BED
+    slot: 20
+    priority: 2
+    display_name: '&e&lHomes'
+    lore:
+      - '&7Teleport to your saved homes (8 default, 15 VIP).'
+      - ''
+      - '&8/home &e▸ Click to open'
+    click_commands:
+      - '[player] home'
+
+  waypoints_bedrock:
+    material: RECOVERY_COMPASS
+    slot: 22
+    priority: 1
+    display_name: '&3&lWaypoints'
+    lore:
+      - '&8Saved spots, GPS & pins'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bwp<delay=2>'
+
+  waypoints:
+    material: RECOVERY_COMPASS
+    slot: 22
+    priority: 2
+    display_name: '&b&lWaypoints'
+    lore:
+      - '&7Save locations and customize 3D GPS arrows.'
+      - ''
+      - '&8/waypoints &e▸ Click to open'
+    click_commands:
+      - '[close]'
+      - '[player] crossplaycore:wpgui<delay=2>'
+
+  waypoint_tp_bedrock:
+    material: ENDER_PEARL
+    slot: 24
+    priority: 1
+    display_name: '&9&lWaypoint TP'
+    lore:
+      - '&8$200 (Free VIP) | Pins'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] wtp<delay=2>'
+
+  waypoint_tp:
+    material: ENDER_PEARL
+    slot: 24
+    priority: 2
+    display_name: '&b&lWaypoint TP'
+    lore:
+      - '&7Fast-travel to saved waypoints & public pins.'
+      - ''
+      - '&8/waypointtp &e▸ Click to open'
+    click_commands:
+      - '[close]'
+      - '[player] wtp<delay=2>'
+
+  spawn_bedrock:
+    material: OAK_DOOR
+    slot: 29
+    priority: 1
+    display_name: '&2&lSpawn'
+    lore:
+      - '&8Teleport to spawn'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] spawn'
+
+  spawn:
+    material: OAK_DOOR
+    slot: 29
+    priority: 2
+    display_name: '&a&lSpawn'
+    lore:
+      - '&7Return safely to world spawn for free.'
+      - ''
+      - '&8/spawn &e▸ Click to teleport'
+    click_commands:
+      - '[close]'
+      - '[player] spawn'
+
+  claims_bedrock:
+    material: GOLDEN_SHOVEL
+    item_flags:
+      - HIDE_ATTRIBUTES
+    slot: 31
+    priority: 1
+    display_name: '&6&lClaims'
+    lore:
+      - '&8Protect builds & chests'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bclaims<delay=2>'
+
+  claims:
+    material: GOLDEN_SHOVEL
+    item_flags:
+      - HIDE_ATTRIBUTES
+    slot: 31
+    priority: 2
+    display_name: '&6&lClaims'
+    lore:
+      - '&7Protect land, manage borders & trust friends.'
+      - ''
+      - '&8/claims &e▸ Click to open'
+    click_commands:
+      - '[close]'
+      - '[player] crossplaycore:openclaims<delay=2>'
+
+  web_map_bedrock:
+    material: FILLED_MAP
+    slot: 33
+    priority: 1
+    display_name: '&3&l2D Web Map'
+    lore:
+      - '&8csmp.shares.zrok.io'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] map'
+
+  web_map_java:
+    material: FILLED_MAP
+    slot: 33
+    priority: 2
+    display_name: '&b&lLive 2D Web Map'
+    lore:
+      - '&7Explore live worlds, claims, shops & pins online.'
+      - ''
+      - '&8/map &e▸ Click for link'
+    click_commands:
+      - '[close]'
+      - '[player] map'
+
+  # Row 6: Navigation (Bedrock puts Guide before < Back so < Back sits beside Close)
+  topic_guide_bedrock:
+    material: BOOK
+    slot: 45
+    priority: 1
+    display_name: '&3&lTravel Guide'
+    lore:
+      - '&8Homes, /waypointtp, pins & map'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide nav travel<delay=2>'
+
+  back_to_menu:
+    material: ARROW
+    slot: 45
+    priority: 2
+    display_name: '&e&l← Back'
+    lore:
+      - '&7Return to the main hub.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    click_commands:
+      - '[openguimenu] main_menu'
+
+  close_menu:
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lClose'
+    lore:
+      - '&7Close this menu.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    click_commands:
+      - '[close]'
+
+  back_to_menu_bedrock:
+    material: ARROW
+    slot: 53
+    priority: 1
+    display_name: '&1&l< Back'
+    lore:
+      - '&8Return to Hub'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] main_menu<delay=2>'
+
+  topic_guide:
+    material: BOOK
+    slot: 53
+    priority: 2
+    display_name: '&b&lTravel Guide'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    lore:
+      - '&a▪ Personal Homes &8(&7/sethome, /home&8)'
+      - '  &7Save up to 8 homes (15 for &a[VIP]&7). Warps'
+      - '  &7cost $100 each, or free with &a[VIP]&7.'
+      - ''
+      - '&b▪ 3D Waypoints & GPS &8(&7/waypoints&8)'
+      - '  &7Pin spots and follow a floating 3D arrow'
+      - '  &7with 15 styles, arrival sounds & particles.'
+      - ''
+      - '&3▪ Waypoint TP & Pins &8(&7/waypointtp, /pin&8)'
+      - '  &7Fast-travel to your waypoints or shared'
+      - '  &7public pins for $200 (free for &a[VIP]&7).'
+      - ''
+      - '&6▪ Claims & Web Map &8(&7/claims, /map&8)'
+      - '  &7Protect your land with a Golden Shovel and'
+      - '  &7explore worlds, claims & pins online.'

@@ -35,7 +35,7 @@ player_level:
   formula: '{average}'
 custom_name:
   enabled: true
-  format: '&6Lvl {lvl}&8 | &f{mob} &8| &c&l❤ &f{health}&8/&f{maxhealth}'
+  format: '&6Lvl {lvl}&8 | &f{mob} &8| &c&lHP &f{health}&8/&f{maxhealth}'
   health_rounding_places: 0
   display_by_range: true
   display_range: 5

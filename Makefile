@@ -1,4 +1,4 @@
-.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build build-plugins test-plugins check-hooks pregen map-render test validate
+.PHONY: help init up down restart status logs rcon backup local prod ranks datapacks floodgate-db build papi flat-panes sky-spawn test-plugins check-hooks pregen map-render test validate
 
 SHELL := /usr/bin/env bash
 RADIUS ?= 3000
@@ -58,6 +58,19 @@ floodgate-db: ## Download Floodgate SQLite database extension for opt-in account
 build: ## Build custom plugins in plugins-src/ (filter with PLUGIN=Name)
 	./scripts/build-plugins.sh $(PLUGIN)
 
+papi: ## Download required PlaceholderAPI expansions and reload
+	@for exp in Player Server Essentials Vault GriefPrevention; do \
+		echo "> papi ecloud download $$exp"; \
+		docker compose exec -T mc-server rcon-cli "papi ecloud download $$exp"; \
+	done
+	docker compose exec -T mc-server rcon-cli "papi reload"
+
+flat-panes: ## Regenerate Bedrock flat 2D glass panes resource pack and Geyser mappings
+	python3 scripts/build-bedrock-flat-panes.py
+
+sky-spawn: ## Build AuthMe sky login barrier platform above spawn and write spawn.yml
+	./scripts/setup-sky-spawn.sh
+
 test-plugins: ## Build and run offline tests for custom plugins (filter with PLUGIN=Name)
 	./scripts/build-plugins.sh --test $(PLUGIN)
 
@@ -79,4 +92,4 @@ test: ## Ping Java (25565) and Bedrock (19132) endpoints
 validate: ## Validate Docker Compose config, YAML files, and scripts
 	@PLAYIT_SECRET_KEY=$${PLAYIT_SECRET_KEY:-dummy} RCON_PASSWORD=$${RCON_PASSWORD:-dummy} ZROK_ENABLE_TOKEN=$${ZROK_ENABLE_TOKEN:-dummy} docker compose config --quiet && PLAYIT_SECRET_KEY=$${PLAYIT_SECRET_KEY:-dummy} RCON_PASSWORD=$${RCON_PASSWORD:-dummy} ZROK_ENABLE_TOKEN=$${ZROK_ENABLE_TOKEN:-dummy} docker compose -f docker-compose.yml -f docker-compose.ipv6.yml config --quiet && echo "COMPOSE_OK"
 	@python3 -c 'import glob, yaml; files = sorted(glob.glob("**/*.yml", recursive=True)); [yaml.safe_load(open(f)) for f in files]; print(f"YAML_OK ({len(files)} files)")'
-	@python3 -m py_compile test_server.py test_bedrock.py && sh -n scripts/zrok-entrypoint.sh && (shopt -s nullglob; bash -n scripts/*.sh plugins-src/*/build.sh) && echo "SCRIPTS_OK"
+	@python3 -m py_compile test_server.py test_bedrock.py scripts/build-bedrock-flat-panes.py && sh -n scripts/zrok-entrypoint.sh && (shopt -s nullglob; bash -n scripts/*.sh plugins-src/*/build.sh) && echo "SCRIPTS_OK"

@@ -1,0 +1,281 @@
+menu_title: '&b&lCrossplay SMP &8%crossplay_sym_dot% &aMarket'
+open_command:
+  - market
+register_command: true
+size: 54
+items:
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 46
+      - 48
+      - 50
+      - 52
+    display_name: ' '
+
+  border_accent:
+    material: YELLOW_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
+
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 22
+      - 24
+      - 25
+      - 28
+      - 29
+      - 31
+      - 33
+      - 34
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    display_name: ' '
+
+  # Centered 2-over-2 Layout (Rows 3 & 4)
+  shop_bedrock:
+    material: EMERALD
+    slot: 21
+    priority: 1
+    display_name: '&2&lShop'
+    lore:
+      - '&8Buy & sell items'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bshop<delay=2>'
+
+  shop:
+    material: EMERALD
+    slot: 21
+    priority: 2
+    display_name: '&a&lShop'
+    lore:
+      - '&7Buy and sell items across every category.'
+      - ''
+      - '&8/shop &e▸ Click to open'
+    click_commands:
+      - '[player] economyshopgui:shop'
+
+  sellgui_bedrock:
+    material: HOPPER
+    slot: 23
+    priority: 1
+    display_name: '&6&lSell GUI'
+    lore:
+      - '&8Drop items to sell safely'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bsellgui<delay=2>'
+
+  sellgui:
+    material: HOPPER
+    slot: 23
+    priority: 2
+    display_name: '&6&lSell Items'
+    lore:
+      - '&7Drop items in to sell safely at shop prices.'
+      - ''
+      - '&8/sellgui &e▸ Click to open'
+    click_commands:
+      - '[player] sellgui'
+
+  auction_bedrock:
+    material: GOLD_INGOT
+    slot: 30
+    priority: 1
+    display_name: '&6&lAuctions'
+    lore:
+      - '&8Player listings & orders'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bah<delay=2>'
+
+  auction:
+    material: GOLD_INGOT
+    slot: 30
+    priority: 2
+    display_name: '&e&lAuctions'
+    lore:
+      - '&7Browse player listings or sell with /auction sell.'
+      - ''
+      - '&8/auction &e▸ Click to open'
+    click_commands:
+      - '[player] ah'
+
+  baltop_bedrock:
+    material: SUNFLOWER
+    slot: 32
+    priority: 1
+    display_name: '&6&lRichest'
+    lore:
+      - '&8Balance leaderboard'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bbaltop<delay=2>'
+
+  baltop:
+    material: SUNFLOWER
+    slot: 32
+    priority: 2
+    display_name: '&6&lRichest'
+    lore:
+      - '&7Check the richest players on the server.'
+      - ''
+      - '&8/balancetop &e▸ Click to view'
+    click_commands:
+      - '[close]'
+      - '[player] essentials:baltop'
+
+  # Row 6: Navigation (Bedrock puts Guide before < Back so < Back sits beside Close)
+  topic_guide_bedrock:
+    material: BOOK
+    slot: 45
+    priority: 1
+    display_name: '&3&lMarket Guide'
+    lore:
+      - '&8How shops & /auction work'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide economy market<delay=2>'
+
+  back_to_menu:
+    material: ARROW
+    slot: 45
+    priority: 2
+    display_name: '&e&l← Back'
+    lore:
+      - '&7Return to the main hub.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    click_commands:
+      - '[openguimenu] main_menu'
+
+  close_menu:
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lClose'
+    lore:
+      - '&7Close this menu.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    click_commands:
+      - '[close]'
+
+  back_to_menu_bedrock:
+    material: ARROW
+    slot: 53
+    priority: 1
+    display_name: '&1&l< Back'
+    lore:
+      - '&8Return to Hub'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] main_menu<delay=2>'
+
+  topic_guide:
+    material: BOOK
+    slot: 53
+    priority: 2
+    display_name: '&e&lMarket Guide'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    lore:
+      - '&e▪ Server Shop &8(&7/shop&8)'
+      - '  &7Browse categories to buy supplies or sell extra'
+      - '  &7items directly with the server economy.'
+      - ''
+      - '&6▪ Sell Safely &8(&7/sellgui&8)'
+      - '  &7Drop loot inside and close to sell at shop'
+      - '  &7prices. Any unsellable items return safely.'
+      - ''
+      - '&a▪ Player Auctions &8(&7/auction&8)'
+      - '  &7Browse listings or use &f/auction sell <price>'
+      - '  &7to list held gear. &a[VIP] &7gets 10 slots.'
+      - ''
+      - '&b▪ Chest Shops & Trade &8(&7/chestshop, /trade&8)'
+      - '  &7Sneak + hit a chest holding an item to sell'
+      - '  &7offline, or sneak + interact to trade safely.'
+      - ''
+      - '&8Quick: &7/sell hand, /sellall, /balancetop'

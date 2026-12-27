@@ -2,6 +2,7 @@ package com.crossplaysmp.core.bedrock;
 
 import com.crossplaysmp.core.CrossplayCoreConfig;
 import com.crossplaysmp.core.CrossplayCorePlugin;
+import com.crossplaysmp.core.bedrock.menu.BedrockGuideCommand;
 import com.crossplaysmp.core.compat.BackpackSortListener;
 import com.crossplaysmp.core.pins.PublicPinStore;
 import com.destroystokyo.paper.event.brigadier.AsyncPlayerSendCommandsEvent;
@@ -29,6 +30,7 @@ import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerCommandSendEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
+import org.bukkit.event.server.TabCompleteEvent;
 import org.bukkit.inventory.BlockInventoryHolder;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
@@ -353,28 +355,11 @@ public final class BedrockCommandEnhancer implements Listener {
     }
 
     private void refreshGuideChapters() {
-        File pluginsDir = plugin.getDataFolder().getParentFile();
-        if (pluginsDir == null) {
-            return;
-        }
-        File infoFile = new File(pluginsDir, "Essentials/info.txt");
-        if (!infoFile.isFile()) {
-            return;
-        }
-        List<String> chapters = new ArrayList<>();
-        try {
-            for (String line : Files.readAllLines(infoFile.toPath(), StandardCharsets.UTF_8)) {
-                String trimmed = line.trim();
-                if (trimmed.startsWith("#") && trimmed.length() > 1) {
-                    String chapter = trimmed.substring(1).trim().toLowerCase(Locale.ROOT);
-                    if (BedrockCommandTreeBuilder.SAFE_LITERAL.matcher(chapter).matches()) {
-                        chapters.add(chapter);
-                    }
-                }
-            }
-        } catch (IOException ignored) {
-        }
-        guideChapters = BedrockCommandTreeBuilder.sanitizeNames(chapters, BedrockCommandTreeBuilder.MAX_DYNAMIC_ITEMS, false);
+        guideChapters = BedrockCommandTreeBuilder.sanitizeNames(
+                BedrockGuideCommand.getTopicKeys(),
+                BedrockCommandTreeBuilder.MAX_DYNAMIC_ITEMS,
+                false
+        );
     }
 
     private boolean updatePlayerCaches(Player player) {
@@ -413,14 +398,12 @@ public final class BedrockCommandEnhancer implements Listener {
     }
 
     private void scheduleCacheRefreshIfChanged(Player player, long delayTicks) {
-        if (!isFloodgatePlayer(player.getUniqueId())) {
-            return;
-        }
         UUID uuid = player.getUniqueId();
+        boolean isBedrock = isFloodgatePlayer(uuid);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             Player online = Bukkit.getPlayer(uuid);
-            if (online != null && online.isOnline() && isFloodgatePlayer(uuid)) {
-                if (updatePlayerCaches(online)) {
+            if (online != null && online.isOnline()) {
+                if (updatePlayerCaches(online) && isBedrock) {
                     online.updateCommands();
                 }
             }
@@ -430,16 +413,16 @@ public final class BedrockCommandEnhancer implements Listener {
     @EventHandler
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
-        if (!isFloodgatePlayer(player.getUniqueId())) {
-            return;
-        }
         UUID uuid = player.getUniqueId();
+        boolean isBedrock = isFloodgatePlayer(uuid);
         Bukkit.getScheduler().runTaskLater(plugin, () -> {
             Player online = Bukkit.getPlayer(uuid);
-            if (online != null && online.isOnline() && isFloodgatePlayer(uuid)) {
+            if (online != null && online.isOnline()) {
                 refreshServerWarps();
                 updatePlayerCaches(online);
-                online.updateCommands();
+                if (isBedrock) {
+                    online.updateCommands();
+                }
             }
         }, 40L);
     }
@@ -541,9 +524,6 @@ public final class BedrockCommandEnhancer implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onCommandPreprocess(PlayerCommandPreprocessEvent event) {
         Player player = event.getPlayer();
-        if (!isFloodgatePlayer(player.getUniqueId())) {
-            return;
-        }
         String raw = event.getMessage().trim();
         if (!raw.startsWith("/")) {
             return;
@@ -558,9 +538,237 @@ public final class BedrockCommandEnhancer implements Listener {
             cmd = cmd.substring(colon + 1);
         }
         if (cmd.equals("sethome") || cmd.equals("delhome")
-                || (cmd.equals("wp") && parts.length > 1)) {
+                || ((cmd.equals("wp") || cmd.equals("waypoint") || cmd.equals("waypoints")) && parts.length > 1)) {
             scheduleCacheRefreshIfChanged(player, 10L);
         }
+    }
+
+    private static final Set<String> NO_ARG_COMPLETION_COMMANDS = Set.of(
+            // Auth commands (never leak player names while typing passwords!)
+            "login", "l", "log", "register", "reg", "logout",
+            "changepassword", "changepass", "unregister", "unreg",
+            // Zero-arg menus & commands
+            "menu", "hub", "market", "travel", "progress", "tools", "guides", "tutorials",
+            "ranks", "rank", "vip", "handbook", "hb", "enderchest", "ec", "echest",
+            "sidebar", "sb", "hud", "rules", "motd", "list", "ping", "afk",
+            "balance", "bal", "sellgui", "sg", "claims", "cl", "claim",
+            "spawn", "back", "sit", "lay", "crawl", "hat", "workbench", "wb", "craft",
+            "tinkerer", "tinker", "blacksmith", "bs", "stats", "st",
+            "lock", "unlock", "abandonclaim", "trapped", "unlinkaccount", "backpack", "bp",
+            // Free-text or numeric non-player commands
+            "sethome", "buyclaimblocks", "sellclaimblocks", "balancetop", "baltop", "richest",
+            "reply", "r"
+    );
+
+    private static final Set<String> ZERO_ARG_BEDROCK_COMMANDS = Set.of(
+            "menu", "market", "travel", "progress", "tools", "guides", "ranks",
+            "handbook", "hb", "rules", "motd", "list", "ping", "afk",
+            "sidebar", "sb", "unlinkaccount", "sellgui", "sg", "balance", "bal",
+            "spawn", "back", "stats", "st", "tinkerer", "tinker", "blacksmith", "bs",
+            "enderchest", "ec", "sit", "lay", "crawl", "hat", "workbench", "wb",
+            "claims", "cl", "abandonclaim", "trapped", "lock", "unlock"
+    );
+
+    /**
+     * Supplies live Java tab-completions for commands.yml aliases and wrapped plugin commands,
+     * and suppresses Bukkit's default online-player-name fallback on auth, zero-arg, and non-player
+     * command arguments.
+     */
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
+    public void onJavaTabComplete(TabCompleteEvent event) {
+        if (!(event.getSender() instanceof Player player)) {
+            return;
+        }
+        if (isFloodgatePlayer(player.getUniqueId())) {
+            return;
+        }
+        String buffer = event.getBuffer();
+        if (buffer == null || !buffer.startsWith("/")) {
+            return;
+        }
+        String body = buffer.substring(1);
+        boolean trailingSpace = body.endsWith(" ");
+        String[] rawTokens = body.trim().isEmpty() ? new String[0] : body.trim().split("\\s+");
+        if (rawTokens.length == 0 || (rawTokens.length == 1 && !trailingSpace)) {
+            return;
+        }
+        String cmd = rawTokens[0].toLowerCase(Locale.ROOT);
+        int colon = cmd.indexOf(':');
+        if (colon >= 0) {
+            cmd = cmd.substring(colon + 1);
+        }
+
+        if (NO_ARG_COMPLETION_COMMANDS.contains(cmd)) {
+            event.setCompletions(Collections.emptyList());
+            return;
+        }
+
+        int argIndex = trailingSpace ? rawTokens.length : rawTokens.length - 1; // 1-based arg position being completed
+        String prefix = trailingSpace ? "" : rawTokens[rawTokens.length - 1].toLowerCase(Locale.ROOT);
+        String prevArg = (argIndex >= 2 && rawTokens.length >= 2)
+                ? rawTokens[1].toLowerCase(Locale.ROOT)
+                : "";
+
+        UUID uuid = player.getUniqueId();
+        List<String> candidates = switch (cmd) {
+            case "fish", "emf" -> {
+                if (argIndex == 1) {
+                    yield List.of("journal", "gui", "shop", "sellall", "top", "next", "applybaits", "toggle", "help");
+                }
+                if (argIndex == 2 && prevArg.equals("toggle")) {
+                    yield List.of("fishing");
+                }
+                yield Collections.emptyList();
+            }
+            case "enchants", "enchantments", "enchanter", "ce" ->
+                    argIndex == 1 ? List.of("limit", "help") : Collections.emptyList();
+            case "sort", "neatsort", "nsort" -> {
+                if (argIndex == 1) {
+                    yield List.of("status", "toggle", "on", "off", "inv");
+                }
+                if (argIndex == 2 && prevArg.equals("inv")) {
+                    yield List.of("on", "off");
+                }
+                yield Collections.emptyList();
+            }
+            case "waypoints", "waypoint", "wp" -> {
+                if (argIndex == 1) {
+                    yield List.of("set", "activate", "remove", "share", "deactivate",
+                            "gui", "list", "current", "design", "sound", "distance", "silent", "help");
+                }
+                if (argIndex == 2 && (prevArg.equals("activate") || prevArg.equals("remove") || prevArg.equals("share"))) {
+                    yield playerWaypoints.getOrDefault(uuid, Collections.emptyList());
+                }
+                if (argIndex == 3 && prevArg.equals("share")) {
+                    yield onlinePlayerNames(player);
+                }
+                yield Collections.emptyList();
+            }
+            case "waypointtp", "wtp" -> {
+                if (argIndex == 1) {
+                    Set<String> merged = new LinkedHashSet<>();
+                    merged.addAll(getSafePinNames());
+                    merged.addAll(playerWaypoints.getOrDefault(uuid, Collections.emptyList()));
+                    yield new ArrayList<>(merged);
+                }
+                yield Collections.emptyList();
+            }
+            case "navigate", "nav" -> {
+                if (argIndex == 1) {
+                    List<String> targets = new ArrayList<>();
+                    targets.add("off");
+                    targets.addAll(getSafePinNames());
+                    yield targets;
+                }
+                yield Collections.emptyList();
+            }
+            case "pin" -> {
+                if (argIndex == 1) {
+                    yield List.of("set", "list", "remove", "help");
+                }
+                if (argIndex == 2 && prevArg.equals("remove")) {
+                    yield getSafePinNames();
+                }
+                yield Collections.emptyList();
+            }
+            case "unpin" -> argIndex == 1 ? getSafePinNames() : Collections.emptyList();
+            case "quests", "dq" -> {
+                if (argIndex == 1) {
+                    yield List.of("me", "show", "reroll");
+                }
+                if (argIndex == 2 && prevArg.equals("show")) {
+                    yield List.of("easy", "medium", "hard");
+                }
+                yield Collections.emptyList();
+            }
+            case "graves", "gr" -> argIndex == 1 ? List.of("list", "help") : Collections.emptyList();
+            case "veinminer", "vm" -> argIndex == 1 ? List.of("toggle", "help") : Collections.emptyList();
+            case "skills", "sk" ->
+                    argIndex == 1 ? List.of("rank", "top", "sources", "toggle", "claimitems", "help") : Collections.emptyList();
+            case "sell" -> argIndex == 1 ? List.of("inventory", "hand") : Collections.emptyList();
+            case "worth" -> argIndex == 1 ? null : Collections.emptyList();
+            case "map" -> argIndex == 1 ? List.of("link", "hide", "show") : Collections.emptyList();
+            case "menuitem", "mi" -> argIndex == 1 ? List.of("on", "off") : Collections.emptyList();
+            case "guide", "bguide", "help" -> argIndex == 1 ? guideChapters : Collections.emptyList();
+            case "leaderboards", "lb" ->
+                    argIndex == 1 ? List.of("richest", "skills", "quests", "fishing", "playtime", "mobs") : Collections.emptyList();
+            case "shop" -> argIndex == 1 ? serverShopSections : Collections.emptyList();
+            case "home", "delhome" -> argIndex == 1 ? playerHomes.getOrDefault(uuid, Collections.emptyList()) : Collections.emptyList();
+            case "kit" -> argIndex == 1 ? List.of("guide") : Collections.emptyList();
+            case "pay", "message", "msg", "tpa", "tpaccept", "tpdeny",
+                 "trust", "untrust", "accesstrust", "containertrust", "linkaccount" ->
+                    argIndex == 1 ? onlinePlayerNames(player) : Collections.emptyList();
+            case "trade" -> {
+                if (argIndex == 1) {
+                    List<String> out = new ArrayList<>();
+                    out.add("accept");
+                    out.add("deny");
+                    out.add("toggle");
+                    out.add("help");
+                    out.addAll(onlinePlayerNames(player));
+                    yield out;
+                }
+                if (argIndex == 2 && (prevArg.equals("accept") || prevArg.equals("deny"))) {
+                    yield onlinePlayerNames(player);
+                }
+                yield Collections.emptyList();
+            }
+            case "bolt" -> {
+                if (argIndex == 1) {
+                    yield List.of("lock", "unlock", "info", "edit", "group", "mode", "trust", "transfer", "help");
+                }
+                if (argIndex == 2 && (prevArg.equals("trust") || prevArg.equals("transfer"))) {
+                    yield onlinePlayerNames(player);
+                }
+                yield null;
+            }
+            case "chestshop", "qs" -> {
+                if (argIndex == 1) {
+                    yield List.of("create", "price", "amount", "find", "buy", "sell", "remove", "info", "transfer", "toggledisplay", "help");
+                }
+                if (argIndex == 2) {
+                    if (prevArg.equals("transfer")) {
+                        yield onlinePlayerNames(player);
+                    }
+                    if (prevArg.equals("find")) {
+                        yield null;
+                    }
+                }
+                yield Collections.emptyList();
+            }
+            case "auction", "ah" -> {
+                if (argIndex == 1) {
+                    yield List.of("sell", "bin", "quicksell", "orders", "order", "top", "watch", "history", "value", "claimall", "help");
+                }
+                if (argIndex == 2 && (prevArg.equals("order") || prevArg.equals("value"))) {
+                    yield null;
+                }
+                yield Collections.emptyList();
+            }
+            default -> null;
+        };
+
+        if (candidates == null) {
+            return;
+        }
+        List<String> filtered = new ArrayList<>();
+        for (String c : candidates) {
+            if (c != null && c.toLowerCase(Locale.ROOT).startsWith(prefix)) {
+                filtered.add(c);
+            }
+        }
+        event.setCompletions(filtered);
+    }
+
+    private static List<String> onlinePlayerNames(Player viewer) {
+        List<String> names = new ArrayList<>();
+        for (Player other : Bukkit.getOnlinePlayers()) {
+            if (!other.getUniqueId().equals(viewer.getUniqueId()) && viewer.canSee(other)) {
+                names.add(other.getName());
+            }
+        }
+        Collections.sort(names, String.CASE_INSENSITIVE_ORDER);
+        return names;
     }
 
     @EventHandler
@@ -637,19 +845,14 @@ public final class BedrockCommandEnhancer implements Listener {
         List<String> guides = guideChapters;
 
         List<String> presentNames = new ArrayList<>();
+        Set<String> presentLower = new HashSet<>();
         Set<String> reservedEnumNames = new HashSet<>(curatedCommands);
-        boolean sawMap = false;
-        boolean sawBp = false;
         for (Object obj : root.getChildren()) {
             CommandNode<?> child = (CommandNode<?>) obj;
             String name = child.getName();
             String lower = name.toLowerCase(Locale.ROOT);
             reservedEnumNames.add(lower);
-            if (lower.equals("map")) {
-                sawMap = true;
-            } else if (lower.equals("bp")) {
-                sawBp = true;
-            }
+            presentLower.add(lower);
             if (treeBuilder.isEnrichedCommand(lower)) {
                 presentNames.add(name);
             }
@@ -659,11 +862,36 @@ public final class BedrockCommandEnhancer implements Listener {
         Set<String> enrichedRoots = new LinkedHashSet<>();
 
         List<String> toBuild = new ArrayList<>(presentNames);
-        if (!sawMap) {
-            toBuild.add("map");
+        int passthroughInjected = 0;
+        // Replace zero-arg curated commands with clean zero-arg nodes so Bedrock doesn't show bogus [args: message]
+        for (String zeroArg : ZERO_ARG_BEDROCK_COMMANDS) {
+            if (presentLower.contains(zeroArg)) {
+                removeRootCommand(root, zeroArg);
+                LiteralCommandNode<?> clean = com.mojang.brigadier.builder.LiteralArgumentBuilder
+                        .literal(zeroArg)
+                        .executes(ctx -> 1)
+                        .build();
+                root.addChild((CommandNode) clean);
+            }
         }
-        if (!sawBp) {
-            toBuild.add("bp");
+        // Guarantee every curated command exists on Bedrock (either enriched or clean passthrough).
+        for (String curated : curatedCommands) {
+            String lower = curated.toLowerCase(Locale.ROOT);
+            if (presentLower.contains(lower)) {
+                continue;
+            }
+            if (treeBuilder.isEnrichedCommand(lower)) {
+                toBuild.add(lower);
+                presentLower.add(lower);
+            } else {
+                LiteralCommandNode<?> passthrough = com.mojang.brigadier.builder.LiteralArgumentBuilder
+                        .literal(lower)
+                        .executes(ctx -> 1)
+                        .build();
+                root.addChild((CommandNode) passthrough);
+                presentLower.add(lower);
+                passthroughInjected++;
+            }
         }
         toBuild.sort((a, b) -> Integer.compare(treeBuilder.buildPriority(a), treeBuilder.buildPriority(b)));
 
@@ -693,17 +921,16 @@ public final class BedrockCommandEnhancer implements Listener {
                 int totalRoot = root.getChildren().size();
                 String summary = "Bedrock command tree #" + sendNum + " for " + player.getName()
                         + ": " + totalRoot + " commands (" + enrichedRoots.size() + " enriched"
-                        + ", /map=" + (sawMap ? "native" : "injected")
-                        + ", /bp=" + (sawBp ? "native" : "injected")
+                        + ", " + passthroughInjected + " passthrough-injected"
                         + ", wpCount=" + wpNames.size()
                         + ", monotonicViolations=" + audit.monotonicViolations
                         + ", enumCollisions=" + audit.enumCollisions
                         + ", uppercaseLiterals=" + audit.uppercaseLiterals
-                        + ", wtp=" + childCount(root, "wtp")
-                        + ", ah=" + childCount(root, "ah")
+                        + ", waypointtp=" + childCount(root, "waypointtp")
+                        + ", auction=" + childCount(root, "auction")
                         + ", pin=" + childCount(root, "pin")
-                        + ", nav=" + childCount(root, "nav")
-                        + ", wp=" + childCount(root, "wp")
+                        + ", navigate=" + childCount(root, "navigate")
+                        + ", waypoints=" + childCount(root, "waypoints")
                         + ", shop=" + childCount(root, "shop")
                         + ")";
                 if (hasIssue) {

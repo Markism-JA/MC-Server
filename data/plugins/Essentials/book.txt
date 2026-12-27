@@ -1,125 +1,394 @@
 #Guide
 &1&lCrossplay SMP
-&8&m------------------
-&0Welcome to Enhanced
-&0Vanilla+ Crossplay!
+&8&m--------------
+&0Welcome to the
+&0server handbook!
 
-&0Type &2/menu &0for the
-&0clickable hub menu.
+&0Each topic has
+&0its own pages
+&0with tips and
+&0key commands.
 
-&0Type &2/guide &0for
-&0topic commands.
+&0Turn pages to
+&0get started!
 
-&0Need a new book?
-&2/kit guide
+&1&lContents
+&8&m--------------
+&0p3  Start & Rules
+&0p5  Market
+&0p9  Travel & Map
+&0p14 Claims & Locks
+&0p17 Skills & Quests
+&0p24 Tools & Extras
+&0p27 [VIP] Rank
+&0p29 Bedrock & Link
 
-&1&lEconomy & Gear
-&8&m------------------
-&2/shop &0- Server shop
-&2/sellgui &0- Drop & sell
-&2/dq &0- Daily quests
-&2/ce &0- 80+ enchants
-&2/emf shop &0- Rare fish
-&0(/emf toggle fishing
-&0for vanilla /dq fish)
+&8Lost? Run /menu
 
+&1&lGetting Started
+&8&m--------------
+&0Open the main
+&0hub anytime:
+&2/menu &0(/hub)
+
+&0Toggle your live
+&0sidebar HUD:
+&2/sidebar &0(/sb)
+
+&0Quick Menu Star:
+&2/menuitem
+&8(OFF by default)
+&c&lServer Rules
+&8&m--------------
+&01. Be respectful.
+&02. No griefing,
+&0   stealing, or
+&0   raiding claims.
+&03. No cheating,
+&0   x-ray, duping,
+&0   or exploits.
+&04. Mutual PvP.
+&05. Small lag-free
+&0   farms only.
+&06. Guard /login.
+&2&lMarket: Shop
+&8&m--------------
+&0Buy and sell
+&0items directly
+&0with the server
+&0shop by category.
+
+&2/shop
+&0Select any item
+&0to buy or sell
+&0using its tooltip
+&0options.
+
+&2&lMarket: Selling
+&8&m--------------
+&0Safest way to
+&0sell items:
+&2/sellgui
+&0Drop items in and
+&0close to sell at
+&0shop prices.
+
+&0Fast shortcuts:
+&2/sell hand
+&2/sellall
+&8Watch shulkers!
+&2&lMarket: Players
+&8&m--------------
 &0Auction House:
-&2/ah &0- Browse items
-&2/ah sell <price>
+&2/auction &0- Browse
+&2/auction sell <price>
+&0List held item.
+&0(10 slots for VIP,
+&0lower 2% tax.)
 
-&0Chest Shops:
-&0Shift + Left-click chest
-&0with item, type price.
+&0Safe trade:
 &2/trade <player>
+&8Or sneak+interact!
 
-&1&lNavigation
-&8&m------------------
-&2/sb &0- Coords HUD
-&0Hold a &2Compass &0for
-&0direction bar.
+&2&lChest Shops
+&8&m--------------
+&0Sell from chests
+&0even offline!
 
-&0TP Costs (5s warmup):
-&2/spawn &0- Free
-&2/home &0- $100
-&2/tpa &0- $150
-&2/wtp &0- $200
-&2/back &0- $300
+&01. Hold an item
+&02. Sneak + hit a
+&0   chest
+&03. Type a price
 
-&0Homes (8 slots):
+&0Find & manage:
+&2/chestshop &0& &2/balancetop
+&2/balance &2/pay
+&1&lTravel: Homes
+&8&m--------------
+&0Save personal
+&0home spots and
+&0teleport back.
+
+&0Default: &18 homes
+&0[VIP]: &215 homes
+&0Cost: $100 / TP
+&0(Free for [VIP])
+
 &2/sethome <name>
-&2/home <name> &0(or &2/home&0)
+&2/home &0(menu)
+&1&lTravel: Basics
+&8&m--------------
+&0Useful travel
+&0commands:
 
-&0Waypoints (3D GPS):
-&2/wp gui &0| &2/wp set
-&2/wp activate <name>
-&2/wtp [name] &0- WP TP
-&2/nav <x> [y] <z>
-&2/nav off &0- Stop GPS
+&2/spawn
+&0World spawn
+&0(always free).
 
-&0VIP Perks ($25k):
-&0Unlock in &2/menu&0!
-&0- 36-Slot &2/bp
-&0- Free &2/home&0/&2/tpa&0/&2/wtp
-&0- 15 Homes & 6-Row EC
-&0- &2/workbench &0& &2/hat
-&0- 2% &2/ah &0tax
+&2/tpa <player>
+&0Request teleport.
+&2/back
+&0Last spot.
 
-&1&lClaims & Locks
-&8&m------------------
-&0Claim land with a
-&6Golden Shovel&0:
-&0Right-click 2 corners.
+&1&lWaypoints & GPS
+&8&m--------------
+&0Save spots and
+&0get a floating
+&03D GPS arrow!
 
-&0Start: 150 blocks
-&0(+120/hr played)
+&2/waypoints
+&0Manage waypoints
+&0and pick from 15
+&0arrow designs.
 
+&2/waypoints set <name>
+&2/waypoints designs
+&1&lWaypoint TP
+&8&m--------------
+&0Fast-travel to
+&0saved waypoints
+&0and public pins!
+
+&2/waypointtp [name]
+&0Cost: &1$200
+&0[VIP]: &2FREE
+&05s warmup, 30s CD
+&0Share landmarks:
+&2/pin <name>
+&2/unpin <name>
+&1&lCoords & 2D Map
+&8&m--------------
+&0Temp GPS arrow:
+&2/navigate <pin|x z>
+
+&0Live 2D Web Map:
+&2/map
+&0View online at:
+&9csmp.shares.
+&9zrok.io
+&2/map link &0(you)
+&2/map hide
+&2/map show
+&6&lLand Claims
+&8&m--------------
+&0Protect builds
+&0and chests from
+&0grief or theft!
+
+&0Use Golden Shovel
+&0on two opposite
+&0corners of your
+&0land.
+
+&0Start: &1150 blks
+&0Earn: &2+120/hour
+&6&lClaim Controls
+&8&m--------------
+&2/claims
+&0Open claims menu
+&0(resize, borders,
+&0trust & info).
+
+&2/buyclaimblocks
+&0Buy for $5 each.
 &2/trust <player>
-&2/claimlist
+&2/untrust <player>
+&2/claimslist
 &2/abandonclaim
-&2/buyclaimblocks <amt>
+&6&lChest Locks
+&8&m--------------
+&0Lock individual
+&0chests, barrels,
+&0hoppers, or doors
+&0outside claims!
 
-&0Lock single chest:
-&2/lock &0| &2/unlock
+&2/lock
+&0Then interact w/
+&0the block.
+&2/unlock
+&0Remove a lock.
 
-&1&lRPG & Worlds
-&8&m------------------
-&2/skills &0- AuraSkills
-&2/ce &0- Custom Enchants
-&2/emf &0- Fishing contests
+&8Share w/ friends!
+&5&lSkills & Stats
+&8&m--------------
+&0Level Mining,
+&0Farming, Combat,
+&0Fishing, Agility
+&0& more as you
+&0play survival!
 
-&0AuraMobs scales mobs
-&0with skill levels.
+&0Earn permanent
+&0health, strength,
+&0luck & passives.
 
-&0New Dimensions:
-&0- &cIncendium &0(Nether)
-&0- &5Nullscape &0(End)
-&0- &5True Ending &0Dragon
-&0- &2Explorify &0ruins!
+&2/skills &0& &2/stats
+&5&lDaily Quests
+&8&m--------------
+&0Complete 9 fresh
+&0tasks every day
+&0(Easy, Med, Hard)
+&0for cash rewards
+&0and bonuses!
 
-&1&lQoL & Graves
-&8&m------------------
-&2/bp &0- Backpack
-&0(18 slots | 36 VIP)
+&03 rerolls/day
+&0(midnight reset).
+&0Use &2/quests reroll
+&0to swap quests in
+&0&2/quests&0!
+&5&lCustom Enchants
+&8&m--------------
+&080+ custom book
+&0enchantments for
+&0tools, armor and
+&0weapons!
 
-&0Iron Block Elevators:
-&0Stack 2 Iron Blocks;
-&0Jump=Up, Crouch=Down.
+&0Tiers: Common,
+&0Rare, Legendary,
+&0and Mythical.
 
-&0Grindstone + Book =
-&0extract enchants!
+&2/enchants &0(/ce)
+&0Browse & buy.
+&5&lEnchant Tools
+&8&m--------------
+&0Books have a
+&0Success and a
+&0Destroy rate!
 
-&08 Frames + Phantom
-&0Membrane = Invisible.
+&0Angel Dust: +odds
+&0Fixing Dust: less
+&0break risk
+&0White Scroll:
+&0protects gear
+&0Black Scroll:
+&0removes enchants
+&5&lMerge & Salvage
+&8&m--------------
+&2/tinkerer
+&0Recycle unwanted
+&0enchant books
+&0and gear for XP!
 
-&0Totem on pet =
-&0Undying Pet!
+&2/blacksmith
+&0Combine matching
+&0books or items
+&0to level them up!
 
-&0Auto-Sort on close:
-&2/neatsort toggle
-&0(works on Android!)
+&8Check odds first.
+&3&lCustom Fishing
+&8&m--------------
+&0Catch rare fish,
+&0use special bait,
+&0and win fishing
+&0competitions!
 
-&0Sneak+mine VeinMiner,
-&0chop bottom log = tree.
+&2/fish &0(/emf)
+&0Open fishing hub.
+&2/fish shop
+&0Sell caught fish.
+&0Vanilla fish:
+&2/fish toggle
+&5&lMobs & Worlds
+&8&m--------------
+&0Mobs scale in
+&0level with extra
+&0HP and better
+&0loot drops!
 
-&0Graves: &c30m &0(75% XP)
-&2/axgraves list
+&0Explore custom
+&0world structures:
+&0- Overworld ruins
+&0- Nether castles
+&0- Expanded End
+&0  with rare loot!
+&6&lBag & Graves
+&8&m--------------
+&2/backpack &0(/bp)
+&0Portable storage
+&0kept on death!
+&018 slots default
+&036 slots [VIP].
+
+&2/graves list
+&030-min death
+&0graves save your
+&0items & XP with
+&0exact coords!
+&6&lMining & Chop
+&8&m--------------
+&0Ore Vein Mining:
+&0Hold crouch while
+&0mining ores to
+&0break the vein!
+
+&0Tree Felling:
+&0Chop bottom log
+&0to drop the tree!
+
+&0Auto-Sort chests:
+&2/sort &0(toggle)
+
+&6&lHandy Extras
+&8&m--------------
+&0- Shulkers open
+&0  in your hand
+&0- 2 Iron Blocks
+&0  = Elevator
+&0  (jump/crouch)
+&0- Grindstone +
+&0  Book extracts
+&0  enchants
+&0- Pet Totems save
+&0  your pets
+&0- /sit /lay /crawl
+&2&l[VIP] Rank
+&8&m--------------
+&0Permanent rank
+&0bought once with
+&0in-game cash!
+
+&0Price: &2$25,000
+&2/ranks &0to view
+&0and unlock.
+
+&0No pay-to-win
+&0real money shop
+&0needed!
+&2&l[VIP] Perks
+&8&m--------------
+&0- 15 Homes (vs 8)
+&0- 36-slot Bag
+&0  (kept on death)
+&0- 6-row E-Chest
+&0  (54 slots)
+&0- Free /home,
+&0  /tpa & /waypointtp
+&0- /workbench
+&0- /hat command
+&0- 10 /auction slots
+&0  & 2% tax
+&9&lBedrock Players
+&8&m--------------
+&0Core menus open
+&0as native touch
+&0screens!
+
+&0Best mobile UI:
+&0Settings > Video
+&0> UI Profile
+&0> Classic UI
+
+&0Hotbar Menu Star:
+&2/menuitem
+&9&lAccount Linking
+&8&m--------------
+&0Play your Java
+&0account on phone
+&0or console!
+
+&01) On Java:
+&2/linkaccount <BE>
+&02) On Bedrock:
+&2/linkaccount <JE>
+&0   <code>
+
+&8Undo:/unlinkaccount

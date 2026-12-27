@@ -1,0 +1,65 @@
+# Configuration for the confirmation Sell GUI, shown when /emf shop is used, after clicking a sell button.
+
+title: '<#006F86><bold>Sell Fish (Confirm)'
+layout:
+- iiiiiiiii
+- iiiiiiiii
+- iiiiiiiii
+- 'k  s a  x'
+filler: light_blue_stained_glass_pane
+# The character to use for the slots where players can place fish.
+deposit-character: i
+
+back:
+  item:
+    material: arrow
+    displayname: '<yellow><bold>← Back'
+    lore:
+    - '<gray>Return to Fishing'
+  character: k
+  click-action: open-main-menu
+
+exit:
+  item:
+    material: barrier
+    displayname: '<red><bold>Close'
+    lore:
+    - '<gray>Close this menu.'
+  character: x
+  click-action: full-exit
+
+sell-item:
+  item:
+    material: GOLD_INGOT
+    displayname: '<gold><bold>Confirm Sell'
+    lore:
+    - '<gray>Total Value: <yellow>{sell-price}'
+    - '<gray>Confirm selling the fish placed'
+    - '<gray>inside this shop menu.'
+    - ''
+    - '<yellow>▸ Select to confirm sell'
+    - '<gray>▸ Alt-select to cancel'
+  character: s
+  click-action:
+    left: sell-shop-confirm
+    right: full-exit
+
+sell-all-item:
+  item:
+    material: COD_BUCKET
+    displayname: '<gold><bold>Confirm Sell All'
+    lore:
+    - '<gray>Total Value: <yellow>{sell-all-price}'
+    - '<gray>Confirm selling all fish in'
+    - '<gray>your inventory.'
+    - ''
+    - '<yellow>▸ Select to confirm sell'
+    - '<gray>▸ Alt-select to cancel'
+  character: a
+  click-action:
+    left: sell-inventory-confirm
+    right: full-exit
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

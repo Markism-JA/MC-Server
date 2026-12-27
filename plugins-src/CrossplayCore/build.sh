@@ -84,15 +84,23 @@ for artifact_dir in "${REPO_ROOT}"/data/libraries/net/kyori/*; do
   fi
 done
 
-# Plugin dependencies
+# Plugin dependencies across all CrossplayCore modules
 for pattern in \
+  "${REPO_ROOT}/data/plugins/AuthMe-"*.jar \
   "${REPO_ROOT}/data/plugins/JWaypoints-"*.jar \
   "${REPO_ROOT}/data/plugins/VaultUnlocked-"*.jar \
   "${REPO_ROOT}/data/plugins/EssentialsX-"[0-9]*.jar \
   "${REPO_ROOT}/data/plugins/squaremap-"*.jar \
   "${REPO_ROOT}/data/plugins/GriefPrevention"*.jar \
   "${REPO_ROOT}/data/plugins/QuickShop-Hikari"*.jar \
-  "${REPO_ROOT}/data/plugins/floodgate"*.jar; do
+  "${REPO_ROOT}/data/plugins/floodgate"*.jar \
+  "${REPO_ROOT}/data/plugins/PlaceholderAPI-"*.jar \
+  "${REPO_ROOT}/data/plugins/EconomyShopGUI-"*.jar \
+  "${REPO_ROOT}/data/plugins/ModernAuction-"*.jar \
+  "${REPO_ROOT}/data/plugins/ODailyQuests-"*.jar \
+  "${REPO_ROOT}/data/plugins/AuraSkills-"*.jar \
+  "${REPO_ROOT}/data/plugins/EvenMoreFish-"*.jar \
+  "${REPO_ROOT}/data/plugins/CrazyEnchantments-"*.jar; do
   for jar in ${pattern}; do
     if [[ -f "${jar}" ]]; then
       CP_JARS+=("${jar}")
@@ -110,6 +118,14 @@ cp "${SCRIPT_DIR}/plugin.yml" "${BUILD_DIR}/classes/plugin.yml"
 if [[ -d "${SCRIPT_DIR}/resources" ]]; then
   cp -r "${SCRIPT_DIR}/resources/." "${BUILD_DIR}/classes/"
 fi
+
+# Remove stale CrossplayCore JARs so duplicates never load
+shopt -s nullglob
+for old_jar in "${REPO_ROOT}/data/plugins/CrossplayCore-"*.jar; do
+  rm -f "${old_jar}"
+  echo "Removed stale JAR: ${old_jar}"
+done
+shopt -u nullglob
 
 OUT_JAR="${REPO_ROOT}/data/plugins/CrossplayCore-1.0.0.jar"
 "${JAR_BIN}" cf "${OUT_JAR}" -C "${BUILD_DIR}/classes" .
@@ -146,7 +162,7 @@ if [[ "${RUN_TESTS}" -eq 1 ]]; then
   for jar in "${REPO_ROOT}"/data/plugins/*.jar; do
     if [[ -f "${jar}" ]]; then
       case "$(basename "${jar}")" in
-        CrossplayCore-*.jar|CrossplayNav-*.jar) continue ;;
+        CrossplayCore-*.jar) continue ;;
       esac
       TEST_CP_JARS+=("${jar}")
     fi

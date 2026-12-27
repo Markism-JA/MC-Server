@@ -3,20 +3,20 @@ version: 1.0.0
 main: com.crossplaysmp.core.CrossplayCorePlugin
 api-version: '1.21'
 author: CrossplaySMP
-description: Core SMP glue — /wtp waypoint teleport, /nav 3D GPS, /pin Squaremap layers, Bedrock command UX/forms, and plugin compat bridges.
+description: Unified SMP core — nav/pins/map/compat, Bedrock command UX & forms, AuthMe sky-spawn login visibility, and UX/GUI bridges.
 depend: [JWaypoints, Vault]
-softdepend: [Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, Geyser-Spigot, EconomyShopGUI]
+softdepend: [AuthMe, Essentials, SimpleBackpack, NeatSort, squaremap, GriefPrevention, QuickShop-Hikari, floodgate, Geyser-Spigot, PlaceholderAPI, EconomyShopGUI, ModernAuction, ODailyQuests, AuraSkills, EvenMoreFish, CrazyEnchantments]
 
 commands:
-  wtp:
+  waypointtp:
     description: Teleport to a waypoint or public pin
-    aliases: [wptp, waypointtp]
-    usage: /wtp [waypoint|pin]
+    aliases: [wtp, wptp]
+    usage: /waypointtp [waypoint|pin]
     permission: crossplaycore.wtp
-  nav:
+  navigate:
     description: 3D GPS navigation to pins or coords
-    aliases: [navigate, gps]
-    usage: /nav <pin> | /nav <x> [y] <z> | /nav off
+    aliases: [nav, gps]
+    usage: /navigate <pin> | /navigate <x> [y] <z> | /navigate off
     permission: crossplaycore.nav
   pin:
     description: Create, list, or remove public map pins
@@ -28,6 +28,99 @@ commands:
     aliases: [delpin, removepin]
     usage: /unpin <name>
     permission: crossplaycore.pin
+  wpgui:
+    description: Open the styled Java Waypoints GUI
+    usage: /wpgui
+    permission: crossplaycore.wpgui
+  menuitem:
+    description: Toggle the hotbar Server Menu item
+    aliases: [mi, hubitem, compassitem]
+    usage: /menuitem [on|off|toggle|give]
+    permission: crossplaycore.menuitem
+  handbook:
+    description: Claim the Crossplay SMP Guide book
+    aliases: [hb]
+    usage: /handbook
+    permission: crossplaycore.handbook
+  enderchest:
+    description: Open your personal Ender Chest
+    aliases: [ec]
+    usage: /enderchest
+    permission: crossplaycore.enderchest
+  openclaims:
+    description: Open the Land Claims menu from the hub
+    usage: /openclaims
+    permission: crossplaycore.openclaims
+  leaderboards:
+    description: View Top 10 server leaderboards
+    aliases: [lb, leaderboard]
+    usage: /leaderboards [richest|skills|quests|fishing|playtime|mobs] [returnCmd]
+    permission: crossplaycore.lb
+  blb:
+    description: Open the Bedrock-native Top 10 leaderboards form
+    usage: /blb [richest|skills|quests|fishing|playtime|mobs] [returnMenu]
+    permission: crossplaycore.blb
+  bguide:
+    description: Show a Bedrock tutorial guide form (or topic picker when omitted)
+    aliases: [guide]
+    usage: /bguide [topic] [returnMenu]
+    permission: crossplaycore.bguide
+  bprofile:
+    description: Show the Bedrock Character Profile form
+    usage: /bprofile
+    permission: crossplaycore.bprofile
+  bshop:
+    description: Open the Bedrock-native server shop form
+    usage: /bshop
+    permission: crossplaycore.bshop
+  bsellgui:
+    description: Open the Bedrock-native quick-sell form
+    usage: /bsellgui
+    permission: crossplaycore.bsellgui
+  bah:
+    description: Open the Bedrock-native Auction House form
+    usage: /bah
+    permission: crossplaycore.bah
+  bquests:
+    description: Open the Bedrock-native Daily Quests form
+    usage: /bquests
+    permission: crossplaycore.bquests
+  bskills:
+    description: Open the Bedrock-native Skills form
+    usage: /bskills
+    permission: crossplaycore.bskills
+  bstats:
+    description: Open the Bedrock-native Stats form
+    usage: /bstats
+    permission: crossplaycore.bstats
+  bfish:
+    description: Open the Bedrock-native Custom Fishing form
+    usage: /bfish
+    permission: crossplaycore.bfish
+  bce:
+    description: Open the Bedrock-native Custom Enchantments form
+    usage: /bce
+    permission: crossplaycore.bce
+  bhomes:
+    description: Open the Bedrock-native Homes form
+    usage: /bhomes
+    permission: crossplaycore.bhomes
+  bbaltop:
+    description: Open the Bedrock-native Balance Leaderboard form
+    usage: /bbaltop
+    permission: crossplaycore.bbaltop
+  bwp:
+    description: Open the Bedrock-native Waypoints form
+    usage: /bwp
+    permission: crossplaycore.bwp
+  bclaims:
+    description: Open the Bedrock-native Land Claims form
+    usage: /bclaims
+    permission: crossplaycore.bclaims
+  branks:
+    description: Open the Bedrock-native VIP Rank form
+    usage: /branks
+    permission: crossplaycore.branks
 
 permissions:
   crossplaycore.wtp:
@@ -39,6 +132,9 @@ permissions:
   crossplaycore.pin:
     description: Allow creating and removing your own public map pins
     default: true
+  crossplaycore.wpgui:
+    description: Allow opening the Java Waypoints GUI
+    default: true
   crossplaycore.pin.admin:
     description: Allow removing any player's public map pins and bypassing pin limit
     default: op
@@ -48,3 +144,69 @@ permissions:
   crossplaycore.commands.unfiltered:
     description: Show all unfiltered commands in autocomplete
     default: false
+  crossplaycore.menuitem:
+    description: Allow toggling the hotbar Server Menu item
+    default: true
+  crossplaycore.handbook:
+    description: Allow claiming the Crossplay SMP Guide book
+    default: true
+  crossplaycore.handbook.bypass:
+    description: Bypass the 30-second /handbook cooldown
+    default: op
+  crossplaycore.enderchest:
+    description: Allow opening your personal Ender Chest
+    default: true
+  crossplaycore.openclaims:
+    description: Allow opening the Land Claims menu from the hub
+    default: true
+  crossplaycore.lb:
+    description: Allow viewing Top 10 server leaderboards
+    default: true
+  crossplaycore.blb:
+    description: Allow using the Bedrock-native Top 10 leaderboards form
+    default: true
+  crossplaycore.bguide:
+    description: Allow viewing Bedrock tutorial guide forms
+    default: true
+  crossplaycore.bprofile:
+    description: Allow viewing the Bedrock Character Profile form
+    default: true
+  crossplaycore.bshop:
+    description: Allow using the Bedrock-native server shop form
+    default: true
+  crossplaycore.bsellgui:
+    description: Allow using the Bedrock-native quick-sell form
+    default: true
+  crossplaycore.bah:
+    description: Allow using the Bedrock-native Auction House form
+    default: true
+  crossplaycore.bquests:
+    description: Allow using the Bedrock-native Daily Quests form
+    default: true
+  crossplaycore.bskills:
+    description: Allow using the Bedrock-native Skills form
+    default: true
+  crossplaycore.bstats:
+    description: Allow using the Bedrock-native Stats form
+    default: true
+  crossplaycore.bfish:
+    description: Allow using the Bedrock-native Custom Fishing form
+    default: true
+  crossplaycore.bce:
+    description: Allow using the Bedrock-native Custom Enchantments form
+    default: true
+  crossplaycore.bhomes:
+    description: Allow using the Bedrock-native Homes form
+    default: true
+  crossplaycore.bbaltop:
+    description: Allow using the Bedrock-native Balance Leaderboard form
+    default: true
+  crossplaycore.bwp:
+    description: Allow using the Bedrock-native Waypoints form
+    default: true
+  crossplaycore.bclaims:
+    description: Allow using the Bedrock-native Land Claims form
+    default: true
+  crossplaycore.branks:
+    description: Allow using the Bedrock-native VIP Rank form
+    default: true

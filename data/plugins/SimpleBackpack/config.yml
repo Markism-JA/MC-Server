@@ -9,7 +9,7 @@ live-config-reload: true      # Allow live reload of config with /backpackreload
 
 # === Backpack Settings ===
 backpack:
-  name: "<aqua>Simple Backpack" # Inventory title (MiniMessage or legacy § codes)
+  name: "Backpack" # Inventory title (MiniMessage or legacy § codes)
   size: 18                    # Possible values: 9, 18, 27, 36, 45, 54
   permission-sizes:           # Optional size tiers; highest granted tier wins over backpack.size
     - permission: "simplebackpack.size.36"

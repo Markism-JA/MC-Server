@@ -28,7 +28,7 @@ kits:
   guide:
     delay: 30
     items:
-      - writtenbook 1 title:&bCrossplay_SMP_Guide author:Crossplay_SMP lore:&7Server_Handbook|&7Type_/menu_or_/guide_anytime book:Guide
+      - writtenbook 1 title:&bCrossplay_SMP_Guide author:Crossplay_SMP lore:&7Server_Handbook|&7Type_/menu_or_/tutorials_anytime book:Guide
   dtools:
     delay: 600
     items:

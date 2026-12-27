@@ -1,0 +1,226 @@
+{
+  "format_version": 2,
+  "items": {
+    "minecraft:glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_glass_pane",
+        "model": "minecraft:glass_pane",
+        "display_name": "Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:white_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_white_stained_glass_pane",
+        "model": "minecraft:white_stained_glass_pane",
+        "display_name": "White Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_white_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:orange_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_orange_stained_glass_pane",
+        "model": "minecraft:orange_stained_glass_pane",
+        "display_name": "Orange Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_orange_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:magenta_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_magenta_stained_glass_pane",
+        "model": "minecraft:magenta_stained_glass_pane",
+        "display_name": "Magenta Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_magenta_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:light_blue_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_light_blue_stained_glass_pane",
+        "model": "minecraft:light_blue_stained_glass_pane",
+        "display_name": "Light Blue Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_light_blue_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:yellow_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_yellow_stained_glass_pane",
+        "model": "minecraft:yellow_stained_glass_pane",
+        "display_name": "Yellow Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_yellow_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:lime_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_lime_stained_glass_pane",
+        "model": "minecraft:lime_stained_glass_pane",
+        "display_name": "Lime Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_lime_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:pink_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_pink_stained_glass_pane",
+        "model": "minecraft:pink_stained_glass_pane",
+        "display_name": "Pink Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_pink_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:gray_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_gray_stained_glass_pane",
+        "model": "minecraft:gray_stained_glass_pane",
+        "display_name": "Gray Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_gray_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:light_gray_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_light_gray_stained_glass_pane",
+        "model": "minecraft:light_gray_stained_glass_pane",
+        "display_name": "Light Gray Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_light_gray_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:cyan_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_cyan_stained_glass_pane",
+        "model": "minecraft:cyan_stained_glass_pane",
+        "display_name": "Cyan Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_cyan_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:purple_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_purple_stained_glass_pane",
+        "model": "minecraft:purple_stained_glass_pane",
+        "display_name": "Purple Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_purple_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:blue_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_blue_stained_glass_pane",
+        "model": "minecraft:blue_stained_glass_pane",
+        "display_name": "Blue Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_blue_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:brown_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_brown_stained_glass_pane",
+        "model": "minecraft:brown_stained_glass_pane",
+        "display_name": "Brown Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_brown_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:green_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_green_stained_glass_pane",
+        "model": "minecraft:green_stained_glass_pane",
+        "display_name": "Green Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_green_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:red_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_red_stained_glass_pane",
+        "model": "minecraft:red_stained_glass_pane",
+        "display_name": "Red Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_red_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ],
+    "minecraft:black_stained_glass_pane": [
+      {
+        "type": "definition",
+        "bedrock_identifier": "geyser_custom:flat_black_stained_glass_pane",
+        "model": "minecraft:black_stained_glass_pane",
+        "display_name": "Black Stained Glass Pane",
+        "bedrock_options": {
+          "icon": "crossplay_flat_black_stained_glass_pane",
+          "allow_offhand": true,
+          "display_handheld": false
+        }
+      }
+    ]
+  }
+}

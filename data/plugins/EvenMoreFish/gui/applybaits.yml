@@ -1,0 +1,33 @@
+# Configuration for the Main Menu GUI, shown when /emf applybaits is used.
+
+title: '<#006F86><bold>Apply Baits'
+layout:
+- bbbbbbbbb
+- bbbbbbbbb
+- bbbbbbbbb
+- 'k   x    '
+filler: light_blue_stained_glass_pane
+# The character to use for the bait slots.
+bait-character: b
+
+back:
+  item:
+    material: arrow
+    displayname: '<yellow><bold>← Back'
+    lore:
+    - '<gray>Return to Fishing'
+  character: k
+  click-action: open-main-menu
+
+exit:
+  item:
+    material: barrier
+    displayname: <red><bold>Close
+    lore:
+    - <gray>Close this menu.
+  character: x
+  click-action: full-exit
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

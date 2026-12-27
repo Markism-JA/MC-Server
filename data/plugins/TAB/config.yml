@@ -2,27 +2,17 @@
 header-footer:
   enabled: true
   designs:
-    world-test:
-      display-condition: "%world%=test"
-      header:
-        - "Test header in world 'test'"
-      footer:
-        - "Test footer in world 'test'"
     default:
       header:
-        - "<#FFFFFF>&m                                                </#FFFF00>"
-        - "&3&lServer name"
-        - "&r&7&l>> %animation:Welcome%&3 &l%player%&7&l! &7&l<<"
-        - "&r&7Online players: &f%online%"
-        - "&6Online staff: &e%staffonline%"
+        - ""
+        - "<#38bdf8>&lCrossplay SMP</#34d399>"
+        - "<#38bdf8>&m                         </#34d399>"
         - ""
       footer:
-        - "%animation:time%"
-        - "&2Ping: %ping%"
-        - "&7&l Used memory: %memory-used% MB / %memory-max% MB"
         - ""
-        - "&r&7Visit our webpage %animation:web%"
-        - "<#FFFFFF>&m                                                </#FFFF00>"
+        - "<#38bdf8>&m                         </#34d399>"
+        - "&7Players Online: &f%online%"
+        - ""
 
 # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Tablist-name-formatting
 tablist-name-formatting:
@@ -44,7 +34,7 @@ scoreboard-teams:
 
 # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Playerlist-Objective
 playerlist-objective:
-  enabled: true
+  enabled: false
   value: "%ping%"
   fancy-value: "&7Ping: %ping%"
   title: "TAB" # Only visible on Bedrock Edition
@@ -87,72 +77,72 @@ scoreboard:
   delay-on-join-milliseconds: 0
   scoreboards:
     scoreboard-1.20.3+:
-      title: "<#38bdf8>Crossplay SMP</#34d399>"
+      title: "<#38bdf8>&lCrossplay SMP</#34d399>"
       display-condition: "%player-version-id%>=765;%bedrock%=false"
       lines:
-        - "&7%world% &8| &f%online% online"
+        - "&7%world% &8• &fDay %crossplay_day% &8• &e%player_world_time_12%"
         - ""
-        - "&bLocation"
-        - " &7XYZ:||&f%player_x% %player_y% %player_z%"
-        - " &7Dir:||&e%player_direction%"
-        - " &7Biome:||&a%player_biome%"
+        - "<#38bdf8>&lCharacter</#34d399>"
+        - " &7Rank||%vault_group%"
+        - " &7Balance||&a$%vault_eco_balance_formatted%"
+        - " &7Claims||&6%griefprevention_remainingclaims% &7blocks"
+        - " &7Skill Total||&dLv. %auraskills_power%"
+        - " &7Quests||&e%odailyquests_achieved%&7/9"
+        - " &8Press TAB or /quests for quests"
         - ""
-        - "&6Stats"
-        - " &7Bal:||&a$%vault_eco_balance_formatted%"
-        - " &7Ping:||&f%ping%&7ms"
-        - "&8Toggle HUD: /sb"
+        - "<#38bdf8>&lLocation</#34d399>"
+        - " &7XYZ||&f%player_x% %player_y% %player_z%"
+        - " &7Biome||&a%player_biome_capitalized% &8(&e%player_direction%&8)"
+        - "&8Use /menu for other features"
     scoreboard:
-      title: "<#38bdf8>Crossplay SMP</#34d399>"
+      title: "<#38bdf8>&lCrossplay SMP</#34d399>"
       lines:
-        - "&7%world% &8| &f%online% online"
+        - "&7%world% &8| &fDay %crossplay_day% &8| &e%player_world_time_12%"
         - ""
-        - "&bLocation"
+        - "<#38bdf8>&lCharacter</#34d399>"
+        - " %vault_group% &8| &a$%vault_eco_balance_formatted%"
+        - " &7Claims: &6%griefprevention_remainingclaims% &7blks &8| &dSkill Lv. %auraskills_power%"
+        - ""
+        - "<#38bdf8>&lLocation</#34d399>"
         - " &7XYZ: &f%player_x% %player_y% %player_z%"
-        - " &7Dir: &e%player_direction%"
-        - " &7Biome: &a%player_biome%"
+        - " &7Biome: &a%player_biome_capitalized% &8(&e%player_direction%&8)"
         - ""
-        - "&6Stats"
-        - " &7Bal: &a$%vault_eco_balance_formatted%"
-        - " &7Ping: &f%ping%&7ms"
-        - "&8Toggle HUD: /sb"
+        - "%crossplay_quest_header%"
+        - "%crossplay_quest_1%"
+        - "%crossplay_quest_2%"
+        - " &7Rerolls: &e%crossplay_rerolls_left%&7/%crossplay_rerolls_max% &8(&f%crossplay_rerolls_reset%&8)"
+        - "&8Use /menu for other features"
 
 # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Layout
 layout:
-  enabled: false
+  enabled: true
   direction: COLUMNS
-  default-skin: mineskin:37e93c8e12cd426cb28fce31969e0674
+  default-skin: 'signed_texture:ewogICJ0aW1lc3RhbXAiIDogMTY0NDcwNTExNjQ2OCwKICAicHJvZmlsZUlkIiA6ICJmZDQ3Y2I4YjgzNjQ0YmY3YWIyYmUxODZkYjI1ZmMwZCIsCiAgInByb2ZpbGVOYW1lIiA6ICJDVUNGTDEyIiwKICAic2lnbmF0dXJlUmVxdWlyZWQiIDogdHJ1ZSwKICAidGV4dHVyZXMiIDogewogICAgIlNLSU4iIDogewogICAgICAidXJsIiA6ICJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2ZmOWJiOWU1NjEyNWM4MjI3Yjk0YmJkYTlmNmUwZjg2MjkzMWMyMjkyNTViYThmMTIwNWQxM2M0NGMxYmI1NjEiCiAgICB9CiAgfQp9;D24yzbg+aBETxe5e+acQR8xJwBkhf8+CdkNYi1ufu3NgXk6YK67dIij8o3QtMx/y3rR6xupRq7bKHUGGgkw+joCC/mtG6yDdLbD32s//VAhA+VVDbIQq/CJrJ8oYarerElTjOF08zxQCw8n97cfI10gkoZvdTDouRfTfQYIIo6vvG9kTGyAJv7mIriTvxE/nwP3m6WlwRmtKWOqDhiMRNoWwo9btCp5JTZR9HVFaZdsNQvh6gUmjBqHoKtr/xWOVveEhQ5mc8WZh0dAiiC3Astfr0VIx7HW1+xNu+Z7xvRMgbZ+SbKuRwotW2KHCN+BDymTbiQ3GBljjXDjwFao0sBHQ24DjafWQcuEEWNsDnhDHtmG3tKdvGQbZ1bYhh97EjRYKXG+eZKMrFGG4jr9oCg0JD3JMBc88Z0mJWyKzPF9B+klFocmrFBF/UgkQnzkNShfkpC6RjUfCymrnAFAoV6XBcznbKQzyKKAMeNE3LPFZ3iS2Tygbrqo2Sjmq9zGpjva04RxWHJ1oeKzROQkge0z96AOO7ChTFTXqnNnAjdkfW2TjK7pSIwS0vMGsUgm1C/amzMpZdJuI0FXFEzz1jhFi5cdwHXSQY1gVpa4VTLNQvu1xgcnbOVJaV0Ty+AebI2s6CLt6OcpI3QKY+KPlITuwj5HydMiQvfYldhiHPjc='
   enable-remaining-players-text: true
   remaining-players-text: '... and %s more'
-  empty-slot-ping-value: 1000
+  empty-slot-ping-value: -1
   layouts:
     default:
-      slot-count: 80
+      slot-count: 40
       fixed-slots:
-        - '1|&3Website&f:'
-        - '2|&bmyserver.net'
-        - '3|&8&m                       '
-        - '4|&3Name&f:'
-        - '5|&b%player%'
-        - '7|&3Rank&f:'
-        - '8|Rank: %group%'
-        - '10|&3World&f:'
-        - '11|&b%world%'
-        - '13|&3Time&f:'
-        - '14|&b%time%'
-        - '21|&3Teamspeak&f:'
-        - '22|&bts.myserver.net'
-        - '23|&8&m                       '
-        - '41|&3Store&f:'
-        - '42|&bshop.myserver.net'
-        - '43|&8&m                       '
+        - '1|<#38bdf8>&lPlayers &7(%online%)'
+        - '21|<#38bdf8>&lDaily Quests &7(%odailyquests_achieved%/9)'
+        - '23|%odailyquests_status_1%%odailyquests_desc_1_4% &8(&e%odailyquests_progress_1%&7/%odailyquests_requiredamount_1%&8)'
+        - '24|%odailyquests_status_2%%odailyquests_desc_2_4% &8(&e%odailyquests_progress_2%&7/%odailyquests_requiredamount_2%&8)'
+        - '25|%odailyquests_status_3%%odailyquests_desc_3_4% &8(&e%odailyquests_progress_3%&7/%odailyquests_requiredamount_3%&8)'
+        - '27|%odailyquests_status_4%%odailyquests_desc_4_4% &8(&e%odailyquests_progress_4%&7/%odailyquests_requiredamount_4%&8)'
+        - '28|%odailyquests_status_5%%odailyquests_desc_5_4% &8(&e%odailyquests_progress_5%&7/%odailyquests_requiredamount_5%&8)'
+        - '29|%odailyquests_status_6%%odailyquests_desc_6_4% &8(&e%odailyquests_progress_6%&7/%odailyquests_requiredamount_6%&8)'
+        - '31|%odailyquests_status_7%%odailyquests_desc_7_4% &8(&e%odailyquests_progress_7%&7/%odailyquests_requiredamount_7%&8)'
+        - '32|%odailyquests_status_8%%odailyquests_desc_8_4% &8(&e%odailyquests_progress_8%&7/%odailyquests_requiredamount_8%&8)'
+        - '33|%odailyquests_status_9%%odailyquests_desc_9_4% &8(&e%odailyquests_progress_9%&7/%odailyquests_requiredamount_9%&8)'
+        - '35|&7Resets in: &e%odailyquests_drawin%'
+        - '36|&7Rerolls: &e%crossplay_rerolls_left%&7/%crossplay_rerolls_max% &8(/quests)'
+        - '37|&8Use /quests reroll or click in /quests'
       groups:
-        staff:
-          display-condition: permission:tab.staff
-          slots:
-            - 24-40
         players:
           slots:
-            - 44-80
+            - 3-20
 
 # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Ping-Spoof
 ping-spoof:
@@ -189,6 +179,15 @@ placeholder-output-replacements:
   "%essentials_vanished%":
     "yes": "&7| Vanished"
     "no": ""
+  "%world%":
+    "world": "Overworld"
+    "world_nether": "Nether"
+    "world_the_end": "The End"
+  "%vault_group%":
+    "admin": "&cAdmin"
+    "mod": "&9Mod"
+    "vip": "&aVIP"
+    "default": "&7Member"
 
 # https://github.com/NEZNAMY/TAB/wiki/Feature-guide:-Conditional-placeholders
 conditions:
@@ -205,7 +204,58 @@ placeholder-refresh-intervals:
   "%server_unique_joins%": 5000
   "%player_health%": 200
   "%player_ping%": 1000
+  "%player_world_time_12%": 1000
+  "%crossplay_day%": 5000
+  "%player_biome_capitalized%": 1000
   "%vault_prefix%": 1000
+  "%vault_group%": 2000
+  "%vault_eco_balance_formatted%": 1000
+  "%auraskills_power%": 2000
+  "%griefprevention_remainingclaims%": 2000
+  "%odailyquests_achieved%": 2000
+  "%crossplay_quest_header%": 2000
+  "%crossplay_quest_1%": 2000
+  "%crossplay_quest_2%": 2000
+  "%crossplay_rerolls_left%": 2000
+  "%crossplay_rerolls_max%": 10000
+  "%crossplay_rerolls_reset%": 10000
+  "%odailyquests_drawin%": 10000
+  "%odailyquests_status_1%": 2000
+  "%odailyquests_status_2%": 2000
+  "%odailyquests_status_3%": 2000
+  "%odailyquests_status_4%": 2000
+  "%odailyquests_status_5%": 2000
+  "%odailyquests_status_6%": 2000
+  "%odailyquests_status_7%": 2000
+  "%odailyquests_status_8%": 2000
+  "%odailyquests_status_9%": 2000
+  "%odailyquests_progress_1%": 2000
+  "%odailyquests_progress_2%": 2000
+  "%odailyquests_progress_3%": 2000
+  "%odailyquests_progress_4%": 2000
+  "%odailyquests_progress_5%": 2000
+  "%odailyquests_progress_6%": 2000
+  "%odailyquests_progress_7%": 2000
+  "%odailyquests_progress_8%": 2000
+  "%odailyquests_progress_9%": 2000
+  "%odailyquests_desc_1_4%": 5000
+  "%odailyquests_desc_2_4%": 5000
+  "%odailyquests_desc_3_4%": 5000
+  "%odailyquests_desc_4_4%": 5000
+  "%odailyquests_desc_5_4%": 5000
+  "%odailyquests_desc_6_4%": 5000
+  "%odailyquests_desc_7_4%": 5000
+  "%odailyquests_desc_8_4%": 5000
+  "%odailyquests_desc_9_4%": 5000
+  "%odailyquests_requiredamount_1%": 5000
+  "%odailyquests_requiredamount_2%": 5000
+  "%odailyquests_requiredamount_3%": 5000
+  "%odailyquests_requiredamount_4%": 5000
+  "%odailyquests_requiredamount_5%": 5000
+  "%odailyquests_requiredamount_6%": 5000
+  "%odailyquests_requiredamount_7%": 5000
+  "%odailyquests_requiredamount_8%": 5000
+  "%odailyquests_requiredamount_9%": 5000
   "%rel_factionsuuid_relation_color%": 1000
 
 # assigning groups by permission nodes instead of taking them from permission plugin

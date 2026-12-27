@@ -175,7 +175,7 @@ settings:
             - world_nether
             - world_the_end
         # This option will save the quit location of the players.
-        SaveQuitLocation: false
+        SaveQuitLocation: true
         # To activate the restricted user feature you need
         # to enable this option and configure the AllowedRestrictedUser field.
         AllowRestrictedUser: false
@@ -216,7 +216,7 @@ settings:
         DenyTabCompleteBeforeLogin: false
         # Should we display all other accounts from a player when he joins?
         # permission: /authme.admin.accounts
-        displayOtherAccounts: true
+        displayOtherAccounts: false
         # Spawn priority; values: authme, essentials, cmi, multiverse, default, server
         # Use "server" to apply the world's spawnRadius gamerule (players land at a random position
         # within the configured radius around the world spawn).
@@ -352,21 +352,21 @@ settings:
     # {MAXPLAYERS}: display server slots, {IP}: player ip, {LOGINS}: number of players logged,
     # {WORLD}: player current world, {SERVER}: server name
     # {VERSION}: get current bukkit version, {COUNTRY}: player country
-    useWelcomeMessage: true
+    useWelcomeMessage: false
     # Broadcast the welcome message to the server or only to the player?
     # set true for server or false for player
     broadcastWelcomeMessage: false
     # Should we delay the join message and display it once the player has logged in?
-    delayJoinMessage: false
+    delayJoinMessage: true
     # The custom join message that will be sent after a successful login,
     # keep empty to use the original one.
     # Available variables:
     # {PLAYERNAME}: the player name (no colors)
     # {DISPLAYNAME}: the player display name (with colors)
     # {DISPLAYNAMENOCOLOR}: the player display name (without colors)
-    customJoinMessage: ''
+    customJoinMessage: '&8[&a+&8] &f{PLAYERNAME} &7joined'
     # Should we remove the leave messages of unlogged users?
-    removeUnloggedLeaveMessage: false
+    removeUnloggedLeaveMessage: true
     # Should we remove join messages altogether?
     removeJoinMessage: false
     # Should we remove leave messages altogether?

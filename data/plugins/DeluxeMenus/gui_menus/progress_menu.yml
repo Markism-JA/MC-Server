@@ -1,0 +1,278 @@
+menu_title: '&b&lCrossplay SMP &8%crossplay_sym_dot% &dProgress'
+open_command:
+  - progress
+register_command: true
+size: 54
+items:
+  border_dark:
+    material: BLACK_STAINED_GLASS_PANE
+    slots:
+      - 0
+      - 1
+      - 2
+      - 6
+      - 7
+      - 8
+      - 9
+      - 17
+      - 18
+      - 26
+      - 27
+      - 35
+      - 36
+      - 44
+      - 46
+      - 48
+      - 50
+      - 52
+    display_name: ' '
+
+  border_accent:
+    material: PURPLE_STAINED_GLASS_PANE
+    slots:
+      - 3
+      - 4
+      - 5
+      - 47
+      - 51
+    display_name: ' '
+
+  inner_filler:
+    material: GRAY_STAINED_GLASS_PANE
+    slots:
+      - 10
+      - 11
+      - 12
+      - 13
+      - 14
+      - 15
+      - 16
+      - 19
+      - 20
+      - 22
+      - 24
+      - 25
+      - 28
+      - 29
+      - 31
+      - 33
+      - 34
+      - 37
+      - 38
+      - 39
+      - 40
+      - 41
+      - 42
+      - 43
+    display_name: ' '
+
+  # Centered 2-over-2 Layout (Rows 3 & 4)
+  skills_bedrock:
+    material: NETHER_STAR
+    slot: 21
+    priority: 1
+    display_name: '&5&lSkills'
+    lore:
+      - '&8Skills, stats & abilities'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bskills<delay=2>'
+
+  skills:
+    material: NETHER_STAR
+    slot: 21
+    priority: 2
+    display_name: '&d&lSkills'
+    lore:
+      - '&7Level skills for permanent stats & passive perks.'
+      - ''
+      - '&8/skills &e▸ Click to open'
+    click_commands:
+      - '[player] skills'
+
+  enchants_bedrock:
+    material: ENCHANTING_TABLE
+    slot: 23
+    priority: 1
+    display_name: '&5&lEnchants'
+    lore:
+      - '&880+ custom enchants'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bce<delay=2>'
+
+  enchants:
+    material: ENCHANTING_TABLE
+    slot: 23
+    priority: 2
+    display_name: '&5&lEnchants'
+    lore:
+      - '&7Unlock 80+ custom enchantments, dust & scrolls.'
+      - ''
+      - '&8/enchants &e▸ Click to open'
+    click_commands:
+      - '[player] crazyenchantments'
+
+  quests_bedrock:
+    material: WRITABLE_BOOK
+    slot: 30
+    priority: 1
+    display_name: '&6&lQuests'
+    lore:
+      - '&89 daily tasks | 3 rerolls'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bquests<delay=2>'
+
+  quests:
+    material: WRITABLE_BOOK
+    slot: 30
+    priority: 2
+    display_name: '&b&lQuests'
+    lore:
+      - '&7Complete 9 daily tasks with 3 midnight rerolls.'
+      - ''
+      - '&8/quests &e▸ Click to open'
+    click_commands:
+      - '[player] dq'
+
+  fishing_bedrock:
+    material: TROPICAL_FISH
+    slot: 32
+    priority: 1
+    display_name: '&3&lFishing'
+    lore:
+      - '&8Custom fish & contests'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bfish<delay=2>'
+
+  fishing:
+    material: TROPICAL_FISH
+    slot: 32
+    priority: 2
+    display_name: '&b&lFishing'
+    lore:
+      - '&7Catch rare fish, apply baits & join contests.'
+      - ''
+      - '&8/fish &e▸ Click to open'
+    click_commands:
+      - '[player] emf gui'
+
+  # Row 6: Navigation (Bedrock puts Guide before < Back so < Back sits beside Close)
+  topic_guide_bedrock:
+    material: BOOK
+    slot: 45
+    priority: 1
+    display_name: '&3&lProgress Guide'
+    lore:
+      - '&8Skills, quests & scaled mobs'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bguide skills progress<delay=2>'
+
+  back_to_menu:
+    material: ARROW
+    slot: 45
+    priority: 2
+    display_name: '&e&l← Back'
+    lore:
+      - '&7Return to the main hub.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    click_commands:
+      - '[openguimenu] main_menu'
+
+  close_menu:
+    material: BARRIER
+    slot: 49
+    display_name: '&c&lClose'
+    lore:
+      - '&7Close this menu.'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    click_commands:
+      - '[close]'
+
+  back_to_menu_bedrock:
+    material: ARROW
+    slot: 53
+    priority: 1
+    display_name: '&1&l< Back'
+    lore:
+      - '&8Return to Hub'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[openguimenu] main_menu<delay=2>'
+
+  topic_guide:
+    material: BOOK
+    slot: 53
+    priority: 2
+    display_name: '&d&lProgress Guide'
+    view_requirement:
+      requirements:
+        java_only:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'no'
+    lore:
+      - '&d▪ Skills & Stats &8(&7/skills, /stats&8)'
+      - '  &7Level up naturally through survival to earn'
+      - '  &7permanent stats and helpful passive perks.'
+      - ''
+      - '&b▪ Daily Quests &8(&7/quests&8)'
+      - '  &7Finish 9 daily tasks for cash & category'
+      - '  &7bonuses, with 3 rerolls every midnight.'
+      - ''
+      - '&5▪ Custom Enchants &8(&7/enchants&8)'
+      - '  &7Unlock 80+ books, salvage unwanted gear with'
+      - '  &f/tinkerer&7, and combine books at &f/blacksmith&7.'
+      - ''
+      - '&3▪ Fishing & Scaled Mobs &8(&7/fish&8)'
+      - '  &7Catch rare fish with baits in contests and'
+      - '  &7fight leveled mobs for upgraded loot drops.'

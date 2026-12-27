@@ -1,0 +1,60 @@
+config-version: 1
+title-key: 'home-list.title'
+rows: 6
+
+content-slots:
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 25
+  - 28
+  - 29
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+
+home:
+  name-key: 'home-list.home'
+  favorite-mark-key: 'common.favorite-home'
+  lore-key: 'home-list.home'
+
+buttons:
+  create:
+    slot: 4
+    icon: 'vanilla:oak_door'
+    name-key: 'home-list.create'
+    lore-key: 'home-list.create'
+  search:
+    slot: 46
+    icon: 'vanilla:compass'
+    name-key: 'home-list.search'
+    lore-key: 'home-list.search'
+  previous:
+    slot: 47
+    icon: 'vanilla:arrow'
+    name-key: 'common.previous'
+    lore-key: 'common.previous'
+  page:
+    slot: 49
+    icon: 'vanilla:paper'
+    name-key: 'common.page'
+    lore-key: 'common.page'
+  next:
+    slot: 51
+    icon: 'vanilla:arrow'
+    name-key: 'common.next'
+    lore-key: 'common.next'
+  close:
+    slot: 53
+    icon: 'vanilla:barrier'
+    name-key: 'common.close'
+    lore-key: 'common.close'
+
+filler:
+  enabled: false
+  icon: 'vanilla:black_stained_glass_pane'

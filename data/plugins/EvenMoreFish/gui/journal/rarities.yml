@@ -1,0 +1,123 @@
+# Configuration for the Journal GUI, shown after clicking the journal button in /emf gui, before selecting a rarity.
+
+title: '<#006F86><bold>Fish Journal'
+layout:
+- '232323232'
+- 3rrrrrrr3
+- 2rrrrrrr2
+- 3rrrrrrr3
+- 2rrrrrrr2
+- 'k3p2x2n32'
+filler: gray_stained_glass_pane
+# The character to use for rarity items
+rarity-character: r
+
+# How to sort the rarities. Valid options are: alphabetical, weight, index. (Default: index)
+sort-type: index
+
+# Whether to show the undiscovered-rarity config below when a rarity has not been discovered by the player.
+hide-undiscovered-rarity: false
+
+# How undiscovered rarities should look
+undiscovered-rarity:
+  item:
+    material: iron_bars
+    displayname: '<dark_gray><bold>Undiscovered Rarity'
+    lore:
+    - '<gray>Catch a fish from this'
+    - '<gray>rarity to unlock it here.'
+
+rarity-item:
+  item:
+    # This will be overwritten by the rarity's material.
+    material: cod
+    displayname: '{rarity}'
+    lore:
+    - '<yellow>▸ Click to view caught fish'
+
+back:
+  item:
+    material: arrow
+    displayname: '<yellow><bold>← Back'
+    lore:
+    - '<gray>Return to Fishing'
+  character: k
+  click-action: open-main-menu
+
+exit:
+  item:
+    material: barrier
+    displayname: '<red><bold>Close'
+    lore:
+    - '<gray>Close this menu.'
+  character: x
+  click-action: full-exit
+
+# Page Buttons
+next-page:
+  item:
+    material: paper
+    displayname: '<aqua><bold>Next Page →'
+    lore:
+    - '<gray>Go to the next page.'
+    - ''
+    - '<yellow>▸ Click to continue'
+  fallback-item:
+    material: barrier
+    displayname: '<gray><bold>Next Page →'
+    lore:
+    - '<gray>You are on the last page.'
+  character: n
+  page-action: next
+
+last-page:
+  item:
+    material: arrow
+    displayname: '<aqua><bold>Last Page'
+    lore:
+    - '<gray>Jump to the last page.'
+    - ''
+    - '<yellow>▸ Click to jump'
+  fallback-item:
+    material: barrier
+    displayname: '<gray><bold>Last Page'
+    lore:
+    - '<gray>You are on the last page.'
+  character: l
+  page-action: last
+
+previous-page:
+  item:
+    material: paper
+    displayname: '<aqua><bold>← Previous Page'
+    lore:
+    - '<gray>Go to the previous page.'
+    - ''
+    - '<yellow>▸ Click to go back'
+  fallback-item:
+    material: barrier
+    displayname: '<gray><bold>← Previous Page'
+    lore:
+    - '<gray>You are on the first page.'
+  character: p
+  page-action: previous
+
+first-page:
+  item:
+    material: arrow
+    displayname: '<aqua><bold>First Page'
+    lore:
+    - '<gray>Jump to the first page.'
+    - ''
+    - '<yellow>▸ Click to jump'
+  fallback-item:
+    material: barrier
+    displayname: '<gray><bold>First Page'
+    lore:
+    - '<gray>You are on the first page.'
+  character: f
+  page-action: first
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1

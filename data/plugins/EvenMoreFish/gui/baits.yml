@@ -1,0 +1,98 @@
+# Configuration for the Baits GUI, shown after clicking the baits button in /emf gui.
+
+title: '<#006F86><bold>Fishing Baits'
+layout:
+- '  23232  '
+- 23 4 4 32
+- 4 bbbbb 4
+- 23 4 4 32
+- p 23x32 n
+filler: black_stained_glass_pane
+# The character to use for the bait items.
+bait-character: b
+
+# How to sort the baits. Valid options are: alphabetical, index. (Default: alphabetical)
+sort-type: alphabetical
+
+# The lore to use when a bait can be purchased.
+# Supported variables: {quantity}, {price}, {bait}
+purchase-lore:
+- '<yellow>▸ Click to buy <white>{quantity}x {bait} <gray>for <green>{price}'
+
+exit:
+  item:
+    material: arrow
+    displayname: '<yellow><bold>← Back'
+    lore:
+    - '<gray>Return to Fishing'
+  character: x
+  click-action: open-main-menu
+
+# Page Buttons
+next-page:
+  item:
+    material: paper
+    displayname: '<aqua><bold>Next Page →'
+    lore:
+    - '<gray>Go to the next page.'
+    - ''
+    - '<yellow>▸ Click to continue'
+  fallback-item:
+    material: barrier
+    displayname: '<gray><bold>Next Page →'
+    lore:
+    - '<gray>You are on the last page.'
+  character: n
+  page-action: next
+
+last-page:
+  item:
+    material: arrow
+    displayname: '<aqua><bold>Last Page'
+    lore:
+    - '<gray>Jump to the last page.'
+    - ''
+    - '<yellow>▸ Click to jump'
+  fallback-item:
+    material: barrier
+    displayname: '<gray><bold>Last Page'
+    lore:
+    - '<gray>You are on the last page.'
+  character: l
+  page-action: last
+
+previous-page:
+  item:
+    material: paper
+    displayname: '<aqua><bold>← Previous Page'
+    lore:
+    - '<gray>Go to the previous page.'
+    - ''
+    - '<yellow>▸ Click to go back'
+  fallback-item:
+    material: barrier
+    displayname: '<gray><bold>← Previous Page'
+    lore:
+    - '<gray>You are on the first page.'
+  character: p
+  page-action: previous
+
+first-page:
+  item:
+    material: arrow
+    displayname: '<aqua><bold>First Page'
+    lore:
+    - '<gray>Jump to the first page.'
+    - ''
+    - '<yellow>▸ Click to jump'
+  fallback-item:
+    material: barrier
+    displayname: '<gray><bold>First Page'
+    lore:
+    - '<gray>You are on the first page.'
+  character: f
+  page-action: first
+
+# ATTENTION ATTENTION ATTENTION
+# DO NOT EDIT THIS VALUE OR THINGS WILL BREAK!!!
+version: 1
