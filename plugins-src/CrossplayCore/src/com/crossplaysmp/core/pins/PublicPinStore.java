@@ -82,6 +82,10 @@ public final class PublicPinStore implements CommandExecutor, TabCompleter {
         return Collections.unmodifiableCollection(pins.values());
     }
 
+    public int getMaxPinsPerPlayer() {
+        return maxPinsPerPlayer;
+    }
+
     public PublicPin getPin(String name) {
         if (name == null || name.isEmpty()) {
             return null;

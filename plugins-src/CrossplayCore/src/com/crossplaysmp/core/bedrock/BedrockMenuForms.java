@@ -163,6 +163,12 @@ public final class BedrockMenuForms {
         }
         registered.add("/bwp");
 
+        PluginCommand bpinsCmd = plugin.getCommand("bpins");
+        if (bpinsCmd != null) {
+            bpinsCmd.setExecutor(wpCmd);
+        }
+        registered.add("/bpins");
+
         if (pm.isPluginEnabled("GriefPrevention")) {
             BedrockClaimsCommand claimsFormCmd = new BedrockClaimsCommand(plugin, jwp);
             pm.registerEvents(claimsFormCmd, plugin);

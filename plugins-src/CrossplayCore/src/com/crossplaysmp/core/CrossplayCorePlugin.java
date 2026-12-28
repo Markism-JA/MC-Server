@@ -13,6 +13,7 @@ import com.crossplaysmp.core.nav.NavCommand;
 import com.crossplaysmp.core.nav.WaypointGuiManager;
 import com.crossplaysmp.core.nav.WaypointTpManager;
 import com.crossplaysmp.core.pins.PublicPinStore;
+import com.crossplaysmp.core.pins.PublicPinsGuiManager;
 import com.crossplaysmp.core.ux.CrossplayExpansion;
 import com.crossplaysmp.core.ux.GuiBackBridgeListener;
 import com.crossplaysmp.core.ux.GuideBookCommand;
@@ -103,6 +104,14 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
             wpGuiCmd.setTabCompleter((s, c, a, args) -> java.util.Collections.emptyList());
         }
         pm.registerEvents(waypointGuiManager, this);
+
+        PublicPinsGuiManager publicPinsGuiManager = new PublicPinsGuiManager(this, pinStore, waypointTpManager);
+        PluginCommand pinGuiCmd = getCommand("pingui");
+        if (pinGuiCmd != null) {
+            pinGuiCmd.setExecutor(publicPinsGuiManager);
+            pinGuiCmd.setTabCompleter(publicPinsGuiManager);
+        }
+        pm.registerEvents(publicPinsGuiManager, this);
 
         NavCommand navCmdExecutor = new NavCommand(jwp, pinStore);
         PluginCommand navCmd = getCommand("navigate");

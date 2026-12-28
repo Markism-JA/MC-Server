@@ -47,10 +47,9 @@ items:
       - 14
       - 15
       - 16
-      - 19
-      - 21
-      - 23
-      - 25
+      - 20
+      - 22
+      - 24
       - 28
       - 30
       - 32
@@ -64,10 +63,10 @@ items:
       - 43
     display_name: ' '
 
-  # Centered 3-over-3 Layout (Rows 3 & 4)
+  # Centered 4-over-3 Layout (Rows 3 & 4)
   homes_bedrock:
     material: RED_BED
-    slot: 20
+    slot: 19
     priority: 1
     display_name: '&2&lHomes'
     lore:
@@ -84,7 +83,7 @@ items:
 
   homes:
     material: RED_BED
-    slot: 20
+    slot: 19
     priority: 2
     display_name: '&e&lHomes'
     lore:
@@ -96,11 +95,11 @@ items:
 
   waypoints_bedrock:
     material: RECOVERY_COMPASS
-    slot: 22
+    slot: 21
     priority: 1
     display_name: '&3&lWaypoints'
     lore:
-      - '&8Saved spots, GPS & pins'
+      - '&8Saved spots & 3D GPS'
     view_requirement:
       requirements:
         is_bedrock:
@@ -113,7 +112,7 @@ items:
 
   waypoints:
     material: RECOVERY_COMPASS
-    slot: 22
+    slot: 21
     priority: 2
     display_name: '&b&lWaypoints'
     lore:
@@ -124,13 +123,43 @@ items:
       - '[close]'
       - '[player] crossplaycore:wpgui<delay=2>'
 
+  public_pins_bedrock:
+    material: LODESTONE
+    slot: 23
+    priority: 1
+    display_name: '&6&lPublic Pins'
+    lore:
+      - '&8Shared map landmarks'
+    view_requirement:
+      requirements:
+        is_bedrock:
+          type: string equals
+          input: '%crossplay_is_bedrock%'
+          output: 'yes'
+    click_commands:
+      - '[close]'
+      - '[player] bpins<delay=2>'
+
+  public_pins:
+    material: LODESTONE
+    slot: 23
+    priority: 2
+    display_name: '&6&lPublic Pins'
+    lore:
+      - '&7Browse, GPS-navigate, teleport & manage public map pins.'
+      - ''
+      - '&8/pins &e▸ Click to open'
+    click_commands:
+      - '[close]'
+      - '[player] crossplaycore:pingui<delay=2>'
+
   waypoint_tp_bedrock:
     material: ENDER_PEARL
-    slot: 24
+    slot: 25
     priority: 1
-    display_name: '&9&lWaypoint TP'
+    display_name: '&9&lTeleport'
     lore:
-      - '&8$200 (Free VIP) | Pins'
+      - '&8Waypoints & pins | $200 (Free VIP)'
     view_requirement:
       requirements:
         is_bedrock:
@@ -143,9 +172,9 @@ items:
 
   waypoint_tp:
     material: ENDER_PEARL
-    slot: 24
+    slot: 25
     priority: 2
-    display_name: '&b&lWaypoint TP'
+    display_name: '&b&lTeleport'
     lore:
       - '&7Fast-travel to saved waypoints & public pins.'
       - ''
@@ -255,7 +284,7 @@ items:
     priority: 1
     display_name: '&3&lTravel Guide'
     lore:
-      - '&8Homes, /waypointtp, pins & map'
+      - '&8Homes, teleport, pins & map'
     view_requirement:
       requirements:
         is_bedrock:
@@ -334,7 +363,7 @@ items:
       - '  &7Pin spots and follow a floating 3D arrow'
       - '  &7with 15 styles, arrival sounds & particles.'
       - ''
-      - '&3▪ Waypoint TP & Pins &8(&7/waypointtp, /pin&8)'
+      - '&3▪ Teleport & Pins &8(&7/waypointtp, /pin&8)'
       - '  &7Fast-travel to your waypoints or shared'
       - '  &7public pins for $200 (free for &a[VIP]&7).'
       - ''

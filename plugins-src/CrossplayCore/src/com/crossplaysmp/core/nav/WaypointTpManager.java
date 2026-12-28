@@ -178,9 +178,9 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         String pageSuffix = maxPages > 1 ? " <dark_gray>(" + (page + 1) + "/" + maxPages + ")" : "";
         Component title = bedrock
                 ? Component.text(maxPages > 1
-                        ? "Waypoints & Pins (" + (page + 1) + "/" + maxPages + ")"
-                        : "Waypoints & Public Pins")
-                : CrossplayCorePlugin.MM.deserialize("<dark_aqua><bold>\u2726 Waypoint Teleporter</bold></dark_aqua>" + pageSuffix);
+                        ? "Teleport (" + (page + 1) + "/" + maxPages + ")"
+                        : "Teleport")
+                : CrossplayCorePlugin.MM.deserialize("<dark_aqua><bold>\u2726 Teleport</bold></dark_aqua>" + pageSuffix);
 
         WtpMenuHolder holder = new WtpMenuHolder(page);
         Inventory inv = Bukkit.createInventory(holder, 54, title);
