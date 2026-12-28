@@ -67,7 +67,7 @@ public final class CrossplayCoreTestRunner {
         testGeyserRoundTrips(config);
         testWpCaseRewrite();
         testPinStoreSanity();
-        testResistancePercent();
+        testArmorRating();
 
         System.out.println("\n=== Test Summary: " + passed + " passed, " + failed + " failed ===");
         if (failed > 0) {
@@ -294,19 +294,19 @@ public final class CrossplayCoreTestRunner {
         assertEquals("linkedPortalHint null world", "", PublicPinStore.linkedPortalHint(null, 0, 0));
     }
 
-    private static void testResistancePercent() {
-        System.out.println("\n=== 5. Resistance Percent (RES) ===");
-        assertEquals("unarmored", 0, CrossplayExpansion.computeResistancePercent(0, 0, 0, -1, 0));
-        assertEquals("full iron", 44, CrossplayExpansion.computeResistancePercent(15, 0, 0, -1, 0));
-        assertEquals("full diamond", 72, CrossplayExpansion.computeResistancePercent(20, 8, 0, -1, 0));
-        assertEquals("full netherite", 74, CrossplayExpansion.computeResistancePercent(20, 12, 0, -1, 0));
-        assertEquals("full netherite + prot IV", 90, CrossplayExpansion.computeResistancePercent(20, 12, 16, -1, 0));
-        assertEquals("full netherite + prot IV + 50 toughness (trait=15)", 92, CrossplayExpansion.computeResistancePercent(20, 12, 16, -1, 15.0));
-        assertEquals("full netherite + prot IV + resistance I", 92, CrossplayExpansion.computeResistancePercent(20, 12, 16, 0, 0));
-        assertEquals("unarmored + resistance I", 20, CrossplayExpansion.computeResistancePercent(0, 0, 0, 0, 0));
-        assertEquals("resistance V", 100, CrossplayExpansion.computeResistancePercent(0, 0, 0, 4, 0));
-        assertEquals("negative inputs clamped to 0", 0, CrossplayExpansion.computeResistancePercent(-5, -1, -2, -1, -10));
-        assertEquals("extreme inputs clamped to 100", 100, CrossplayExpansion.computeResistancePercent(50, 50, 40, 10, 500));
+    private static void testArmorRating() {
+        System.out.println("\n=== 5. Armor Rating (ARM) ===");
+        assertEquals("unarmored", 0, CrossplayExpansion.computeArmorRating(0, 0, 0, -1, 0));
+        assertEquals("full iron", 15, CrossplayExpansion.computeArmorRating(15, 0, 0, -1, 0));
+        assertEquals("full diamond", 24, CrossplayExpansion.computeArmorRating(20, 8, 0, -1, 0));
+        assertEquals("full netherite", 26, CrossplayExpansion.computeArmorRating(20, 12, 0, -1, 0));
+        assertEquals("full netherite + prot IV", 42, CrossplayExpansion.computeArmorRating(20, 12, 16, -1, 0));
+        assertEquals("full netherite + prot IV + 50 toughness", 92, CrossplayExpansion.computeArmorRating(20, 12, 16, -1, 50));
+        assertEquals("full netherite + prot IV + resistance I", 47, CrossplayExpansion.computeArmorRating(20, 12, 16, 0, 0));
+        assertEquals("unarmored + resistance I", 5, CrossplayExpansion.computeArmorRating(0, 0, 0, 0, 0));
+        assertEquals("unarmored + resistance II", 10, CrossplayExpansion.computeArmorRating(0, 0, 0, 1, 0));
+        assertEquals("unarmored + resistance V", 25, CrossplayExpansion.computeArmorRating(0, 0, 0, 4, 0));
+        assertEquals("negative inputs clamped to 0", 0, CrossplayExpansion.computeArmorRating(-5, -2, -3, -1, -10));
     }
 
     private static int addMcNode(List<CommandNode> list, com.mojang.brigadier.tree.CommandNode<?> n) {

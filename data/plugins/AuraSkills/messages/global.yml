@@ -9,7 +9,7 @@ abilities:
   alchemist:
     lore: "<green>(+{duration})"
 action_bar:
-  idle: "{{action_bar.hp_display}}     <green><bold>RES</bold> %crossplay_res%</green>     {{action_bar.mana_display}}"
+  idle: "{{action_bar.hp_display}}     <green><bold>ARMOR</bold> %crossplay_arm%</green>     {{action_bar.mana_display}}"
   hp_display: "<red><bold>HP</bold> {hp}/{max_hp}</red>"
   mana_display: "<aqua><bold>MP</bold> {mana}/{max_mana}</aqua>"
   xp: "{{action_bar.hp_display}}   <gold>{xp_gained} {skill} {{units.xp}} <gray>({current_xp}/{level_xp})</gray></gold>   {{action_bar.mana_display}}"
