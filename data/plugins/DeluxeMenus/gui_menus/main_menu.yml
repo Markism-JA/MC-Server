@@ -44,8 +44,8 @@ items:
     priority: 10
     slots:
       - 10
-      - 11
-      - 15
+      - 12
+      - 14
       - 16
       - 19
       - 20
@@ -54,11 +54,11 @@ items:
       - 23
       - 24
       - 25
-      - 28
-      - 34
+      - 31
       - 37
       - 38
       - 39
+      - 40
       - 41
       - 42
       - 43
@@ -67,7 +67,7 @@ items:
   # Row 2: Backpack (left), Player Profile Card (center), Ender Chest (right)
   backpack_shortcut_bedrock:
     material: CHEST
-    slot: 12
+    slot: 11
     priority: 1
     display_name: '&6&lBackpack'
     lore:
@@ -84,7 +84,7 @@ items:
 
   backpack_shortcut:
     material: CHEST
-    slot: 12
+    slot: 11
     priority: 2
     display_name: '&6&lBackpack'
     lore:
@@ -96,7 +96,7 @@ items:
 
   enderchest_shortcut_bedrock:
     material: ENDER_CHEST
-    slot: 14
+    slot: 15
     priority: 1
     display_name: '&5&lEnder Chest'
     lore:
@@ -113,7 +113,7 @@ items:
 
   enderchest_shortcut:
     material: ENDER_CHEST
-    slot: 14
+    slot: 15
     priority: 2
     display_name: '&5&lEnder Chest'
     lore:
@@ -177,10 +177,10 @@ items:
     click_commands:
       - '[refresh]'
 
-  # Row 4: 5 Core Categories
+  # Row 4: Core Categories (3-gap-3: Market, Progress, Travel | Tools, [VIP] Rank, Leaderboards)
   market_bedrock:
     material: EMERALD
-    slot: 29
+    slot: 28
     priority: 1
     display_name: '&2&lMarket'
     lore:
@@ -197,7 +197,7 @@ items:
 
   market:
     material: EMERALD
-    slot: 29
+    slot: 28
     priority: 2
     display_name: '&a&lMarket'
     lore:
@@ -209,7 +209,7 @@ items:
 
   progress_bedrock:
     material: EXPERIENCE_BOTTLE
-    slot: 30
+    slot: 29
     priority: 1
     display_name: '&5&lProgress'
     lore:
@@ -226,7 +226,7 @@ items:
 
   progress:
     material: EXPERIENCE_BOTTLE
-    slot: 30
+    slot: 29
     priority: 2
     display_name: '&d&lProgress'
     lore:
@@ -238,7 +238,7 @@ items:
 
   travel_bedrock:
     material: COMPASS
-    slot: 31
+    slot: 30
     priority: 1
     display_name: '&9&lTravel'
     lore:
@@ -255,7 +255,7 @@ items:
 
   travel:
     material: COMPASS
-    slot: 31
+    slot: 30
     priority: 2
     display_name: '&b&lTravel'
     lore:
@@ -323,10 +323,9 @@ items:
     click_commands:
       - '[openguimenu] ranks_menu'
 
-  # Row 5: Top 10 Leaderboards
   leaderboards_bedrock:
     material: GOLD_BLOCK
-    slot: 40
+    slot: 34
     priority: 1
     display_name: '&6&lLeaderboards'
     lore:
@@ -343,7 +342,7 @@ items:
 
   leaderboards:
     material: GOLD_BLOCK
-    slot: 40
+    slot: 34
     priority: 2
     display_name: '&6&lLeaderboards'
     lore:
