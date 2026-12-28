@@ -218,19 +218,23 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         }
         inv.setItem(45, back);
 
-        ItemStack close = new ItemStack(Material.BARRIER);
-        ItemMeta closeMeta = close.getItemMeta();
-        if (closeMeta != null) {
-            closeMeta.displayName(CrossplayCorePlugin.MM
-                    .deserialize("<red><bold>Close</bold></red>")
-                    .decoration(TextDecoration.ITALIC, false));
-            closeMeta.lore(List.of(CrossplayCorePlugin.MM
-                    .deserialize("<gray>Close this menu.</gray>")
-                    .decoration(TextDecoration.ITALIC, false)));
-            closeMeta.getPersistentDataContainer().set(wtpKindKey, PersistentDataType.STRING, "close");
-            close.setItemMeta(closeMeta);
+        if (!bedrock) {
+            ItemStack close = new ItemStack(Material.BARRIER);
+            ItemMeta closeMeta = close.getItemMeta();
+            if (closeMeta != null) {
+                closeMeta.displayName(CrossplayCorePlugin.MM
+                        .deserialize("<red><bold>Close</bold></red>")
+                        .decoration(TextDecoration.ITALIC, false));
+                closeMeta.lore(List.of(CrossplayCorePlugin.MM
+                        .deserialize("<gray>Close this menu.</gray>")
+                        .decoration(TextDecoration.ITALIC, false)));
+                closeMeta.getPersistentDataContainer().set(wtpKindKey, PersistentDataType.STRING, "close");
+                close.setItemMeta(closeMeta);
+            }
+            inv.setItem(49, close);
+        } else {
+            inv.setItem(49, blueRail);
         }
-        inv.setItem(49, close);
 
         // Conditional Pagination (only shown when out of slots and more than 1 page exists)
         if (maxPages > 1) {

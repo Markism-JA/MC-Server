@@ -159,7 +159,7 @@ items:
     priority: 1
     display_name: '&9&lTeleport'
     lore:
-      - '&8Waypoints & pins | $200 (Free VIP)'
+      - '&8Waypoints & pins | $200'
     view_requirement:
       requirements:
         is_bedrock:
