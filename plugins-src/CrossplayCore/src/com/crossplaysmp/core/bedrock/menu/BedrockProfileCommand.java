@@ -64,7 +64,7 @@ public final class BedrockProfileCommand implements CommandExecutor {
 
         String hp = papi(player, "%auraskills_hp_max%", "20");
         String str = papi(player, "%auraskills_strength_int%", "0");
-        String arm = papi(player, "%crossplay_arm%", "0");
+        String res = papi(player, "%crossplay_res%", "0%");
         String tough = papi(player, "%auraskills_toughness_int%", "0");
         String critChance = papi(player, "%auraskills_crit_chance_int%", "0");
         String critDmg = papi(player, "%auraskills_crit_damage_int%", "0");
@@ -107,7 +107,7 @@ public final class BedrockProfileCommand implements CommandExecutor {
                 "\u00A76- Stats",
                 "\u00A77  Health: \u00A7c" + hp + " HP",
                 "\u00A77  Strength: \u00A76" + str,
-                "\u00A77  Armor (ARM): \u00A7a" + arm,
+                "\u00A77  Resistance (RES): \u00A7a" + res,
                 "\u00A77  Toughness: \u00A7f" + tough,
                 "\u00A77  Crit Chance: \u00A7e" + critChance + "%",
                 "\u00A77  Crit Damage: \u00A76" + critDmg + "%",

@@ -3,6 +3,7 @@ package com.crossplaysmp.core;
 import com.crossplaysmp.core.bedrock.BedrockCommandEnhancer;
 import com.crossplaysmp.core.bedrock.BedrockCommandTreeBuilder;
 import com.crossplaysmp.core.pins.PublicPinStore;
+import com.crossplaysmp.core.ux.CrossplayExpansion;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -66,6 +67,7 @@ public final class CrossplayCoreTestRunner {
         testGeyserRoundTrips(config);
         testWpCaseRewrite();
         testPinStoreSanity();
+        testResistancePercent();
 
         System.out.println("\n=== Test Summary: " + passed + " passed, " + failed + " failed ===");
         if (failed > 0) {
@@ -290,6 +292,21 @@ public final class CrossplayCoreTestRunner {
                 PublicPinStore.RESERVED_NAMES.containsAll(List.of("list", "off", "remove", "set")),
                 "actual=" + PublicPinStore.RESERVED_NAMES);
         assertEquals("linkedPortalHint null world", "", PublicPinStore.linkedPortalHint(null, 0, 0));
+    }
+
+    private static void testResistancePercent() {
+        System.out.println("\n=== 5. Resistance Percent (RES) ===");
+        assertEquals("unarmored", 0, CrossplayExpansion.computeResistancePercent(0, 0, 0, -1, 0));
+        assertEquals("full iron", 44, CrossplayExpansion.computeResistancePercent(15, 0, 0, -1, 0));
+        assertEquals("full diamond", 72, CrossplayExpansion.computeResistancePercent(20, 8, 0, -1, 0));
+        assertEquals("full netherite", 74, CrossplayExpansion.computeResistancePercent(20, 12, 0, -1, 0));
+        assertEquals("full netherite + prot IV", 90, CrossplayExpansion.computeResistancePercent(20, 12, 16, -1, 0));
+        assertEquals("full netherite + prot IV + 50 toughness (trait=15)", 92, CrossplayExpansion.computeResistancePercent(20, 12, 16, -1, 15.0));
+        assertEquals("full netherite + prot IV + resistance I", 92, CrossplayExpansion.computeResistancePercent(20, 12, 16, 0, 0));
+        assertEquals("unarmored + resistance I", 20, CrossplayExpansion.computeResistancePercent(0, 0, 0, 0, 0));
+        assertEquals("resistance V", 100, CrossplayExpansion.computeResistancePercent(0, 0, 0, 4, 0));
+        assertEquals("negative inputs clamped to 0", 0, CrossplayExpansion.computeResistancePercent(-5, -1, -2, -1, -10));
+        assertEquals("extreme inputs clamped to 100", 100, CrossplayExpansion.computeResistancePercent(50, 50, 40, 10, 500));
     }
 
     private static int addMcNode(List<CommandNode> list, com.mojang.brigadier.tree.CommandNode<?> n) {

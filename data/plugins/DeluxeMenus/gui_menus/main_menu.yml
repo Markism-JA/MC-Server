@@ -164,7 +164,7 @@ items:
       - '  &7Magic:  &dAlch %auraskills_alchemy% &8• &5Ench %auraskills_enchanting%'
       - ''
       - '&6▪ Stats'
-      - '  &c❤ %auraskills_hp_max% HP &8• &6⚔ %auraskills_strength_int% STR &8• &a⛨ %crossplay_arm% ARM &8• &7✦ %auraskills_toughness_int% Tough'
+      - '  &c❤ %auraskills_hp_max% HP &8• &6⚔ %auraskills_strength_int% STR &8• &a⛨ %crossplay_res% RES &8• &7✦ %auraskills_toughness_int% Tough'
       - '  &e⚡ %auraskills_crit_chance_int%% Crit &8• &6✹ %auraskills_crit_damage_int%% CritDmg &8• &b✦ %auraskills_mana_max_int% MP'
       - '  &d♥ %auraskills_regeneration_int% Regen &8• &3★ %auraskills_wisdom_int% Wis &8• &a♣ %auraskills_luck_int% Luck &8• &f» %auraskills_speed_int% Spd'
       - ''

@@ -4,7 +4,7 @@ import com.crossplaysmp.core.CrossplayCorePlugin;
 
 import dev.aurelium.auraskills.api.AuraSkillsApi;
 import dev.aurelium.auraskills.api.AuraSkillsProvider;
-import dev.aurelium.auraskills.api.stat.Stats;
+import dev.aurelium.auraskills.api.trait.Traits;
 import dev.aurelium.auraskills.api.user.SkillsUser;
 import me.clip.placeholderapi.PlaceholderAPI;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
@@ -15,6 +15,8 @@ import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.geysermc.floodgate.api.FloodgateApi;
 
 import java.util.ArrayList;
@@ -23,6 +25,8 @@ import java.util.Locale;
 import java.util.regex.Pattern;
 
 public final class CrossplayExpansion extends PlaceholderExpansion {
+    public static final double REFERENCE_HIT_DAMAGE = 8.0;
+
     private static final Pattern LEGACY_COLOR = Pattern.compile("(?i)[\u00A7&][0-9a-fk-or]");
     private static final Pattern HEX_TAG = Pattern.compile("(?i)</?#[0-9a-f]{6}>");
     private static final Pattern LEADING_MARKERS = Pattern.compile("^[|\\-\\s]+");
@@ -100,8 +104,9 @@ public final class CrossplayExpansion extends PlaceholderExpansion {
                 return (menuItemManager != null && menuItemManager.isEnabled(player)) ? "&aON" : "&cOFF";
             case "menuitem_plain":
                 return (menuItemManager != null && menuItemManager.isEnabled(player)) ? "ON" : "OFF";
+            case "res":
             case "arm":
-                return String.valueOf(computeArmorRating(player));
+                return computeResistancePercent(player) + "%";
             case "rerolls_left": {
                 if (!isQuestsEnabled()) {
                     return "0";
@@ -162,7 +167,7 @@ public final class CrossplayExpansion extends PlaceholderExpansion {
         return plugin.getServer().getPluginManager().isPluginEnabled("ODailyQuests");
     }
 
-    private int computeArmorRating(Player player) {
+    private int computeResistancePercent(Player player) {
         double baseArmor = 0.0;
         double vanillaToughness = 0.0;
         try {
@@ -188,21 +193,66 @@ public final class CrossplayExpansion extends PlaceholderExpansion {
         } catch (Throwable ignored) {
         }
 
-        double auraToughness = 0.0;
+        int resistanceAmplifier = -1;
+        try {
+            PotionEffect resEffect = player.getPotionEffect(PotionEffectType.RESISTANCE);
+            if (resEffect != null) {
+                resistanceAmplifier = resEffect.getAmplifier();
+            }
+        } catch (Throwable ignored) {
+        }
+
+        double auraDamageReductionTrait = 0.0;
         if (plugin.getServer().getPluginManager().isPluginEnabled("AuraSkills")) {
             try {
                 AuraSkillsApi api = AuraSkillsProvider.getInstance();
-                if (api != null) {
+                if (api != null && Traits.DAMAGE_REDUCTION.isEnabled()) {
                     SkillsUser user = api.getUser(player.getUniqueId());
                     if (user != null && user.isLoaded()) {
-                        auraToughness = user.getStatLevel(Stats.TOUGHNESS);
+                        auraDamageReductionTrait = user.getEffectiveTraitLevel(Traits.DAMAGE_REDUCTION);
                     }
                 }
             } catch (Throwable ignored) {
             }
         }
 
-        return Math.max(0, (int) Math.round(baseArmor + (vanillaToughness * 0.5) + protLevels + auraToughness));
+        return computeResistancePercent(baseArmor, vanillaToughness, protLevels, resistanceAmplifier, auraDamageReductionTrait);
+    }
+
+    public static int computeResistancePercent(
+            double armor,
+            double vanillaToughness,
+            int protLevels,
+            int resistanceAmplifier,
+            double auraDamageReductionTrait
+    ) {
+        double safeArmor = Math.max(0.0, armor);
+        double safeToughness = Math.max(0.0, vanillaToughness);
+        double effectiveArmor = Math.min(20.0,
+                Math.max(safeArmor / 5.0, safeArmor - (4.0 * REFERENCE_HIT_DAMAGE) / (safeToughness + 8.0)));
+        double armorReduction = clamp01(effectiveArmor / 25.0);
+
+        int epf = Math.max(0, Math.min(20, protLevels));
+        double protReduction = epf * 0.04;
+
+        double potionReduction = (resistanceAmplifier >= 0)
+                ? clamp01((resistanceAmplifier + 1) * 0.20)
+                : 0.0;
+
+        double auraReduction = (auraDamageReductionTrait > 0.0)
+                ? clamp01(1.0 - Math.pow(1.01, -auraDamageReductionTrait))
+                : 0.0;
+
+        double damageTaken = (1.0 - armorReduction)
+                * (1.0 - protReduction)
+                * (1.0 - potionReduction)
+                * (1.0 - auraReduction);
+        double reductionPct = clamp01(1.0 - damageTaken) * 100.0;
+        return Math.max(0, Math.min(100, (int) Math.round(reductionPct)));
+    }
+
+    private static double clamp01(double value) {
+        return Math.max(0.0, Math.min(1.0, value));
     }
 
     private static List<String> collectUndoneQuests(Player player) {
