@@ -6,6 +6,7 @@ import com.crossplaysmp.core.bedrock.BedrockCommandForms;
 import com.crossplaysmp.core.bedrock.BedrockMenuForms;
 import com.crossplaysmp.core.compat.BackpackSortListener;
 import com.crossplaysmp.core.compat.ShopBedrockCacheListener;
+import com.crossplaysmp.core.compat.SpawnerLightControlListener;
 import com.crossplaysmp.core.compat.TeleportFeedbackListener;
 import com.crossplaysmp.core.map.SquaremapIntegration;
 import com.crossplaysmp.core.nav.BedrockNavRenderer;
@@ -140,6 +141,11 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
             this.teleportFeedbackListener = new TeleportFeedbackListener(this);
             pm.registerEvents(teleportFeedbackListener, this);
             modules.add("essentials-tp-sync");
+        }
+
+        if (config.isSpawnerLightDeactivateEnabled()) {
+            pm.registerEvents(new SpawnerLightControlListener(config), this);
+            modules.add("spawner-light-control");
         }
 
         if (pm.isPluginEnabled("SimpleBackpack") && pm.isPluginEnabled("NeatSort")) {

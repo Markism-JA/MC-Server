@@ -20,6 +20,9 @@ public final class CrossplayCoreConfig {
     private static final int DEFAULT_WTP_WARMUP_SECONDS = 5;
     private static final int DEFAULT_WTP_COOLDOWN_SECONDS = 30;
     private static final int DEFAULT_MAX_PINS_PER_PLAYER = 10;
+    private static final boolean DEFAULT_SPAWNER_LIGHT_DEACTIVATE_ENABLED = true;
+    private static final int DEFAULT_SPAWNER_DEACTIVATE_MIN_BLOCK_LIGHT = 8;
+    private static final boolean DEFAULT_SPAWNER_SKIP_LIGHT_REQUIRING_ANIMALS = true;
     private static final int DEFAULT_SQUAREMAP_DEBOUNCE_TICKS = 40;
     private static final int DEFAULT_SQUAREMAP_FALLBACK_SECONDS = 120;
     private static final int DEFAULT_BEDROCK_NAV_INTERVAL_TICKS = 4;
@@ -30,6 +33,9 @@ public final class CrossplayCoreConfig {
     private final int wtpWarmupSeconds;
     private final int wtpCooldownSeconds;
     private final int maxPinsPerPlayer;
+    private final boolean spawnerLightDeactivateEnabled;
+    private final int spawnerDeactivateMinBlockLight;
+    private final boolean spawnerSkipLightRequiringAnimals;
     private final long squaremapDebounceTicks;
     private final int squaremapFallbackRefreshSeconds;
     private final long bedrockNavIntervalTicks;
@@ -44,6 +50,9 @@ public final class CrossplayCoreConfig {
             int wtpWarmupSeconds,
             int wtpCooldownSeconds,
             int maxPinsPerPlayer,
+            boolean spawnerLightDeactivateEnabled,
+            int spawnerDeactivateMinBlockLight,
+            boolean spawnerSkipLightRequiringAnimals,
             long squaremapDebounceTicks,
             int squaremapFallbackRefreshSeconds,
             long bedrockNavIntervalTicks,
@@ -60,6 +69,9 @@ public final class CrossplayCoreConfig {
         this.wtpWarmupSeconds = wtpWarmupSeconds;
         this.wtpCooldownSeconds = wtpCooldownSeconds;
         this.maxPinsPerPlayer = maxPinsPerPlayer;
+        this.spawnerLightDeactivateEnabled = spawnerLightDeactivateEnabled;
+        this.spawnerDeactivateMinBlockLight = spawnerDeactivateMinBlockLight;
+        this.spawnerSkipLightRequiringAnimals = spawnerSkipLightRequiringAnimals;
         this.squaremapDebounceTicks = squaremapDebounceTicks;
         this.squaremapFallbackRefreshSeconds = squaremapFallbackRefreshSeconds;
         this.bedrockNavIntervalTicks = bedrockNavIntervalTicks;
@@ -82,6 +94,17 @@ public final class CrossplayCoreConfig {
         int wtpWarmup = Math.max(0, cfg.getInt("wtp.warmup-seconds", DEFAULT_WTP_WARMUP_SECONDS));
         int wtpCooldown = Math.max(0, cfg.getInt("wtp.cooldown-seconds", DEFAULT_WTP_COOLDOWN_SECONDS));
         int maxPins = Math.max(1, cfg.getInt("pins.max-per-player", DEFAULT_MAX_PINS_PER_PLAYER));
+        boolean spawnerLightDeactivateEnabled = cfg.getBoolean(
+                "spawners.light-deactivate.enabled",
+                DEFAULT_SPAWNER_LIGHT_DEACTIVATE_ENABLED
+        );
+        int spawnerDeactivateMinBlockLight = Math.max(1, Math.min(15,
+                cfg.getInt("spawners.light-deactivate.min-block-light", DEFAULT_SPAWNER_DEACTIVATE_MIN_BLOCK_LIGHT)
+        ));
+        boolean spawnerSkipLightRequiringAnimals = cfg.getBoolean(
+                "spawners.light-deactivate.skip-light-requiring-animals",
+                DEFAULT_SPAWNER_SKIP_LIGHT_REQUIRING_ANIMALS
+        );
 
         long debounceTicks = Math.max(1L, cfg.getLong("squaremap.debounce-ticks", DEFAULT_SQUAREMAP_DEBOUNCE_TICKS));
         int fallbackSeconds = Math.max(15, cfg.getInt("squaremap.fallback-refresh-seconds", DEFAULT_SQUAREMAP_FALLBACK_SECONDS));
@@ -108,6 +131,9 @@ public final class CrossplayCoreConfig {
                 wtpWarmup,
                 wtpCooldown,
                 maxPins,
+                spawnerLightDeactivateEnabled,
+                spawnerDeactivateMinBlockLight,
+                spawnerSkipLightRequiringAnimals,
                 debounceTicks,
                 fallbackSeconds,
                 navIntervalTicks,
@@ -153,6 +179,18 @@ public final class CrossplayCoreConfig {
 
     public int getMaxPinsPerPlayer() {
         return maxPinsPerPlayer;
+    }
+
+    public boolean isSpawnerLightDeactivateEnabled() {
+        return spawnerLightDeactivateEnabled;
+    }
+
+    public int getSpawnerDeactivateMinBlockLight() {
+        return spawnerDeactivateMinBlockLight;
+    }
+
+    public boolean isSpawnerSkipLightRequiringAnimals() {
+        return spawnerSkipLightRequiringAnimals;
     }
 
     public long getSquaremapDebounceTicks() {

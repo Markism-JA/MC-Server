@@ -12,6 +12,18 @@ wtp:
 pins:
   max-per-player: 10
 
+spawners:
+  light-deactivate:
+    # Deactivate mob spawners when artificial block light (torches, redstone lamps, etc.)
+    # reaches min-block-light at the spawner or spawn location so farms can be toggled on/off.
+    enabled: true
+    # Block light threshold (1-15). 8 lets torches (13) and redstone lamps (14) turn spawners off
+    # while ignoring redstone torches (6) and distant stray light.
+    min-block-light: 8
+    # Skip vanilla light-requiring passive animals (cows, sheep, chickens, etc.)
+    # so indoor animal farms can still spawn.
+    skip-light-requiring-animals: true
+
 squaremap:
   # Debounce delay (in server ticks; 20 ticks = 1s) after a claim/shop/pin event
   debounce-ticks: 40
