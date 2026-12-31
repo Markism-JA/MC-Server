@@ -20,16 +20,17 @@ bossbar-prefix: '<bold><red>Sunday Fishing Contest: '
 
 rewards:
   '1':
-  - MESSAGE:<green>Congratulations for coming 1st! You have received $1,500 and 400 XP!
-  - MONEY:1500
+  - MESSAGE:<green>Congratulations for coming 1st! You have received $3,500 and 400 XP!
+  - MONEY:3500
   - EXP:400
   '2':
-  - MESSAGE:<green>Congratulations for coming 2nd! You have received $900 and 250 XP!
-  - MONEY:900
+  - MESSAGE:<green>Congratulations for coming 2nd! You have received $2,000 and 250 XP!
+  - MONEY:2000
   - EXP:250
   '3':
-  - MESSAGE:<yellow>Congratulations for coming 3rd! You have received $450 and 150 XP!
-  - MONEY:450
+  - MESSAGE:<yellow>Congratulations for coming 3rd! You have received $1,000 and 150 XP!
+  - MONEY:1000
   - EXP:150
   participation:
-  - MESSAGE:<yellow>Unfortunately only the top 3 players receive awards for fishing. Better luck next time. :)
+  - MESSAGE:<green>Thanks for participating! You have received $300!
+  - MONEY:300

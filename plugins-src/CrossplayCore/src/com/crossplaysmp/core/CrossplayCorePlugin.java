@@ -6,13 +6,16 @@ import com.crossplaysmp.core.bedrock.BedrockCommandForms;
 import com.crossplaysmp.core.bedrock.BedrockMenuForms;
 import com.crossplaysmp.core.compat.BackpackSortListener;
 import com.crossplaysmp.core.compat.ShopBedrockCacheListener;
+import com.crossplaysmp.core.compat.SpawnerLightControlListener;
 import com.crossplaysmp.core.compat.TeleportFeedbackListener;
+import com.crossplaysmp.core.compat.TimberSurgeAbility;
 import com.crossplaysmp.core.map.SquaremapIntegration;
 import com.crossplaysmp.core.nav.BedrockNavRenderer;
 import com.crossplaysmp.core.nav.NavCommand;
 import com.crossplaysmp.core.nav.WaypointGuiManager;
 import com.crossplaysmp.core.nav.WaypointTpManager;
 import com.crossplaysmp.core.pins.PublicPinStore;
+import com.crossplaysmp.core.pins.PublicPinsGuiManager;
 import com.crossplaysmp.core.ux.CrossplayExpansion;
 import com.crossplaysmp.core.ux.GuiBackBridgeListener;
 import com.crossplaysmp.core.ux.GuideBookCommand;
@@ -56,6 +59,7 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
     private BedrockNavRenderer bedrockNavRenderer;
     private BedrockCommandEnhancer bedrockCommandEnhancer;
     private AuthMeLoginVisibilityListener authVisibilityListener;
+    private TimberSurgeAbility timberSurgeAbility;
     private MenuItemManager menuItemManager;
     private CrossplayExpansion expansion;
 
@@ -104,6 +108,14 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         }
         pm.registerEvents(waypointGuiManager, this);
 
+        PublicPinsGuiManager publicPinsGuiManager = new PublicPinsGuiManager(this, pinStore, waypointTpManager);
+        PluginCommand pinGuiCmd = getCommand("pingui");
+        if (pinGuiCmd != null) {
+            pinGuiCmd.setExecutor(publicPinsGuiManager);
+            pinGuiCmd.setTabCompleter(publicPinsGuiManager);
+        }
+        pm.registerEvents(publicPinsGuiManager, this);
+
         NavCommand navCmdExecutor = new NavCommand(jwp, pinStore);
         PluginCommand navCmd = getCommand("navigate");
         if (navCmd != null) {
@@ -131,6 +143,11 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
             this.teleportFeedbackListener = new TeleportFeedbackListener(this);
             pm.registerEvents(teleportFeedbackListener, this);
             modules.add("essentials-tp-sync");
+        }
+
+        if (config.isSpawnerLightDeactivateEnabled()) {
+            pm.registerEvents(new SpawnerLightControlListener(config), this);
+            modules.add("spawner-light-control");
         }
 
         if (pm.isPluginEnabled("SimpleBackpack") && pm.isPluginEnabled("NeatSort")) {
@@ -240,6 +257,19 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
             modules.add("dq-reroll");
         }
 
+        if (pm.isPluginEnabled("AuraSkills")) {
+            try {
+                TimberSurgeAbility ts = new TimberSurgeAbility(this);
+                if (ts.register()) {
+                    this.timberSurgeAbility = ts;
+                    pm.registerEvents(ts, this);
+                    modules.add("timber-surge");
+                }
+            } catch (Throwable ex) {
+                getLogger().warning("Could not initialize Timber Surge mana ability: " + ex.getMessage());
+            }
+        }
+
         GuiBackBridgeListener backBridge = new GuiBackBridgeListener(this);
         pm.registerEvents(backBridge, this);
 
@@ -296,6 +326,10 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         if (authVisibilityListener != null) {
             authVisibilityListener.shutdown();
             authVisibilityListener = null;
+        }
+        if (timberSurgeAbility != null) {
+            timberSurgeAbility.shutdown();
+            timberSurgeAbility = null;
         }
         if (expansion != null) {
             try {

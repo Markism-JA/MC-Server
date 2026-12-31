@@ -2,7 +2,10 @@ package com.crossplaysmp.core;
 
 import com.crossplaysmp.core.bedrock.BedrockCommandEnhancer;
 import com.crossplaysmp.core.bedrock.BedrockCommandTreeBuilder;
+import com.crossplaysmp.core.compat.SpawnerLightControlListener;
+import com.crossplaysmp.core.compat.TimberSurgeAbility;
 import com.crossplaysmp.core.pins.PublicPinStore;
+import com.crossplaysmp.core.ux.CrossplayExpansion;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
@@ -10,7 +13,9 @@ import com.mojang.brigadier.tree.ArgumentCommandNode;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
+import org.bukkit.Material;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.EntityType;
 import org.cloudburstmc.protocol.bedrock.codec.BedrockCodecHelper;
 import org.cloudburstmc.protocol.bedrock.codec.v2259.Bedrock_v2259;
 import org.cloudburstmc.protocol.bedrock.data.command.CommandData;
@@ -66,6 +71,9 @@ public final class CrossplayCoreTestRunner {
         testGeyserRoundTrips(config);
         testWpCaseRewrite();
         testPinStoreSanity();
+        testArmorRating();
+        testSpawnerLightControl();
+        testTimberSurge();
 
         System.out.println("\n=== Test Summary: " + passed + " passed, " + failed + " failed ===");
         if (failed > 0) {
@@ -98,6 +106,9 @@ public final class CrossplayCoreTestRunner {
         assertEquals("wtp.warmup-seconds default", 5, cfg.getWtpWarmupSeconds());
         assertEquals("wtp.cooldown-seconds default", 30, cfg.getWtpCooldownSeconds());
         assertEquals("pins.max-per-player default", 10, cfg.getMaxPinsPerPlayer());
+        assertEquals("spawners.light-deactivate.enabled default", true, cfg.isSpawnerLightDeactivateEnabled());
+        assertEquals("spawners.light-deactivate.min-block-light default", 8, cfg.getSpawnerDeactivateMinBlockLight());
+        assertEquals("spawners.light-deactivate.skip-light-requiring-animals default", true, cfg.isSpawnerSkipLightRequiringAnimals());
         assertEquals("squaremap.debounce-ticks default", 40L, cfg.getSquaremapDebounceTicks());
         assertEquals("squaremap.fallback-refresh-seconds default", 120, cfg.getSquaremapFallbackRefreshSeconds());
         assertEquals("bedrock.nav-arrow.interval-ticks default", 4L, cfg.getBedrockNavIntervalTicks());
@@ -290,6 +301,56 @@ public final class CrossplayCoreTestRunner {
                 PublicPinStore.RESERVED_NAMES.containsAll(List.of("list", "off", "remove", "set")),
                 "actual=" + PublicPinStore.RESERVED_NAMES);
         assertEquals("linkedPortalHint null world", "", PublicPinStore.linkedPortalHint(null, 0, 0));
+    }
+
+    private static void testArmorRating() {
+        System.out.println("\n=== 5. Armor Rating (ARM) ===");
+        assertEquals("unarmored", 0, CrossplayExpansion.computeArmorRating(0, 0, 0, -1, 0));
+        assertEquals("full iron", 15, CrossplayExpansion.computeArmorRating(15, 0, 0, -1, 0));
+        assertEquals("full diamond", 24, CrossplayExpansion.computeArmorRating(20, 8, 0, -1, 0));
+        assertEquals("full netherite", 26, CrossplayExpansion.computeArmorRating(20, 12, 0, -1, 0));
+        assertEquals("full netherite + prot IV", 42, CrossplayExpansion.computeArmorRating(20, 12, 16, -1, 0));
+        assertEquals("full netherite + prot IV + 50 toughness", 92, CrossplayExpansion.computeArmorRating(20, 12, 16, -1, 50));
+        assertEquals("full netherite + prot IV + resistance I", 47, CrossplayExpansion.computeArmorRating(20, 12, 16, 0, 0));
+        assertEquals("unarmored + resistance I", 5, CrossplayExpansion.computeArmorRating(0, 0, 0, 0, 0));
+        assertEquals("unarmored + resistance II", 10, CrossplayExpansion.computeArmorRating(0, 0, 0, 1, 0));
+        assertEquals("unarmored + resistance V", 25, CrossplayExpansion.computeArmorRating(0, 0, 0, 4, 0));
+        assertEquals("negative inputs clamped to 0", 0, CrossplayExpansion.computeArmorRating(-5, -2, -3, -1, -10));
+    }
+
+    private static void testSpawnerLightControl() {
+        System.out.println("\n=== 6. Spawner Light Control ===");
+        assertEquals("block light 0 stays active", false, SpawnerLightControlListener.shouldDeactivate(0, 8));
+        assertEquals("block light 6 (redstone torch) stays active", false, SpawnerLightControlListener.shouldDeactivate(6, 8));
+        assertEquals("block light 7 stays active", false, SpawnerLightControlListener.shouldDeactivate(7, 8));
+        assertEquals("block light 8 deactivates", true, SpawnerLightControlListener.shouldDeactivate(8, 8));
+        assertEquals("block light 13 (torch) deactivates", true, SpawnerLightControlListener.shouldDeactivate(13, 8));
+        assertEquals("block light 14 (redstone lamp) deactivates", true, SpawnerLightControlListener.shouldDeactivate(14, 8));
+
+        assertEquals("ZOMBIE not skipped", false, SpawnerLightControlListener.isLightRequiringAnimal(EntityType.ZOMBIE));
+        assertEquals("BLAZE not skipped", false, SpawnerLightControlListener.isLightRequiringAnimal(EntityType.BLAZE));
+        assertEquals("IRON_GOLEM not skipped", false, SpawnerLightControlListener.isLightRequiringAnimal(EntityType.IRON_GOLEM));
+        assertEquals("MAGMA_CUBE not skipped", false, SpawnerLightControlListener.isLightRequiringAnimal(EntityType.MAGMA_CUBE));
+        assertEquals("AXOLOTL not skipped", false, SpawnerLightControlListener.isLightRequiringAnimal(EntityType.AXOLOTL));
+        assertEquals("STRIDER not skipped", false, SpawnerLightControlListener.isLightRequiringAnimal(EntityType.STRIDER));
+        assertEquals("COW skipped", true, SpawnerLightControlListener.isLightRequiringAnimal(EntityType.COW));
+        assertEquals("SHEEP skipped", true, SpawnerLightControlListener.isLightRequiringAnimal(EntityType.SHEEP));
+        assertEquals("CHICKEN skipped", true, SpawnerLightControlListener.isLightRequiringAnimal(EntityType.CHICKEN));
+    }
+
+    private static void testTimberSurge() {
+        System.out.println("\n=== 7. Timber Surge Mana Ability ===");
+        assertEquals("WOODEN_AXE is axe", true, TimberSurgeAbility.isAxe(Material.WOODEN_AXE));
+        assertEquals("DIAMOND_AXE is axe", true, TimberSurgeAbility.isAxe(Material.DIAMOND_AXE));
+        assertEquals("NETHERITE_AXE is axe", true, TimberSurgeAbility.isAxe(Material.NETHERITE_AXE));
+        assertEquals("DIAMOND_PICKAXE not axe", false, TimberSurgeAbility.isAxe(Material.DIAMOND_PICKAXE));
+        assertEquals("DIAMOND_SWORD not axe", false, TimberSurgeAbility.isAxe(Material.DIAMOND_SWORD));
+        assertEquals("AIR not axe", false, TimberSurgeAbility.isAxe(Material.AIR));
+        assertEquals("null not axe", false, TimberSurgeAbility.isAxe(null));
+        assertEquals("duration 5.0 -> 5", 5, TimberSurgeAbility.computeDurationSeconds(5.0));
+        assertEquals("duration 0.0 -> 1", 1, TimberSurgeAbility.computeDurationSeconds(0.0));
+        assertEquals("cooldown 180.0 -> 180", 180, TimberSurgeAbility.computeCooldownSeconds(180.0));
+        assertEquals("cooldown 10.0 -> 30", 30, TimberSurgeAbility.computeCooldownSeconds(10.0));
     }
 
     private static int addMcNode(List<CommandNode> list, com.mojang.brigadier.tree.CommandNode<?> n) {

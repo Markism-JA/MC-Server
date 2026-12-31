@@ -158,6 +158,14 @@ data/plugins/EvenMoreFish/competitions/*
 !data/plugins/EvenMoreFish/competitions/main.yml
 !data/plugins/EvenMoreFish/competitions/weekend.yml
 !data/plugins/EvenMoreFish/competitions/sunday.yml
+!data/plugins/EvenMoreFish/rarities/
+data/plugins/EvenMoreFish/rarities/*
+!data/plugins/EvenMoreFish/rarities/*.yml
+data/plugins/EvenMoreFish/rarities/_example.yml
+!data/plugins/EvenMoreFish/baits/
+data/plugins/EvenMoreFish/baits/*
+!data/plugins/EvenMoreFish/baits/*.yml
+data/plugins/EvenMoreFish/baits/_example.yml
 
 !data/plugins/NeatSort/
 data/plugins/NeatSort/*
@@ -223,6 +231,8 @@ data/plugins/JWaypoints/*
 
 !data/plugins/AuraSkills/
 data/plugins/AuraSkills/*
+!data/plugins/AuraSkills/skills.yml
+!data/plugins/AuraSkills/mana_abilities.yml
 !data/plugins/AuraSkills/menus/
 data/plugins/AuraSkills/menus/*
 !data/plugins/AuraSkills/menus/skills.yml
@@ -235,7 +245,12 @@ data/plugins/AuraSkills/messages/*
 !data/plugins/CrazyEnchantments/
 data/plugins/CrazyEnchantments/*
 !data/plugins/CrazyEnchantments/config.yml
+!data/plugins/CrazyEnchantments/Enchantments.yml
 !data/plugins/CrazyEnchantments/Tinker.yml
+
+!data/plugins/ImageFrame/
+data/plugins/ImageFrame/*
+!data/plugins/ImageFrame/config.yml
 
 .idea/
 .vscode/

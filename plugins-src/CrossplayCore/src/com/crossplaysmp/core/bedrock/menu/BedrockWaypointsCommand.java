@@ -32,6 +32,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 
 /**
  * Bedrock-native Cumulus form for JWaypoints and Public Pins.
@@ -51,7 +52,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
             "nav", "navigate", "gps"
     );
 
-    private record PinEntry(String name, String ownerName, String worldName, int x, int y, int z) {}
+    private record PinEntry(String name, UUID ownerId, String ownerName, String worldName, int x, int y, int z) {}
 
     private final CrossplayCorePlugin plugin;
     private final JWaypoints jwp;
@@ -106,7 +107,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                     if (isPinCreate) {
                         openCreatePinForm(player);
                     } else {
-                        openPublicPinsList(player);
+                        openPublicPinsList(player, true);
                     }
                 });
             }
@@ -146,11 +147,16 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
             sender.sendMessage("This command can only be used by players.");
             return true;
         }
+        boolean isPinsCmd = command.getName().equalsIgnoreCase("bpins");
         if (!isBedrockPlayer(player)) {
-            player.chat("/jwaypoints:waypoint gui");
+            player.chat(isPinsCmd ? "/crossplaycore:pingui" : "/jwaypoints:waypoint gui");
             return true;
         }
-        openWaypointsHub(player);
+        if (isPinsCmd) {
+            openPublicPinsList(player, true);
+        } else {
+            openWaypointsHub(player);
+        }
         return true;
     }
 
@@ -160,7 +166,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
             return out;
         }
         for (PublicPinStore.PublicPin pin : pinStore.getAllPins()) {
-            out.add(new PinEntry(pin.name(), pin.ownerName(), pin.worldName(), pin.x(), pin.y(), pin.z()));
+            out.add(new PinEntry(pin.name(), pin.ownerId(), pin.ownerName(), pin.worldName(), pin.x(), pin.y(), pin.z()));
         }
         out.sort(Comparator.comparing(PinEntry::name, String.CASE_INSENSITIVE_ORDER));
         return out;
@@ -212,7 +218,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
 
         form.button(BedrockTextUtil.btnColor("\u00A76", "Public Pins (" + pins.size() + ")", "Shared map landmarks"),
                 FormImage.Type.PATH, "textures/items/name_tag");
-        actions.add(() -> openPublicPinsList(player));
+        actions.add(() -> openPublicPinsList(player, false));
 
         form.button(BedrockTextUtil.btnColor("\u00A73", "Settings", "Arrows, sounds & toggles"),
                 FormImage.Type.PATH, "textures/items/comparator");
@@ -254,10 +260,12 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
     }
 
-    private void openPublicPinsList(Player player) {
+    private void openPublicPinsList(Player player, boolean returnToTravel) {
         List<PinEntry> pins = loadPublicPins();
         SimpleForm.Builder form = SimpleForm.builder()
-                .title("\u00A73\u00A7lWaypoints \u00A7r\u00A78| \u00A76\u00A7lPublic Pins")
+                .title(returnToTravel
+                        ? "\u00A76\u00A7lCrossplay SMP \u00A7r\u00A78| \u00A76\u00A7lPublic Pins"
+                        : "\u00A73\u00A7lWaypoints \u00A7r\u00A78| \u00A76\u00A7lPublic Pins")
                 .content(pins.isEmpty()
                         ? "\u00A7fNo public pins yet.\n\u00A77Create one with /pin <name>!"
                         : "\u00A7fTap a landmark to GPS-navigate or teleport.");
@@ -272,11 +280,16 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
             String sub = formatWorldName(pin.worldName()) + " (" + pin.x() + ", " + pin.y() + ", " + pin.z() + ") by " + pin.ownerName();
             form.button("\u00A76\u00A7l* " + BedrockTextUtil.cleanText(pin.name()) + "\n\u00A7r\u00A78" + sub,
                     FormImage.Type.PATH, "textures/items/ender_eye");
-            actions.add(() -> openPinDetail(player, pin));
+            actions.add(() -> openPinDetail(player, pin, returnToTravel));
         }
 
-        form.button("\u00A71\u00A7l< Back to Waypoints", FormImage.Type.PATH, "textures/items/arrow");
-        actions.add(() -> openWaypointsHub(player));
+        if (returnToTravel) {
+            form.button("\u00A71\u00A7l< Back to Travel", FormImage.Type.PATH, "textures/items/arrow");
+            actions.add(() -> player.chat("/travel"));
+        } else {
+            form.button("\u00A71\u00A7l< Back to Waypoints", FormImage.Type.PATH, "textures/items/arrow");
+            actions.add(() -> openWaypointsHub(player));
+        }
 
         form.validResultHandler(resp -> {
             int idx = resp.clickedButtonId();
@@ -318,35 +331,56 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
         FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
     }
 
-    private void openPinDetail(Player player, PinEntry pin) {
+    private void openPinDetail(Player player, PinEntry pin, boolean returnToTravel) {
         boolean free = isWtpFree(player);
+        boolean canDelete = (pin.ownerId() != null && pin.ownerId().equals(player.getUniqueId()))
+                || player.hasPermission(PublicPinStore.ADMIN_PERM);
         String costLabel = free ? "Free [VIP] | 5s warmup" : "$" + WTP_COST + " | " + WTP_COOLDOWN_SEC + "s CD";
         String body = "\u00A77Owner: \u00A7f" + BedrockTextUtil.cleanText(pin.ownerName())
                 + "\n\u00A77World: \u00A7f" + formatWorldName(pin.worldName())
                 + "\n\u00A77Coords: \u00A7f" + pin.x() + ", " + pin.y() + ", " + pin.z()
-                + "\n\u00A77/waypointtp Cost: " + (free ? "\u00A7aFREE [VIP]" : "\u00A7e$" + WTP_COST + " \u00A77(" + WTP_COOLDOWN_SEC + "s CD)");
+                + "\n\u00A77Teleport Cost: " + (free ? "\u00A7aFREE [VIP]" : "\u00A7e$" + WTP_COST + " \u00A77(" + WTP_COOLDOWN_SEC + "s CD)");
 
+        List<Runnable> actions = new ArrayList<>();
         SimpleForm.Builder form = SimpleForm.builder()
                 .title("\u00A73\u00A7lPublic Pin \u00A7r\u00A78| \u00A76\u00A7l" + BedrockTextUtil.cleanText(pin.name()))
-                .content(body)
-                .button("\u00A72\u00A7lNavigate (3D GPS)\n\u00A7r\u00A78Free | follow arrow",
-                        FormImage.Type.PATH, "textures/items/compass_item")
-                .button("\u00A73\u00A7lTeleport (/waypointtp)\n\u00A7r\u00A78" + costLabel,
-                        FormImage.Type.PATH, "textures/items/ender_pearl")
-                .button("\u00A71\u00A7l< Back to Pins",
-                        FormImage.Type.PATH, "textures/items/arrow")
-                .validResultHandler(resp -> Bukkit.getScheduler().runTask(plugin, () -> {
-                    if (!player.isOnline()) {
-                        return;
+                .content(body);
+
+        form.button("\u00A72\u00A7lNavigate (3D GPS)\n\u00A7r\u00A78Free | follow arrow",
+                FormImage.Type.PATH, "textures/items/compass_item");
+        actions.add(() -> player.chat("/nav " + pin.name()));
+
+        form.button("\u00A73\u00A7lTeleport\n\u00A7r\u00A78" + costLabel,
+                FormImage.Type.PATH, "textures/items/ender_pearl");
+        actions.add(() -> player.chat("/wtp pin:" + pin.name()));
+
+        if (canDelete) {
+            form.button("\u00A74\u00A7lRemove Pin\n\u00A7r\u00A78Delete this public pin",
+                    FormImage.Type.PATH, "textures/blocks/barrier");
+            actions.add(() -> {
+                player.performCommand("unpin " + pin.name());
+                Bukkit.getScheduler().runTaskLater(plugin, () -> {
+                    if (player.isOnline()) {
+                        openPublicPinsList(player, returnToTravel);
                     }
-                    switch (resp.clickedButtonId()) {
-                        case 0 -> player.chat("/nav " + pin.name());
-                        case 1 -> player.chat("/wtp pin:" + pin.name());
-                        case 2 -> openPublicPinsList(player);
-                        default -> {
-                        }
+                }, 2L);
+            });
+        }
+
+        form.button("\u00A71\u00A7l< Back to Pins",
+                FormImage.Type.PATH, "textures/items/arrow");
+        actions.add(() -> openPublicPinsList(player, returnToTravel));
+
+        form.validResultHandler(resp -> {
+            int idx = resp.clickedButtonId();
+            if (idx >= 0 && idx < actions.size()) {
+                Bukkit.getScheduler().runTask(plugin, () -> {
+                    if (player.isOnline()) {
+                        actions.get(idx).run();
                     }
-                }));
+                });
+            }
+        });
 
         FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
     }

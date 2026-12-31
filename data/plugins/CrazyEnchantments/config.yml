@@ -399,9 +399,9 @@ Settings:
     MaxAmountOfEnchantmentsToggle: true #Turn on and off the Max amount of enchantments. Use crazyenchantments.limit.# permission to set the limit.
     Limit:
       Enable-SlotCrystal: true
-      Check-Perms: false # If false, the limit permissions will be used, otherwise the the limits listed below.
-      Default-Limit: 3 # Use the permission crazyenchantments.limit.# to edit it per player.
-      Default-Base-Limit: 0 # Use the permission crazyenchantments.base-limit.# to edit it per player.
+      Check-Perms: true # If true, the limits listed below are used directly (false checks crazyenchantments.limit.# permissions).
+      Default-Limit: 4 # Flat custom enchant limit per item.
+      Default-Base-Limit: 4 # Flat base custom enchant limit per item.
       Change-On-Fail: true # If the enchantment limiter should be reduced on enchant fail.
     IncludeVanillaEnchantments: false #Count Vanilla enchantments also.
     Enchant-Stacked-Items: false #Turn on if you wish for enchantment books to enchant stacked items.
@@ -431,20 +431,15 @@ Settings:
       Enchantment-Break: true #If the book's destroy rate happens the item doesn't break but instead the current lower version of the enchantment is destroyed. If false then the item will be destroyed instead.
     Wings: #Options for the Wings Enchantment.
       Clouds: true #Toggle if the wings enchantment shows particles under the player's feet. Warning this option has been known to cause lag so toggle it off if you get lag.
-      Enemy-Toggle: true #This toggles on and off the wings enchantment when an enemy is close to the player.
+      Enemy-Toggle: false #Allow flying inside own/trusted claims even when other players are nearby.
       Distance: 25 #How far away the enemy has to be to toggle off the enchantment.
-      Members-Can-Fly: true #Toggle if a player is a member of a world guard region if they can fly.
-      Owners-Can-Fly: true #Toggle if a player is an owner of a world guard region if they can fly.
-      Regions: #All world guard regions the Wings enchantment can work in.
-        - 'Free_Fly'
-        - 'SafeZone'
+      Members-Can-Fly: true #Toggle if a player is a member of a world guard region or trusted in a claim if they can fly.
+      Owners-Can-Fly: true #Toggle if a player is an owner of a world guard region or claim if they can fly.
+      Regions: [] #WorldGuard regions where Wings can also work.
       Worlds: #The option to disable/enable wings in worlds.
-        Limitless-Flight-Worlds: #Worlds that players are allowed to fly for a limitless amount of time. This bypasses enemy checks as well.
-          - 'Hub_Example'
-        Whitelisted: #If the player has wings enchantment in these worlds they will be able to fly anywhere regardless of regions/enemies.
-          - 'Hub_Example'
-        Blacklisted: #Wings will not work at all in these worlds regardless of regions.
-          - 'SkyBlock_Example'
+        Limitless-Flight-Worlds: [] #Worlds that players are allowed to fly for a limitless amount of time.
+        Whitelisted: [] #Worlds where Wings works anywhere regardless of claims/regions.
+        Blacklisted: [] #Worlds where Wings will not work at all.
   Costs: #This is where you set the cost of stuff in the shop GUI.
     Scrambler: #The item that is being bought.
       Cost: 800 #How much the item will cost.

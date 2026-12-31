@@ -147,7 +147,7 @@ public final class BedrockFishingCommand implements CommandExecutor, Listener {
             return true;
         }
         if (!isBedrockPlayer(player) || !isFishingEnabled()) {
-            player.chat("/evenmorefish:emf gui");
+            player.chat("/evenmorefish:fish gui");
             return true;
         }
         openFishingHub(player);

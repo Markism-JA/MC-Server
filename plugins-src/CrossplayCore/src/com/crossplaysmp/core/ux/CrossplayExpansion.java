@@ -15,6 +15,8 @@ import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.geysermc.floodgate.api.FloodgateApi;
 
 import java.util.ArrayList;
@@ -101,6 +103,7 @@ public final class CrossplayExpansion extends PlaceholderExpansion {
             case "menuitem_plain":
                 return (menuItemManager != null && menuItemManager.isEnabled(player)) ? "ON" : "OFF";
             case "arm":
+            case "res":
                 return String.valueOf(computeArmorRating(player));
             case "rerolls_left": {
                 if (!isQuestsEnabled()) {
@@ -188,6 +191,15 @@ public final class CrossplayExpansion extends PlaceholderExpansion {
         } catch (Throwable ignored) {
         }
 
+        int resistanceAmplifier = -1;
+        try {
+            PotionEffect resEffect = player.getPotionEffect(PotionEffectType.RESISTANCE);
+            if (resEffect != null) {
+                resistanceAmplifier = resEffect.getAmplifier();
+            }
+        } catch (Throwable ignored) {
+        }
+
         double auraToughness = 0.0;
         if (plugin.getServer().getPluginManager().isPluginEnabled("AuraSkills")) {
             try {
@@ -202,7 +214,24 @@ public final class CrossplayExpansion extends PlaceholderExpansion {
             }
         }
 
-        return Math.max(0, (int) Math.round(baseArmor + (vanillaToughness * 0.5) + protLevels + auraToughness));
+        return computeArmorRating(baseArmor, vanillaToughness, protLevels, resistanceAmplifier, auraToughness);
+    }
+
+    public static int computeArmorRating(
+            double baseArmor,
+            double vanillaToughness,
+            int protLevels,
+            int resistanceAmplifier,
+            double auraToughness
+    ) {
+        double safeArmor = Math.max(0.0, baseArmor);
+        double safeVanillaToughness = Math.max(0.0, vanillaToughness);
+        int safeProt = Math.max(0, protLevels);
+        int resistanceBonus = (resistanceAmplifier >= 0) ? (resistanceAmplifier + 1) * 5 : 0;
+        double safeAuraToughness = Math.max(0.0, auraToughness);
+        return Math.max(0, (int) Math.round(
+                safeArmor + (safeVanillaToughness * 0.5) + safeProt + resistanceBonus + safeAuraToughness
+        ));
     }
 
     private static List<String> collectUndoneQuests(Player player) {

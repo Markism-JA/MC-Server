@@ -161,6 +161,24 @@ DEFAULT_PERMS=(
   gsit.crawl
   axgraves.use
   axgraves.list
+  # SkinsRestorer (/skin, /skins)
+  skinsrestorer.player
+  # ImageFrame (/imageframe, /if)
+  imageframe.create
+  imageframe.create.animated
+  imageframe.overlay
+  imageframe.clone
+  imageframe.playback
+  imageframe.select
+  imageframe.marker
+  imageframe.refresh
+  imageframe.rename
+  imageframe.info
+  imageframe.list
+  imageframe.delete
+  imageframe.get
+  imageframe.setaccess
+  imageframe.preference
 )
 
 for perm in "${DEFAULT_PERMS[@]}"; do
@@ -179,6 +197,7 @@ VIP_PERMS=(
   simplebackpack.size.36
   modernauction.limit.vip
   modernauction.tax.vip
+  imageframe.createlimit.vip
 )
 
 for perm in "${VIP_PERMS[@]}"; do
@@ -201,6 +220,9 @@ MOD_PERMS=(
   essentials.vanish
   essentials.invsee
   griefprevention.adminclaims
+  imageframe.createlimit.moderator
+  imageframe.list.others
+  imageframe.admindelete
 )
 
 for perm in "${MOD_PERMS[@]}"; do

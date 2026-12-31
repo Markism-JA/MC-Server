@@ -32,6 +32,11 @@ commands:
     description: Open the styled Java Waypoints GUI
     usage: /wpgui
     permission: crossplaycore.wpgui
+  pingui:
+    description: Open the styled Java Public Pins GUI
+    aliases: [pins]
+    usage: /pingui
+    permission: crossplaycore.pingui
   menuitem:
     description: Toggle the hotbar Server Menu item
     aliases: [mi, hubitem, compassitem]
@@ -113,6 +118,10 @@ commands:
     description: Open the Bedrock-native Waypoints form
     usage: /bwp
     permission: crossplaycore.bwp
+  bpins:
+    description: Open the Bedrock-native Public Pins form
+    usage: /bpins
+    permission: crossplaycore.bpins
   bclaims:
     description: Open the Bedrock-native Land Claims form
     usage: /bclaims
@@ -134,6 +143,9 @@ permissions:
     default: true
   crossplaycore.wpgui:
     description: Allow opening the Java Waypoints GUI
+    default: true
+  crossplaycore.pingui:
+    description: Allow opening the Java Public Pins GUI
     default: true
   crossplaycore.pin.admin:
     description: Allow removing any player's public map pins and bypassing pin limit
@@ -203,6 +215,9 @@ permissions:
     default: true
   crossplaycore.bwp:
     description: Allow using the Bedrock-native Waypoints form
+    default: true
+  crossplaycore.bpins:
+    description: Allow using the Bedrock-native Public Pins form
     default: true
   crossplaycore.bclaims:
     description: Allow using the Bedrock-native Land Claims form
