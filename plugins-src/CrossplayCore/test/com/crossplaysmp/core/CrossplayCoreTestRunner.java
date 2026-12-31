@@ -3,6 +3,7 @@ package com.crossplaysmp.core;
 import com.crossplaysmp.core.bedrock.BedrockCommandEnhancer;
 import com.crossplaysmp.core.bedrock.BedrockCommandTreeBuilder;
 import com.crossplaysmp.core.compat.SpawnerLightControlListener;
+import com.crossplaysmp.core.compat.TimberSurgeAbility;
 import com.crossplaysmp.core.pins.PublicPinStore;
 import com.crossplaysmp.core.ux.CrossplayExpansion;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
@@ -12,6 +13,7 @@ import com.mojang.brigadier.tree.ArgumentCommandNode;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import io.netty.buffer.ByteBuf;
 import io.netty.buffer.Unpooled;
+import org.bukkit.Material;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.EntityType;
 import org.cloudburstmc.protocol.bedrock.codec.BedrockCodecHelper;
@@ -71,6 +73,7 @@ public final class CrossplayCoreTestRunner {
         testPinStoreSanity();
         testArmorRating();
         testSpawnerLightControl();
+        testTimberSurge();
 
         System.out.println("\n=== Test Summary: " + passed + " passed, " + failed + " failed ===");
         if (failed > 0) {
@@ -333,6 +336,21 @@ public final class CrossplayCoreTestRunner {
         assertEquals("COW skipped", true, SpawnerLightControlListener.isLightRequiringAnimal(EntityType.COW));
         assertEquals("SHEEP skipped", true, SpawnerLightControlListener.isLightRequiringAnimal(EntityType.SHEEP));
         assertEquals("CHICKEN skipped", true, SpawnerLightControlListener.isLightRequiringAnimal(EntityType.CHICKEN));
+    }
+
+    private static void testTimberSurge() {
+        System.out.println("\n=== 7. Timber Surge Mana Ability ===");
+        assertEquals("WOODEN_AXE is axe", true, TimberSurgeAbility.isAxe(Material.WOODEN_AXE));
+        assertEquals("DIAMOND_AXE is axe", true, TimberSurgeAbility.isAxe(Material.DIAMOND_AXE));
+        assertEquals("NETHERITE_AXE is axe", true, TimberSurgeAbility.isAxe(Material.NETHERITE_AXE));
+        assertEquals("DIAMOND_PICKAXE not axe", false, TimberSurgeAbility.isAxe(Material.DIAMOND_PICKAXE));
+        assertEquals("DIAMOND_SWORD not axe", false, TimberSurgeAbility.isAxe(Material.DIAMOND_SWORD));
+        assertEquals("AIR not axe", false, TimberSurgeAbility.isAxe(Material.AIR));
+        assertEquals("null not axe", false, TimberSurgeAbility.isAxe(null));
+        assertEquals("duration 5.0 -> 5", 5, TimberSurgeAbility.computeDurationSeconds(5.0));
+        assertEquals("duration 0.0 -> 1", 1, TimberSurgeAbility.computeDurationSeconds(0.0));
+        assertEquals("cooldown 180.0 -> 180", 180, TimberSurgeAbility.computeCooldownSeconds(180.0));
+        assertEquals("cooldown 10.0 -> 30", 30, TimberSurgeAbility.computeCooldownSeconds(10.0));
     }
 
     private static int addMcNode(List<CommandNode> list, com.mojang.brigadier.tree.CommandNode<?> n) {

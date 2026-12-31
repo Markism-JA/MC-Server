@@ -8,6 +8,7 @@ import com.crossplaysmp.core.compat.BackpackSortListener;
 import com.crossplaysmp.core.compat.ShopBedrockCacheListener;
 import com.crossplaysmp.core.compat.SpawnerLightControlListener;
 import com.crossplaysmp.core.compat.TeleportFeedbackListener;
+import com.crossplaysmp.core.compat.TimberSurgeAbility;
 import com.crossplaysmp.core.map.SquaremapIntegration;
 import com.crossplaysmp.core.nav.BedrockNavRenderer;
 import com.crossplaysmp.core.nav.NavCommand;
@@ -58,6 +59,7 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
     private BedrockNavRenderer bedrockNavRenderer;
     private BedrockCommandEnhancer bedrockCommandEnhancer;
     private AuthMeLoginVisibilityListener authVisibilityListener;
+    private TimberSurgeAbility timberSurgeAbility;
     private MenuItemManager menuItemManager;
     private CrossplayExpansion expansion;
 
@@ -255,6 +257,19 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
             modules.add("dq-reroll");
         }
 
+        if (pm.isPluginEnabled("AuraSkills")) {
+            try {
+                TimberSurgeAbility ts = new TimberSurgeAbility(this);
+                if (ts.register()) {
+                    this.timberSurgeAbility = ts;
+                    pm.registerEvents(ts, this);
+                    modules.add("timber-surge");
+                }
+            } catch (Throwable ex) {
+                getLogger().warning("Could not initialize Timber Surge mana ability: " + ex.getMessage());
+            }
+        }
+
         GuiBackBridgeListener backBridge = new GuiBackBridgeListener(this);
         pm.registerEvents(backBridge, this);
 
@@ -311,6 +326,10 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         if (authVisibilityListener != null) {
             authVisibilityListener.shutdown();
             authVisibilityListener = null;
+        }
+        if (timberSurgeAbility != null) {
+            timberSurgeAbility.shutdown();
+            timberSurgeAbility = null;
         }
         if (expansion != null) {
             try {
