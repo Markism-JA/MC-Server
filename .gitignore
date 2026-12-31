@@ -223,6 +223,8 @@ data/plugins/JWaypoints/*
 
 !data/plugins/AuraSkills/
 data/plugins/AuraSkills/*
+!data/plugins/AuraSkills/skills.yml
+!data/plugins/AuraSkills/mana_abilities.yml
 !data/plugins/AuraSkills/menus/
 data/plugins/AuraSkills/menus/*
 !data/plugins/AuraSkills/menus/skills.yml
@@ -235,6 +237,7 @@ data/plugins/AuraSkills/messages/*
 !data/plugins/CrazyEnchantments/
 data/plugins/CrazyEnchantments/*
 !data/plugins/CrazyEnchantments/config.yml
+!data/plugins/CrazyEnchantments/Enchantments.yml
 !data/plugins/CrazyEnchantments/Tinker.yml
 
 .idea/
