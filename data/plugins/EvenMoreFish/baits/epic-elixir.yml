@@ -1,0 +1,18 @@
+id: epicElixir
+disabled: false
+silent: false
+
+item:
+  material: HONEY_BOTTLE
+  displayname: <light_purple>Epic Elixir
+  glowing: true
+catch-weight: 8
+application-weight: 7
+rarity-modifiers:
+  Epic: "*2"
+max-baits: 64
+purchase:
+  price: 400
+  quantity: 1
+  economy-types:
+    - Vault

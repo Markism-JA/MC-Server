@@ -158,6 +158,14 @@ data/plugins/EvenMoreFish/competitions/*
 !data/plugins/EvenMoreFish/competitions/main.yml
 !data/plugins/EvenMoreFish/competitions/weekend.yml
 !data/plugins/EvenMoreFish/competitions/sunday.yml
+!data/plugins/EvenMoreFish/rarities/
+data/plugins/EvenMoreFish/rarities/*
+!data/plugins/EvenMoreFish/rarities/*.yml
+data/plugins/EvenMoreFish/rarities/_example.yml
+!data/plugins/EvenMoreFish/baits/
+data/plugins/EvenMoreFish/baits/*
+!data/plugins/EvenMoreFish/baits/*.yml
+data/plugins/EvenMoreFish/baits/_example.yml
 
 !data/plugins/NeatSort/
 data/plugins/NeatSort/*

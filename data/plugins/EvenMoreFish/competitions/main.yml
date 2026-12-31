@@ -18,16 +18,17 @@ bossbar-prefix: '<bold><aqua>Fishing Contest: '
 
 rewards:
   '1':
-  - MESSAGE:<green>Congratulations for coming 1st! You have received $500 and 150 XP!
-  - MONEY:500
+  - MESSAGE:<green>Congratulations for coming 1st! You have received $1,500 and 150 XP!
+  - MONEY:1500
   - EXP:150
   '2':
-  - MESSAGE:<green>Congratulations for coming 2nd! You have received $300 and 100 XP!
-  - MONEY:300
+  - MESSAGE:<green>Congratulations for coming 2nd! You have received $900 and 100 XP!
+  - MONEY:900
   - EXP:100
   '3':
-  - MESSAGE:<yellow>Congratulations for coming 3rd! You have received $150 and 50 XP!
-  - MONEY:150
+  - MESSAGE:<yellow>Congratulations for coming 3rd! You have received $450 and 50 XP!
+  - MONEY:450
   - EXP:50
   participation:
-  - MESSAGE:<yellow>Unfortunately only the top 3 players receive awards for fishing. Better luck next time. :)
+  - MESSAGE:<green>Thanks for participating! You have received $150!
+  - MONEY:150

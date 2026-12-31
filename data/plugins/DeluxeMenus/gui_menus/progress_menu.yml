@@ -181,7 +181,7 @@ items:
       - ''
       - '&8/fish &e▸ Click to open'
     click_commands:
-      - '[player] emf gui'
+      - '[player] fish gui'
 
   # Row 6: Navigation (Bedrock puts Guide before < Back so < Back sits beside Close)
   topic_guide_bedrock:
