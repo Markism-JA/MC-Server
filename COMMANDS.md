@@ -1,6 +1,6 @@
 # Player Command Reference
 
-Complete list of all **77 curated crossplay commands** and **8 Java-only authentication commands** (**85 total**), using straightforward **long-form** commands in all menus, tooltips, guides, and autocomplete—while keeping short aliases working everywhere.
+Complete list of all **79 curated crossplay commands** and **8 Java-only authentication commands** (**87 total**), using straightforward **long-form** commands in all menus, tooltips, guides, and autocomplete—while keeping short aliases working everywhere.
 
 ## Notation
 
@@ -84,7 +84,7 @@ Complete list of all **77 curated crossplay commands** and **8 Java-only authent
 
 ---
 
-## 4. Progression, Quests & QoL (17)
+## 4. Progression, Quests & QoL (19)
 
 | Command | Short Alias(es) | Usage / Subcommands & Args | Description | Bedrock Form / Notes |
 | :--- | :--- | :--- | :--- | :--- |
@@ -105,6 +105,8 @@ Complete list of all **77 curated crossplay commands** and **8 Java-only authent
 | `/workbench` | `/wb`, `/craft` | `/workbench` | `[VIP]` Open portable crafting table | Requires VIP |
 | `/recipe` | — | `/recipe <hand\|item> [number]` | Show crafting recipe for an item | Bare `/recipe` opens held-item / search form |
 | `/graves` | `/gr` | `/graves [list\|help]` | List your active death graves | — |
+| `/skin` | `/skins` | `/skin [name\|url\|clear\|menu]`<br>`/skins` | Change or restore your player skin | GUI menu via `/skins` |
+| `/imageframe` | `/if`, `/iframe`, `/frame` | `/imageframe create <name> <url> <w> <h>`<br>`/imageframe <select\|list\|get\|delete\|info>` | Put custom images & GIFs on maps and walls | 10 maps default / 15 VIP / 20 Mod |
 
 ---
 

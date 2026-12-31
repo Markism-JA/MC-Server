@@ -127,6 +127,10 @@ bedrock:
       - recipe
       - graves
       - gr
+      - skin
+      - skins
+      - imageframe
+      - if
       # Claims / Locks / Tools
       - claims
       - cl
@@ -249,6 +253,10 @@ bedrock:
       vm: "Toggle VeinMiner ore mining"
       graves: "List your active death graves"
       gr: "List your active death graves"
+      skin: "Change or restore your player skin"
+      skins: "Open the Skins GUI menu"
+      imageframe: "Create custom image maps and walls"
+      if: "Create custom image maps and walls"
       kit: "Claim starter guide book or kits"
       recipe: "Show crafting recipe for an item"
       workbench: "[VIP] Open portable crafting table"

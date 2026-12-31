@@ -94,6 +94,8 @@ services:
         griefpreventioneasygui
         homeguis
         jwaypoints
+        skinsrestorer
+        imageframe
     volumes:
       - ./data:/data
     healthcheck:

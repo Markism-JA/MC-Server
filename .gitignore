@@ -248,6 +248,10 @@ data/plugins/CrazyEnchantments/*
 !data/plugins/CrazyEnchantments/Enchantments.yml
 !data/plugins/CrazyEnchantments/Tinker.yml
 
+!data/plugins/ImageFrame/
+data/plugins/ImageFrame/*
+!data/plugins/ImageFrame/config.yml
+
 .idea/
 .vscode/
 .nvim/
