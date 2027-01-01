@@ -3,8 +3,6 @@ package com.crossplaysmp.core.nav;
 import com.crossplaysmp.core.CrossplayCoreConfig;
 import com.crossplaysmp.core.CrossplayCorePlugin;
 import com.crossplaysmp.core.pins.PublicPinStore;
-
-import me.jWaypoints.JWaypoints;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.TextDecoration;
 import net.milkbowl.vault.economy.Economy;
@@ -61,7 +59,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
     );
 
     private final CrossplayCorePlugin plugin;
-    private final JWaypoints jwp;
+    private final JWaypointsBridge jwp;
     private final Economy economy;
     private final PublicPinStore pinStore;
     private final double cost;
@@ -78,7 +76,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
     public WaypointTpManager(
             CrossplayCorePlugin plugin,
             CrossplayCoreConfig config,
-            JWaypoints jwp,
+            JWaypointsBridge jwp,
             Economy economy,
             PublicPinStore pinStore
     ) {
@@ -128,7 +126,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         String prefix = args[0].toLowerCase(Locale.ROOT);
         List<String> matches = new ArrayList<>();
         Set<String> wpLower = new HashSet<>();
-        Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
+        Map<String, Location> wps = jwp.getPlayerWaypoints(player);
         if (wps != null) {
             for (String name : wps.keySet()) {
                 wpLower.add(name.toLowerCase(Locale.ROOT));
@@ -158,7 +156,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
     }
 
     public void openGui(Player player, int requestedPage) {
-        Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
+        Map<String, Location> wps = jwp.getPlayerWaypoints(player);
         List<String> wpNames = new ArrayList<>();
         if (wps != null) {
             wpNames.addAll(wps.keySet());
@@ -268,7 +266,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
             if (loc == null || loc.getWorld() == null) {
                 continue;
             }
-            Material mat = jwp.getWaypointManager().getWaypointIcon(player, name);
+            Material mat = jwp.getWaypointIcon(player, name);
             if (mat == null || !mat.isItem() || mat == Material.AIR) {
                 mat = Material.COMPASS;
             }
@@ -416,7 +414,7 @@ public final class WaypointTpManager implements CommandExecutor, TabCompleter, L
         String matchedName = null;
         Location targetLoc = null;
         if (kind == null || kind.equals("wp")) {
-            Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
+            Map<String, Location> wps = jwp.getPlayerWaypoints(player);
             if (wps != null) {
                 if (wps.containsKey(lookupName)) {
                     matchedName = lookupName;

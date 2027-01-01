@@ -2,7 +2,7 @@ package com.crossplaysmp.core.bedrock.menu;
 
 import com.crossplaysmp.core.CrossplayCorePlugin;
 
-import me.jWaypoints.JWaypoints;
+import com.crossplaysmp.core.nav.JWaypointsBridge;
 import me.ryanhamshire.GriefPrevention.Claim;
 import me.ryanhamshire.GriefPrevention.ClaimPermission;
 import me.ryanhamshire.GriefPrevention.CreateClaimResult;
@@ -48,10 +48,10 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
     private static final long SHOVEL_COOLDOWN_MS = 3600L * 1000L;
 
     private final CrossplayCorePlugin plugin;
-    private final JWaypoints jwp;
+    private final JWaypointsBridge jwp;
     private final Map<UUID, Long> shovelCooldownUntil = new ConcurrentHashMap<>();
 
-    public BedrockClaimsCommand(CrossplayCorePlugin plugin, JWaypoints jwp) {
+    public BedrockClaimsCommand(CrossplayCorePlugin plugin, JWaypointsBridge jwp) {
         this.plugin = plugin;
         this.jwp = jwp;
     }
@@ -419,7 +419,7 @@ public final class BedrockClaimsCommand implements CommandExecutor, Listener {
                         switch (idx) {
                             case 0 -> {
                                 if (jwp != null && world != null && player.getWorld().equals(world)) {
-                                    jwp.getNavigationManager().activateWaypoint(player, "Claim #" + index, centerLoc);
+                                    jwp.activateWaypoint(player, "Claim #" + index, centerLoc);
                                     player.sendMessage("\u00A7a3D GPS arrow pointing to Claim #" + index + ".");
                                 } else {
                                     player.sendMessage("\u00A7eThat claim is in " + formatWorld(world) + " at (" + cx + ", " + cz + ").");

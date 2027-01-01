@@ -3,10 +3,6 @@ package com.crossplaysmp.core.nav;
 import com.crossplaysmp.core.CrossplayCoreConfig;
 import com.crossplaysmp.core.CrossplayCorePlugin;
 
-import me.jWaypoints.JWaypoints;
-import me.jWaypoints.handlers.ArrowRenderer;
-import me.jWaypoints.managers.NavigationManager;
-import me.jWaypoints.managers.PreferencesManager;
 import me.jWaypoints.models.ArrowDesign;
 import me.jWaypoints.models.PlayerPreferences;
 import org.bukkit.Bukkit;
@@ -19,8 +15,6 @@ import org.bukkit.scheduler.BukkitTask;
 import org.bukkit.util.Vector;
 import org.geysermc.floodgate.api.FloodgateApi;
 
-import java.lang.reflect.Field;
-import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.UUID;
@@ -71,62 +65,16 @@ public final class BedrockNavRenderer {
     private static final BedrockStyle DEFAULT_STYLE = STYLES.get("standard");
 
     private final CrossplayCorePlugin plugin;
-    private final JWaypoints jwp;
-    private final Field activeNamesField;
-    private final Field arrowPartsField;
-    private final ArrowRenderer arrowRenderer;
+    private final JWaypointsBridge jwp;
     private BukkitTask task;
     private int tickCounter;
 
-    public BedrockNavRenderer(CrossplayCorePlugin plugin, CrossplayCoreConfig config, JWaypoints jwp) {
+    public BedrockNavRenderer(CrossplayCorePlugin plugin, CrossplayCoreConfig config, JWaypointsBridge jwp) {
         this.plugin = plugin;
         this.jwp = jwp;
 
-        Field namesField = null;
-        try {
-            namesField = NavigationManager.class.getDeclaredField("activeWaypointNames");
-            namesField.setAccessible(true);
-        } catch (ReflectiveOperationException ex) {
-            plugin.getLogger().warning("Could not reflect NavigationManager.activeWaypointNames: " + ex.getMessage());
-        }
-        this.activeNamesField = namesField;
-
-        Field partsField = null;
-        try {
-            partsField = NavigationManager.class.getDeclaredField("playerArrowParts");
-            partsField.setAccessible(true);
-        } catch (ReflectiveOperationException ex) {
-            plugin.getLogger().warning("Could not reflect NavigationManager.playerArrowParts: " + ex.getMessage());
-        }
-        this.arrowPartsField = partsField;
-
-        this.arrowRenderer = reflectArrowRenderer(jwp);
-
         long intervalTicks = config.getBedrockNavIntervalTicks();
         this.task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 10L, intervalTicks);
-    }
-
-    private ArrowRenderer reflectArrowRenderer(JWaypoints jwp) {
-        try {
-            Field f = NavigationManager.class.getDeclaredField("arrowRenderer");
-            f.setAccessible(true);
-            Object val = f.get(jwp.getNavigationManager());
-            if (val instanceof ArrowRenderer renderer) {
-                return renderer;
-            }
-        } catch (ReflectiveOperationException ignored) {
-        }
-        try {
-            Field f = JWaypoints.class.getDeclaredField("arrowRenderer");
-            f.setAccessible(true);
-            Object val = f.get(jwp);
-            if (val instanceof ArrowRenderer renderer) {
-                return renderer;
-            }
-        } catch (ReflectiveOperationException ex) {
-            plugin.getLogger().warning("Could not reflect JWaypoints ArrowRenderer: " + ex.getMessage());
-        }
-        return null;
     }
 
     private void tick() {
@@ -138,17 +86,16 @@ public final class BedrockNavRenderer {
         boolean updateActionBar = (tickCounter % 2 == 0);
         boolean renderArrow = (tickCounter % 5 == 0);
 
-        NavigationManager nav = jwp.getNavigationManager();
         for (Player player : Bukkit.getOnlinePlayers()) {
             UUID uuid = player.getUniqueId();
             if (!floodgate.isFloodgatePlayer(uuid)) {
                 continue;
             }
-            if (!nav.hasActiveWaypoint(player)) {
+            if (!jwp.hasActiveWaypoint(player)) {
                 continue;
             }
             hideJwpDisplays(player);
-            Location target = nav.getActiveWaypoint(player);
+            Location target = jwp.getActiveWaypoint(player);
             if (target == null || target.getWorld() == null || !target.getWorld().equals(player.getWorld())) {
                 continue;
             }
@@ -156,38 +103,22 @@ public final class BedrockNavRenderer {
         }
     }
 
-    @SuppressWarnings("unchecked")
     private void hideJwpDisplays(Player player) {
-        if (arrowPartsField == null) {
-            return;
-        }
-        try {
-            Object raw = arrowPartsField.get(jwp.getNavigationManager());
-            if (raw instanceof Map<?, ?> map) {
-                Object entry = map.get(player.getUniqueId());
-                if (entry instanceof List<?> displays) {
-                    for (Object obj : displays) {
-                        if (obj instanceof Display display && player.canSee(display)) {
-                            player.hideEntity(plugin, display);
-                        }
-                    }
-                }
+        for (Display display : jwp.getActiveArrowDisplays(player)) {
+            if (player.canSee(display)) {
+                player.hideEntity(plugin, display);
             }
-        } catch (IllegalAccessException | RuntimeException ignored) {
         }
     }
 
     private BedrockStyle resolveStyle(Player player) {
         String designName = null;
         try {
-            PreferencesManager pm = jwp.getPreferencesManager();
-            if (pm != null) {
-                PlayerPreferences prefs = pm.getPreferences(player);
-                if (prefs != null && prefs.getArrowDesign() != null && !prefs.getArrowDesign().isBlank()) {
-                    designName = prefs.getArrowDesign();
-                } else {
-                    designName = pm.getDefaultArrowDesign();
-                }
+            PlayerPreferences prefs = jwp.getPreferences(player);
+            if (prefs != null && prefs.getArrowDesign() != null && !prefs.getArrowDesign().isBlank()) {
+                designName = prefs.getArrowDesign();
+            } else {
+                designName = jwp.getDefaultArrowDesign();
             }
         } catch (Throwable ignored) {
         }
@@ -202,26 +133,24 @@ public final class BedrockNavRenderer {
         }
 
         // Smart fallback for custom designs added to designs.yml
-        if (arrowRenderer != null) {
-            try {
-                ArrowDesign design = arrowRenderer.getDesign(designName);
-                if (design != null) {
-                    String shape = design.getShape() != null ? design.getShape().toLowerCase(Locale.ROOT) : "classic";
-                    String anim = design.getAnimation() != null ? design.getAnimation().toLowerCase(Locale.ROOT) : "";
-                    boolean bob = anim.contains("bob");
-                    boolean spin = anim.contains("spin");
-                    boolean pulse = anim.contains("pulse");
+        try {
+            ArrowDesign design = jwp.getDesign(designName);
+            if (design != null) {
+                String shape = design.getShape() != null ? design.getShape().toLowerCase(Locale.ROOT) : "classic";
+                String anim = design.getAnimation() != null ? design.getAnimation().toLowerCase(Locale.ROOT) : "";
+                boolean bob = anim.contains("bob");
+                boolean spin = anim.contains("spin");
+                boolean pulse = anim.contains("pulse");
 
-                    Particle.DustOptions dust = null;
-                    if (design.getGlowColor() != null) {
-                        dust = new Particle.DustOptions(design.getGlowColor(), TINY_DUST_SIZE);
-                    }
-                    Particle accent = resolveSafeParticle(design.getParticleEffect(), Particle.ELECTRIC_SPARK);
-                    Particle body = dust != null ? Particle.DUST : Particle.SOUL_FIRE_FLAME;
-                    return new BedrockStyle(shape, Particle.END_ROD, null, body, dust, accent, null, bob, spin, pulse);
+                Particle.DustOptions dust = null;
+                if (design.getGlowColor() != null) {
+                    dust = new Particle.DustOptions(design.getGlowColor(), TINY_DUST_SIZE);
                 }
-            } catch (Throwable ignored) {
+                Particle accent = resolveSafeParticle(design.getParticleEffect(), Particle.ELECTRIC_SPARK);
+                Particle body = dust != null ? Particle.DUST : Particle.SOUL_FIRE_FLAME;
+                return new BedrockStyle(shape, Particle.END_ROD, null, body, dust, accent, null, bob, spin, pulse);
             }
+        } catch (Throwable ignored) {
         }
         return DEFAULT_STYLE;
     }
@@ -300,7 +229,7 @@ public final class BedrockNavRenderer {
         }
 
         int dist = (int) Math.round(player.getLocation().distance(target));
-        String name = getActiveName(player.getUniqueId());
+        String name = getActiveName(player);
 
         String arrow;
         String color;
@@ -465,20 +394,13 @@ public final class BedrockNavRenderer {
         }
     }
 
-    @SuppressWarnings("unchecked")
-    private String getActiveName(UUID uuid) {
-        if (activeNamesField == null) {
-            return "Waypoint";
-        }
+    private String getActiveName(Player player) {
         try {
-            Object raw = activeNamesField.get(jwp.getNavigationManager());
-            if (raw instanceof Map<?, ?> map) {
-                Object val = map.get(uuid);
-                if (val instanceof String s && !s.isBlank()) {
-                    return s;
-                }
+            String name = jwp.getFollowedName(player);
+            if (name != null && !name.isBlank()) {
+                return name;
             }
-        } catch (IllegalAccessException | RuntimeException ignored) {
+        } catch (RuntimeException ignored) {
         }
         return "Waypoint";
     }

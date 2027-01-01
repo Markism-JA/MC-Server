@@ -4,6 +4,7 @@ import com.crossplaysmp.core.CrossplayCoreConfig;
 import com.crossplaysmp.core.CrossplayCorePlugin;
 import com.crossplaysmp.core.bedrock.menu.BedrockGuideCommand;
 import com.crossplaysmp.core.compat.BackpackSortListener;
+import com.crossplaysmp.core.nav.JWaypointsBridge;
 import com.crossplaysmp.core.pins.PublicPinStore;
 import com.destroystokyo.paper.event.brigadier.AsyncPlayerSendCommandsEvent;
 import com.earth2me.essentials.Essentials;
@@ -14,7 +15,6 @@ import com.mojang.brigadier.tree.CommandNode;
 import com.mojang.brigadier.tree.LiteralCommandNode;
 import com.mojang.brigadier.tree.RootCommandNode;
 import io.papermc.paper.command.brigadier.argument.ArgumentTypes;
-import me.jWaypoints.JWaypoints;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.block.DoubleChest;
@@ -67,7 +67,7 @@ import java.util.function.Supplier;
 public final class BedrockCommandEnhancer implements Listener {
     private final CrossplayCorePlugin plugin;
     private final CrossplayCoreConfig config;
-    private final JWaypoints jwp;
+    private final JWaypointsBridge jwp;
     private final PublicPinStore pinStore;
     private final Essentials essentials;
     private final boolean floodgatePresent;
@@ -93,7 +93,7 @@ public final class BedrockCommandEnhancer implements Listener {
     public BedrockCommandEnhancer(
             CrossplayCorePlugin plugin,
             CrossplayCoreConfig config,
-            JWaypoints jwp,
+            JWaypointsBridge jwp,
             PublicPinStore pinStore,
             Essentials essentials
     ) {
@@ -382,7 +382,7 @@ public final class BedrockCommandEnhancer implements Listener {
 
         if (jwp != null) {
             try {
-                Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
+                Map<String, Location> wps = jwp.getPlayerWaypoints(player);
                 List<String> newWps = (wps != null)
                         ? BedrockCommandTreeBuilder.sanitizeNames(wps.keySet(), BedrockCommandTreeBuilder.MAX_DYNAMIC_ITEMS, false)
                         : Collections.emptyList();
@@ -448,7 +448,7 @@ public final class BedrockCommandEnhancer implements Listener {
             return;
         }
         try {
-            Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
+            Map<String, Location> wps = jwp.getPlayerWaypoints(player);
             if (wps == null || wps.isEmpty()) {
                 return;
             }

@@ -1,9 +1,10 @@
 package com.crossplaysmp.core.bedrock.menu;
 
 import com.crossplaysmp.core.CrossplayCorePlugin;
+import com.crossplaysmp.core.nav.JWaypointsBridge;
 import com.crossplaysmp.core.pins.PublicPinStore;
 
-import me.jWaypoints.JWaypoints;
+import me.jWaypoints.managers.WaypointManager;
 import me.jWaypoints.models.ArrowDesign;
 import me.jWaypoints.models.PlayerPreferences;
 import org.bukkit.Bukkit;
@@ -54,10 +55,10 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
     private record PinEntry(String name, String ownerName, String worldName, int x, int y, int z) {}
 
     private final CrossplayCorePlugin plugin;
-    private final JWaypoints jwp;
+    private final JWaypointsBridge jwp;
     private final PublicPinStore pinStore;
 
-    public BedrockWaypointsCommand(CrossplayCorePlugin plugin, JWaypoints jwp, PublicPinStore pinStore) {
+    public BedrockWaypointsCommand(CrossplayCorePlugin plugin, JWaypointsBridge jwp, PublicPinStore pinStore) {
         this.plugin = plugin;
         this.jwp = jwp;
         this.pinStore = pinStore;
@@ -167,11 +168,11 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
     }
 
     private void openWaypointsHub(Player player) {
-        Map<String, Location> wps = jwp.getWaypointManager().getPlayerWaypoints(player);
+        Map<String, Location> wps = jwp.getPlayerWaypoints(player);
         int count = wps != null ? wps.size() : 0;
-        int limit = jwp.getWaypointManager().getWaypointLimit();
+        int limit = jwp.getWaypointLimit(player);
         List<PinEntry> pins = loadPublicPins();
-        boolean hasActive = jwp.getNavigationManager().hasActiveWaypoint(player);
+        boolean hasActive = jwp.hasActiveWaypoint(player);
         boolean free = isWtpFree(player);
 
         StringBuilder content = new StringBuilder();
@@ -192,7 +193,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
             form.button("\u00A74\u00A7lStop Active GPS\n\u00A7r\u00A78Clear current arrow",
                     FormImage.Type.PATH, "textures/blocks/barrier");
             actions.add(() -> {
-                jwp.getNavigationManager().removeActiveWaypoint(player);
+                jwp.removeActiveWaypoint(player);
                 player.sendMessage("\u00A7eGPS navigation stopped.");
                 Bukkit.getScheduler().runTaskLater(plugin, () -> {
                     if (player.isOnline()) {
@@ -352,9 +353,9 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
     }
 
     private void openCreateWaypointForm(Player player) {
-        if (!jwp.getWaypointManager().canCreateWaypoint(player)) {
+        if (!jwp.canCreateWaypoint(player)) {
             player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
-            player.sendMessage("\u00A7cYou have reached your waypoint limit (" + jwp.getWaypointManager().getWaypointLimit() + ").");
+            player.sendMessage("\u00A7cYou have reached your waypoint limit (" + jwp.getWaypointLimit(player) + ").");
             openWaypointsHub(player);
             return;
         }
@@ -372,17 +373,48 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                             return;
                         }
                         String name = raw != null ? raw.trim() : "";
-                        if (name.isEmpty() || name.contains(" ") || !jwp.getWaypointManager().isValidWaypointName(name)) {
+                        if (name.isEmpty() || name.contains(" ") || !jwp.isValidWaypointName(name)) {
                             player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
                             player.sendMessage("\u00A7cInvalid waypoint name. Use letters, numbers, _ or - (no spaces).");
-                        } else if (jwp.getWaypointManager().createWaypoint(player, name, player.getLocation())) {
-                            player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.7f, 1.2f);
-                            player.sendMessage("\u00A7aSaved waypoint \u00A7f" + name + "\u00A7a!");
+                            openWaypointsHub(player);
                         } else {
-                            player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
-                            player.sendMessage("\u00A7cCould not save waypoint '" + name + "' (may already exist or hit limit).");
+                            jwp.createWaypoint(player, name, player.getLocation(), result -> {
+                                if (!player.isOnline()) {
+                                    return;
+                                }
+                                switch (result) {
+                                    case OK -> {
+                                        player.playSound(player.getLocation(), Sound.ENTITY_EXPERIENCE_ORB_PICKUP, 0.7f, 1.2f);
+                                        player.sendMessage("\u00A7aSaved waypoint \u00A7f" + name + "\u00A7a!");
+                                    }
+                                    case DUPLICATE -> {
+                                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                                        player.sendMessage("\u00A7cA waypoint named '" + name + "' already exists.");
+                                    }
+                                    case LIMIT -> {
+                                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                                        player.sendMessage("\u00A7cYou have reached your waypoint limit (" + jwp.getWaypointLimit(player) + ").");
+                                    }
+                                    case NOT_READY -> {
+                                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                                        player.sendMessage("\u00A7cYour waypoints are still loading. Try again in a moment.");
+                                    }
+                                    case BUSY -> {
+                                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                                        player.sendMessage("\u00A7cWaypoints are busy saving. Try again in a moment.");
+                                    }
+                                    case INVALID -> {
+                                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                                        player.sendMessage("\u00A7cInvalid waypoint name or location.");
+                                    }
+                                    default -> {
+                                        player.playSound(player.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.8f, 1.0f);
+                                        player.sendMessage("\u00A7cCould not save waypoint '" + name + "'.");
+                                    }
+                                }
+                                openWaypointsHub(player);
+                            });
                         }
-                        openWaypointsHub(player);
                     });
                 });
         FloodgateApi.getInstance().sendForm(player.getUniqueId(), form);
@@ -446,7 +478,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                     }
                     switch (resp.clickedButtonId()) {
                         case 0 -> {
-                            jwp.getNavigationManager().activateWaypoint(player, name, loc);
+                            jwp.activateWaypoint(player, name, loc);
                             player.sendMessage("\u00A7a3D GPS pointing to \u00A7f" + name + "\u00A7a.");
                         }
                         case 1 -> player.chat("/wtp " + name);
@@ -480,13 +512,18 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                         return;
                     }
                     if (resp.clickedButtonId() == 0) {
-                        if (jwp.getWaypointManager().deleteWaypoint(player, name)) {
-                            player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 0.9f);
-                            player.sendMessage("\u00A7eDeleted waypoint \u00A7f" + name + "\u00A7e.");
-                        } else {
-                            player.sendMessage("\u00A7cCould not delete waypoint \u00A7f" + name + "\u00A7c.");
-                        }
-                        openWaypointsHub(player);
+                        jwp.deleteWaypoint(player, name, result -> {
+                            if (!player.isOnline()) {
+                                return;
+                            }
+                            if (result == WaypointManager.Result.OK) {
+                                player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 0.9f);
+                                player.sendMessage("\u00A7eDeleted waypoint \u00A7f" + name + "\u00A7e.");
+                            } else {
+                                player.sendMessage("\u00A7cCould not delete waypoint \u00A7f" + name + "\u00A7c.");
+                            }
+                            openWaypointsHub(player);
+                        });
                     } else {
                         openWaypointDetail(player, name, loc);
                     }
@@ -496,7 +533,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
     }
 
     private void openSettingsForm(Player player) {
-        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        PlayerPreferences prefs = jwp.getPreferences(player);
         String design = prettify(prefs.getArrowDesign());
         String sound = prettify(prefs.getArrivalSound());
         String particle = prettify(prefs.getArrivalParticle());
@@ -545,9 +582,9 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
     }
 
     private void openDesignsForm(Player player) {
-        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        PlayerPreferences prefs = jwp.getPreferences(player);
         String current = prefs.getArrowDesign();
-        Map<String, ArrowDesign> designs = jwp.getGuiManager().getArrowRenderer().getArrowDesigns();
+        Map<String, ArrowDesign> designs = jwp.getArrowDesigns();
         List<String> ids = new ArrayList<>();
 
         SimpleForm.Builder form = SimpleForm.builder()
@@ -581,7 +618,8 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
             if (idx >= 0 && idx < ids.size()) {
                 String picked = ids.get(idx);
                 prefs.setArrowDesign(picked);
-                jwp.getPreferencesManager().saveUserPreferences();
+                jwp.savePreferences(player);
+                jwp.rebuildArrowIfActive(player);
                 player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.2f);
                 openDesignsForm(player);
             }
@@ -591,7 +629,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
     }
 
     private void openSoundsForm(Player player) {
-        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        PlayerPreferences prefs = jwp.getPreferences(player);
         String current = prefs.getArrivalSound();
         Map<String, String> sounds = loadConfigSection("sounds.available");
         List<String> ids = new ArrayList<>();
@@ -621,7 +659,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
             if (idx >= 0 && idx < ids.size()) {
                 String picked = ids.get(idx);
                 prefs.setArrivalSound(picked);
-                jwp.getPreferencesManager().saveUserPreferences();
+                jwp.savePreferences(player);
                 String soundKey = sounds.get(picked);
                 if (soundKey != null && !soundKey.isBlank()) {
                     try {
@@ -637,7 +675,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
     }
 
     private void openParticlesForm(Player player) {
-        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        PlayerPreferences prefs = jwp.getPreferences(player);
         String current = prefs.getArrivalParticle();
         Map<String, String> particles = loadConfigSection("particles.available");
         List<String> ids = new ArrayList<>();
@@ -669,7 +707,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
             if (idx >= 0 && idx < ids.size()) {
                 String picked = ids.get(idx);
                 prefs.setArrivalParticle(picked);
-                jwp.getPreferencesManager().saveUserPreferences();
+                jwp.savePreferences(player);
                 player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.2f);
                 openParticlesForm(player);
             }
@@ -679,7 +717,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
     }
 
     private void openTogglesForm(Player player) {
-        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        PlayerPreferences prefs = jwp.getPreferences(player);
         CustomForm.Builder form = CustomForm.builder()
                 .title(BedrockTextUtil.subTitle("\u00A72", "Navigation Toggles"))
                 .toggle("Distance Bar", prefs.isDistanceEnabled())
@@ -702,7 +740,7 @@ public final class BedrockWaypointsCommand implements CommandExecutor, Listener 
                         prefs.setSilentMode(silent);
                         prefs.setSoundDisabled(!soundOn);
                         prefs.setParticlesDisabled(!partOn);
-                        jwp.getPreferencesManager().saveUserPreferences();
+                        jwp.savePreferences(player);
                         player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.2f);
                         openSettingsForm(player);
                     });

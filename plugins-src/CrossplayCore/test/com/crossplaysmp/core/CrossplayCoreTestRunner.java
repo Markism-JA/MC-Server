@@ -2,6 +2,7 @@ package com.crossplaysmp.core;
 
 import com.crossplaysmp.core.bedrock.BedrockCommandEnhancer;
 import com.crossplaysmp.core.bedrock.BedrockCommandTreeBuilder;
+import com.crossplaysmp.core.nav.JWaypointsBridge;
 import com.crossplaysmp.core.pins.PublicPinStore;
 import com.mojang.brigadier.arguments.DoubleArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
@@ -66,6 +67,7 @@ public final class CrossplayCoreTestRunner {
         testGeyserRoundTrips(config);
         testWpCaseRewrite();
         testPinStoreSanity();
+        testJWaypointsBridgeLayout();
 
         System.out.println("\n=== Test Summary: " + passed + " passed, " + failed + " failed ===");
         if (failed > 0) {
@@ -290,6 +292,12 @@ public final class CrossplayCoreTestRunner {
                 PublicPinStore.RESERVED_NAMES.containsAll(List.of("list", "off", "remove", "set")),
                 "actual=" + PublicPinStore.RESERVED_NAMES);
         assertEquals("linkedPortalHint null world", "", PublicPinStore.linkedPortalHint(null, 0, 0));
+    }
+
+    private static void testJWaypointsBridgeLayout() {
+        System.out.println("\n=== 5. JWaypoints 1.8.1 Bridge Field Layout ===");
+        List<String> missing = JWaypointsBridge.verifyFieldLayout();
+        assertTrue("All JWaypointsBridge fields present", missing.isEmpty(), "missing=" + missing);
     }
 
     private static int addMcNode(List<CommandNode> list, com.mojang.brigadier.tree.CommandNode<?> n) {

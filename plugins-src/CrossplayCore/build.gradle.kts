@@ -200,6 +200,10 @@ val runOfflineTests = tasks.register<JavaExec>("runOfflineTests") {
     }
 }
 
+tasks.test {
+    failOnNoDiscoveredTests.set(false)
+}
+
 tasks.named("check") {
     dependsOn(runOfflineTests)
 }

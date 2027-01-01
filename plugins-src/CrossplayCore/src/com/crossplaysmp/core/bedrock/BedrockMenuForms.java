@@ -16,9 +16,9 @@ import com.crossplaysmp.core.bedrock.menu.BedrockSellGuiCommand;
 import com.crossplaysmp.core.bedrock.menu.BedrockShopCommand;
 import com.crossplaysmp.core.bedrock.menu.BedrockSkillsCommand;
 import com.crossplaysmp.core.bedrock.menu.BedrockWaypointsCommand;
+import com.crossplaysmp.core.nav.JWaypointsBridge;
 import com.crossplaysmp.core.pins.PublicPinStore;
 import com.crossplaysmp.core.ux.LeaderboardService;
-import me.jWaypoints.JWaypoints;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.PluginManager;
@@ -36,7 +36,7 @@ public final class BedrockMenuForms {
 
     public static List<String> registerAll(
             CrossplayCorePlugin plugin,
-            JWaypoints jwp,
+            JWaypointsBridge jwp,
             Economy economy,
             PublicPinStore pinStore,
             LeaderboardService leaderboardService

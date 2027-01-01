@@ -2,7 +2,6 @@ package com.crossplaysmp.core.nav;
 
 import com.crossplaysmp.core.CrossplayCorePlugin;
 import com.crossplaysmp.core.pins.PublicPinStore;
-import me.jWaypoints.JWaypoints;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.command.Command;
@@ -17,10 +16,10 @@ import java.util.List;
 import java.util.Locale;
 
 public final class NavCommand implements CommandExecutor, TabCompleter {
-    private final JWaypoints jwp;
+    private final JWaypointsBridge jwp;
     private final PublicPinStore pinStore;
 
-    public NavCommand(JWaypoints jwp, PublicPinStore pinStore) {
+    public NavCommand(JWaypointsBridge jwp, PublicPinStore pinStore) {
         this.jwp = jwp;
         this.pinStore = pinStore;
     }
@@ -35,7 +34,7 @@ public final class NavCommand implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             String sub = args[0].toLowerCase(Locale.ROOT);
             if (sub.equals("off") || sub.equals("stop") || sub.equals("clear")) {
-                jwp.getNavigationManager().removeActiveWaypoint(player);
+                jwp.removeActiveWaypoint(player);
                 player.sendMessage(CrossplayCorePlugin.MM.deserialize("<gray>Navigation stopped.</gray>"));
                 return true;
             }
@@ -67,7 +66,7 @@ public final class NavCommand implements CommandExecutor, TabCompleter {
                 ));
                 return true;
             }
-            jwp.getNavigationManager().activateWaypoint(player, "Pin: " + pin.name(), target);
+            jwp.activateWaypoint(player, "Pin: " + pin.name(), target);
             player.sendMessage(CrossplayCorePlugin.MM.deserialize(
                     "<green>Navigating to public pin <gold>" + CrossplayCorePlugin.escapeMiniMessage(pin.name())
                             + "</gold> <gray>(" + pin.x() + ", " + pin.y() + ", " + pin.z()
@@ -109,7 +108,7 @@ public final class NavCommand implements CommandExecutor, TabCompleter {
             return true;
         }
 
-        if (!jwp.getWaypointManager().isValidCoordinate(x, y, z)
+        if (!jwp.isValidCoordinate(x, y, z)
                 || y < world.getMinHeight()
                 || y > world.getMaxHeight()) {
             player.sendMessage(CrossplayCorePlugin.MM.deserialize(
@@ -124,7 +123,7 @@ public final class NavCommand implements CommandExecutor, TabCompleter {
         String name = String.format("Coords (%d, %d, %d)", bx, by, bz);
         Location target = new Location(world, bx + 0.5, y, bz + 0.5);
 
-        jwp.getNavigationManager().activateWaypoint(player, name, target);
+        jwp.activateWaypoint(player, name, target);
         return true;
     }
 

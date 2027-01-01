@@ -9,6 +9,7 @@ import com.crossplaysmp.core.compat.ShopBedrockCacheListener;
 import com.crossplaysmp.core.compat.TeleportFeedbackListener;
 import com.crossplaysmp.core.map.SquaremapIntegration;
 import com.crossplaysmp.core.nav.BedrockNavRenderer;
+import com.crossplaysmp.core.nav.JWaypointsBridge;
 import com.crossplaysmp.core.nav.NavCommand;
 import com.crossplaysmp.core.nav.WaypointGuiManager;
 import com.crossplaysmp.core.nav.WaypointTpManager;
@@ -73,6 +74,13 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
             return;
         }
 
+        JWaypointsBridge jwpBridge = new JWaypointsBridge(this, jwp);
+        if (!jwpBridge.isHooked()) {
+            getLogger().severe("Could not hook JWaypoints internal managers! Disabling CrossplayCore.");
+            pm.disablePlugin(this);
+            return;
+        }
+
         RegisteredServiceProvider<Economy> rsp = getServer().getServicesManager().getRegistration(Economy.class);
         if (rsp == null || rsp.getProvider() == null) {
             getLogger().severe("Vault Economy provider not found! Disabling CrossplayCore.");
@@ -87,7 +95,7 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
 
         // --- Nav / Pins / Map / Compat ---
         this.pinStore = new PublicPinStore(this, config);
-        this.waypointTpManager = new WaypointTpManager(this, config, jwp, economy, pinStore);
+        this.waypointTpManager = new WaypointTpManager(this, config, jwpBridge, economy, pinStore);
 
         PluginCommand wtpCmd = getCommand("waypointtp");
         if (wtpCmd != null) {
@@ -96,7 +104,7 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         }
         pm.registerEvents(waypointTpManager, this);
 
-        WaypointGuiManager waypointGuiManager = new WaypointGuiManager(this, jwp, waypointTpManager);
+        WaypointGuiManager waypointGuiManager = new WaypointGuiManager(this, jwpBridge, waypointTpManager);
         PluginCommand wpGuiCmd = getCommand("wpgui");
         if (wpGuiCmd != null) {
             wpGuiCmd.setExecutor(waypointGuiManager);
@@ -104,7 +112,7 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         }
         pm.registerEvents(waypointGuiManager, this);
 
-        NavCommand navCmdExecutor = new NavCommand(jwp, pinStore);
+        NavCommand navCmdExecutor = new NavCommand(jwpBridge, pinStore);
         PluginCommand navCmd = getCommand("navigate");
         if (navCmd != null) {
             navCmd.setExecutor(navCmdExecutor);
@@ -154,7 +162,7 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         }
 
         // --- Bedrock Command UX & Command Forms ---
-        this.bedrockCommandEnhancer = new BedrockCommandEnhancer(this, config, jwp, pinStore, essentials);
+        this.bedrockCommandEnhancer = new BedrockCommandEnhancer(this, config, jwpBridge, pinStore, essentials);
         pm.registerEvents(bedrockCommandEnhancer, this);
         pinStore.setOnChange(() -> {
             if (squaremapIntegration != null) {
@@ -174,7 +182,7 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
 
         if (pm.isPluginEnabled("floodgate")) {
             try {
-                this.bedrockNavRenderer = new BedrockNavRenderer(this, config, jwp);
+                this.bedrockNavRenderer = new BedrockNavRenderer(this, config, jwpBridge);
                 modules.add("bedrock-nav-arrow");
             } catch (Throwable ex) {
                 getLogger().warning("Could not initialize Bedrock nav arrow renderer: " + ex.getMessage());
@@ -260,7 +268,7 @@ public final class CrossplayCorePlugin extends JavaPlugin implements Listener {
         modules.add("ux");
 
         // --- Bedrock Menu Forms ---
-        List<String> menuForms = BedrockMenuForms.registerAll(this, jwp, economy, pinStore, leaderboardService);
+        List<String> menuForms = BedrockMenuForms.registerAll(this, jwpBridge, economy, pinStore, leaderboardService);
 
         getLogger().info("CrossplayCore 1.0.0 enabled [modules: " + String.join(", ", modules)
                 + "; menu-forms: " + String.join(", ", menuForms) + "].");

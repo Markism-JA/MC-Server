@@ -2,7 +2,7 @@ package com.crossplaysmp.core.nav;
 
 import com.crossplaysmp.core.CrossplayCorePlugin;
 
-import me.jWaypoints.JWaypoints;
+import me.jWaypoints.managers.WaypointManager;
 import me.jWaypoints.models.ArrowDesign;
 import me.jWaypoints.models.PlayerPreferences;
 import net.kyori.adventure.text.Component;
@@ -84,13 +84,13 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
     );
 
     private final CrossplayCorePlugin plugin;
-    private final JWaypoints jwp;
+    private final JWaypointsBridge jwp;
     private final WaypointTpManager wtpManager;
     private final NamespacedKey actionKey;
     private final NamespacedKey valueKey;
     private final NamespacedKey pageKey;
 
-    public WaypointGuiManager(CrossplayCorePlugin plugin, JWaypoints jwp, WaypointTpManager wtpManager) {
+    public WaypointGuiManager(CrossplayCorePlugin plugin, JWaypointsBridge jwp, WaypointTpManager wtpManager) {
         this.plugin = plugin;
         this.jwp = jwp;
         this.wtpManager = wtpManager;
@@ -156,10 +156,7 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
     }
 
     public void openMain(Player player, int requestedPage) {
-        Map<String, Location> rawWps = jwp.getWaypointManager().getPlayerWaypoints(player);
-        List<Map.Entry<String, Location>> sorted = (rawWps == null || rawWps.isEmpty())
-                ? List.of()
-                : jwp.getGuiManager().sortedWaypoints(player, rawWps);
+        List<Map.Entry<String, Location>> sorted = jwp.sortedWaypoints(player);
 
         int perPage = MAIN_CONTENT_SLOTS.length;
         int maxPages = Math.max(1, (sorted.size() + perPage - 1) / perPage);
@@ -203,7 +200,7 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
                 "open_settings", null, page, false
         ));
 
-        String sortMode = jwp.getGuiManager().getSortMode(player);
+        String sortMode = jwp.getSortMode(player);
         inv.setItem(18, item(
                 Material.HOPPER,
                 "<yellow><bold>Sort Waypoints</bold></yellow>",
@@ -217,8 +214,8 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
         ));
 
         int used = sorted.size();
-        int limit = jwp.getWaypointManager().getWaypointLimit();
-        int remaining = jwp.getWaypointManager().getRemainingSlots(player);
+        int limit = jwp.getWaypointLimit(player);
+        int remaining = jwp.getRemainingSlots(player);
         inv.setItem(27, item(
                 Material.BOOK,
                 "<gold><bold>Waypoint Guide</bold></gold>",
@@ -263,7 +260,7 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
             ));
         }
 
-        if (jwp.getNavigationManager().hasActiveWaypoint(player)) {
+        if (jwp.hasActiveWaypoint(player)) {
             inv.setItem(52, item(
                     Material.REDSTONE_BLOCK,
                     "<red><bold>Stop Navigation</bold></red>",
@@ -299,7 +296,7 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
             if (loc == null || loc.getWorld() == null) {
                 continue;
             }
-            Material mat = safeMaterial(jwp.getWaypointManager().getWaypointIcon(player, wpName), Material.COMPASS);
+            Material mat = safeMaterial(jwp.getWaypointIcon(player, wpName), Material.COMPASS);
             boolean sameWorld = loc.getWorld().equals(player.getWorld());
             String distText = sameWorld
                     ? ((int) Math.round(loc.distance(player.getLocation())) + "m away")
@@ -323,7 +320,7 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
     }
 
     public void openActions(Player player, String wpName, int returnPage) {
-        Location loc = jwp.getWaypointManager().getWaypoint(player, wpName);
+        Location loc = jwp.getWaypoint(player, wpName);
         if (loc == null || loc.getWorld() == null) {
             openMain(player, returnPage);
             return;
@@ -335,7 +332,7 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
         holder.inventory = inv;
         fillSubmenu(inv);
 
-        Material mat = safeMaterial(jwp.getWaypointManager().getWaypointIcon(player, wpName), Material.COMPASS);
+        Material mat = safeMaterial(jwp.getWaypointIcon(player, wpName), Material.COMPASS);
         inv.setItem(13, item(
                 mat,
                 "<aqua><bold>" + CrossplayCorePlugin.escapeMiniMessage(wpName) + "</bold></aqua>",
@@ -393,7 +390,7 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
     }
 
     public void openConfirmDelete(Player player, String wpName, int returnPage) {
-        Location loc = jwp.getWaypointManager().getWaypoint(player, wpName);
+        Location loc = jwp.getWaypoint(player, wpName);
         if (loc == null || loc.getWorld() == null) {
             openMain(player, returnPage);
             return;
@@ -405,7 +402,7 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
         holder.inventory = inv;
         fillSubmenu(inv);
 
-        Material mat = safeMaterial(jwp.getWaypointManager().getWaypointIcon(player, wpName), Material.COMPASS);
+        Material mat = safeMaterial(jwp.getWaypointIcon(player, wpName), Material.COMPASS);
         inv.setItem(13, item(
                 mat,
                 "<red><bold>" + CrossplayCorePlugin.escapeMiniMessage(wpName) + "</bold></red>",
@@ -446,7 +443,7 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
     }
 
     public void openSettings(Player player) {
-        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        PlayerPreferences prefs = jwp.getPreferences(player);
 
         WpHolder holder = new WpHolder(Screen.SETTINGS, null, 0);
         Inventory inv = Bukkit.createInventory(holder, 45,
@@ -536,9 +533,9 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
     }
 
     public void openDesigns(Player player) {
-        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        PlayerPreferences prefs = jwp.getPreferences(player);
         String current = prefs.getArrowDesign();
-        Map<String, ArrowDesign> designs = jwp.getGuiManager().getArrowRenderer().getArrowDesigns();
+        Map<String, ArrowDesign> designs = jwp.getArrowDesigns();
 
         WpHolder holder = new WpHolder(Screen.DESIGNS, null, 0);
         Inventory inv = Bukkit.createInventory(holder, 45,
@@ -581,10 +578,10 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
     }
 
     public void openSounds(Player player) {
-        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        PlayerPreferences prefs = jwp.getPreferences(player);
         String current = prefs.getArrivalSound();
         Map<String, String> sounds = loadConfigSection("sounds.available");
-        Map<String, Material> icons = jwp.getGuiManager().getSoundIcons();
+        Map<String, Material> icons = jwp.getSoundIcons();
 
         WpHolder holder = new WpHolder(Screen.SOUNDS, null, 0);
         Inventory inv = Bukkit.createInventory(holder, 45,
@@ -620,10 +617,10 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
     }
 
     public void openParticles(Player player) {
-        PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+        PlayerPreferences prefs = jwp.getPreferences(player);
         String current = prefs.getArrivalParticle();
         Map<String, String> particles = loadConfigSection("particles.available");
-        Map<String, Material> icons = jwp.getGuiManager().getParticleIcons();
+        Map<String, Material> icons = jwp.getParticleIcons();
 
         WpHolder holder = new WpHolder(Screen.PARTICLES, null, 0);
         Inventory inv = Bukkit.createInventory(holder, 45,
@@ -693,11 +690,11 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
             }
             case "open_main", "main_page" -> openMain(player, page);
             case "cycle_sort" -> {
-                jwp.getGuiManager().cycleSortMode(player);
+                jwp.cycleSortMode(player);
                 openMain(player, 0);
             }
             case "stop_nav" -> {
-                jwp.getNavigationManager().removeActiveWaypoint(player);
+                jwp.removeActiveWaypoint(player);
                 player.sendMessage(CrossplayCorePlugin.MM.deserialize("<aqua><bold>Waypoints</bold></aqua> <dark_gray>></dark_gray> <gray>Navigation stopped.</gray>"));
                 openMain(player, holder.page);
             }
@@ -708,9 +705,9 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
             }
             case "follow_wp" -> {
                 if (value != null) {
-                    Location loc = jwp.getWaypointManager().getWaypoint(player, value);
+                    Location loc = jwp.getWaypoint(player, value);
                     if (loc != null) {
-                        jwp.getNavigationManager().activateWaypoint(player, value, loc);
+                        jwp.activateWaypoint(player, value, loc);
                         player.closeInventory();
                     } else {
                         openMain(player, holder.page);
@@ -730,10 +727,15 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
             }
             case "do_delete" -> {
                 if (value != null) {
-                    if (jwp.getWaypointManager().deleteWaypoint(player, value)) {
-                        player.sendMessage(CrossplayCorePlugin.MM.deserialize("<aqua><bold>Waypoints</bold></aqua> <dark_gray>></dark_gray> <gray>Deleted waypoint <white>" + CrossplayCorePlugin.escapeMiniMessage(value) + "</white>.</gray>"));
-                    }
-                    openMain(player, 0);
+                    jwp.deleteWaypoint(player, value, result -> {
+                        if (!player.isOnline()) {
+                            return;
+                        }
+                        if (result == WaypointManager.Result.OK) {
+                            player.sendMessage(CrossplayCorePlugin.MM.deserialize("<aqua><bold>Waypoints</bold></aqua> <dark_gray>></dark_gray> <gray>Deleted waypoint <white>" + CrossplayCorePlugin.escapeMiniMessage(value) + "</white>.</gray>"));
+                        }
+                        openMain(player, 0);
+                    });
                 }
             }
             case "open_settings" -> openSettings(player);
@@ -741,48 +743,49 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
             case "open_sounds" -> openSounds(player);
             case "open_particles" -> openParticles(player);
             case "toggle_distance" -> {
-                PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+                PlayerPreferences prefs = jwp.getPreferences(player);
                 prefs.setDistanceEnabled(!prefs.isDistanceEnabled());
-                jwp.getPreferencesManager().saveUserPreferences();
+                jwp.savePreferences(player);
                 openSettings(player);
             }
             case "toggle_guidance" -> {
-                PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+                PlayerPreferences prefs = jwp.getPreferences(player);
                 prefs.setGuidanceMessagesEnabled(!prefs.isGuidanceMessagesEnabled());
-                jwp.getPreferencesManager().saveUserPreferences();
+                jwp.savePreferences(player);
                 openSettings(player);
             }
             case "toggle_silent" -> {
-                PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+                PlayerPreferences prefs = jwp.getPreferences(player);
                 prefs.setSilentMode(!prefs.isSilentMode());
-                jwp.getPreferencesManager().saveUserPreferences();
+                jwp.savePreferences(player);
                 openSettings(player);
             }
             case "toggle_sound" -> {
-                PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+                PlayerPreferences prefs = jwp.getPreferences(player);
                 prefs.setSoundDisabled(!prefs.isSoundDisabled());
-                jwp.getPreferencesManager().saveUserPreferences();
+                jwp.savePreferences(player);
                 openSettings(player);
             }
             case "toggle_particles" -> {
-                PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+                PlayerPreferences prefs = jwp.getPreferences(player);
                 prefs.setParticlesDisabled(!prefs.isParticlesDisabled());
-                jwp.getPreferencesManager().saveUserPreferences();
+                jwp.savePreferences(player);
                 openSettings(player);
             }
             case "set_design" -> {
                 if (value != null) {
-                    PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+                    PlayerPreferences prefs = jwp.getPreferences(player);
                     prefs.setArrowDesign(value);
-                    jwp.getPreferencesManager().saveUserPreferences();
+                    jwp.savePreferences(player);
+                    jwp.rebuildArrowIfActive(player);
                     openDesigns(player);
                 }
             }
             case "set_sound" -> {
                 if (value != null) {
-                    PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+                    PlayerPreferences prefs = jwp.getPreferences(player);
                     prefs.setArrivalSound(value);
-                    jwp.getPreferencesManager().saveUserPreferences();
+                    jwp.savePreferences(player);
                     String soundKey = jwp.getConfig().getString("sounds.available." + value);
                     if (soundKey != null && !soundKey.isBlank()) {
                         try {
@@ -795,9 +798,9 @@ public final class WaypointGuiManager implements CommandExecutor, Listener {
             }
             case "set_particle" -> {
                 if (value != null) {
-                    PlayerPreferences prefs = jwp.getPreferencesManager().getPreferences(player);
+                    PlayerPreferences prefs = jwp.getPreferences(player);
                     prefs.setArrivalParticle(value);
-                    jwp.getPreferencesManager().saveUserPreferences();
+                    jwp.savePreferences(player);
                     openParticles(player);
                 }
             }
