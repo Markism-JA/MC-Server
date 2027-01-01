@@ -242,7 +242,7 @@ public final class AuthMeLoginVisibilityListener implements Listener {
             return AuthMeApi.getInstance().isRegistered(player.getName());
         } catch (Throwable ignored) {
             return true;
-        }
+      }
     }
 
     public void shutdown() {

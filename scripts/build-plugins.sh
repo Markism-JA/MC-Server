@@ -107,6 +107,7 @@ if [[ "${BUILD_IN_DOCKER:-0}" != "1" ]]; then
       "${PLUGIN_BUILD_IMAGE}" \
       bash "${REPO_ROOT}/scripts/build-plugins.sh" "$@"
   else
+    export JAVA_HOME="$(dirname "${jdk_bin}")"
     export PATH="${jdk_bin}:${PATH}"
   fi
 fi
@@ -180,6 +181,7 @@ parse_yaml_scalar() {
 copy_plugin_jars() {
   local src_dir="$1"
   local kind="$2"
+  local plugin_name="${3:-}"
   local -a all_jars=()
   local -a regular_jars=()
   local -a selected=()
@@ -218,6 +220,15 @@ copy_plugin_jars() {
   if [[ "${#selected[@]}" -eq 0 ]]; then
     echo "ERROR: No plugin JAR produced in ${src_dir}." >&2
     return 1
+  fi
+
+  if [[ -n "${plugin_name}" ]]; then
+    shopt -s nullglob
+    for old_jar in "${PLUGINS_OUT_DIR}/${plugin_name}-"*.jar; do
+      rm -f "${old_jar}"
+      echo "Removed stale JAR: ${old_jar}"
+    done
+    shopt -u nullglob
   fi
 
   for jar in "${selected[@]}"; do
@@ -348,14 +359,21 @@ build_one_plugin() {
   fi
 
   if [[ -f "${plugin_dir}/gradlew" ]]; then
-    (cd "${plugin_dir}" && sh ./gradlew build) || return 1
-    copy_plugin_jars "${plugin_dir}/build/libs" "gradle"
+    if grep -qE '(\.\./\.\./data|data/libraries)' "${plugin_dir}/build.gradle.kts" "${plugin_dir}/build.gradle" 2>/dev/null; then
+      check_purpur_libs || return 1
+    fi
+    if [[ "${RUN_TESTS}" -eq 1 ]]; then
+      (cd "${plugin_dir}" && sh ./gradlew build) || return 1
+    else
+      (cd "${plugin_dir}" && sh ./gradlew assemble) || return 1
+    fi
+    copy_plugin_jars "${plugin_dir}/build/libs" "gradle" "${plugin_name}"
     return $?
   fi
 
   if [[ -f "${plugin_dir}/mvnw" ]]; then
     (cd "${plugin_dir}" && sh ./mvnw -B package) || return 1
-    copy_plugin_jars "${plugin_dir}/target" "maven"
+    copy_plugin_jars "${plugin_dir}/target" "maven" "${plugin_name}"
     return $?
   fi
 
@@ -365,7 +383,7 @@ build_one_plugin() {
       return 1
     fi
     (cd "${plugin_dir}" && mvn -B package) || return 1
-    copy_plugin_jars "${plugin_dir}/target" "maven"
+    copy_plugin_jars "${plugin_dir}/target" "maven" "${plugin_name}"
     return $?
   fi
 

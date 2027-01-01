@@ -7,6 +7,8 @@ playit/secret.key
 backups/
 
 *.jar
+!plugins-src/**/gradle/wrapper/gradle-wrapper.jar
+!plugins-src/**/.mvn/wrapper/maven-wrapper.jar
 data/cache/
 data/libraries/
 data/versions/
@@ -237,11 +239,34 @@ data/plugins/CrazyEnchantments/*
 !data/plugins/CrazyEnchantments/config.yml
 !data/plugins/CrazyEnchantments/Tinker.yml
 
+# Java / Gradle / Maven plugin builds
+*.class
+hs_err_pid*
+replay_pid*
+.gradle/
+.gradletasknamecache
+gradle-app.setting
+plugins-src/**/build/
+plugins-src/**/out/
+plugins-src/**/target/
+plugins-src/**/bin/
+
+# IDEs & editors (IntelliJ, VS Code, Eclipse/jdtls, Neovim)
 .idea/
+*.iml
+*.iws
+*.ipr
 .vscode/
+.classpath
+.project
+.settings/
+.factorypath
 .nvim/
 *.swp
 *~
 .DS_Store
+
+# Python & local temp files
 __pycache__/
 *.py[cod]
+tmp/
